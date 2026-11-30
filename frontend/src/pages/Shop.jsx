@@ -11,6 +11,7 @@ import PackShot from '../components/PackShot';
 import { priceInfo, priceNote, rupees, quoteLink, fmtEnds, PEST_OPTIONS, pestLabel } from '../lib/shop';
 import './Shop.css';
 import Credentials, { LicenceLine } from '../components/Credentials';
+import { RecentlyViewed } from '../components/RecentlyViewed';
 
 export const BuyerBanner = () => {
   const { user } = useAuth();
@@ -183,6 +184,8 @@ const Shop = () => {
           {Object.entries(PEST_LANDING).map(([k, v]) => <Link key={k} to={`/shop/pest/${k}`}>{v.short}</Link>)}
           {Object.entries(BRAND_LANDING).map(([k, v]) => <Link key={k} to={`/shop/brand/${k}`}>{v.name}</Link>)}
         </nav>
+
+        <RecentlyViewed />
 
         <div className="shop-toolbar">
           <label className="shop-search"><Search size={18} /><input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search product, brand or active ingredient (e.g. Fipronil)" /></label>

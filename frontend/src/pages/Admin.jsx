@@ -3,13 +3,14 @@ import { Navigate, useLocation } from 'react-router-dom';
 import {
   LayoutDashboard, CalendarCheck, MessageSquareWarning, Briefcase, Users, UserCog, KeyRound, ScrollText,
   LogOut, Search, X, Phone, MessageCircle, Mail, MapPin, RefreshCw, Trash2, Plus, Lock, ShieldCheck, CheckCircle,
-  BarChart3, CalendarDays, Wrench, ReceiptText, Award, Package, ShoppingBag, Store, RotateCcw, FileText, Tags, BadgeCheck, BookOpen, IndianRupee,
+  BarChart3, CalendarDays, Wrench, ReceiptText, Award, Package, ShoppingBag, Store, RotateCcw, FileText, Tags, BadgeCheck, BookOpen, IndianRupee, Download, Sparkles,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { api, waLink } from '../lib/api';
-import { fmtDate, label, STATUS_TONE, LEAD_STATUSES, Badge, useLoad, State } from './admin/shared';
+import { fmtDate, fmtDay, label, STATUS_TONE, LEAD_STATUSES, Badge, useLoad, State, downloadCsv, csvName } from './admin/shared';
 import { Logo } from '../components/Navbar';
 import Analytics from './admin/Analytics';
+import AiAdmin from './admin/AiAdmin';
 import Schedule from './admin/Schedule';
 import MyJobs from './admin/MyJobs';
 import Invoices from './admin/Invoices';
@@ -120,6 +121,13 @@ const Bookings = ({ notify, onInvoice }) => {
           {['booking', 'inspection', 'quote', 'contact'].map((s) => <option key={s} value={s}>{label(s)}</option>)}
         </select>
         <button type="button" className="icon-btn" onClick={reload} aria-label="Refresh"><RefreshCw size={16} /></button>
+        <button type="button" className="btn btn-outline btn-sm" disabled={!data?.length} onClick={() => downloadCsv(csvName('bookings'),
+          ['Ref', 'Type', 'Status', 'Name', 'Phone', 'Email', 'City', 'Address', 'Service', 'Property', 'Preferred date', 'Slot', 'Scheduled', 'Technician', 'Assigned to', 'Estimate', 'Amount', 'Area (sq ft)', 'Warranty', 'Completed', 'Received', 'Source'],
+          data.map((l) => [l.ref, label(l.type), label(l.status), l.name, l.phone, l.email, l.city, l.address, l.service, l.property, l.preferred_date, l.preferred_slot,
+            l.scheduled_at ? fmtDate(l.scheduled_at) : '', l.technician_name, l.assigned_name, l.estimate, l.amount, l.area_sqft, l.warranty,
+            l.completed_at ? fmtDay(l.completed_at) : '', fmtDate(l.created_at), l.source]))}>
+          <Download size={15} /> Export CSV
+        </button>
       </div>
 
       <State loading={loading && !data} error={error} empty={data?.length === 0 && 'No bookings match these filters.'}>
@@ -560,14 +568,22 @@ const Admin = () => {
     { id: 'customers', label: 'Customers', icon: Users, show: can('users.view') },
     { id: 'team', label: 'Team', icon: UserCog, show: isOwner },
     { id: 'permissions', label: 'Permissions', icon: KeyRound, show: isOwner },
+    { id: 'ai', label: 'PestKill AI', icon: Sparkles, show: isOwner },
     { id: 'audit', label: 'Audit log', icon: ScrollText, show: isOwner },
   ].filter((s) => s.show), [can, isOwner, isTechnician]);
 
   // The open section lives in the URL hash so screens can be bookmarked and shared (e.g. /admin#analytics).
-  const [active, setActiveState] = useState(() => window.location.hash.slice(1) || null);
+  // /admin/invoices is accepted too and is rewritten to /admin#invoices.
+  const fromUrl = () => window.location.hash.slice(1) || window.location.pathname.replace(/^\/admin\/?/, '').split('/')[0] || null;
+  const [active, setActiveState] = useState(fromUrl);
   const setActive = useCallback((id) => {
     setActiveState(id);
-    window.history.replaceState(null, '', `${window.location.pathname}${id ? `#${id}` : ''}`);
+    window.history.replaceState(null, '', `/admin${id ? `#${id}` : ''}`);
+  }, []);
+  useEffect(() => {
+    const onHash = () => setActiveState(window.location.hash.slice(1) || null);
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
   }, []);
   const current = sections.find((s) => s.id === active) || sections[0];
 
@@ -633,6 +649,7 @@ const Admin = () => {
             {current.id === 'customers' && <People notify={notify} team={false} />}
             {current.id === 'team' && <People notify={notify} team onPermissions={openPermissions} />}
             {current.id === 'permissions' && <Permissions notify={notify} managerId={permManager} setManagerId={setPermManager} />}
+            {current.id === 'ai' && <AiAdmin />}
             {current.id === 'audit' && <Audit />}
           </>
         )}

@@ -12,6 +12,7 @@ import { BuyerBanner, AddToCart, Price } from './Shop';
 import { priceInfo, rupees } from '../lib/shop';
 import './Shop.css';
 import { LicenceLine } from '../components/Credentials';
+import { RecentlyViewed, ShareProduct, rememberProduct } from '../components/RecentlyViewed';
 
 const ProductDetail = () => {
   const { slug } = useParams();
@@ -38,6 +39,8 @@ const ProductDetail = () => {
     const title = `${name} Price & Uses | PestKill`;
     refineHead({ title: title.length > 65 ? `${name} Price | PestKill` : title });
   }, [p]);
+
+  useEffect(() => { if (p?.slug === slug) rememberProduct(p); }, [p, slug]);
 
   if (error) return <div className="container pd-state"><h2>Product not found</h2><p>{error}</p><Link to="/shop" className="btn btn-primary">Back to shop</Link></div>;
   if (!p) return <div className="container pd-state"><span className="spinner" /></div>;
@@ -103,6 +106,7 @@ const ProductDetail = () => {
               href={`https://wa.me/${businessConfig.whatsappNumber.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(`Hi PestKill, I need a bulk price for ${p.brand} ${p.name} (${p.pack_size}). Quantity: `)}`}>
               <MessageCircle size={16} /> Bulk order? Get a trade price on WhatsApp
             </a>
+            <ShareProduct title={`${p.brand} ${p.name} (${p.pack_size}) at PestKill`} />
             {p.stock != null && p.stock > 0 && p.stock <= 10 && <p className="pd-stock">Only {p.stock} left in stock</p>}
 
             <ul className="pd-assure">
@@ -148,6 +152,8 @@ const ProductDetail = () => {
             </div>
           </section>
         )}
+
+        <RecentlyViewed exclude={p.slug} />
       </div>
     </div>
   );

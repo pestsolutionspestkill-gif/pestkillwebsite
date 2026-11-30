@@ -26,6 +26,8 @@ services:
         sync: false
       - key: GOOGLE_SITE_VERIFICATION # Optional: the content="..." code from Google Search Console (HTML tag method)
         sync: false
+      - key: GEMINI_API_KEY          # Free Google AI Studio key for PestKill AI (aistudio.google.com/apikey); empty = chat offline
+        sync: false
       - key: OWNER_NAME
         sync: false
       - key: OWNER_EMAIL

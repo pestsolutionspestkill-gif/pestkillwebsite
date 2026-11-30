@@ -2,14 +2,20 @@
   position: fixed;
   inset: 0 0 auto 0;
   z-index: 1000;
-  background: rgba(251,251,253,0.97);
+  background: rgba(255,255,255,0.8);
   transform: translateZ(0);
-  transition: box-shadow 0.3s ease;
+  isolation: isolate;
+  box-shadow: 0 1px 0 rgba(0,0,0,0.07);
+  transition: box-shadow 0.3s ease, background 0.3s ease;
 }
-.navbar.scrolled, .navbar.menu-open { box-shadow: 0 10px 30px -18px rgba(11,31,58,0.35); }
+/* Frosted glass on a pseudo-element, so the navbar does not become the containing block of its fixed children. */
+.navbar::before { content: ''; position: absolute; inset: 0; z-index: -1; -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); pointer-events: none; }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .navbar { background: rgba(255,255,255,0.97); } }
+.navbar.scrolled, .navbar.menu-open { box-shadow: 0 1px 0 rgba(0,0,0,0.06), 0 12px 30px -22px rgba(0,0,0,0.3); }
+.navbar.menu-open { background: #fff; }
 
 /* ---------- Utility bar ---------- */
-.nav-utility { height: 34px; background: var(--surface); color: var(--muted); font-size: 0.76rem; border-bottom: 1px solid var(--line-soft); }
+.nav-utility { height: 34px; background: rgba(245,245,247,0.85); color: var(--muted); font-size: 0.76rem; border-bottom: 1px solid var(--line-soft); }
 .nav-utility-inner { display: flex; align-items: center; justify-content: space-between; height: 100%; max-width: 1320px; margin: 0 auto; padding: 0 28px; }
 .segment-tabs { display: flex; height: 100%; }
 .segment-tabs a { display: inline-flex; align-items: center; padding: 0 14px; height: 100%; font-weight: 500; color: var(--muted); border-bottom: 2px solid transparent; }
@@ -31,7 +37,6 @@
   max-width: 1240px;
   margin: 0 auto;
   padding: 0 28px;
-  border-bottom: 1px solid var(--line-soft);
 }
 
 .logo { display: inline-flex; align-items: center; gap: 12px; flex-shrink: 0; }
@@ -68,12 +73,13 @@
   display: inline-flex; align-items: center; gap: 8px;
   height: 40px; padding: 0 10px 0 14px;
   font-size: 0.86rem; color: var(--muted);
-  border: 1px solid var(--line);
+  background: rgba(0,0,0,0.04);
+  border: 1px solid transparent;
   border-radius: var(--radius-full);
-  transition: border-color 0.2s ease;
+  transition: border-color 0.2s ease, background 0.2s ease;
 }
-.nav-search:hover { border-color: var(--navy-900); color: var(--navy-900); }
-.nav-search kbd { padding: 2px 7px; font-family: inherit; font-size: 0.68rem; color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; }
+.nav-search:hover { background: rgba(0,0,0,0.07); color: var(--ink); }
+.nav-search kbd { white-space: nowrap; line-height: 1.4; padding: 1px 7px; font-family: inherit; font-size: 0.68rem; color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; }
 .login-btn { font-size: 0.9rem; font-weight: 500; color: var(--ink-soft); padding: 0 6px; }
 .login-btn:hover { color: var(--navy-900); }
 .menu-btn { display: none; width: 42px; height: 42px; align-items: center; justify-content: center; border-radius: 12px; border: 1px solid var(--line); color: var(--navy-900); }
@@ -84,11 +90,11 @@
   left: 0; right: 0; top: 100%;
   background: var(--white);
   border-bottom: 1px solid var(--line);
-  box-shadow: 0 30px 60px -30px rgba(11,31,58,0.35);
+  box-shadow: 0 40px 80px -40px rgba(0,0,0,0.35);
   animation: megaIn 0.22s var(--ease) both;
 }
 .mega-inner { max-width: 1320px; margin: 0 auto; padding: 32px 28px 36px; }
-.mega-scrim { position: fixed; inset: 0; z-index: 999; background: rgba(0,0,0,0.18); animation: spFadeIn 0.2s ease both; }
+.mega-scrim { position: fixed; inset: 0; z-index: 999; background: rgba(0,0,0,0.14); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); animation: spFadeIn 0.2s ease both; }
 @keyframes megaIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
 @keyframes spFadeIn { from { opacity: 0; } to { opacity: 1; } }
 

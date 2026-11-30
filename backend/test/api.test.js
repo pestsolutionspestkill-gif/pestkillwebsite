@@ -136,6 +136,25 @@ test('bookings: public form filters names; clients see only their own', async ()
   assert.equal(r.j.length, 1);
 });
 
+test('track a request: reference and mobile must both match; only progress is shown', async () => {
+  const made = await call('POST', '/leads', { type: 'booking', service: 'Bed Bug Treatment', preferredDate: '2026-12-05', preferredSlot: 'Morning', name: 'Track Tester', phone: '9829033333', address: 'Hidden Lane 9', message: 'Private note' });
+  assert.equal(made.s, 201);
+  const { ref } = made.j;
+  let r = await call('POST', '/leads/track', { ref: ref.toLowerCase(), phone: '+91 98290 33333' });
+  assert.equal(r.s, 200, JSON.stringify(r.j));
+  assert.equal(r.j.ref, ref);
+  assert.equal(r.j.status, 'new');
+  assert.equal(r.j.service, 'Bed Bug Treatment');
+  for (const k of ['name', 'phone', 'address', 'message', 'email', 'internal_notes', 'amount', 'id', 'user_id']) assert.ok(!(k in r.j), `${k} must not be returned`);
+  r = await call('POST', '/leads/track', { ref, phone: '9829044444' });
+  assert.equal(r.s, 404, 'wrong mobile');
+  r = await call('POST', '/leads/track', { ref: 'PKNOPE0000', phone: '9829033333' });
+  assert.equal(r.s, 404, 'unknown reference');
+  assert.equal(r.j.error, 'No request matches this reference and mobile number.');
+  r = await call('POST', '/leads/track', { ref, phone: '123' });
+  assert.equal(r.s, 400);
+});
+
 test('invoices: unique numbers under parallel creation', async () => {
   const res = await Promise.all(Array.from({ length: 6 }, () => call('POST', '/invoices', { customerName: 'Bulk Buyer', customerPhone: '9829088888', gstRate: 18, items: [{ description: 'Service', qty: 1, rate: 1000 }] }, O)));
   assert.ok(res.every((x) => x.s === 201), JSON.stringify(res.map((x) => x.j)));

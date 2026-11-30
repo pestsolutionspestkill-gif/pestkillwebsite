@@ -1,0 +1,22 @@
+.rv { margin: 28px 0 8px; }
+.pd-page .rv { margin-top: 56px; }
+.rv-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.rv-head h2 { display: inline-flex; align-items: center; gap: 8px; font-size: 1.15rem; letter-spacing: -0.02em; }
+.rv-head h2 svg { color: var(--muted); }
+.rv-clear { display: inline-flex; align-items: center; gap: 4px; padding: 6px 10px; font-size: 0.82rem; color: var(--muted); border-radius: 999px; }
+.rv-clear:hover { color: var(--ink); background: rgba(0, 0, 0, 0.05); }
+.rv-row { display: flex; gap: 12px; overflow-x: auto; padding: 2px 2px 10px; scroll-snap-type: x proximity; scrollbar-width: thin; }
+.rv-item { flex: 0 0 248px; display: flex; align-items: center; gap: 12px; padding: 10px; scroll-snap-align: start; background: #fff; border: 1px solid var(--line-soft); border-radius: 16px; transition: border-color 0.2s ease, box-shadow 0.25s ease; }
+.rv-item:hover { border-color: var(--line); box-shadow: var(--shadow-sm); }
+.rv-img { width: 56px; height: 56px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 12px; background: var(--surface); font-weight: 700; color: var(--muted); }
+.rv-img img { width: 100%; height: 100%; object-fit: contain; }
+.rv-text { min-width: 0; display: flex; flex-direction: column; }
+.rv-text small { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--emerald-600); }
+.rv-text strong { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 0.92rem; color: var(--ink); }
+.rv-text > span { font-size: 0.8rem; color: var(--muted); }
+
+.share-row { display: flex; align-items: center; gap: 6px; margin-top: 14px; font-size: 0.85rem; color: var(--muted); }
+.share-row > span:first-child { margin-right: 4px; font-weight: 600; }
+.share-row button, .share-row a { width: 34px; height: 34px; display: inline-flex; align-items: center; justify-content: center; color: var(--ink-soft); background: #fff; border: 1px solid var(--line-soft); border-radius: 50%; transition: background 0.2s ease, color 0.2s ease; }
+.share-row button:hover, .share-row a:hover { color: var(--ink); border-color: var(--line); }
+.share-done { margin-left: 4px; font-size: 0.8rem; color: var(--emerald-600); }

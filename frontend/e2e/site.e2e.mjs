@@ -8,6 +8,7 @@ import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import http from 'node:http';
 import { chromium } from 'playwright-core';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -20,14 +21,30 @@ const axeSource = fs.readFileSync(path.resolve(here, '../node_modules/axe-core/a
 let server;
 let browser;
 let log = '';
+// Stand-in for Google's Gemini API, so PestKill AI answers without using the real free quota.
+let aiBusy = false;
+const aiSeen = [];
+const fakeAi = http.createServer((req, res) => {
+  let body = '';
+  req.on('data', (c) => { body += c; });
+  req.on('end', () => {
+    aiSeen.push(JSON.parse(body || '{}'));
+    res.writeHead(aiBusy ? 503 : 200, { 'content-type': 'application/json' });
+    res.end(JSON.stringify(aiBusy ? { error: { code: 503, message: 'high demand' } } : {
+      candidates: [{ finishReason: 'STOP', content: { parts: [{ text: 'A **2BHK** costs ₹1,500 plus GST [S2].\n- Book at /book' }] } }], modelVersion: 'gemma-4-26b-a4b-it',
+    }));
+  });
+});
 
 before(async () => {
   if (!fs.existsSync(path.resolve(here, '../dist/_shell.html'))) throw new Error('Run "npm run build" first.');
+  await new Promise((r) => fakeAi.listen(0, '127.0.0.1', r));
   server = spawn(process.execPath, ['src/server.js'], {
     cwd: backendDir,
     env: { ...process.env, PORT: String(PORT), PGLITE_DIR: 'memory://', DATABASE_URL: '', NODE_ENV: 'test', RATE_LIMITS: 'off', SITE_URL: '',
       JWT_SECRET: 'e'.repeat(40), OWNER_NAME: 'E2E Owner', OWNER_EMAIL: OWNER.email, OWNER_PASSWORD: OWNER.password,
-      GMAIL_USER: '', GMAIL_APP_PASSWORD: '', SMTP_USER: '', SMTP_PASS: '', EMAIL_OTP: 'on' },
+      GMAIL_USER: '', GMAIL_APP_PASSWORD: '', SMTP_USER: '', SMTP_PASS: '', EMAIL_OTP: 'on',
+      GEMINI_API_KEY: 'e2e-key', GOOGLE_AI_BASE_URL: `http://127.0.0.1:${fakeAi.address().port}`, GOOGLE_AI_MODEL: '', GOOGLE_AI_FALLBACK_MODEL: 'none' },
   });
   server.stdout.on('data', (d) => { log += d; });
   server.stderr.on('data', (d) => { log += d; });
@@ -46,7 +63,7 @@ before(async () => {
   if (!set.ok) throw new Error(`Could not prepare fixtures: ${await set.text()}`);
   browser = await chromium.launch(process.env.E2E_BROWSER_PATH ? { executablePath: process.env.E2E_BROWSER_PATH } : { channel: 'msedge' });
 });
-after(async () => { await browser?.close(); server?.kill(); });
+after(async () => { await browser?.close(); server?.kill(); fakeAi.close(); });
 
 /** A fresh browser tab that records console errors, page errors and CSP violations. */
 const openPage = async ({ mobile = false, bypassCSP = false, reducedMotion = 'no-preference' } = {}) => {
@@ -70,7 +87,7 @@ const api = async (method, p, body, token) => {
 
 const PUBLIC_PAGES = ['/', '/pest-control/jaipur', '/termite-control', '/services', '/book', '/shop', '/shop/pest/termite',
   '/shop/envu-premise-sc-1-l', '/pest-identifier', '/contact', '/about', '/blog', '/locations', '/login', '/register', '/pco-account', '/technical-standards',
-  '/privacy-policy', '/terms', '/shipping-delivery', '/replacement-policy', '/disclaimer'];
+  '/privacy-policy', '/terms', '/shipping-delivery', '/replacement-policy', '/disclaimer', '/track'];
 
 test('public pages load with content, no console errors and no CSP violations', async () => {
   const page = await openPage();
@@ -89,7 +106,7 @@ test('accessibility: no serious or critical axe violations on key pages', async 
   // Motion off, so axe checks final colours rather than mid-animation states.
   const page = await openPage({ bypassCSP: true, reducedMotion: 'reduce' });
   const found = [];
-  for (const p of ['/', '/pest-control/jaipur', '/book', '/shop', '/shop/envu-premise-sc-1-l', '/login', '/register', '/contact', '/shop/dose-calculator', '/knowledge', '/knowledge/aedes-mosquito?lang=hi', '/shop/library']) {
+  for (const p of ['/', '/pest-control/jaipur', '/book', '/shop', '/shop/envu-premise-sc-1-l', '/login', '/register', '/contact', '/shop/dose-calculator', '/knowledge', '/knowledge/aedes-mosquito?lang=hi', '/shop/library', '/track']) {
     await page.goto(BASE + p, { waitUntil: 'load' });
     await page.waitForSelector('h1');
     await page.waitForTimeout(900);
@@ -818,23 +835,70 @@ test('prices and claims: official rates with GST note; unverified claims are gon
 });
 
 /* ---------- PestKill AI is off the site ---------- */
-test('PestKill AI is not on the site: no links, old address goes home, no API', async () => {
+test('PestKill AI: chat button on every public page; asks, answers with links, keeps the chat across pages', async () => {
   const page = await openPage();
-  await page.goto(`${BASE}/`);
-  assert.equal(await page.$('a[href^="/pestkill-ai"]'), null, 'no link in the header or footer');
-  const res = await page.goto(`${BASE}/pestkill-ai`);
-  assert.equal(new URL(page.url()).pathname, '/', 'old address redirects to the home page');
-  assert.equal(res.status(), 200);
-  await page.goto(`${BASE}/shop/envu-premise-sc-1-l`);
-  await page.waitForSelector('.pd-info');
-  assert.equal(await page.$('a[href^="/pestkill-ai"]'), null, 'no link on product pages');
+  for (const p of ['/', '/services', '/shop', '/shop/envu-premise-sc-1-l', '/contact', '/track', '/blog']) {
+    await page.goto(BASE + p, { waitUntil: 'load' });
+    assert.ok(await page.$('.pk-ai-launcher'), `chat button on ${p}`);
+  }
+  await page.goto(`${BASE}/cockroach-control`, { waitUntil: 'load' });
+  await page.click('.pk-ai-launcher');
+  await page.waitForSelector('.pk-ai-panel .ai-composer textarea');
+  assert.equal(await page.getAttribute('.pk-ai-launcher', 'aria-expanded'), 'true');
+  await page.fill('.ai-composer textarea', '2BHK cockroach price?');
+  await page.keyboard.press('Enter');
+  await page.waitForSelector('.ai-msg.assistant .ai-body');
+  const answer = await page.textContent('.ai-msg.assistant');
+  assert.match(answer, /2BHK costs ₹1,500 plus GST/);
+  assert.ok(await page.$('.ai-msg.assistant a[href="/book"]'), 'site paths become links');
+  assert.ok(await page.$('.ai-msg.assistant .ai-sources a[href="/services"]'), 'cited source is listed');
+  assert.match(JSON.stringify(aiSeen.at(-1)), /page=\\"\/cockroach-control\\"/, 'the page is sent as context');
+  // Navigating keeps the conversation; Escape closes the chat.
+  await page.click('.ai-msg.assistant a[href="/book"]');
+  await page.waitForURL('**/book');
+  assert.equal(await page.$$eval('.pk-ai-panel .ai-msg', (els) => els.length), 2, 'chat kept after navigation');
+  await page.keyboard.press('Escape');
+  assert.equal(await page.isVisible('.pk-ai-panel'), false);
+  // Busy AI: a clear message and a working "Try again".
+  await page.click('.pk-ai-launcher');
+  aiBusy = true;
+  await page.fill('.ai-composer textarea', 'termite rate?');
+  await page.click('.ai-send');
+  await page.waitForSelector('.ai-error .ai-retry');
+  assert.match(await page.textContent('.ai-error'), /very busy/);
+  aiBusy = false;
+  await page.click('.ai-retry');
+  await page.waitForFunction(() => document.querySelectorAll('.ai-msg.assistant .ai-body').length === 2);
+  assert.equal(await page.$('.ai-error'), null);
+  assert.deepEqual((await page.problems()).filter((x) => !/503|Service Unavailable/.test(x)), []);
   await page.context().close();
+
+  // Phone: round button above the bottom bar, full-screen chat with its own close button.
   const phone = await openPage({ mobile: true });
-  await phone.goto(`${BASE}/`);
-  assert.ok(await phone.$('.bottom-nav a[href="/knowledge"]'), 'bottom bar shows Guides again');
-  assert.equal(await phone.$('.bottom-nav a[href="/pestkill-ai"]'), null);
+  await phone.goto(`${BASE}/`, { waitUntil: 'load' });
+  const btn = await phone.$eval('.pk-ai-launcher', (el) => { const r = el.getBoundingClientRect(); const nav = document.querySelector('.bottom-nav').getBoundingClientRect(); return { bottom: r.bottom, navTop: nav.top, w: r.width }; });
+  assert.ok(btn.bottom <= btn.navTop, 'above the bottom bar');
+  assert.ok(btn.w <= 56, 'round on phones');
+  await phone.click('.pk-ai-launcher');
+  await phone.waitForSelector('.ai-composer textarea');
+  // Layout size (offsetWidth), not the on-screen box, which is still scaling in while the panel opens.
+  const panel = await phone.$eval('.pk-ai-panel', (el) => ({ w: el.offsetWidth, h: el.offsetHeight, vw: innerWidth, vh: innerHeight }));
+  assert.ok(panel.w === panel.vw && panel.h >= panel.vh - 1, `full screen: ${JSON.stringify(panel)}`);
+  await phone.click('.ai-head button[aria-label="Close chat"]');
+  assert.equal(await phone.isVisible('.pk-ai-panel'), false);
+  await phone.goto(`${BASE}/shop/envu-premise-sc-1-l`, { waitUntil: 'load' });
+  const pd = await phone.$eval('.pk-ai-launcher', (el) => { const r = el.getBoundingClientRect(); const bar = document.querySelector('.pd-buy').getBoundingClientRect(); return { bottom: r.bottom, barTop: bar.top }; });
+  assert.ok(pd.bottom <= pd.barTop, `above the buy bar on product pages: ${JSON.stringify(pd)}`);
   await phone.context().close();
-  assert.equal((await api('POST', '/ai/chat', { message: 'hello' })).s, 404);
+
+  // Not in the staff console; the old /pestkill-ai address still goes home.
+  const staff = await openPage();
+  await staff.goto(`${BASE}/admin`);
+  await staff.waitForURL('**/login**');
+  const res = await staff.goto(`${BASE}/pestkill-ai`);
+  assert.equal(res.status(), 200);
+  assert.equal(new URL(staff.url()).pathname, '/');
+  await staff.context().close();
 });
 
 test('MRP import: owner pastes a price list, previews, confirms; customers see the MRP and real pack size', async () => {
@@ -861,6 +925,91 @@ test('MRP import: owner pastes a price list, previews, confirms; customers see t
   assert.deepEqual([p.pack_size, p.mrp], ['1 L', 1999]);
   const other = (await api('GET', '/products?q=Ozier')).j.products.find((x) => x.brand === 'Kalyani');
   assert.equal(other.pack_size, 'Pack size on request', 'placeholder sizes are not shown as sizes');
+  assert.deepEqual(await page.problems(), []);
+  await page.context().close();
+});
+
+test('track a request: reference + mobile show progress; a wrong mobile shows nothing', async () => {
+  const made = await api('POST', '/leads', { type: 'booking', service: 'Rodent Control', preferredDate: '2026-12-10', preferredSlot: 'Evening', name: 'Tracker Person', phone: '9829055555', address: 'Private Street 4' });
+  assert.equal(made.s, 201);
+  const page = await openPage();
+  await page.goto(`${BASE}/track?ref=${made.j.ref}`, { waitUntil: 'load' });
+  // The page is pre-rendered without a reference; it is filled from the link once the app starts.
+  await page.waitForFunction((ref) => document.querySelector('input[placeholder="PK1AB23CD"]')?.value === ref, made.j.ref);
+  await page.fill('input[type="tel"]', '9829000000');
+  await page.click('form button[type="submit"]');
+  await page.waitForSelector('.verify-result.bad');
+  assert.match(await page.textContent('.verify-result.bad'), /No request matches/);
+  await page.fill('input[type="tel"]', '98290 55555');
+  await page.click('form button[type="submit"]');
+  await page.waitForSelector('.track-result');
+  const text = await page.textContent('.track-result');
+  assert.match(text, /Rodent Control/);
+  assert.match(text, /Request received/);
+  assert.doesNotMatch(text, /Tracker Person|Private Street/, 'no personal details');
+  // The owner moves it on; the customer sees the new step.
+  const owner = (await api('POST', '/users/login', OWNER)).j.token;
+  const list = (await api('GET', `/leads?q=${made.j.ref}`, null, owner)).j;
+  const lead = (Array.isArray(list) ? list : list.leads || []).find((l) => l.ref === made.j.ref);
+  assert.ok(lead, 'booking visible to the owner');
+  assert.equal((await api('PATCH', `/leads/${lead.id}`, { status: 'scheduled' }, owner)).s, 200);
+  await page.click('form button[type="submit"]');
+  await page.waitForFunction(() => /Visit scheduled/.test(document.querySelector('.track-pill')?.textContent || ''));
+  assert.deepEqual((await page.problems()).filter((x) => !/404/.test(x)), []);
+  await page.context().close();
+});
+
+test('owner exports bookings and invoices as CSV; formulas in customer text are neutralised', async () => {
+  assert.equal((await api('POST', '/leads', { type: 'contact', name: 'Csv Customer', phone: '9829066666', address: '=HYPERLINK("http://x","y")' })).s, 201);
+  const owner = (await api('POST', '/users/login', OWNER)).j.token;
+  assert.equal((await api('POST', '/invoices', { customerName: 'Csv Invoice Buyer', customerPhone: '9829066666', gstRate: 18, items: [{ description: 'Gel treatment', qty: 2, rate: 500 }] }, owner)).s, 201);
+  const page = await openPage();
+  await page.goto(`${BASE}/login`);
+  await page.fill('#email', OWNER.email);
+  await page.fill('#password', OWNER.password);
+  await page.click('form button[type="submit"]');
+  await page.waitForURL('**/admin**');
+  const grab = async () => {
+    const [dl] = await Promise.all([page.waitForEvent('download'), page.click('button:has-text("Export CSV")')]);
+    const file = await dl.path();
+    return { name: dl.suggestedFilename(), body: fs.readFileSync(file, 'utf8') };
+  };
+  await page.click('aside button:has-text("Bookings")');
+  await page.waitForSelector('.adm-table');
+  let csv = await grab();
+  assert.match(csv.name, /^pestkill-bookings-\d{4}-\d{2}-\d{2}\.csv$/);
+  assert.equal(csv.body.charCodeAt(0), 0xFEFF, 'BOM so Excel reads UTF-8');
+  assert.match(csv.body, /^\uFEFF"Ref","Type","Status","Name","Phone"/);
+  assert.match(csv.body, /"Csv Customer"/);
+  assert.ok(csv.body.includes(`"'=HYPERLINK(""http://x"",""y"")"`), 'formula is stored as text');
+  await page.click('aside button:has-text("Invoices")');
+  await page.waitForSelector('.adm-table');
+  csv = await grab();
+  assert.match(csv.name, /^pestkill-invoices-/);
+  assert.match(csv.body, /"Csv Invoice Buyer"/);
+  assert.match(csv.body, /"Gel treatment × 2 @ 500"/);
+  assert.match(csv.body, /"1180"/);
+  assert.deepEqual(await page.problems(), []);
+  await page.context().close();
+});
+
+test('shop: recently viewed products and sharing a product', async () => {
+  const page = await openPage();
+  await page.goto(`${BASE}/shop/envu-premise-sc-1-l`, { waitUntil: 'load' });
+  await page.waitForSelector('.share-row');
+  assert.equal(await page.$('.rv'), null, 'nothing viewed before');
+  await page.goto(`${BASE}/shop`, { waitUntil: 'load' });
+  await page.waitForSelector('.rv .rv-item');
+  assert.match(await page.textContent('.rv'), /Premise SC/);
+  await page.click('.rv .rv-item');
+  await page.waitForURL('**/shop/envu-premise-sc-1-l');
+  await page.waitForSelector('h1:has-text("Premise SC")');
+  assert.equal(await page.$('.rv a[href="/shop/envu-premise-sc-1-l"]'), null, 'the open product is not listed');
+  await page.context().grantPermissions(['clipboard-read', 'clipboard-write'], { origin: BASE });
+  await page.click('.share-row button[aria-label="Copy link"]');
+  await page.waitForSelector('.share-done:has-text("Link copied")');
+  const wa = await page.$eval('.share-row a[aria-label="Share on WhatsApp"]', (a) => a.getAttribute('href'));
+  assert.match(wa, /^https:\/\/wa\.me\/\?text=/);
   assert.deepEqual(await page.problems(), []);
   await page.context().close();
 });

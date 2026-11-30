@@ -9,7 +9,8 @@
 .book-hero .text-gradient { color: var(--emerald-400); }
 .book-hero p { color: rgba(255,255,255,0.7); font-size: 1.08rem; }
 
-.book-layout { display: grid; grid-template-columns: 1fr 340px; gap: 24px; margin-top: -96px; align-items: start; }
+/* Positioned so it paints above the hero, which is its own stacking context (section { contain: paint }). */
+.book-layout { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 340px; gap: 24px; margin-top: -96px; align-items: start; }
 
 .book-card { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-xl); box-shadow: var(--shadow-lg); overflow: hidden; }
 
@@ -131,9 +132,11 @@
 
 @media (max-width: 1024px) {
   .book-layout { grid-template-columns: 1fr; }
-  .book-summary { position: static; order: -1; }
+  .book-summary { position: static; }
 }
 @media (max-width: 720px) {
+  .book-hero { padding: 56px 0 110px; }
+  .book-layout { margin-top: -72px; }
   .book-body { padding: 26px 20px 8px; }
   .book-nav { padding: 18px 20px 22px; }
   .book-options, .book-form { grid-template-columns: 1fr; }
@@ -149,7 +152,7 @@
 }
 
 /* ===== Apple light hero (override) ===== */
-.book-hero { background: var(--surface) !important; }
+.book-hero { background: linear-gradient(180deg, #F5F5F7 0%, #FBFBFD 100%) !important; }
 .book-hero h1 { color: var(--ink); }
 .book-hero p { color: var(--muted); font-size: 1.2rem; }
 .book-hero .eyebrow.light { color: var(--emerald-600); }

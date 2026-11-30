@@ -1,0 +1,32 @@
+.track-form { display: grid; grid-template-columns: 1fr 1fr auto; gap: 12px; align-items: end; }
+.track-form label { display: flex; flex-direction: column; gap: 6px; }
+.track-form label span { font-size: 0.82rem; font-weight: 600; color: var(--ink); }
+.track-form .btn { height: 50px; }
+
+.track-result { display: flex; flex-direction: column; gap: 20px; padding-top: 4px; }
+.track-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--line-soft); }
+.track-head small { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); font-family: ui-monospace, 'SF Mono', Consolas, monospace; }
+.track-head h2 { margin-top: 4px; font-size: 1.5rem; letter-spacing: -0.03em; }
+.track-pill { flex-shrink: 0; padding: 6px 12px; font-size: 0.8rem; font-weight: 600; border-radius: 999px; color: var(--emerald-700); background: var(--emerald-50); }
+.track-pill.s-new, .track-pill.s-contacted { color: #1D5FB8; background: #E8F1FD; }
+.track-pill.s-cancelled { color: #B42318; background: #FDECEC; }
+
+.track-steps { list-style: none; display: flex; flex-direction: column; }
+.track-steps li { position: relative; display: flex; gap: 14px; padding-bottom: 18px; color: var(--muted); }
+.track-steps li:last-child { padding-bottom: 0; }
+.track-steps li:not(:last-child)::before { content: ''; position: absolute; left: 10px; top: 24px; bottom: 2px; width: 2px; background: var(--line-soft); }
+.track-steps li.done:not(:last-child)::before { background: var(--emerald-500); }
+.track-dot { display: inline-flex; color: var(--gray-300); background: #fff; }
+.track-steps li.done .track-dot { color: var(--emerald-500); }
+.track-steps li.current .track-dot { color: var(--ink); }
+.track-steps strong { display: block; font-size: 0.98rem; color: inherit; }
+.track-steps li.done strong, .track-steps li.current strong { color: var(--ink); }
+.track-steps div span { font-size: 0.84rem; }
+.track-cancel { padding: 14px 16px; border-radius: 14px; background: #FDECEC; color: #7A271A; }
+.track-cancel a { font-weight: 600; color: inherit; text-decoration: underline; }
+.track-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+@media (max-width: 640px) {
+  .track-form { grid-template-columns: 1fr; }
+  .track-head { flex-direction: column; }
+}

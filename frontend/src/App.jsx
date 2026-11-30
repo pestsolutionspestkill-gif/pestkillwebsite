@@ -8,6 +8,7 @@ import { REDIRECTS } from './seo/redirects';
 import Navbar from './components/Navbar';
 import SmoothScroll from './components/SmoothScroll';
 import { FounderStrip } from './components/Founder';
+import ChatWidget from './components/ai/ChatWidget';
 const AntiTermitePiping = lazy(() => import('./pages/AntiTermitePiping'));
 const BookOnline = lazy(() => import('./pages/BookOnline'));
 const PestLibrary = lazy(() => import('./pages/PestLibrary'));
@@ -46,6 +47,7 @@ const Cart = lazy(() => import('./pages/Cart'));
 const PcoAccount = lazy(() => import('./pages/PcoAccount'));
 const PestIdentifier = lazy(() => import('./pages/PestIdentifier'));
 const Verify = lazy(() => import('./pages/Verify'));
+const Track = lazy(() => import('./pages/Track'));
 // Staff console, customer account and print pages load on demand, keeping the public site light.
 const Dashboard = lazy(() => import('./pages/Dashboard'));
 const Admin = lazy(() => import('./pages/Admin'));
@@ -115,6 +117,7 @@ function App() {
           <Route path="/cart" element={<Cart />} />
           <Route path="/pco-account" element={<PcoAccount />} />
           <Route path="/pest-identifier" element={<PestIdentifier />} />
+          <Route path="/track" element={<Track />} />
           <Route path="/verify" element={<Verify />} />
           <Route path="/verify/:ref" element={<Verify />} />
           <Route path="/print/invoice/:id" element={<PrintInvoice />} />
@@ -127,6 +130,7 @@ function App() {
       {!consoleMode && <Footer />}
       {!consoleMode && <ExploreDrawer />}
       {!consoleMode && <BottomNav />}
+      {!consoleMode && <ChatWidget />}
     </div>
   );
 }

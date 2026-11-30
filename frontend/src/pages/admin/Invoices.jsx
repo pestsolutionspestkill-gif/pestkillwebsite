@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
-import { Plus, Search, X, Printer, Trash2, Pencil } from 'lucide-react';
+import { Plus, Search, X, Printer, Trash2, Pencil, Download } from 'lucide-react';
 import { api } from '../../lib/api';
 import { useAuth } from '../../context/AuthContext';
-import { useLoad, State, Badge, fmtDay, inr, parseDate } from './shared';
+import { useLoad, State, Badge, fmtDay, inr, parseDate, downloadCsv, csvName, label } from './shared';
 
 const emptyItem = { description: '', qty: 1, unit: 'nos', rate: '' };
 // Invoice date in the Indian calendar (YYYY-MM-DD) for the date field.
@@ -144,6 +144,13 @@ const Invoices = ({ notify, prefillLead, clearPrefill }) => {
           <option value="">All</option><option value="unpaid">Unpaid</option><option value="paid">Paid</option><option value="void">Void</option>
         </select>
         <span className="toolbar-count">{inr(totals.all)} billed · {inr(totals.due)} due</span>
+        <button type="button" className="btn btn-outline btn-sm" disabled={!data?.length} onClick={() => downloadCsv(csvName('invoices'),
+          ['Number', 'Issued', 'Status', 'Paid on', 'Customer', 'Phone', 'Email', 'GSTIN', 'Address', 'Subtotal', 'GST %', 'GST amount', 'Total', 'Items', 'Notes'],
+          data.map((inv) => [inv.number, fmtDay(inv.issued_at), label(inv.status), inv.paid_at ? fmtDay(inv.paid_at) : '', inv.customer_name, inv.customer_phone, inv.customer_email,
+            inv.customer_gstin, inv.customer_address, inv.subtotal, inv.gst_rate, inv.gst_amount, inv.total,
+            (inv.items || []).map((i) => `${i.description} × ${i.qty} @ ${i.rate}`).join('; '), inv.notes]))}>
+          <Download size={15} /> Export CSV
+        </button>
         <button type="button" className="btn btn-primary btn-sm" onClick={() => setCreating(true)}><Plus size={16} /> New invoice</button>
       </div>
       <State loading={loading && !data} error={error} empty={data?.length === 0 && 'No invoices yet. Create one from a completed booking or start a new one.'}>

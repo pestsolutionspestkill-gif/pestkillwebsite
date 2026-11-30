@@ -172,6 +172,7 @@ const BookOnline = () => {
           </div>
           <div className="book-done-actions">
             {user ? <Link to="/dashboard" className="btn btn-navy">View my bookings</Link> : <Link to="/register" className="btn btn-navy">Create account to track</Link>}
+            <Link to={`/track?ref=${encodeURIComponent(bookingRef)}`} className="btn btn-outline">Track this request</Link>
             <a href={`tel:${phoneNumber}`} className="btn btn-outline"><Phone size={16} /> Call us</a>
           </div>
         </div>

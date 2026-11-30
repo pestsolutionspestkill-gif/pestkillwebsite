@@ -6,7 +6,7 @@ import './Motion.css';
   Site-wide motion, added on top of the pre-rendered pages:
   • content rises into view as you scroll (grids stagger card by card),
   • a slim scroll-progress bar under the navbar,
-  • primary buttons lean towards the cursor; cards tilt slightly in 3D,
+  • cards lift gently on hover (CSS only),
   • each page fades in on navigation.
   Everything is skipped for visitors who prefer reduced motion, and nothing is hidden
   until JavaScript runs, so search engines and slow phones always see the content.
@@ -24,11 +24,8 @@ const GRIDS = [
   '.hub-cards', '.pillar-grid', '.benefits-grid', '.cities-grid', '.shop-tools', '.lib-list', '.pd-equiv > div',
   '.services-grid', '.service-grid', '.stats', '.stat-grid', '.blog-grid', '.role-list', '.ipm-grid', '.chip-links',
 ].join(',');
-const TILT = '.pcard, .only-card, .city-pest, .pest-card, .sector-card, .hub-card, .blog-card, .pd-equiv a, .shop-tools a';
-const MAGNETIC = '.btn-primary, .btn-navy, .btn-white';
 
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const finePointer = () => window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
 const Motion = () => {
   const { pathname } = useLocation();
@@ -49,33 +46,6 @@ const Motion = () => {
     window.addEventListener('scroll', onScroll, { passive: true });
     update();
     return () => { window.removeEventListener('scroll', onScroll); bar.remove(); };
-  }, []);
-
-  // Magnetic buttons and 3D card tilt (desktop pointers only), via delegated listeners.
-  useEffect(() => {
-    if (reduced() || !finePointer()) return undefined;
-    let active = null;
-    const reset = (el) => { if (el) { el.style.transform = ''; el.classList.remove('mo-live'); } };
-    const onMove = (e) => {
-      const el = e.target.closest?.(`${MAGNETIC}, ${TILT}`);
-      if (el !== active) { reset(active); active = el; }
-      if (!el || el.disabled) return;
-      const r = el.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - 0.5;
-      const y = (e.clientY - r.top) / r.height - 0.5;
-      el.classList.add('mo-live');
-      if (el.matches(MAGNETIC)) el.style.transform = `translate(${x * 8}px, ${y * 6}px)`;
-      else {
-        el.style.transform = `perspective(900px) rotateX(${(-y * 5).toFixed(2)}deg) rotateY(${(x * 6).toFixed(2)}deg) translateY(-3px)`;
-        el.style.setProperty('--mo-gx', `${(x + 0.5) * 100}%`);
-        el.style.setProperty('--mo-gy', `${(y + 0.5) * 100}%`);
-      }
-    };
-    const onLeave = () => { reset(active); active = null; };
-    document.addEventListener('pointermove', onMove, { passive: true });
-    document.addEventListener('pointerleave', onLeave);
-    window.addEventListener('blur', onLeave);
-    return () => { document.removeEventListener('pointermove', onMove); document.removeEventListener('pointerleave', onLeave); window.removeEventListener('blur', onLeave); reset(active); };
   }, []);
 
   // Reveal on scroll, re-scanned on every page and whenever new content loads.

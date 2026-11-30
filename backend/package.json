@@ -10,7 +10,7 @@
     "create-owner": "node src/scripts/createOwner.js",
     "migrate-sqlite": "node src/scripts/migrateFromSqlite.js",
     "test": "node --test --test-concurrency=1 \"test/**/*.test.js\"",
-    "lint": "eslint src test scripts"
+    "lint": "eslint src test"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.5.17",

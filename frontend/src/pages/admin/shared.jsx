@@ -5,6 +5,21 @@ export const parseDate = (s) => (s ? new Date(/[zZ]|[+-]\d\d:?\d\d$/.test(s) || 
 export const fmtDate = (s) => (s ? parseDate(s).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '—');
 export const fmtDay = (s) => (s ? parseDate(s).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : '—');
 export const label = (s) => (s || '').replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+/** Spreadsheet-safe CSV cell: quoted, and text that a spreadsheet would run as a formula is neutralised. */
+export const csvCell = (v) => {
+  const s = String(v ?? '');
+  return `"${(/^[=+\-@\t\r]/.test(s) ? `'${s}` : s).replace(/"/g, '""')}"`;
+};
+export const toCsv = (head, rows) => [head, ...rows].map((r) => r.map(csvCell).join(',')).join('\r\n');
+/** Downloads rows as a CSV file that Excel opens with ₹ and Hindi intact (UTF-8 with BOM). */
+export const downloadCsv = (filename, head, rows) => {
+  const url = URL.createObjectURL(new Blob(['\uFEFF', toCsv(head, rows)], { type: 'text/csv;charset=utf-8' }));
+  const a = Object.assign(document.createElement('a'), { href: url, download: filename });
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+};
+const today = () => new Date().toISOString().slice(0, 10);
+export const csvName = (what) => `pestkill-${what}-${today()}.csv`;
 export const inr = (n) => `₹${Math.round(Number(n) || 0).toLocaleString('en-IN')}`;
 
 export const STATUS_TONE = {

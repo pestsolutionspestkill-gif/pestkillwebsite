@@ -242,6 +242,11 @@ const STATIC = {
     description: 'Pest control operators can open a buyer account to order professional pest control products from PestKill, Jaipur.',
     crumbs: [{ name: 'PCO shop', path: '/shop' }, { name: 'Buyer account', path: '/pco-account' }],
   },
+  '/track': {
+    title: 'Track Your Pest Control Booking | PestKill',
+    description: 'Check the progress of your PestKill booking or inspection request with your reference and mobile number. No account needed.',
+    crumbs: [{ name: 'Track my request', path: '/track' }],
+  },
   '/verify': {
     title: 'Verify a PestKill Treatment Certificate',
     description: 'Check whether a PestKill pest control certificate is genuine. Enter the certificate number or scan the QR code on the certificate.',

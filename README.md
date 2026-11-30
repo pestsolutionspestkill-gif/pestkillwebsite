@@ -287,6 +287,17 @@ products without an MRP show "Price on request". Stock left empty means "not tra
 - **Safe Home plan**: when booking, customers can tick kids, pets, elders, pregnancy, asthma or an aquarium. Their
   booking then shows a prep checklist and a suggested re-entry time. This is general guidance. The technician's
   advice and the product label always come first.
+- **Track my request** (`/track`): customers enter the booking reference and the mobile number they booked with
+  to see progress (received, called, scheduled, in progress, completed) and warranty days left. Nothing else is shown.
+- **PestKill AI**: a chat button on every public page (not in the staff console). It answers in English, Hindi or
+  Hinglish from PestKill's own data: official service prices, shop prices, Knowledge Centre guides, policies,
+  verified label doses and standards. It cites sources, never invents doses, prices or warranties, and can identify
+  a pest from a photo. It runs on Google's free Gemini API: set `GEMINI_API_KEY` (free key from
+  [Google AI Studio](https://aistudio.google.com/apikey)). The main model is Gemma 4 (`gemma-4-26b-a4b-it`); when it
+  is busy or its free quota runs out, `gemini-flash-lite-latest` answers instead. Names, addresses, phone numbers
+  and emails are not sent to Google, and photos are not stored. Limits: 40 questions a day per visitor, 100 per
+  customer, 300 per staff member. **Admin → PestKill AI** (owner) has a *Test connection* button, usage, errors and
+  recent questions with feedback.
 
 Run `npm test` in `backend/` to run the API tests, which cover these features.
 

@@ -73,6 +73,22 @@ router.get('/mine', auth, ah(async (req, res) => {
   })));
 }));
 
+// Public: track a request without an account. Both the reference (shown only to the person who
+// booked) and the mobile number given at booking must match. Only progress is returned: never the
+// name, address, notes, amount or staff details. A mismatch gives the same answer as a missing ref.
+const trackLimiter = rateLimit({ windowMs: 10 * 60 * 1000, max: 20 });
+const last10 = (v) => String(v || '').replace(/\D/g, '').slice(-10);
+router.post('/track', trackLimiter, ah(async (req, res) => {
+  const ref = String(req.body?.ref || '').trim().toUpperCase().replace(/^PK-CERT-/, '').slice(0, 40);
+  const mobile = last10(req.body?.phone);
+  if (!ref || mobile.length !== 10) throw new ValidationError('Enter your request reference and the mobile number you booked with.');
+  const lead = await db.get(`SELECT ref, phone, type, service, property, preferred_date, preferred_slot, status, scheduled_at,
+      completed_at, created_at, warranty FROM leads WHERE ref = ?`, ref);
+  if (!lead || last10(lead.phone) !== mobile) return res.status(404).json({ error: 'No request matches this reference and mobile number.' });
+  const { phone: _p, ...rest } = lead;
+  res.json({ ...rest, warranty_status: lead.status === 'completed' ? warrantyStatus(lead) : null });
+}));
+
 // Service proof for the customer (or staff): visit report, products used and before/after photos.
 router.get('/:ref/proof', auth, ah(async (req, res) => {
   const lead = await db.get(`SELECT l.id, l.ref, l.user_id, l.assigned_to, l.technician_id, l.service, l.status, l.completed_at, l.scheduled_at,
