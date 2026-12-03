@@ -99,6 +99,9 @@ const dbChunks = async () => {
       `VERIFIED LABEL DATA for ${r.brand} ${r.name}, activity ${r.activity.replace(/_/g, ' ')}, method ${r.method}. Figures (product unit ${r.amount_unit}): ${nums}. ` +
       `Source: ${r.doc_title || r.source_note}. Verified by PestKill staff against the label.` });
   }
+  // Notes the owner wrote in the console for the assistant (offers, timings, policies).
+  const notes = await db.all('SELECT id, title, body FROM ai_notes WHERE is_active = 1 ORDER BY id');
+  for (const n of notes) out.push({ id: `note-${n.id}`, kind: 'owner-note', title: n.title, url: '/contact', text: n.body });
   const stds = await db.all('SELECT id, code, title, scope, verification_status, source_note FROM technical_references WHERE display = 1');
   for (const s of stds) {
     out.push({ id: `std-${s.id}`, kind: 'standard', title: s.code, url: '/technical-standards', text:
@@ -162,5 +165,7 @@ export const search = async (query, { k = 8, kinds } = {}) => {
 /** Always-relevant facts added to every answer's sources. */
 export const coreSources = async () => {
   const idx = await getIndex();
-  return idx.docs.filter((d) => d.id === 'business' || d.id === 'pricing').map(({ id, kind, title, url, text }) => ({ id, kind, title, url, text }));
+  // Business facts, prices and the owner's notes (few and short, so always included).
+  return idx.docs.filter((d) => d.id === 'business' || d.id === 'pricing' || d.kind === 'owner-note').slice(0, 10)
+    .map(({ id, kind, title, url, text }) => ({ id, kind, title, url, text }));
 };

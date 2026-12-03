@@ -72,6 +72,13 @@ Permissions are checked on the server for every request, and changes apply immed
 Only the owner can edit or delete an invoice (Admin → Invoices, pencil and bin icons). Totals are recalculated
 from the line items, the invoice number never changes, a deleted invoice's number is never issued again, and
 every edit and deletion is written to the audit log.
+
+**Warranty on invoices.** In the invoice form, choose a warranty period (30 days to 10 years, or *Custom…* such as
+"18 months"), the start date and the terms (standard terms are filled in and can be changed). The start date
+defaults to the treatment date of the booking. The invoice list shows the period and the days left, the printed
+invoice has a warranty box (period, valid from, valid till, terms), and the customer sees it in *My account →
+Invoices*. When the booking has no warranty yet, it takes the invoice warranty, so the Warranty Wallet, one-tap
+claims and the QR certificate show it too. Choose *No warranty* to remove it.
 Customers see bookings and invoices linked to their account (bookings made while signed in,
 or invoices created from those bookings).
 
@@ -296,8 +303,17 @@ products without an MRP show "Price on request". Stock left empty means "not tra
   [Google AI Studio](https://aistudio.google.com/apikey)). The main model is Gemma 4 (`gemma-4-26b-a4b-it`); when it
   is busy or its free quota runs out, `gemini-flash-lite-latest` answers instead. Names, addresses, phone numbers
   and emails are not sent to Google, and photos are not stored. Limits: 40 questions a day per visitor, 100 per
-  customer, 300 per staff member. **Admin → PestKill AI** (owner) has a *Test connection* button, usage, errors and
-  recent questions with feedback.
+  customer, 300 per staff member (changeable). Answers appear word by word as they are written; visitors can stop an
+  answer, copy it, rate it, or hand over to the team on WhatsApp with their question filled in. Suggested questions
+  follow the page (shop, termite, bed bugs, cockroaches, rodents).
+  **Admin → PestKill AI** (owner):
+  - *Overview*: *Test connection*, answers per day, errors, average answer time and feedback.
+  - *Settings*: switch the AI off or on at once (no redeploy), daily limits for visitors, customers and staff, and how
+    long chats are kept (default 180 days; older chats are deleted automatically every day).
+  - *Knowledge notes*: short facts the AI answers from, such as a current offer, Sunday timings or holidays. Pause a
+    note to stop using it. Notes never override the safety rules (doses only from verified labels, prices only from
+    the price list).
+  - *Conversations*: every chat, a *Not helpful* filter, search, the full transcript, CSV export and delete.
 
 Run `npm test` in `backend/` to run the API tests, which cover these features.
 
@@ -331,12 +347,15 @@ Run `npm test` in `backend/` to run the API tests, which cover these features.
 
 1. Review the branch `release/production-readiness` and merge it to `main` only after approval.
 2. On Render, set `SITE_URL=https://pestkillsolutions.in` so canonical links and the sitemap use the real domain.
-3. Keep `JWT_SECRET` (32+ characters), `DATABASE_URL`, `OWNER_*` and mail settings as they are. Nothing new is required.
+3. Keep `JWT_SECRET` (32+ characters), `DATABASE_URL`, `OWNER_*` and mail settings as they are. For PestKill AI add
+   `GEMINI_API_KEY`, then press *Test connection* in Admin → PestKill AI.
 4. After deploy, the database adds the new columns and tables automatically. Nothing is dropped or reset.
 5. In Admin → Products → *Import MRP list*: paste each manufacturer's current MRP list. Until then, products without a verified MRP show "Price on request".
 6. In Admin → Licences: upload both licence copies, enter the authority and validity exactly as printed, and mark them verified.
 7. Check the PCO buyers list. Any approved buyer without a licence validity date must re-submit before ordering.
 8. Open the home page, a service page, the shop, a product, the cart and `/book` on a phone and on a desktop.
+9. Render's free plan sleeps after 15 minutes without visitors; the first visit after that takes about a minute.
+   For a business site, use a paid instance (Starter) so customers never wait.
 
 ## Quality checks
 

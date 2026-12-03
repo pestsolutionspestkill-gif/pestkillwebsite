@@ -22,7 +22,7 @@ import invoiceRoutes from './routes/invoiceRoutes.js';
 import buyerRoutes from './routes/buyerRoutes.js';
 import claimRoutes from './routes/claimRoutes.js';
 import verifyRoutes from './routes/verifyRoutes.js';
-import aiRoutes from './routes/aiRoutes.js';
+import aiRoutes, { startAiHousekeeping } from './routes/aiRoutes.js';
 import documentRoutes from './routes/documentRoutes.js';
 import doseRoutes from './routes/doseRoutes.js';
 import { licenceRouter, standardRouter, referencePriceRouter } from './routes/registryRoutes.js';
@@ -126,6 +126,8 @@ const distDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../.
 await mountWebsite(app, distDir);
 
 app.use((err, _req, res, _next) => {
+  // A streamed reply (PestKill AI) has already started: log and close it.
+  if (res.headersSent) { console.error(err); return res.end(); }
   if (err.type === 'entity.parse.failed') return res.status(400).json({ error: 'Invalid request body.' });
   if (err.type === 'entity.too.large') return res.status(413).json({ error: 'Request is too large.' });
   if (err.code === '23505') return res.status(409).json({ error: 'This record already exists.' });
@@ -143,6 +145,14 @@ try {
   console.error(`\n*** PestKill could not start: ${e.message}\n`);
   process.exit(1);
 }
+
+// Old AI chats are removed after the owner's retention period (not in automated tests).
+if (process.env.NODE_ENV !== 'test') startAiHousekeeping();
+
+// Log anything that escapes the route handlers. An uncaught exception leaves the process in an
+// unknown state, so it exits and the host (Render) starts a fresh one.
+process.on('unhandledRejection', (e) => console.error('Unhandled promise rejection:', e));
+process.on('uncaughtException', (e) => { console.error('Uncaught exception:', e); process.exit(1); });
 
 const server = app.listen(PORT, () => {
   console.log(`PestKill API running on http://localhost:${PORT} (database: ${db.kind})`);

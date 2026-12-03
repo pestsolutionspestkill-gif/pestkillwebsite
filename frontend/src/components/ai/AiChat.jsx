@@ -2,8 +2,8 @@
 // Loaded only when someone opens the chat, so pages stay light.
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Send, ImagePlus, X, ThumbsUp, ThumbsDown, Sparkles, AlertTriangle, RotateCcw, Phone } from 'lucide-react';
-import { api } from '../../lib/api';
+import { Send, ImagePlus, X, ThumbsUp, ThumbsDown, Sparkles, AlertTriangle, RotateCcw, Phone, Square, Copy, Check, MessageCircle } from 'lucide-react';
+import { api, apiStream, waLink } from '../../lib/api';
 import businessConfig from '../../data/businessConfig';
 import { shrinkPhoto } from './photo';
 import './AiChat.css';
@@ -11,7 +11,7 @@ import './AiChat.css';
 // The conversation survives page changes and reloads in this tab (not across devices or tabs).
 const STORE = 'pk_ai_chat';
 const load = () => { try { const v = JSON.parse(sessionStorage.getItem(STORE) || 'null'); return v && Array.isArray(v.messages) ? v : null; } catch { return null; } };
-const save = (v) => { try { sessionStorage.setItem(STORE, JSON.stringify({ ...v, messages: v.messages.slice(-30).map(({ photo, ...m }) => (photo ? { ...m, hadImage: true } : m)) })); } catch { /* storage full or blocked */ } };
+const save = (v) => { try { sessionStorage.setItem(STORE, JSON.stringify({ ...v, messages: v.messages.filter((m) => !m.streaming).slice(-30).map(({ photo, ...m }) => (photo ? { ...m, hadImage: true } : m)) })); } catch { /* storage full or blocked */ } };
 
 const SUGGESTIONS = [
   'Mere 2BHK mein cockroach hain, kitna kharcha aayega?',
@@ -19,6 +19,15 @@ const SUGGESTIONS = [
   'Bed bugs se kaise chhutkara paayein?',
   'Meri booking ka status kaise dekhun?',
 ];
+// Suggestions that fit the page the visitor is on.
+const PAGE_SUGGESTIONS = [
+  [/^\/shop|^\/pco/, ['Termite ke liye kaunsa product sahi hai?', 'PCO account kaise banta hai?', 'Cockroach gel ka price kya hai?', 'Dose calculator kaise use karein?']],
+  [/termite|anti-termite/, ['Pre-construction aur post-construction treatment mein kya farq hai?', 'Termite treatment ka rate kya hai?', 'Deemak ke signs kya hote hain?', 'Treatment ke baad ghar kab use kar sakte hain?']],
+  [/bed-bug/, ['Bed bugs se kaise chhutkara paayein?', 'Bed bug treatment mein kitne visit lagte hain?', 'Treatment se pehle kya taiyari karein?', '2BHK ka kitna kharcha aayega?']],
+  [/cockroach/, ['Mere 2BHK mein cockroach hain, kitna kharcha aayega?', 'Gel treatment safe hai kya bachchon ke liye?', 'Kitne din mein cockroach khatam honge?', 'Booking kaise karein?']],
+  [/rodent/, ['Chuhon se kaise chhutkara paayein?', 'Rodent control mein kya kya hota hai?', 'Office ke liye rodent control ka quote chahiye', 'Booking kaise karein?']],
+];
+const suggestionsFor = (path) => PAGE_SUGGESTIONS.find(([re]) => re.test(path))?.[1] || SUGGESTIONS;
 
 /** Renders the assistant's plain-text answer: paragraphs, bullets, **bold**, links and [S1] source refs. */
 const Inline = ({ text, sources }) => {
@@ -84,6 +93,14 @@ const Feedback = ({ id, convoKey }) => {
   );
 };
 
+const CopyButton = ({ text }) => {
+  const [done, setDone] = useState(false);
+  const copy = async () => {
+    try { await navigator.clipboard.writeText(text); setDone(true); setTimeout(() => setDone(false), 1500); } catch { /* clipboard blocked */ }
+  };
+  return <button type="button" className="ai-tool" onClick={copy} aria-label={done ? 'Copied' : 'Copy answer'} title={done ? 'Copied' : 'Copy'}>{done ? <Check size={13} /> : <Copy size={13} />}</button>;
+};
+
 const AiChat = ({ onClose }) => {
   const { pathname } = useLocation();
   const saved = useRef(load()).current;
@@ -96,6 +113,7 @@ const AiChat = ({ onClose }) => {
   const [lastAsk, setLastAsk] = useState(null);
   const [status, setStatus] = useState(null);
   const threadRef = useRef(null);
+  const abortRef = useRef(null);
   const inputRef = useRef(null);
   const phone = businessConfig.phoneNumber;
 
@@ -105,7 +123,9 @@ const AiChat = ({ onClose }) => {
   // Keep the newest message in view inside the thread only (never scroll the page).
   useEffect(() => { const t = threadRef.current; if (t) t.scrollTop = t.scrollHeight; }, [messages, busy, error]);
 
-  const reset = () => { setConvo({ id: null, key: null }); setMessages([]); setError(null); setLastAsk(null); inputRef.current?.focus(); };
+  useEffect(() => () => abortRef.current?.abort(), []);
+  const stop = () => abortRef.current?.abort();
+  const reset = () => { stop(); setConvo({ id: null, key: null }); setMessages([]); setError(null); setLastAsk(null); inputRef.current?.focus(); };
 
   const ask = async (text, retryPhoto) => {
     const ph = retryPhoto !== undefined ? retryPhoto : photo;
@@ -118,21 +138,40 @@ const AiChat = ({ onClose }) => {
     setInput('');
     setPhoto(null);
     setBusy(true);
-    const body = { message: q || (ph ? 'What pest is this?' : ''), image: ph?.dataUrl, page: pathname, conversationId: convo.id };
+    const body = { message: q || (ph ? 'What pest is this?' : ''), image: ph?.dataUrl, page: pathname, conversationId: convo.id, stream: true };
+    const ctl = new AbortController();
+    abortRef.current = ctl;
+    // The answer appears word by word in a placeholder message.
+    let streamed = '';
+    const onEvent = (name, data) => {
+      if (name !== 'delta') return;
+      if (!streamed) setMessages((m) => [...m, { role: 'assistant', content: '', streaming: true }]);
+      streamed += data.t;
+      const now = streamed;
+      setMessages((m) => m.map((x, i) => (i === m.length - 1 && x.streaming ? { ...x, content: now } : x)));
+    };
+    const send = (b, headers) => apiStream('/ai/chat', { body: b, headers, signal: ctl.signal, onEvent });
     try {
       let r;
       try {
-        r = await api('/ai/chat', { method: 'POST', body, headers: convo.key ? { 'x-ai-key': convo.key } : undefined });
+        r = await send(body, convo.key ? { 'x-ai-key': convo.key } : undefined);
       } catch (e) {
         // The saved conversation is gone (e.g. signed in or out since): start a fresh one.
         if (e.status !== 404 || !convo.id) throw e;
-        r = await api('/ai/chat', { method: 'POST', body: { ...body, conversationId: null } });
+        r = await send({ ...body, conversationId: null });
       }
       setConvo({ id: r.conversationId, key: r.conversationKey || (r.conversationId === convo.id ? convo.key : null) });
-      setMessages((m) => [...m, r.message]);
+      setMessages((m) => [...m.filter((x) => !x.streaming), r.message]);
     } catch (e) {
-      setError(e);
+      if (e.name === 'AbortError') {
+        // Stopped by the visitor: keep what was written so far.
+        setMessages((m) => m.filter((x) => !x.streaming || x.content).map((x) => (x.streaming ? { ...x, streaming: false, stopped: true } : x)));
+      } else {
+        setMessages((m) => m.filter((x) => !x.streaming));
+        setError(e);
+      }
     }
+    abortRef.current = null;
     setBusy(false);
   };
 
@@ -142,6 +181,10 @@ const AiChat = ({ onClose }) => {
   };
 
   const off = status && !status.configured;
+  const lastQuestion = [...messages].reverse().find((m) => m.role === 'user')?.content || '';
+  const team = waLink(businessConfig.whatsappNumber, `Namaste PestKill, I was asking PestKill AI on your website:\n${lastQuestion}`.trim());
+  const suggestions = suggestionsFor(pathname);
+  const streaming = messages.some((m) => m.streaming);
   const retryable = error && ['AI_BUSY', 'AI_RATE_LIMIT', 'AI_UPSTREAM', 'AI_CONNECTION'].includes(error.code || '') || error?.status === 0;
 
   return (
@@ -156,7 +199,7 @@ const AiChat = ({ onClose }) => {
         <button type="button" className="ai-icon-btn" onClick={onClose} aria-label="Close chat"><X size={18} /></button>
       </header>
 
-      <div className="ai-thread" ref={threadRef} aria-live="polite" data-lenis-prevent>
+      <div className="ai-thread" ref={threadRef} aria-live="polite" aria-busy={busy} data-lenis-prevent>
         {messages.length === 0 && (
           <div className="ai-empty">
             <p className="ai-hello">Namaste! Main PestKill AI hoon.</p>
@@ -164,7 +207,7 @@ const AiChat = ({ onClose }) => {
             {off ? (
               <p className="ai-off">AI answers are switched off right now. Please <a href={`tel:${phone}`}>call {phone}</a> or use WhatsApp.</p>
             ) : (
-              <div className="ai-suggest">{SUGGESTIONS.map((s) => <button type="button" key={s} onClick={() => ask(s)}>{s}</button>)}</div>
+              <div className="ai-suggest">{suggestions.map((s) => <button type="button" key={s} onClick={() => ask(s)}>{s}</button>)}</div>
             )}
           </div>
         )}
@@ -175,16 +218,23 @@ const AiChat = ({ onClose }) => {
             <p>{m.content}</p>
           </div>
         ) : (
-          <div key={i} className="ai-msg assistant">
-            <div className="ai-body"><AiText text={m.content} sources={m.sources} /></div>
+          <div key={i} className={`ai-msg assistant${m.streaming ? ' streaming' : ''}`}>
+            <div className="ai-body"><AiText text={m.content} sources={m.sources} />{m.streaming && <span className="ai-caret" aria-hidden="true" />}</div>
             {m.truncated && <p className="ai-warn">The answer was cut short. Ask me to continue.</p>}
+            {m.stopped && <p className="ai-warn">Stopped.</p>}
             {m.sources?.length > 0 && (
               <div className="ai-sources">{m.sources.map((s) => <a key={s.ref} href={s.url} target={s.url.startsWith('/api/') ? '_blank' : undefined} rel="noopener noreferrer"><b>{s.ref.slice(1)}</b> {s.title}</a>)}</div>
             )}
-            {m.id && <div className="ai-msg-foot"><Feedback id={m.id} convoKey={convo.key} /></div>}
+            {!m.streaming && (
+              <div className="ai-msg-foot">
+                {i === messages.length - 1 && !busy && <a className="ai-team" href={team} target="_blank" rel="noopener noreferrer"><MessageCircle size={13} /> Talk to our team</a>}
+                <CopyButton text={m.content} />
+                {m.id && <Feedback id={m.id} convoKey={convo.key} />}
+              </div>
+            )}
           </div>
         )))}
-        {busy && <div className="ai-msg assistant typing" role="status" aria-label="PestKill AI is typing"><span /><span /><span /></div>}
+        {busy && !streaming && <div className="ai-msg assistant typing" role="status" aria-label="PestKill AI is typing"><span /><span /><span /></div>}
         {error && (
           <div className="ai-error" role="alert">
             <AlertTriangle size={16} /> <span>{error.message || String(error)}</span>
@@ -206,7 +256,11 @@ const AiChat = ({ onClose }) => {
         <textarea ref={inputRef} rows={1} value={input} onChange={(e) => setInput(e.target.value)} maxLength={2000} disabled={off}
           onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); ask(); } }}
           placeholder={photo ? 'Kahan dikha? (optional)' : 'Apna sawal likhiye…'} aria-label="Your question" />
-        <button type="submit" className="ai-send" disabled={busy || off || (!input.trim() && !photo)} aria-label="Send"><Send size={17} /></button>
+        {busy ? (
+          <button type="button" className="ai-send ai-stop" onClick={stop} aria-label="Stop answer" title="Stop"><Square size={14} fill="currentColor" /></button>
+        ) : (
+          <button type="submit" className="ai-send" disabled={off || (!input.trim() && !photo)} aria-label="Send"><Send size={17} /></button>
+        )}
       </form>
       <p className="ai-disclaimer">AI can make mistakes. Don't share personal details. Labels and our team have the final word. <a href={`tel:${phone}`}><Phone size={11} /> {phone}</a></p>
     </div>

@@ -53,21 +53,68 @@ const toGeminiContents = (messages) => messages.map((m) => ({
     : { text: b.text })),
 }));
 
-const googleCall = async (model, body, timeoutMs) => {
+// Reads Google's server-sent events: one GenerateContentResponse per "data:" line. Text parts are
+// passed to onDelta as they arrive; the result looks like a single (non-streamed) response.
+const readStream = async (res, onDelta) => {
+  const reader = res.body.getReader();
+  const decoder = new TextDecoder();
+  let buf = '';
+  const parts = [];
+  let last = {};
+  const take = (line) => {
+    if (!line.startsWith('data:')) return;
+    let chunk;
+    try { chunk = JSON.parse(line.slice(5).trim()); } catch { return; }
+    last = { ...last, ...chunk };
+    for (const p of chunk.candidates?.[0]?.content?.parts || []) {
+      if (typeof p.text !== 'string' || p.thought) continue;
+      parts.push(p.text);
+      if (p.text) onDelta(p.text);
+    }
+  };
+  let failed = null;
+  try {
+    for (;;) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      buf += decoder.decode(value, { stream: true });
+      let nl;
+      while ((nl = buf.indexOf('\n')) >= 0) { take(buf.slice(0, nl).trim()); buf = buf.slice(nl + 1); }
+    }
+    take(buf.trim());
+  } catch (e) {
+    failed = e; // cut off mid-answer (timeout, network or the visitor pressed Stop)
+  }
+  const cand = last.candidates?.[0] || {};
+  return { ...last, candidates: [{ ...cand, finishReason: failed ? 'INTERRUPTED' : cand.finishReason, content: { role: 'model', parts: [{ text: parts.join('') }] } }], interrupted: failed };
+};
+
+const googleCall = async (model, body, timeoutMs, { stream = false, onDelta, signal } = {}) => {
   const base = (process.env.GOOGLE_AI_BASE_URL || 'https://generativelanguage.googleapis.com').replace(/\/$/, '');
+  const timeout = AbortSignal.timeout(timeoutMs);
+  const abort = signal && AbortSignal.any ? AbortSignal.any([timeout, signal]) : timeout;
   let res;
   try {
-    res = await fetch(`${base}/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
+    res = await fetch(`${base}/v1beta/models/${encodeURIComponent(model)}:${stream ? 'streamGenerateContent?alt=sse' : 'generateContent'}`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'x-goog-api-key': geminiKey() },
       body: JSON.stringify(body),
-      signal: AbortSignal.timeout(timeoutMs),
+      signal: abort,
     });
   } catch (e) {
+    if (signal?.aborted) return { status: 499, json: { error: { message: 'Cancelled' } } };
     // Timeouts and network failures are treated like an overloaded model (retry / fall back).
     return { status: 599, json: { error: { message: e?.name === 'TimeoutError' ? `No answer within ${Math.round(timeoutMs / 1000)} s` : 'Network error' } } };
   }
+  if (stream && res.status === 200 && /event-stream/i.test(res.headers.get('content-type') || '')) {
+    return { status: 200, json: await readStream(res, onDelta) };
+  }
   const json = await res.json().catch(() => ({}));
+  // A plain JSON answer to a streaming request (some proxies) is passed on in one piece.
+  if (stream && res.status === 200) {
+    const text = (json.candidates?.[0]?.content?.parts || []).filter((p) => typeof p.text === 'string' && !p.thought).map((p) => p.text).join('');
+    if (text) onDelta(text);
+  }
   return { status: res.status, json };
 };
 
@@ -75,9 +122,11 @@ const googleCall = async (model, body, timeoutMs) => {
  * One model call.
  *   system:   stable instructions
  *   messages: [{ role: 'user'|'assistant', content: string | ContentBlock[] }]
+ *   onDelta:  optional; streams the answer, calling onDelta(textPiece) as it arrives
+ *   signal:   optional AbortSignal (the visitor closed the chat or pressed Stop)
  * Returns { text, model, usage: { input, output, cacheRead }, refused, truncated }.
  */
-export const complete = async ({ system, messages, maxTokens = 4096 }) => {
+export const complete = async ({ system, messages, maxTokens = 4096, onDelta, signal }) => {
   const cfg = aiConfig();
   if (!geminiKey()) throw notConfigured();
   const contents = toGeminiContents(messages);
@@ -92,7 +141,11 @@ export const complete = async ({ system, messages, maxTokens = 4096 }) => {
   let status = 0;
   let json = {};
   let usedModel = cfg.model;
+  let sent = false; // once text has reached the visitor, there is no retry or fallback
+  const opts = { stream: Boolean(onDelta), signal, onDelta: (t) => { sent = true; onDelta(t); } };
+  const call = (model, body, ms) => googleCall(model, body, ms, opts);
   for (const [model, pause] of attempts) {
+    if (signal?.aborted) break;
     const left = 90_000 - (Date.now() - started);
     if (left < 8000) break;
     if (pause) await new Promise((r) => setTimeout(r, pause));
@@ -100,19 +153,20 @@ export const complete = async ({ system, messages, maxTokens = 4096 }) => {
     let generationConfig = configFor(model, true);
     const withSystem = () => ({ systemInstruction: { parts: [{ text: system }] }, contents, generationConfig });
     const withRules = () => ({ contents: [{ role: 'user', parts: [{ text: `${system}\n\n(These are your standing instructions.)` }] }, { role: 'model', parts: [{ text: 'Understood.' }] }, ...contents], generationConfig });
-    ({ status, json } = await googleCall(model, withSystem(), Math.min(45_000, left)));
+    ({ status, json } = await call(model, withSystem(), Math.min(onDelta ? 60_000 : 45_000, left)));
     // A model that does not accept the thinking setting is asked again without it.
     if (status === 400 && /thinking/i.test(json?.error?.message || '')) {
       generationConfig = configFor(model, false);
-      ({ status, json } = await googleCall(model, withSystem(), Math.min(45_000, left)));
+      ({ status, json } = await call(model, withSystem(), Math.min(onDelta ? 60_000 : 45_000, left)));
     }
     // Some deployments reject system instructions: send the rules as the first user turn instead.
-    if (status === 400 && /system|instruction/i.test(json?.error?.message || '')) ({ status, json } = await googleCall(model, withRules(), Math.min(45_000, left)));
-    if (!overloaded(status) && status !== 429 && status !== 404) break;
+    if (status === 400 && /system|instruction/i.test(json?.error?.message || '')) ({ status, json } = await call(model, withRules(), Math.min(onDelta ? 60_000 : 45_000, left)));
+    if (sent || (!overloaded(status) && status !== 429 && status !== 404)) break;
     // Free-tier quotas are per model: on 429 (or a retired model) skip straight to the other model.
     if ((status === 429 || status === 404) && model === cfg.model && attempts.some(([m]) => m !== cfg.model)) attempts.splice(1, 1);
     console.warn(`[PestKill AI] ${model} unavailable (${safeDetail(status, json?.error?.message)}), trying again`);
   }
+  if (signal?.aborted && !sent) throw new AiUnavailableError('Stopped.', 'AI_CANCELLED', 499);
   if (status !== 200) {
     const msg = json?.error?.message || '';
     let err;
@@ -135,7 +189,8 @@ export const complete = async ({ system, messages, maxTokens = 4096 }) => {
     text,
     model: json.modelVersion || usedModel,
     refused,
-    truncated: cand?.finishReason === 'MAX_TOKENS',
+    truncated: cand?.finishReason === 'MAX_TOKENS' || cand?.finishReason === 'INTERRUPTED',
+    interrupted: Boolean(json.interrupted),
     usage: { input: json.usageMetadata?.promptTokenCount ?? null, output: json.usageMetadata?.candidatesTokenCount ?? null, cacheRead: json.usageMetadata?.cachedContentTokenCount ?? null },
   };
 };

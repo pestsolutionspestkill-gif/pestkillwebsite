@@ -649,7 +649,7 @@ const Admin = () => {
             {current.id === 'customers' && <People notify={notify} team={false} />}
             {current.id === 'team' && <People notify={notify} team onPermissions={openPermissions} />}
             {current.id === 'permissions' && <Permissions notify={notify} managerId={permManager} setManagerId={setPermManager} />}
-            {current.id === 'ai' && <AiAdmin />}
+            {current.id === 'ai' && <AiAdmin notify={notify} />}
             {current.id === 'audit' && <Audit />}
           </>
         )}

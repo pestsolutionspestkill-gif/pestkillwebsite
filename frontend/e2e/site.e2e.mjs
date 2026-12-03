@@ -847,8 +847,11 @@ test('PestKill AI: chat button on every public page; asks, answers with links, k
   assert.equal(await page.getAttribute('.pk-ai-launcher', 'aria-expanded'), 'true');
   await page.fill('.ai-composer textarea', '2BHK cockroach price?');
   await page.keyboard.press('Enter');
-  await page.waitForSelector('.ai-msg.assistant .ai-body');
+  await page.waitForSelector('.ai-msg.assistant:not(.streaming) .ai-msg-foot');
   const answer = await page.textContent('.ai-msg.assistant');
+  assert.equal(aiSeen.at(-1).contents.length > 0, true);
+  assert.match(await page.getAttribute('.ai-team', 'href'), /^https:\/\/wa\.me\/916375338302\?text=.*2BHK%20cockroach%20price/, 'hand-over to the team on WhatsApp with the question');
+  assert.ok(await page.$('.ai-msg.assistant .ai-tool[aria-label="Copy answer"]'), 'copy button');
   assert.match(answer, /2BHK costs ₹1,500 plus GST/);
   assert.ok(await page.$('.ai-msg.assistant a[href="/book"]'), 'site paths become links');
   assert.ok(await page.$('.ai-msg.assistant .ai-sources a[href="/services"]'), 'cited source is listed');
@@ -989,6 +992,94 @@ test('owner exports bookings and invoices as CSV; formulas in customer text are 
   assert.match(csv.body, /"Csv Invoice Buyer"/);
   assert.match(csv.body, /"Gel treatment × 2 @ 500"/);
   assert.match(csv.body, /"1180"/);
+  assert.deepEqual(await page.problems(), []);
+  await page.context().close();
+});
+
+test('invoice warranty: owner adds a warranty, sees validity, prints it, removes it', async () => {
+  const owner = await ownerToken();
+  const page = await openPage();
+  await loginUi(page, OWNER.email, OWNER.password);
+  await page.waitForURL('**/admin**');
+  await page.click('aside button:has-text("Invoices")');
+  await page.click('button:has-text("New invoice")');
+  await page.waitForSelector('.inv-form');
+  await page.fill('.inv-form label:has-text("Customer name") input', 'Warranty Customer');
+  await page.fill('.inv-form label:has-text("Mobile") input', '9829055555');
+  await page.fill('.inv-item:not(.head) input >> nth=0', 'Anti-termite treatment');
+  await page.fill('.inv-item:not(.head) input >> nth=3', '5000');
+  assert.equal(await page.$('.inv-warranty-box label:has-text("Warranty starts")'), null, 'no warranty fields until a period is chosen');
+  await page.selectOption('.inv-warranty-box select', '1 year');
+  await page.fill('.inv-warranty-box input[type="date"]', '2026-11-01');
+  assert.match(await page.textContent('.inv-warranty-until'), /Valid till 1 Nov 2027/);
+  assert.match(await page.inputValue('.inv-warranty-box textarea'), /Free re-treatment/, 'standard terms filled in');
+  // Custom period
+  await page.selectOption('.inv-warranty-box select', 'custom');
+  await page.fill('.inv-warranty-box label:has-text("Custom period") input', '18 months');
+  assert.match(await page.textContent('.inv-warranty-until'), /Valid till 24 Apr 2028/);
+  await page.click('.inv-form button[type="submit"]');
+  await page.waitForSelector('.adm-table td:has-text("Warranty Customer")');
+  const row = page.locator('.adm-table tr', { hasText: 'Warranty Customer' });
+  assert.match(await row.textContent(), /18 months.*till 24 Apr 2028/);
+  const inv = (await api('GET', '/invoices?q=Warranty%20Customer', null, owner)).j[0];
+  assert.deepEqual([inv.warranty, inv.warranty_start, inv.warranty_status.until], ['18 months', '2026-11-01', '2028-04-24']);
+  // Printed invoice
+  await page.goto(`${BASE}/print/invoice/${inv.id}`, { waitUntil: 'load' });
+  await page.waitForSelector('.doc-warranty');
+  const printed = await page.textContent('.doc-warranty');
+  assert.match(printed, /18 months/);
+  assert.match(printed, /1 Nov 2026/);
+  assert.match(printed, /24 Apr 2028/);
+  assert.match(printed, /Free re-treatment/);
+  // Edit: remove the warranty
+  await page.goto(`${BASE}/admin`, { waitUntil: 'load' });
+  await page.click('aside button:has-text("Invoices")');
+  await page.click(`button[aria-label="Edit invoice ${inv.number}"]`);
+  await page.selectOption('.inv-warranty-box select', '');
+  await page.click('.inv-form button[type="submit"]');
+  await page.waitForFunction((n) => [...document.querySelectorAll('.adm-table tr')].some((tr) => tr.textContent.includes(n) && tr.textContent.includes('No warranty')), inv.number);
+  assert.deepEqual(await page.problems(), []);
+  await page.context().close();
+});
+
+test('PestKill AI console: switch off and on, knowledge note, conversations', async () => {
+  const page = await openPage();
+  await loginUi(page, OWNER.email, OWNER.password);
+  await page.waitForURL('**/admin**');
+  await page.click('aside button:has-text("PestKill AI")');
+  await page.waitForSelector('.ai-sections');
+  await page.click('.ai-sections button:has-text("Settings")');
+  await page.waitForSelector('.ai-settings');
+  await page.click('.ai-settings .ai-switch-row');
+  await page.click('.ai-settings button[type="submit"]');
+  await page.waitForFunction(async () => (await (await fetch('/api/ai/status')).json()).configured === false);
+  await page.click('.ai-settings .ai-switch-row');
+  await page.click('.ai-settings button[type="submit"]');
+  await page.waitForFunction(async () => (await (await fetch('/api/ai/status')).json()).configured === true);
+  // Knowledge note
+  await page.click('.ai-sections button:has-text("Knowledge notes")');
+  await page.click('button:has-text("New note")');
+  await page.fill('.drawer label:has-text("Title") input', 'Sunday timings');
+  await page.fill('.drawer textarea', 'On Sundays the office is open from 10 am to 2 pm. Emergency visits by phone only.');
+  await page.click('.drawer button[type="submit"]');
+  await page.waitForSelector('.ai-note h3:has-text("Sunday timings")');
+  // The chat answers with the note as a source.
+  await page.goto(`${BASE}/contact`, { waitUntil: 'load' });
+  await page.click('.pk-ai-launcher');
+  await page.fill('.ai-composer textarea', 'Sunday ko office khula hai?');
+  await page.keyboard.press('Enter');
+  await page.waitForSelector('.ai-msg.assistant:not(.streaming) .ai-msg-foot');
+  assert.match(JSON.stringify(aiSeen.at(-1)), /owner-note.*Sunday timings/);
+  await page.click('.ai-feedback button[aria-label="Not helpful"]');
+  // Conversations: the "not helpful" chat opens with its transcript.
+  await page.goto(`${BASE}/admin`, { waitUntil: 'load' });
+  await page.click('aside button:has-text("PestKill AI")');
+  await page.click('.ai-sections button:has-text("Conversations")');
+  await page.click('.seg button:has-text("Not helpful")');
+  await page.waitForSelector('.adm-table td:has-text("Sunday ko office khula hai?")');
+  await page.click('.adm-table td:has-text("Sunday ko office khula hai?")');
+  await page.waitForSelector('.ai-transcript .ai-line.assistant');
+  assert.match(await page.textContent('.ai-transcript'), /Not helpful/);
   assert.deepEqual(await page.problems(), []);
   await page.context().close();
 });

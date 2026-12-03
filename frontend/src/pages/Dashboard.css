@@ -23,6 +23,7 @@
 .dash-card p { font-size: 0.9rem; color: #6E6E73; }
 .dash-card small { font-size: 0.78rem; color: #6E6E73; }
 .dash-ref { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.76rem; color: #6E6E73; }
+.dash-warranty { margin-top: 4px; font-size: 0.82rem; font-weight: 600; color: #0A7A55; }
 .dash-card-side { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; text-align: right; }
 .dash-card-side strong { font-size: 0.92rem; color: #1D1D1F; }
 .dash-card-row { display: flex; justify-content: space-between; gap: 12px; align-items: center; }

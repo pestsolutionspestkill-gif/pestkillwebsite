@@ -31,6 +31,23 @@ const fake = http.createServer((req, res) => {
     if (scenario === 'rate') return send(429, { error: { code: 429, message: 'Resource has been exhausted (e.g. check quota).', status: 'RESOURCE_EXHAUSTED' } });
     if (scenario === 'badkey') return send(400, { error: { code: 400, message: 'API key not valid. Please pass a valid API key.', status: 'INVALID_ARGUMENT' } });
     if (scenario === 'safety') return send(200, { candidates: [{ finishReason: 'SAFETY', content: { parts: [] } }] });
+    // Streaming: Google's server-sent events, one GenerateContentResponse per "data:" line.
+    if (req.url.includes(':streamGenerateContent')) {
+      res.writeHead(200, { 'content-type': 'text/event-stream' });
+      const chunks = [
+        { candidates: [{ content: { role: 'model', parts: [{ text: 'thinking…', thought: true }] } }] },
+        { candidates: [{ content: { role: 'model', parts: [{ text: 'A 2BHK costs ' }] } }] },
+        { candidates: [{ content: { role: 'model', parts: [{ text: '₹1,500 plus GST [S2].' }] }, finishReason: 'STOP' }], usageMetadata: { promptTokenCount: 800, candidatesTokenCount: 12 }, modelVersion: 'gemma-4-26b-a4b-it' },
+      ];
+      if (scenario === 'slow-stream') {
+        res.write(`data: ${JSON.stringify(chunks[1])}\r\n\r\n`);
+        const t = setInterval(() => { if (!res.writableEnded) res.write(`data: ${JSON.stringify({ candidates: [{ content: { parts: [{ text: 'more ' }] } }] })}\r\n\r\n`); }, 100);
+        req.socket.on('close', () => { clearInterval(t); seen.push({ path: 'closed' }); });
+        return undefined;
+      }
+      for (const c of chunks) res.write(`data: ${JSON.stringify(c)}\r\n\r\n`);
+      return res.end();
+    }
     return send(200, {
       candidates: [{ finishReason: 'STOP', content: { role: 'model', parts: [{ text: 'thinking…', thought: true }, { text: 'A 2BHK costs ₹1,500 plus GST [S2]. Book at /book' }] } }],
       usageMetadata: { promptTokenCount: 900, candidatesTokenCount: 30 }, modelVersion: main ? 'gemma-4-26b-a4b-it' : 'gemini-flash-lite-latest',
@@ -202,4 +219,120 @@ test('AI admin: owner-only connection test and overview; key paste mistakes are 
     assert.equal(geminiKey(), k, `cleaned: ${v.slice(0, 20)}`);
   }
   process.env.GEMINI_API_KEY = saved;
+});
+
+// Reads our own server-sent events: [{ event, data }].
+const readEvents = async (res) => {
+  const out = [];
+  for (const block of (await res.text()).split('\n\n')) {
+    const event = /^event: (.+)$/m.exec(block)?.[1];
+    const data = /^data: (.+)$/m.exec(block)?.[1];
+    if (event && data) out.push({ event, data: JSON.parse(data) });
+  }
+  return out;
+};
+const post = (p, body, token) => fetch(B + p, { method: 'POST', headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) }, body: JSON.stringify(body) });
+
+test('AI chat: streamed answers arrive piece by piece and are saved like normal answers', async () => {
+  scenario = 'ok';
+  const res = await post('/ai/chat', { message: '2BHK cockroach price?', stream: true });
+  assert.equal(res.status, 200);
+  assert.match(res.headers.get('content-type'), /text\/event-stream/);
+  assert.match(res.headers.get('cache-control'), /no-transform/, 'not buffered by compression');
+  const events = await readEvents(res);
+  assert.deepEqual(events.filter((e) => e.event === 'delta').map((e) => e.data.t), ['A 2BHK costs ', '₹1,500 plus GST [S2].'], 'thoughts are never streamed');
+  const done = events.at(-1);
+  assert.equal(done.event, 'done');
+  assert.equal(done.data.message.content, 'A 2BHK costs ₹1,500 plus GST [S2].');
+  assert.deepEqual(done.data.message.sources.map((x) => x.ref), ['S2']);
+  assert.ok(done.data.conversationKey);
+  assert.match(last().path, /:streamGenerateContent\?alt=sse$/);
+
+  // The conversation continues (also without streaming) and the streamed answer is in its history.
+  const next = await call('POST', '/ai/chat', { message: 'and 3BHK?', conversationId: done.data.conversationId }, null, { 'x-ai-key': done.data.conversationKey });
+  assert.equal(next.s, 200);
+  assert.ok(last().body.contents.some((c) => c.role === 'model' && c.parts[0].text === 'A 2BHK costs ₹1,500 plus GST [S2].'));
+
+  // Errors before any text still come back as normal JSON.
+  scenario = 'badkey';
+  const bad = await post('/ai/chat', { message: 'hello', stream: true });
+  assert.equal(bad.status, 503);
+  assert.equal((await bad.json()).code, 'AI_AUTH');
+
+  // The visitor stops the answer: the request to Google is closed too.
+  scenario = 'slow-stream';
+  const ctl = new AbortController();
+  const slow = await fetch(`${B}/ai/chat`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message: 'long answer please', stream: true }), signal: ctl.signal });
+  const reader = slow.body.getReader();
+  await reader.read();
+  ctl.abort();
+  for (let i = 0; i < 40 && !seen.some((x) => x.path === 'closed'); i += 1) await new Promise((r) => setTimeout(r, 50));
+  assert.ok(seen.some((x) => x.path === 'closed'), 'upstream request closed when the visitor stops');
+  scenario = 'ok';
+});
+
+test('AI admin: on/off switch, daily limits, knowledge notes and conversation review', async () => {
+  const O = await owner();
+  scenario = 'ok';
+  let r = await call('GET', '/ai/admin/settings', null, O);
+  assert.deepEqual(r.j, { enabled: true, limits: { visitor: 40, user: 100, staff: 300 }, retentionDays: 180 });
+
+  // Switched off: status says offline and chat refuses without calling Google.
+  assert.equal((await call('PUT', '/ai/admin/settings', { enabled: false }, O)).j.enabled, false);
+  assert.equal((await call('GET', '/ai/status')).j.configured, false);
+  const calls = seen.length;
+  r = await call('POST', '/ai/chat', { message: 'hello' });
+  assert.deepEqual([r.s, r.j.code], [503, 'AI_DISABLED']);
+  assert.equal(seen.length, calls, 'no AI call while off');
+  await call('PUT', '/ai/admin/settings', { enabled: true }, O);
+  assert.equal((await call('GET', '/ai/status')).j.configured, true);
+
+  // Limits are checked on save and applied at once.
+  assert.equal((await call('PUT', '/ai/admin/settings', { limits: { visitor: -1 } }, O)).s, 400);
+  assert.equal((await call('PUT', '/ai/admin/settings', { retentionDays: 3 }, O)).s, 400);
+  const { token } = await signUp('Limit Tester', 'limit.ai@example.com');
+  await call('PUT', '/ai/admin/settings', { limits: { user: 1 } }, O);
+  assert.equal((await call('POST', '/ai/chat', { message: 'first' }, token)).s, 200);
+  r = await call('POST', '/ai/chat', { message: 'second' }, token);
+  assert.deepEqual([r.s, r.j.code], [429, 'AI_DAILY_LIMIT']);
+  await call('PUT', '/ai/admin/settings', { limits: { user: 100 } }, O);
+  assert.equal((await call('PUT', '/ai/admin/settings', { enabled: false }, token)).s, 403, 'owner only');
+
+  // Knowledge notes: active notes are sent as verified owner notes; paused ones are not.
+  assert.equal((await call('POST', '/ai/admin/notes', { title: 'x', body: 'short' }, O)).s, 400);
+  r = await call('POST', '/ai/admin/notes', { title: 'Diwali offer', body: 'Until 15 November: 10% off general pest control for 2BHK homes in Jaipur.' }, O);
+  assert.equal(r.s, 201, JSON.stringify(r.j));
+  const note = r.j;
+  await call('POST', '/ai/chat', { message: 'any offer right now?' });
+  assert.match(last().body.contents.at(-1).parts[0].text, /kind="owner-note" title="Diwali offer"[\s\S]*10% off general pest control/);
+  assert.match(last().body.systemInstruction.parts[0].text, /owner-note/);
+  r = await call('PUT', `/ai/admin/notes/${note.id}`, { title: 'Diwali offer', body: note.body, active: false }, O);
+  assert.equal(r.j.is_active, 0);
+  await call('POST', '/ai/chat', { message: 'any offer right now?' });
+  assert.doesNotMatch(last().body.contents.at(-1).parts[0].text, /Diwali offer/, 'paused notes are not used');
+  assert.equal((await call('GET', '/ai/admin/notes', null, O)).j.length, 1);
+  assert.equal((await call('DELETE', `/ai/admin/notes/${note.id}`, null, O)).s, 200);
+  assert.equal((await call('GET', '/ai/admin/notes', null, token)).s, 403);
+
+  // Conversations: list, "not helpful" filter, search, transcript, delete.
+  const a = await call('POST', '/ai/chat', { message: 'bed bug treatment visits?' });
+  await call('POST', `/ai/messages/${a.j.message.id}/feedback`, { helpful: false, note: 'Too vague' }, null, { 'x-ai-key': a.j.conversationKey });
+  const list = (await call('GET', '/ai/admin/conversations', null, O)).j;
+  assert.ok(list.length >= 3);
+  const down = (await call('GET', '/ai/admin/conversations?rating=down', null, O)).j;
+  assert.deepEqual(down.map((c) => c.id), [a.j.conversationId]);
+  assert.equal(down[0].down, 1);
+  assert.deepEqual((await call('GET', '/ai/admin/conversations?q=bed%20bug', null, O)).j.map((c) => c.id), [a.j.conversationId]);
+  assert.equal((await call('GET', '/ai/admin/conversations?q=100%25', null, O)).s, 200, 'search text is escaped');
+  const tr = (await call('GET', `/ai/admin/conversations/${a.j.conversationId}`, null, O)).j;
+  assert.deepEqual(tr.messages.map((m) => m.role), ['user', 'assistant']);
+  assert.deepEqual([tr.messages[1].rating, tr.messages[1].note], [-1, 'Too vague']);
+  assert.equal((await call('GET', `/ai/admin/conversations/${a.j.conversationId}`, null, token)).s, 403);
+  assert.equal((await call('DELETE', `/ai/admin/conversations/${a.j.conversationId}`, null, O)).s, 200);
+  assert.equal((await call('GET', `/ai/admin/conversations/${a.j.conversationId}`, null, O)).s, 404);
+  const ov = (await call('GET', '/ai/admin/overview', null, O)).j;
+  assert.ok(ov.daily.length >= 1 && ov.daily.at(-1).answers > 0, 'answers per day');
+  assert.equal(ov.config.enabled, true);
+  const log = (await call('GET', '/admin/audit', null, O)).j;
+  assert.ok(['ai.settings', 'ai.note.create', 'ai.note.delete', 'ai.conversation.delete'].every((x) => log.some((l) => l.action === x)), 'owner changes are audited');
 });

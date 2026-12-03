@@ -612,6 +612,25 @@ const SCHEMA = `
   CREATE INDEX IF NOT EXISTS idx_complaints_user ON complaints(user_id);
   CREATE INDEX IF NOT EXISTS idx_products_brand_name ON products(brand, name);
   CREATE INDEX IF NOT EXISTS idx_claims_user ON warranty_claims(user_id);
+
+  -- Warranty printed on an invoice: period ("1 year"), start date (YYYY-MM-DD) and terms.
+  ALTER TABLE invoices ADD COLUMN IF NOT EXISTS warranty TEXT;
+  ALTER TABLE invoices ADD COLUMN IF NOT EXISTS warranty_start TEXT;
+  ALTER TABLE invoices ADD COLUMN IF NOT EXISTS warranty_terms TEXT;
+
+  -- PestKill AI: notes the owner writes for the assistant (offers, timings, policies), used as
+  -- verified sources. Also indexes for the 30-day overview and the retention clean-up.
+  CREATE TABLE IF NOT EXISTS ai_notes (
+    id SERIAL PRIMARY KEY,
+    title TEXT NOT NULL,
+    body TEXT NOT NULL,
+    is_active INTEGER NOT NULL DEFAULT 1,
+    created_by INTEGER REFERENCES users(id) ON DELETE SET NULL,
+    created_at TIMESTAMP DEFAULT ${NOW},
+    updated_at TIMESTAMP DEFAULT ${NOW}
+  );
+  CREATE INDEX IF NOT EXISTS idx_ai_usage_created ON ai_usage(created_at);
+  CREATE INDEX IF NOT EXISTS idx_ai_conversations_updated ON ai_conversations(updated_at);
 `;
 
 export const slugify = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 80);

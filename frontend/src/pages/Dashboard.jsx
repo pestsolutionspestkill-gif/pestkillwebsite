@@ -149,7 +149,8 @@ const Invoices = () => {
     <div className="dash-list">
       {data.map((i) => (
         <article key={i.id} className="dash-card">
-          <div className="dash-card-main"><span className="dash-ref">{i.number}</span><h3>₹{Number(i.total).toLocaleString('en-IN', { maximumFractionDigits: 2 })}</h3><p>Issued {fmt(i.issued_at)} · incl. GST {i.gst_rate}%</p></div>
+          <div className="dash-card-main"><span className="dash-ref">{i.number}</span><h3>₹{Number(i.total).toLocaleString('en-IN', { maximumFractionDigits: 2 })}</h3><p>Issued {fmt(i.issued_at)} · incl. GST {i.gst_rate}%</p>
+            {i.warranty && <p className="dash-warranty">Warranty {i.warranty}{i.warranty_status ? ` · ${i.warranty_status.active ? `valid till ${new Date(`${i.warranty_status.until}T00:00:00Z`).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })} (${i.warranty_status.days_left} days left)` : 'ended'}` : ''}</p>}</div>
           <div className="dash-card-side">
             <Badge value={i.status} />
             <a className="dash-doc-link" href={`/print/invoice/${i.id}`} target="_blank" rel="noopener noreferrer"><Printer size={14} /> View / download</a>

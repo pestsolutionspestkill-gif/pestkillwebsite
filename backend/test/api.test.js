@@ -715,6 +715,51 @@ test('invoices: only the owner edits and deletes; totals recalculated; numbers n
   assert.ok(log.some((a) => a.action === 'invoice.edit' && a.target_id === inv.number), 'edit is audited');
 });
 
+test('invoices: warranty period, start, terms and validity; booking and customer see it', async () => {
+  const C = await register('Warranty Buyer', 'warranty.buyer@example.com');
+  let r = await call('POST', '/leads', { type: 'booking', service: 'Termite Control', preferredDate: '2026-12-20', name: 'Warranty Buyer', phone: '9829077777', city: 'Jaipur' }, C);
+  const ref = r.j.ref;
+  const lead = (await call('GET', `/leads?q=${ref}`, null, O)).j[0];
+  await call('PATCH', `/leads/${lead.id}`, { status: 'completed' }, O);
+
+  const items = [{ description: 'Anti-termite treatment', qty: 1000, unit: 'sq.ft.', rate: 8 }];
+  assert.equal((await call('POST', '/invoices', { leadId: lead.id, items, warranty: 'lifetime' }, O)).s, 400, 'a warranty needs a period');
+  assert.equal((await call('POST', '/invoices', { leadId: lead.id, items, warranty: '50 years' }, O)).s, 400, 'at most 30 years');
+  assert.equal((await call('POST', '/invoices', { leadId: lead.id, items, warranty: '1 year', warrantyStart: '2026-02-30' }, O)).s, 400, 'real dates only');
+
+  const today = new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10);
+  r = await call('POST', '/invoices', { leadId: lead.id, items, warranty: '5 years', warrantyTerms: 'Free re-treatment within the warranty period.' }, O);
+  assert.equal(r.s, 201, JSON.stringify(r.j));
+  const inv = r.j;
+  assert.deepEqual([inv.warranty, inv.warranty_start, inv.warranty_terms], ['5 years', today, 'Free re-treatment within the warranty period.'], 'starts on the treatment day');
+  assert.equal(inv.warranty_status.active, true);
+  assert.equal(inv.warranty_status.total_days, 5 * 365);
+  assert.ok(inv.warranty_status.days_left >= 5 * 365 - 1);
+
+  // The booking had no warranty: it takes the invoice warranty (wallet, claims, QR certificate).
+  let mine = (await call('GET', '/leads/mine', null, C)).j.find((l) => l.ref === ref);
+  assert.equal(mine.warranty, '5 years');
+  assert.equal(mine.warranty_status.active, true);
+  const seen = (await call('GET', '/invoices/mine', null, C)).j.find((i) => i.id === inv.id);
+  assert.equal(seen.warranty_status.until, inv.warranty_status.until, 'the customer sees the warranty on the invoice');
+
+  // Owner edit: an expired warranty, then no warranty.
+  const base = { customerName: inv.customer_name, customerPhone: inv.customer_phone, items, gstRate: 18 };
+  r = await call('PUT', `/invoices/${inv.id}`, { ...base, warranty: '90 days', warrantyStart: '2025-01-01' }, O);
+  assert.equal(r.s, 200, JSON.stringify(r.j));
+  assert.deepEqual([r.j.warranty_status.until, r.j.warranty_status.active, r.j.warranty_status.days_left], ['2025-04-01', false, 0]);
+  mine = (await call('GET', '/leads/mine', null, C)).j.find((l) => l.ref === ref);
+  assert.equal(mine.warranty, '90 days', 'booking warranty follows the invoice it came from');
+  r = await call('PUT', `/invoices/${inv.id}`, { ...base, warranty: '' }, O);
+  assert.deepEqual([r.j.warranty, r.j.warranty_start, r.j.warranty_terms, r.j.warranty_status], [null, null, null, null]);
+
+  // A blank invoice: the warranty starts on the chosen date.
+  r = await call('POST', '/invoices', { customerName: 'Walk In', customerPhone: '9829066666', items, warranty: '6 months', warrantyStart: '2026-11-01' }, O);
+  assert.deepEqual([r.j.warranty_start, r.j.warranty_status.until], ['2026-11-01', '2027-04-30']);
+  const log = (await call('GET', '/admin/audit', null, O)).j;
+  assert.ok(log.some((a) => a.action === 'invoice.edit' && a.target_id === inv.number && /warranty/.test(a.details)), 'warranty changes are audited');
+});
+
 test('shop: formulation filter and missing-photo list', async () => {
   const sc = (await call('GET', '/products?formulation=SC')).j;
   assert.ok(sc.products.length > 0 && sc.products.every((p) => p.formulation === 'SC'));

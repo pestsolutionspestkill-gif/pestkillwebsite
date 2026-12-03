@@ -71,6 +71,9 @@ const Guard = ({ children }) => {
   return children;
 };
 
+// Calendar date (YYYY-MM-DD) as "3 Dec 2027", independent of the viewer's time zone.
+const calDay = (d) => new Date(`${d}T00:00:00Z`).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+
 export const PrintInvoice = () => {
   const { id } = useParams();
   const { isStaff } = useAuth();
@@ -120,6 +123,17 @@ export const PrintInvoice = () => {
                 <div className="grand"><dt>Total</dt><dd>{inr(inv.total)}</dd></div>
               </dl>
             </section>
+            {inv.warranty && (
+              <section className="doc-warranty" aria-label="Warranty">
+                <h4>Warranty</h4>
+                <dl>
+                  <div><dt>Period</dt><dd>{inv.warranty}</dd></div>
+                  {inv.warranty_start && <div><dt>Valid from</dt><dd>{calDay(inv.warranty_start)}</dd></div>}
+                  {inv.warranty_status && <div><dt>Valid till</dt><dd>{calDay(inv.warranty_status.until)}</dd></div>}
+                </dl>
+                {inv.warranty_terms && <p>{inv.warranty_terms}</p>}
+              </section>
+            )}
             {inv.notes && <p className="doc-notes"><strong>Notes:</strong> {inv.notes}</p>}
             <footer className="doc-foot">
               <span>This is a computer-generated invoice.</span>

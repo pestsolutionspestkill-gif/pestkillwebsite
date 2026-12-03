@@ -2,12 +2,17 @@ import express from 'express';
 import db, { audit, NOW } from '../db.js';
 import { auth, requirePermission, ownerOnly, can, ah } from '../middleware/rbac.js';
 import { str, phone, email, oneOf, intId, ValidationError } from '../utils/validate.js';
+import { warrantyDays, warrantyStatus } from '../utils/warranty.js';
 
 const router = express.Router();
 const STATUSES = ['unpaid', 'paid', 'void'];
 const round2 = (n) => Math.round(n * 100) / 100;
 
-const parse = (row) => row && { ...row, items: JSON.parse(row.items) };
+// Warranty on the invoice runs from warranty_start (an Indian calendar date) for the stated period.
+const invoiceWarranty = (row) => (row.warranty && row.warranty_start
+  ? warrantyStatus({ warranty: row.warranty, completed_at: `${row.warranty_start}T00:00:00+05:30` })
+  : null);
+const parse = (row) => row && { ...row, items: JSON.parse(row.items), warranty_status: invoiceWarranty(row) };
 
 // Next number in the yearly series, e.g. PK-INV-2026-0007. Based on the highest existing
 // number (not a count), and the insert retries if another invoice took the same number.
@@ -65,6 +70,27 @@ const readInvoice = (b, lead = null) => {
   ];
 };
 
+// Calendar date (YYYY-MM-DD) from a form field, or null when empty.
+const readDay = (v, field) => {
+  if (v === undefined || v === null || v === '') return null;
+  const d = String(v);
+  const valid = /^\d{4}-\d{2}-\d{2}$/.test(d) && !Number.isNaN(Date.parse(`${d}T00:00:00Z`)) && new Date(`${d}T00:00:00Z`).toISOString().slice(0, 10) === d;
+  if (!valid || d < '2000-01-01' || d > '2100-12-31') throw new ValidationError(`Invalid ${field}.`);
+  return d;
+};
+const istDayOf = (ts) => (ts ? new Date(new Date(String(ts).includes('T') ? ts : `${String(ts).replace(' ', 'T')}Z`).getTime() + 5.5 * 3600 * 1000).toISOString().slice(0, 10) : null);
+
+// Warranty period, start date and terms from the invoice form. No period = no warranty.
+// The start defaults to the treatment date of the booking, else the invoice date (today).
+const readWarranty = (b, lead = null, fallbackStart = null) => {
+  const period = str(b.warranty, { field: 'Warranty', max: 80 }) || null;
+  if (!period) return [null, null, null];
+  if (!warrantyDays(period)) throw new ValidationError('Warranty must include a period, e.g. "90 days", "6 months" or "1 year".');
+  if (warrantyDays(period) > 30 * 365) throw new ValidationError('Warranty cannot be longer than 30 years.');
+  const start = readDay(b.warrantyStart, 'warranty start date') || istDayOf(lead?.completed_at) || fallbackStart || istToday();
+  return [period, start, str(b.warrantyTerms, { field: 'Warranty terms', max: 1500 }) || null];
+};
+
 // Invoice date chosen by the owner when editing (Indian calendar date, not in the future).
 const istToday = () => new Date(Date.now() + 5.5 * 3600 * 1000).toISOString().slice(0, 10);
 const readIssuedOn = (v) => {
@@ -80,16 +106,20 @@ router.post('/', requirePermission('invoices.manage'), ah(async (req, res) => {
   const b = req.body || {};
   const lead = b.leadId ? await db.get('SELECT * FROM leads WHERE id = ?', intId(b.leadId)) : null;
   if (b.leadId && !lead) throw new ValidationError('Booking not found.');
-  const fields = [lead?.id ?? null, lead?.user_id ?? null, ...readInvoice(b, lead), req.user.id];
+  const fields = [lead?.id ?? null, lead?.user_id ?? null, ...readInvoice(b, lead), req.user.id, ...readWarranty(b, lead)];
 
   let inv;
   for (let attempt = 0; !inv; attempt += 1) {
     try {
       inv = await db.tx(async (t) => {
         const row = await t.get(`INSERT INTO invoices
-          (number, lead_id, user_id, customer_name, customer_phone, customer_email, customer_address, customer_gstin, items, subtotal, gst_rate, gst_amount, total, notes, issued_by)
-          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING *`, await nextNumber(t), ...fields);
+          (number, lead_id, user_id, customer_name, customer_phone, customer_email, customer_address, customer_gstin, items, subtotal, gst_rate, gst_amount, total, notes, issued_by,
+           warranty, warranty_start, warranty_terms)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING *`, await nextNumber(t), ...fields);
         if (lead && lead.amount == null) await t.run('UPDATE leads SET amount = ? WHERE id = ?', row.total, lead.id);
+        // The booking takes the invoice warranty when it has none, so the customer's warranty
+        // wallet, one-tap claims and the QR certificate show it too.
+        if (lead && !lead.warranty && row.warranty) await t.run('UPDATE leads SET warranty = ? WHERE id = ?', row.warranty, lead.id);
         return row;
       });
     } catch (e) {
@@ -128,20 +158,24 @@ router.put('/:id', ownerOnly, ah(async (req, res) => {
   const fields = readInvoice(b);
   const status = b.status === undefined ? inv.status : oneOf(b.status, STATUSES, 'status');
   const issuedOn = readIssuedOn(b.issuedOn);
+  const lead = inv.lead_id ? await db.get('SELECT completed_at FROM leads WHERE id = ?', inv.lead_id) : null;
+  const warranty = readWarranty(b, lead, inv.warranty_start || issuedOn || istDayOf(inv.issued_at));
   const row = await db.tx(async (t) => {
     const r = await t.get(`UPDATE invoices SET customer_name = ?, customer_phone = ?, customer_email = ?, customer_address = ?, customer_gstin = ?,
         items = ?, subtotal = ?, gst_rate = ?, gst_amount = ?, total = ?, notes = ?,
+        warranty = ?, warranty_start = ?, warranty_terms = ?,
         status = ?, paid_at = CASE WHEN ?::text = 'paid' THEN COALESCE(paid_at, ${NOW}) ELSE NULL END,
         issued_at = CASE WHEN ?::date IS NULL THEN issued_at
           ELSE ((?::date + (issued_at AT TIME ZONE 'utc' AT TIME ZONE 'Asia/Kolkata')::time) AT TIME ZONE 'Asia/Kolkata') AT TIME ZONE 'utc' END
-      WHERE id = ? RETURNING *`, ...fields, status, status, issuedOn, issuedOn, id);
-    // Keep the booking amount in step when it was taken from this invoice.
+      WHERE id = ? RETURNING *`, ...fields, ...warranty, status, status, issuedOn, issuedOn, id);
+    // Keep the booking amount and warranty in step when they were taken from this invoice.
     if (inv.lead_id) await t.run('UPDATE leads SET amount = ? WHERE id = ? AND amount = ?', r.total, inv.lead_id, inv.total);
+    if (inv.lead_id && r.warranty) await t.run('UPDATE leads SET warranty = ? WHERE id = ? AND (warranty IS NULL OR warranty = ?)', r.warranty, inv.lead_id, inv.warranty || '');
     return r;
   });
   audit(req, 'invoice.edit', 'invoice', inv.number, {
-    before: { total: inv.total, status: inv.status, customer: inv.customer_name },
-    after: { total: row.total, status: row.status, customer: row.customer_name },
+    before: { total: inv.total, status: inv.status, customer: inv.customer_name, warranty: inv.warranty },
+    after: { total: row.total, status: row.status, customer: row.customer_name, warranty: row.warranty },
   });
   res.json(parse(row));
 }));

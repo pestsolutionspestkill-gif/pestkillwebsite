@@ -44,6 +44,67 @@ export const api = async (path, { method = 'GET', body, signal, headers: extra }
   return data;
 };
 
+/**
+ * POST that may answer with server-sent events (PestKill AI streaming). Each event is passed to
+ * onEvent(name, data); resolves with the data of the final "done" event. A plain JSON answer is
+ * returned as is. Errors before the stream starts are thrown like api() errors.
+ */
+export const apiStream = async (path, { body, signal, headers: extra, onEvent }) => {
+  const token = tokenStore.get();
+  let res;
+  try {
+    res = await fetch(`${API_URL}${path}`, {
+      method: 'POST',
+      signal,
+      headers: { 'Content-Type': 'application/json', Accept: 'text/event-stream, application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}), ...(extra || {}) },
+      body: JSON.stringify(body),
+    });
+  } catch (e) {
+    if (e.name === 'AbortError') throw e;
+    throw new ApiError('Cannot reach the server. Please check your connection and try again.', 0);
+  }
+  if (!/event-stream/i.test(res.headers.get('content-type') || '')) {
+    const data = await res.json().catch(() => null);
+    if (!res.ok) {
+      const err = new ApiError(data?.error || 'Something went wrong. Please try again.', res.status);
+      if (data?.code) err.code = data.code;
+      throw err;
+    }
+    return data;
+  }
+  const reader = res.body.getReader();
+  const decoder = new TextDecoder();
+  let buf = '';
+  let done = null;
+  const handle = (block) => {
+    const name = /^event:\s*(.+)$/m.exec(block)?.[1]?.trim() || 'message';
+    const raw = block.split('\n').filter((l) => l.startsWith('data:')).map((l) => l.slice(5).trimStart()).join('\n');
+    if (!raw) return;
+    let data;
+    try { data = JSON.parse(raw); } catch { return; }
+    if (name === 'done') done = data;
+    onEvent?.(name, data);
+  };
+  try {
+    for (;;) {
+      const { value, done: end } = await reader.read();
+      if (end) break;
+      buf += decoder.decode(value, { stream: true }).replace(/\r\n/g, '\n');
+      let cut;
+      while ((cut = buf.indexOf('\n\n')) >= 0) { handle(buf.slice(0, cut)); buf = buf.slice(cut + 2); }
+    }
+    if (buf.trim()) handle(buf);
+  } catch (e) {
+    if (e.name === 'AbortError') throw e;
+  }
+  if (!done) {
+    const err = new ApiError('The connection dropped before the answer finished. Please try again.', 0);
+    err.code = 'AI_CONNECTION';
+    throw err;
+  }
+  return done;
+};
+
 /* Website forms -------------------------------------------------------- */
 
 const waLink = (number, text) => `https://wa.me/${number.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(text)}`;
