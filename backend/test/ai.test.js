@@ -199,6 +199,8 @@ test('AI admin: owner-only connection test and overview; key paste mistakes are 
   r = await call('POST', '/ai/admin/test', null, O);
   assert.deepEqual([r.j.ok, r.j.code], [false, 'AI_AUTH']);
   assert.match(r.j.detail, /HTTP 400: API key not valid/);
+  assert.deepEqual(r.j.key, { length: 15, start: 'test-g', end: '-key', shortened: false }, 'the owner can compare the key without seeing it');
+  assert.match(r.j.hint, /15 characters, starting "test-g" and ending "-key"/);
   assert.doesNotMatch(JSON.stringify(r.j), /test-google-key/);
   scenario = 'ok';
   const ov = (await call('GET', '/ai/admin/overview', null, O)).j;

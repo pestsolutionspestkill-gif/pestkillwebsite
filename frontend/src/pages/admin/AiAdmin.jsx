@@ -49,7 +49,7 @@ const Overview = ({ openChat }) => {
           </div>
           {test && (
             <p className={`ai-test ${test.ok ? 'ok' : 'bad'}`} role="status">
-              {test.ok ? <><CheckCircle size={15} /> Working: {test.model} answered in {(test.latency_ms / 1000).toFixed(1)} s.</> : <><AlertTriangle size={15} /> {test.message || test.detail} {test.detail && test.message ? `(${test.detail})` : ''}</>}
+              {test.ok ? <><CheckCircle size={15} /> Working: {test.model} answered in {(test.latency_ms / 1000).toFixed(1)} s.</> : <><AlertTriangle size={15} /> <span>{test.message || test.detail} {test.detail && test.message ? `(${test.detail})` : ''}{test.hint && <><br /><strong>{test.hint}</strong></>}</span></>}
             </p>
           )}
           <div className="kpi-grid" style={{ marginTop: 16 }}>

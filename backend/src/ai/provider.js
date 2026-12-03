@@ -27,7 +27,16 @@ export const geminiKey = () => {
   const raw = String(process.env.GEMINI_API_KEY || '');
   const google = /AIza[0-9A-Za-z_-]{30,}/.exec(raw);
   if (google) return google[0];
-  return raw.replace(/^\s*(process\.env\.)?GEMINI_API_KEY\s*[=:]\s*/i, '').trim().replace(/^['"`]+|['"`;]+$/g, '').trim();
+  return raw.replace(/^\s*(process\.env\.)?GEMINI_API_KEY\s*[=:]\s*/i, '').trim().replace(/^['"`]+|['"`;]+$/g, '')
+    // Spaces, line breaks and invisible characters picked up when copying from a chat or document.
+    .replace(/[\s\u200B-\u200D\u2060\uFEFF]/g, '');
+};
+
+/** What the server holds, for the owner to compare with the real key (never the whole key). */
+export const keyHint = () => {
+  const k = geminiKey();
+  if (!k) return null;
+  return { length: k.length, start: k.slice(0, 6), end: k.slice(-4), shortened: /[…]|\.\.\./.test(k) };
 };
 
 /** Upstream error text that is safe to show staff (never contains the key). */

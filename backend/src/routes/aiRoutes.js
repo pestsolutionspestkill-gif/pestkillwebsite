@@ -18,7 +18,7 @@ import db, { audit } from '../db.js';
 import { optionalAuth, ownerOnly, ah, rateLimit } from '../middleware/rbac.js';
 import { str, intId, ValidationError } from '../utils/validate.js';
 import { readDataUrl } from '../utils/files.js';
-import { aiConfig, complete, AiUnavailableError } from '../ai/provider.js';
+import { aiConfig, complete, AiUnavailableError, keyHint } from '../ai/provider.js';
 import { search, coreSources, invalidateKnowledge } from '../ai/knowledge.js';
 import { SYSTEM_PROMPT, formatSources } from '../ai/prompt.js';
 
@@ -218,7 +218,11 @@ router.post('/admin/test', ownerOnly, ah(async (req, res) => {
     res.json({ ok: true, model: out.model, reply: out.text.slice(0, 80), latency_ms: Date.now() - started });
   } catch (e) {
     if (!(e instanceof AiUnavailableError)) throw e;
-    res.json({ ok: false, model: cfg.model, code: e.code, message: e.message, detail: e.detail || null });
+    const key = keyHint();
+    res.json({ ok: false, model: cfg.model, code: e.code, message: e.message, detail: e.detail || null,
+      ...(e.code === 'AI_AUTH' ? { key, hint: key.shortened
+        ? 'The key on the server contains "…" or "...": a shortened key was copied. Paste the full key.'
+        : `The server has a key of ${key.length} characters, starting "${key.start}" and ending "${key.end}". Compare it with the key in Google AI Studio; if it differs, paste the full key again as GEMINI_API_KEY and redeploy.` } : {}) });
   }
 }));
 
