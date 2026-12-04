@@ -97,7 +97,7 @@ test('AI chat: request format, verified sources with site prices, thoughts hidde
   const r = await call('POST', '/ai/chat', { message: '2BHK cockroach price?', page: '/cockroach-control' });
   assert.equal(r.s, 200, JSON.stringify(r.j));
   assert.equal(r.j.message.content, 'A 2BHK costs ₹1,500 plus GST [S2]. Book at /book', 'thought parts are not shown');
-  assert.deepEqual(r.j.message.sources.map((s) => [s.ref, s.url]), [['S2', '/services']]);
+  assert.deepEqual(r.j.message.sources.map((s) => [s.ref, s.url]), [['S2', '/pricing']]);
   assert.ok(r.j.conversationKey && r.j.conversationId, 'visitors get a private conversation key');
   const req = last();
   assert.equal(req.path, MAIN);
@@ -105,7 +105,11 @@ test('AI chat: request format, verified sources with site prices, thoughts hidde
   assert.deepEqual(req.body.generationConfig.thinkingConfig, { thinkingLevel: 'minimal' });
   assert.match(req.body.systemInstruction.parts[0].text, /never state a pesticide dose/i);
   const text = req.body.contents.at(-1).parts[0].text;
-  assert.match(text, /2BHK ₹1,500/, 'official prices are a source');
+  assert.match(text, /General Pest Control ₹1,200 \(1BHK\) · ₹1,500 \(2BHK\)/, 'the official rate list is a source');
+  assert.match(text, /Cockroach Control ₹900 \(1BHK\)/, 'each service has its own rate');
+  assert.match(text, /post-construction \(existing buildings\) ₹7–₹9 per sq\.ft\./, 'termite rates unchanged');
+  assert.match(text, /Basic AMC from ₹3,500 per month/);
+  assert.match(req.body.systemInstruction.parts[0].text, /Estimates: when the person gives an area/);
   assert.match(text, /page="\/cockroach-control"/);
   assert.match(text, /Question: 2BHK cockroach price\?/);
 });

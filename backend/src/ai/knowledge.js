@@ -5,7 +5,7 @@
 import db from '../db.js';
 import { listProducts, PESTS } from '../routes/productRoutes.js';
 import businessConfig from '../../../frontend/src/data/businessConfig.js';
-import { RATES, GST_NOTE } from '../../../frontend/src/data/pricing.js';
+import { rateListText } from '../../../frontend/src/data/pricing.js';
 import { GUIDES } from '../../../frontend/src/data/knowledge.js';
 import { POLICIES } from '../../../frontend/src/data/policies.js';
 
@@ -19,6 +19,7 @@ const SERVICE_PAGES = [
   ['Mosquito control', '/services/mosquito-control', 'mosquito machhar dengue fogging larvicide'],
   ['Fly control', '/services/fly-control', 'fly flies makkhi'],
   ['Lizard control', '/services/lizard-control', 'lizard chipkali'],
+  ['Rate list 2026-27: all prices (homes, anti-termite, commercial, specialised, AMC)', '/pricing', 'price rate list cost kitna charges amc'],
   ['Book a service online', '/book', 'book booking appointment schedule visit'],
   ['PCO buyer account (licensed operators)', '/pco-account', 'pco licence buyer verification trade price'],
   ['Dose calculator for PCOs', '/shop/dose-calculator', 'dose dosage calculator dilution'],
@@ -44,10 +45,7 @@ const staticChunks = () => {
       `GSTIN ${b.gstin}. Udyam ${b.udyam}. Pest Control Licence ${b.licenceNumber}. Pesticide Sale Licence ${b.saleLicenceNumber}. ` +
       `${b.dispatchNote} There are no local offices or stationed teams outside Jaipur. Professional products are delivered across India. ` +
       `Product brands: ${b.brands.join(', ')}.` },
-    { id: 'pricing', kind: 'pricing', title: 'Official service prices', url: '/services', text:
-      `General residential pest control: 1BHK ${inr(RATES.home['1BHK'])}, 2BHK ${inr(RATES.home['2BHK'])}, 3BHK ${inr(RATES.home['3BHK'])}. Larger homes, villas, commercial, industrial and complex sites: inspection and quotation. ` +
-      `Anti-termite post-construction ₹${RATES.termitePost.min}–${RATES.termitePost.max} per sq.ft.; pre-construction ₹${RATES.termitePre.min}–${RATES.termitePre.max} per sq.ft.; porous piping ₹${RATES.porousPipe.min}–${RATES.porousPipe.max} per sq.ft. ` +
-      `${GST_NOTE} Final price is confirmed after inspection.` },
+    { id: 'pricing', kind: 'pricing', title: 'Official rate list (all service prices)', url: '/pricing', text: rateListText() },
     ...SERVICE_PAGES.map(([title, url, kw], i) => ({ id: `svc-${i}`, kind: 'service', title, url, text: `${title}. ${kw}.` })),
   ];
   for (const [slug, p] of Object.entries(POLICIES)) {

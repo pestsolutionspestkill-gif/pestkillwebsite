@@ -2,7 +2,7 @@
 // Loaded only when someone opens the chat, so pages stay light.
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Send, ImagePlus, X, ThumbsUp, ThumbsDown, Sparkles, AlertTriangle, RotateCcw, Phone, Square, Copy, Check, MessageCircle } from 'lucide-react';
+import { Send, ImagePlus, X, ThumbsUp, ThumbsDown, Sparkles, AlertTriangle, RotateCcw, Phone, Square, Copy, Check, MessageCircle, CalendarCheck, IndianRupee, Camera, Languages } from 'lucide-react';
 import { api, apiStream, waLink } from '../../lib/api';
 import businessConfig from '../../data/businessConfig';
 import { shrinkPhoto } from './photo';
@@ -15,7 +15,8 @@ const save = (v) => { try { sessionStorage.setItem(STORE, JSON.stringify({ ...v,
 
 const SUGGESTIONS = [
   'Mere 2BHK mein cockroach hain, kitna kharcha aayega?',
-  'Termite treatment ka rate kya hai?',
+  '1200 sq.ft. ghar mein termite treatment ka estimate?',
+  'Office ke liye AMC ka rate kya hai?',
   'Bed bugs se kaise chhutkara paayein?',
   'Meri booking ka status kaise dekhun?',
 ];
@@ -203,7 +204,13 @@ const AiChat = ({ onClose }) => {
         {messages.length === 0 && (
           <div className="ai-empty">
             <p className="ai-hello">Namaste! Main PestKill AI hoon.</p>
-            <p>Pest, treatment, prices, booking ya products ke baare mein poochiye. Keede ki photo bhejiye, main pehchaanne ki koshish karunga.</p>
+            <p>Pest, treatment, prices, booking ya products ke baare mein poochiye.</p>
+            <ul className="ai-caps">
+              <li><IndianRupee size={14} /> Rates & estimates</li>
+              <li><Camera size={14} /> Photo se pest pehchaan</li>
+              <li><CalendarCheck size={14} /> Booking & tracking</li>
+              <li><Languages size={14} /> Hindi · English · Hinglish</li>
+            </ul>
             {off ? (
               <p className="ai-off">AI answers are switched off right now. Please <a href={`tel:${phone}`}>call {phone}</a> or use WhatsApp.</p>
             ) : (
@@ -227,7 +234,13 @@ const AiChat = ({ onClose }) => {
             )}
             {!m.streaming && (
               <div className="ai-msg-foot">
-                {i === messages.length - 1 && !busy && <a className="ai-team" href={team} target="_blank" rel="noopener noreferrer"><MessageCircle size={13} /> Talk to our team</a>}
+                {i === messages.length - 1 && !busy && (
+                  <span className="ai-actions">
+                    <Link className="ai-chip" to="/book" onClick={onClose}><CalendarCheck size={13} /> Book a visit</Link>
+                    <Link className="ai-chip" to="/pricing" onClick={onClose}><IndianRupee size={13} /> Rate list</Link>
+                    <a className="ai-chip ai-team" href={team} target="_blank" rel="noopener noreferrer"><MessageCircle size={13} /> Talk to our team</a>
+                  </span>
+                )}
                 <CopyButton text={m.content} />
                 {m.id && <Feedback id={m.id} convoKey={convo.key} />}
               </div>

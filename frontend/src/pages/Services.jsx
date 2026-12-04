@@ -4,10 +4,14 @@ import businessConfig from '../data/businessConfig';
 import { Bug, Zap, Shield, BedDouble, ShieldCheck, Tag, Clock, CheckCircle, Layers, ArrowRight, Home as HomeIcon, Hotel, Hospital, Building2, Warehouse, GraduationCap, HardHat, UtensilsCrossed } from 'lucide-react';
 import { scrollToId } from '../components/SmoothScroll';
 import { submitLead } from '../lib/api';
-import { RATES, sqftLabel, homeFrom, GST_NOTE } from '../data/catalog';
+import { RATES, sqftLabel, GST_NOTE } from '../data/catalog';
+import { residentialRate, AMC, inr } from '../data/pricing';
+
 import './Services.css';
 import Credentials, { LicenceLine } from '../components/Credentials';
 import FormError from '../components/FormError';
+
+const fromRate = (k) => `From ${inr(residentialRate(k).tiers['1BHK'])} (1BHK)`;
 
 const Services = () => {
   const [searchParams] = useSearchParams();
@@ -35,7 +39,7 @@ const Services = () => {
     },
     { 
       slug: 'cockroach-control', name: 'Cockroach Control', icon: <Zap size={32} />,
-      price: `From ${homeFrom} (1BHK)`, duration: '1-2 hours',
+      price: fromRate('cockroach'), duration: '1-2 hours',
       description: 'Professional cockroach elimination using gel baiting and spray treatment. Safe for children and pets.',
       features: ['Gel treatment', 'Spray application', 'Crack & crevice treatment', 'Follow-up visit'],
       signs: ['Droppings', 'Egg cases', 'Foul odor', 'Live insects'],
@@ -43,7 +47,7 @@ const Services = () => {
     },
     { 
       slug: 'rodent-control', name: 'Rodent Control', icon: <Shield size={32} />,
-      price: `From ${homeFrom} (1BHK)`, duration: '1-3 hours',
+      price: fromRate('rodent'), duration: '1-3 hours',
       description: 'Complete rat and mouse control with permanent proofing solutions. We use both chemical and non-chemical methods.',
       features: ['Rat control', 'Mouse control', 'Proofing', 'Monitoring stations'],
       signs: ['Droppings', 'Gnaw marks', 'Urine stains', 'Scratching sounds'],
@@ -51,7 +55,7 @@ const Services = () => {
     },
     { 
       slug: 'bed-bugs', name: 'Bed Bug Treatment', icon: <BedDouble size={32} />,
-      price: `From ${homeFrom} (1BHK)`, duration: '3-5 hours',
+      price: fromRate('bedbug'), duration: '3-5 hours',
       description: 'Heat treatment combined with chemical application for complete bed bug elimination. Safe and effective.',
       features: ['Heat treatment', 'Chemical treatment', 'Steam treatment', 'Furniture treatment'],
       signs: ['Bite marks', 'Blood stains', 'Egg casings', 'Musty odor'],
@@ -59,7 +63,7 @@ const Services = () => {
     },
     { 
       slug: 'general-pest-control', name: 'General Pest Control', icon: <ShieldCheck size={32} />,
-      price: `From ${homeFrom} (1BHK)`, duration: '1-2 hours',
+      price: fromRate('general'), duration: '1-2 hours',
       description: 'Annual pest control contract covering all common pests. Regular maintenance and emergency support.',
       features: ['Cockroach control', 'Ant control', 'Spider control', 'Annual contract', 'Emergency support'],
       signs: ['Various insects', 'Droppings', 'Live insects', 'Damage'],
@@ -101,6 +105,10 @@ const Services = () => {
           <span className="eyebrow light">Our Services</span>
           <h1>Professional <span className="text-gradient">Pest Control</span> Services</h1>
           <p>Termite, cockroach, rodent & bed bug control in Jaipur & Rajasthan. Get a free quote today!</p>
+          <div className="hero-actions">
+            <Link to="/book" className="btn btn-primary">Book a visit <ArrowRight size={16} /></Link>
+            <Link to="/pricing" className="btn btn-outline">See the rate list 2026–27</Link>
+          </div>
         </div>
       </section>
 
@@ -167,23 +175,23 @@ const Services = () => {
           <div className="section-head">
             <span className="eyebrow">Annual Maintenance</span>
             <h2 className="section-title">Year-round protection with an <span className="text-gradient">AMC</span></h2>
-            <p className="section-subtitle">Scheduled visits, priority call-outs and free re-treatment within the contract period. Final pricing depends on area and inspection.</p>
+            <p className="section-subtitle">Monthly scheduled visits for homes, offices and businesses. Starting prices below exclude GST; the scope and final price are agreed in writing after a site survey.</p>
           </div>
           <div className="amc-grid">
-            {[
-              { name: 'Home Care', visits: '3 visits / year', items: ['Cockroach & ant control', 'Spider & crawling insects', 'Free re-treatment', 'Phone support'] },
-              { name: 'Home Care Plus', visits: '4 visits / year', popular: true, items: ['Everything in Home Care', 'Rodent monitoring', 'Mosquito spray', 'Priority scheduling'] },
-              { name: 'Commercial', visits: 'Monthly / custom', items: ['Customised pest programme', 'Service logs & audit reports', 'Dedicated supervisor', 'Emergency response'] },
-            ].map(plan => (
-              <div key={plan.name} className={`amc-card ${plan.popular ? 'popular' : ''}`}>
-                {plan.popular && <span className="amc-badge">Most chosen</span>}
+            {AMC.filter((a) => a.price).map((plan) => (
+              <div key={plan.key} className={`amc-card ${plan.key === 'standard' ? 'popular' : ''}`}>
+                {plan.key === 'standard' && <span className="amc-badge">Most chosen</span>}
                 <h3>{plan.name}</h3>
-                <p className="amc-visits">{plan.visits}</p>
-                <ul>{plan.items.map(i => <li key={i}><CheckCircle size={16} />{i}</li>)}</ul>
-                <button className={`btn ${plan.popular ? 'btn-primary' : 'btn-outline'} btn-block`} onClick={() => handleServiceClick(`${plan.name} AMC`)}>Request quote</button>
+                <p className="amc-price"><strong>{inr(plan.price)}</strong><span>/month onwards</span></p>
+                <p className="amc-visits">{plan.frequency} service visits</p>
+                <button className={`btn ${plan.key === 'standard' ? 'btn-primary' : 'btn-outline'} btn-block`} onClick={() => handleServiceClick(plan.name)}>Request quote</button>
               </div>
             ))}
           </div>
+          <p className="amc-custom">
+            Customised AMC with a written quotation: {AMC.filter((a) => !a.price).map((a) => a.name).join(' · ')}.{' '}
+            <Link to="/pricing#amc">See the full rate list →</Link>
+          </p>
         </div>
       </section>
 

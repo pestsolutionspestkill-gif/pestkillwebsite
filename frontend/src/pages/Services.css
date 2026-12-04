@@ -77,6 +77,12 @@
 .services-page .amc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; max-width: 1080px; margin: 0 auto; }
 .services-page .amc-card { position: relative; display: flex; flex-direction: column; padding: 36px 32px; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-xl); }
 .services-page .amc-card h3 { font-size: 1.3rem; }
+.services-page .amc-price { display: flex; align-items: baseline; gap: 6px; margin-top: 10px; }
+.services-page .amc-price strong { font-size: 2.1rem; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.services-page .amc-price span { font-size: 0.85rem; color: var(--muted); }
+.services-page .amc-card.popular .amc-price span { color: rgba(255,255,255,0.72); }
+.services-page .amc-custom { margin-top: 22px; text-align: center; font-size: 0.92rem; color: var(--ink-soft); }
+.services-page .amc-custom a { color: var(--emerald-600); font-weight: 600; }
 .services-page .amc-visits { margin: 6px 0 24px; font-size: 0.9rem; color: var(--muted); }
 .services-page .amc-card ul { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-bottom: 30px; }
 .services-page .amc-card li { display: flex; align-items: center; gap: 10px; font-size: 0.94rem; color: var(--ink-soft); }

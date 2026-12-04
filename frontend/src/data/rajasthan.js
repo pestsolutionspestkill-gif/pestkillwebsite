@@ -240,7 +240,7 @@ export const cityFaqs = (city, RATES) => {
   const where = city.areas.length ? `${city.areas.slice(0, 6).join(', ')} and every other part of ${city.name}` : `all of ${city.name}`;
   return [
     { q: `How much does pest control cost in ${city.name}?`,
-      a: `Home pest control for cockroaches, bed bugs, ants, lizards and rodents starts at ${home}. Anti-termite treatment costs ₹${RATES.termitePost.min}–${RATES.termitePost.max} per sq.ft. for existing buildings and ₹${RATES.termitePre.min}–${RATES.termitePre.max} per sq.ft. before construction. Prices are exclusive of GST, which is charged separately. The final price is confirmed after inspection.` },
+      a: `General home pest control is ${home}; single-pest treatments such as cockroach or ant control start lower (see the rate list on /pricing). Anti-termite treatment costs ₹${RATES.termitePost.min}–${RATES.termitePost.max} per sq.ft. for existing buildings and ₹${RATES.termitePre.min}–${RATES.termitePre.max} per sq.ft. before construction. Prices are exclusive of GST, which is charged separately. The final price is confirmed after inspection.` },
     { q: `Do you provide termite (deemak) treatment in ${city.name}?`,
       a: `Yes. We offer pre-construction soil treatment, the porous pipe system for new buildings (₹${RATES.porousPipe.min}–${RATES.porousPipe.max} per sq.ft.) and drill-and-fill treatment for existing homes and offices in ${city.name}. Teams travel from Jaipur, and any warranty is written on your quotation.` },
     { q: `Which areas of ${city.name} do you cover?`,

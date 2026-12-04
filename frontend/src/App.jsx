@@ -48,6 +48,7 @@ const PcoAccount = lazy(() => import('./pages/PcoAccount'));
 const PestIdentifier = lazy(() => import('./pages/PestIdentifier'));
 const Verify = lazy(() => import('./pages/Verify'));
 const Track = lazy(() => import('./pages/Track'));
+const Pricing = lazy(() => import('./pages/Pricing'));
 // Staff console, customer account and print pages load on demand, keeping the public site light.
 const Dashboard = lazy(() => import('./pages/Dashboard'));
 const Admin = lazy(() => import('./pages/Admin'));
@@ -79,6 +80,7 @@ function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/services" element={<Services />} />
+          <Route path="/pricing" element={<Pricing />} />
           <Route path="/services/anti-termite-piping" element={<AntiTermitePiping />} />
           <Route path="/services/:slug" element={<ServiceDetail />} />
           <Route path="/book" element={<BookOnline />} />

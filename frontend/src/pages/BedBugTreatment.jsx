@@ -126,7 +126,7 @@ const BedBugTreatment = () => {
             </div>
 
             <h3>Bed Bug Treatment Pricing</h3>
-            <RateCards includes={['Heat & chemical treatment', 'Mattress & furniture', 'Follow-up visit']} />
+            <RateCards rate="bedbug" includes={['Heat & chemical treatment', 'Mattress & furniture', 'Follow-up visit']} />
 
             <h3>Prevention Tips</h3>
             <div className="tips-list">

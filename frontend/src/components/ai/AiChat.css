@@ -36,8 +36,15 @@
 .ai-msg-foot { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 4px; margin-top: 6px; }
 .ai-tool { width: 26px; height: 26px; display: grid; place-items: center; color: var(--muted); background: #fff; border: 1px solid var(--line-soft); border-radius: 8px; }
 .ai-tool:hover, .ai-feedback button:hover { color: var(--emerald-700); }
-.ai-team { display: inline-flex; align-items: center; gap: 5px; height: 26px; margin-right: auto; padding: 0 10px; font-size: .75rem; font-weight: 600; color: var(--emerald-700); background: var(--emerald-50); border: 1px solid var(--emerald-100); border-radius: 999px; text-decoration: none; }
-.ai-team:hover { background: var(--emerald-100); }
+.ai-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-right: auto; }
+.ai-chip { display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 11px; font-size: .75rem; font-weight: 600; color: var(--ink); background: #fff; border: 1px solid var(--line-soft); border-radius: 999px; text-decoration: none; transition: border-color .15s ease, background .15s ease; }
+.ai-chip svg { color: var(--emerald-600); }
+.ai-chip:hover { border-color: var(--emerald-500); }
+.ai-chip.ai-team { color: var(--emerald-700); background: var(--emerald-50); border-color: var(--emerald-100); }
+.ai-chip.ai-team:hover { background: var(--emerald-100); }
+.ai-caps { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 10px 0 4px; }
+.ai-caps li { display: flex; align-items: center; gap: 6px; padding: 8px 10px; font-size: .78rem; font-weight: 600; color: var(--ink-soft); background: #fff; border: 1px solid var(--line-soft); border-radius: 12px; }
+.ai-caps svg { flex: none; color: var(--emerald-600); }
 .ai-caret { display: inline-block; width: 7px; height: 1em; margin-left: 2px; vertical-align: -2px; background: var(--emerald-500); border-radius: 2px; animation: aiCaret 1s steps(2) infinite; }
 @keyframes aiCaret { 50% { opacity: 0; } }
 .ai-body > .ai-caret:first-child { margin-left: 0; }

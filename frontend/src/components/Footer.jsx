@@ -9,6 +9,7 @@ import { CITIES, cityPath } from '../data/rajasthan';
 
 const quickLinks = [
   { label: 'Book Online', path: '/book' },
+  { label: 'Rate list 2026–27', path: '/pricing' },
   { label: 'Track my request', path: '/track' },
   { label: 'For Business', path: '/business' },
   { label: 'Pest Library', path: '/pests' },

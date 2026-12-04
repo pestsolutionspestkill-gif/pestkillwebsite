@@ -10,6 +10,7 @@
 ------------------------------------------------------------------- */
 import businessConfig from '../data/businessConfig';
 import { services, pests, sectors, getService, getPest, getSector, RATES } from '../data/catalog';
+import { RESIDENTIAL, RATE_LIST_YEAR } from '../data/pricing';
 import { extraServices } from '../data/extraServices';
 import { CITIES, REGIONS, getCity, cityPath, cityFaqs } from '../data/rajasthan';
 import { BLOG_INDEX, getBlogMeta } from '../data/blogIndex';
@@ -98,6 +99,10 @@ const offerFor = (svc) => {
     return { '@type': 'AggregateOffer', priceCurrency: 'INR', lowPrice: Math.min(...v), highPrice: Math.max(...v),
       priceSpecification: { '@type': 'PriceSpecification', priceCurrency: 'INR', valueAddedTaxIncluded: false } };
   }
+  if (p.unit === 'visit') {
+    return { '@type': 'Offer', priceCurrency: 'INR',
+      priceSpecification: { '@type': 'UnitPriceSpecification', priceCurrency: 'INR', minPrice: p.from, unitText: 'per visit', valueAddedTaxIncluded: false } };
+  }
   return {
     '@type': 'Offer', priceCurrency: 'INR',
     priceSpecification: { '@type': 'UnitPriceSpecification', priceCurrency: 'INR', minPrice: p.min, maxPrice: p.max, unitText: 'per sq.ft.', valueAddedTaxIncluded: false },
@@ -130,6 +135,11 @@ const STATIC = {
     title: 'Pest Control in Jaipur & All Rajasthan | PestKill Pest Solutions',
     description: `Licensed pest control across India from Jaipur. Homes from ${homeFrom} + GST, termite treatment from ${termiteFrom}. Inspection, written report, photo proof.`,
     schema: [business(), website(), faqPage(HOME_FAQS)],
+  },
+  '/pricing': {
+    title: `Pest Control Rate List ${RATE_LIST_YEAR} – Prices in Jaipur & Rajasthan | PestKill`,
+    description: `All PestKill prices: home pest control from ${inr(Math.min(...RESIDENTIAL.map((r) => r.tiers['1BHK'])))} (1BHK), anti-termite from ₹${RATES.termitePost.min}/sq.ft., commercial from ₹1,200 per 1,000 sq.ft., AMC from ₹3,500/month. GST extra.`,
+    crumbs: [{ name: 'Services', path: '/services' }, { name: 'Rate list', path: '/pricing' }],
   },
   '/services': {
     title: 'Pest Control Services & Prices in Rajasthan | PestKill',

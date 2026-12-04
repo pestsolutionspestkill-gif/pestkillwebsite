@@ -91,7 +91,7 @@ const RodentControl = () => {
             </div>
 
             <h3>Rodent Control Pricing</h3>
-            <RateCards includes={['Inspection & proofing', 'Bait stations', 'Follow-up visit']} />
+            <RateCards rate="rodent" includes={['Inspection & proofing', 'Bait stations', 'Follow-up visit']} />
 
             <h3>Frequently Asked Questions</h3>
             <div className="faq-section">

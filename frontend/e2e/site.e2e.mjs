@@ -85,7 +85,7 @@ const api = async (method, p, body, token) => {
   return { s: r.status, j: await r.json().catch(() => null) };
 };
 
-const PUBLIC_PAGES = ['/', '/pest-control/jaipur', '/termite-control', '/services', '/book', '/shop', '/shop/pest/termite',
+const PUBLIC_PAGES = ['/', '/pricing', '/pest-control/jaipur', '/termite-control', '/services', '/book', '/shop', '/shop/pest/termite',
   '/shop/envu-premise-sc-1-l', '/pest-identifier', '/contact', '/about', '/blog', '/locations', '/login', '/register', '/pco-account', '/technical-standards',
   '/privacy-policy', '/terms', '/shipping-delivery', '/replacement-policy', '/disclaimer', '/track'];
 
@@ -106,7 +106,7 @@ test('accessibility: no serious or critical axe violations on key pages', async 
   // Motion off, so axe checks final colours rather than mid-animation states.
   const page = await openPage({ bypassCSP: true, reducedMotion: 'reduce' });
   const found = [];
-  for (const p of ['/', '/pest-control/jaipur', '/book', '/shop', '/shop/envu-premise-sc-1-l', '/login', '/register', '/contact', '/shop/dose-calculator', '/knowledge', '/knowledge/aedes-mosquito?lang=hi', '/shop/library', '/track']) {
+  for (const p of ['/', '/pricing', '/services', '/about', '/pest-control/jaipur', '/book', '/shop', '/shop/envu-premise-sc-1-l', '/login', '/register', '/contact', '/shop/dose-calculator', '/knowledge', '/knowledge/aedes-mosquito?lang=hi', '/shop/library', '/track']) {
     await page.goto(BASE + p, { waitUntil: 'load' });
     await page.waitForSelector('h1');
     await page.waitForTimeout(900);
@@ -445,7 +445,7 @@ test('explore drawer: Escape and outside click close it; professional roles show
 });
 
 test('responsive: no sideways scrolling from 360 px to 1440 px', async () => {
-  const pages = ['/', '/shop', '/shop/envu-premise-sc-1-l', '/shop/dose-calculator', '/knowledge/aedes-mosquito', '/pest-control/jaipur', '/contact', '/book'];
+  const pages = ['/', '/pricing', '/services', '/shop', '/shop/envu-premise-sc-1-l', '/shop/dose-calculator', '/knowledge/aedes-mosquito', '/pest-control/jaipur', '/contact', '/book'];
   const issues = [];
   for (const width of [360, 375, 390, 414, 768, 1024, 1440]) {
     const ctx = await browser.newContext({ viewport: { width, height: 860 }, isMobile: width < 768 });
@@ -812,7 +812,19 @@ test('prices and claims: official rates with GST note; unverified claims are gon
   await page.goto(`${BASE}/cockroach-control`);
   await page.waitForSelector('.pricing-grid');
   const c = await page.textContent('.pricing-grid');
-  assert.match(c, /₹1,200[\s\S]*₹1,500[\s\S]*₹1,800/);
+  assert.match(c, /₹900[\s\S]*₹1,200[\s\S]*₹1,500/, 'cockroach control has its own rates');
+  await page.goto(`${BASE}/bed-bug-treatment`);
+  await page.waitForSelector('.pricing-grid');
+  assert.match(await page.textContent('.pricing-grid'), /₹1,800[\s\S]*₹2,500[\s\S]*₹3,200/);
+  // Rate list page: every section, termite rates unchanged, terms.
+  await page.goto(`${BASE}/pricing`);
+  await page.waitForSelector('.rl-table');
+  const rl = await page.textContent('main');
+  for (const x of [/Silverfish Treatment₹1,000₹1,300₹1,600/, /Rodent Control₹1,200₹1,600₹2,000/, /Post-construction anti-termite[\s\S]*₹7–₹9/, /Pre-construction anti-termite[\s\S]*₹12–₹15/,
+    /Porous pipe[\s\S]*₹22–₹27/, /Warehouse Pest Control[\s\S]*₹1,800/, /Mosquito Fogging[\s\S]*per acre[\s\S]*₹2,500 onwards/, /Bird Spike Installation[\s\S]*₹120–₹180 per running ft\./,
+    /Snake Rescue[\s\S]*Inspection based/, /Premium AMC[\s\S]*₹8,500/, /Hospital & Healthcare AMC/, /GST is charged additionally/]) assert.match(rl, x);
+  await page.click('.rl-table a[aria-label="Book Bed Bug Treatment"]');
+  await page.waitForURL('**/book?service=bed-bugs');
   for (const p of ['/', '/services', '/termite-control', '/cockroach-control', '/rodent-control', '/about', '/pest-control/jaipur']) {
     await page.goto(BASE + p);
     await page.waitForSelector('h1');
@@ -854,7 +866,7 @@ test('PestKill AI: chat button on every public page; asks, answers with links, k
   assert.ok(await page.$('.ai-msg.assistant .ai-tool[aria-label="Copy answer"]'), 'copy button');
   assert.match(answer, /2BHK costs ₹1,500 plus GST/);
   assert.ok(await page.$('.ai-msg.assistant a[href="/book"]'), 'site paths become links');
-  assert.ok(await page.$('.ai-msg.assistant .ai-sources a[href="/services"]'), 'cited source is listed');
+  assert.ok(await page.$('.ai-msg.assistant .ai-sources a[href="/pricing"]'), 'cited source (the rate list) is listed');
   assert.match(JSON.stringify(aiSeen.at(-1)), /page=\\"\/cockroach-control\\"/, 'the page is sent as context');
   // Navigating keeps the conversation; Escape closes the chat.
   await page.click('.ai-msg.assistant a[href="/book"]');

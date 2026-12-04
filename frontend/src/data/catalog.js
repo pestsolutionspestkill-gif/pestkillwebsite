@@ -13,7 +13,7 @@ import {
    wizard and the FAQs pick it up.
 ------------------------------------------------------------------- */
 // Official service prices live in ./pricing.js (shared with the server).
-import { RATES, GST_NOTE } from './pricing';
+import { RATES, GST_NOTE, residentialRate, commercialRate, SPECIALISED } from './pricing';
 export { RATES, GST_NOTE };
 
 const inr = (n) => `₹${n.toLocaleString('en-IN')}`;
@@ -21,7 +21,10 @@ export const sqftLabel = (r) => `₹${r.min}–${r.max} per sq.ft.`;
 export const homeFrom = inr(RATES.home['1BHK']);
 export const homeRateLine = `${inr(RATES.home['1BHK'])} (1BHK) · ${inr(RATES.home['2BHK'])} (2BHK) · ${inr(RATES.home['3BHK'])} (3BHK), plus GST`;
 
-const homePricing = { unit: 'bhk', tiers: RATES.home };
+// Per-service home rates (1/2/3 BHK) and, where listed, the commercial rate.
+const homePricing = (key, commercial) => ({ unit: 'bhk', tiers: residentialRate(key).tiers, ...(commercial ? { commercial: commercialRate(commercial) } : {}) });
+const visitPricing = (key) => { const c = commercialRate(key); return { unit: 'visit', from: c.price, label: `From ₹${c.price.toLocaleString('en-IN')} ${c.unit}`, commercial: c }; };
+const specialPricing = (key) => { const x = SPECIALISED.find((v) => v.key === key); return { unit: 'range', min: x.min, max: x.max, label: `₹${x.min}–${x.max} ${x.unit}` }; };
 const sqftPricing = (r) => ({ unit: 'sqft', min: r.min, max: r.max, label: sqftLabel(r) });
 
 export const services = [
@@ -47,48 +50,49 @@ export const services = [
     slug: 'cockroach-control', name: 'Cockroach Control', short: 'Cockroach Control',
     group: 'general', segment: ['home', 'business'], icon: Zap, path: '/cockroach-control',
     summary: 'Odourless gel baiting and residual spray.',
-    pricing: homePricing,
+    pricing: homePricing('cockroach', 'cockroach'),
   },
   {
     slug: 'bed-bugs', name: 'Bed Bug Treatment', short: 'Bed Bug Treatment',
     group: 'general', segment: ['home', 'business'], icon: BedDouble, path: '/bed-bug-treatment',
     summary: 'Heat, steam and chemical protocol for every life stage.',
-    pricing: homePricing,
+    pricing: homePricing('bedbug'),
   },
   {
     slug: 'rodent-control', name: 'Rodent Control', short: 'Rodent Control',
     group: 'general', segment: ['home', 'business'], icon: Rat, path: '/rodent-control',
     summary: 'Proofing, tamper-resistant bait stations and monitoring.',
-    pricing: homePricing,
+    pricing: homePricing('rodent', 'rodent'),
   },
   {
     slug: 'mosquito-control', name: 'Mosquito Control', short: 'Mosquito Control',
     group: 'general', segment: ['home', 'business'], icon: Droplets, path: '/services/mosquito-control',
     summary: 'Larviciding, fogging and ULV space spraying.',
-    pricing: homePricing,
+    pricing: homePricing('mosquito', 'mosquito'),
   },
   {
     slug: 'general-pest-control', name: 'General Pest Control', short: 'General Pest Control',
     group: 'general', segment: ['home', 'business'], icon: ShieldCheck, path: '/services/general-pest-control',
     summary: 'Ants, spiders, silverfish and crawling insects.',
-    pricing: homePricing,
+    pricing: homePricing('general', 'general'),
   },
   {
     slug: 'fly-control', name: 'Fly Control', short: 'Fly Control',
     group: 'general', segment: ['home', 'business'], icon: Wind, path: '/services/fly-control',
     summary: 'Source reduction, baits and residual treatment.',
-    pricing: homePricing,
+    pricing: visitPricing('fly'),
   },
   {
     slug: 'lizard-control', name: 'Lizard Control', short: 'Lizard Control',
     group: 'general', segment: ['home'], icon: Shield, path: '/services/lizard-control',
     summary: 'Targeted treatment of resting and entry points.',
-    pricing: homePricing,
+    pricing: homePricing('lizard'),
   },
   {
     slug: 'bird-control', name: 'Bird Control & Netting', short: 'Bird Control',
     group: 'specialist', segment: ['home', 'business'], icon: Bird, path: '/services/bird-control',
     summary: 'Bird netting and spikes for balconies, ducts and facades.',
+    pricing: specialPricing('bird-net'),
   },
   {
     slug: 'disinfection', name: 'Disinfection & Sanitisation', short: 'Disinfection',

@@ -124,7 +124,7 @@ const CockroachControl = () => {
             </div>
 
             <h3>Cockroach Control Pricing</h3>
-            <RateCards includes={['Gel + spray treatment', 'Kitchen & bathrooms', 'Follow-up visit']} />
+            <RateCards rate="cockroach" includes={['Gel + spray treatment', 'Kitchen & bathrooms', 'Follow-up visit']} />
 
             <h3>Why Choose Our Cockroach Control?</h3>
             <div className="benefits-grid">

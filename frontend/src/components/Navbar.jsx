@@ -28,7 +28,7 @@ const companyLinks = [
 ];
 
 const MENUS = [
-  { id: 'services', label: 'Services', match: ['/services', '/termite-control', '/cockroach-control', '/bed-bug-treatment', '/rodent-control'] },
+  { id: 'services', label: 'Services', match: ['/services', '/pricing', '/termite-control', '/cockroach-control', '/bed-bug-treatment', '/rodent-control'] },
   { id: 'business', label: 'For Business', match: ['/business', '/integrated-pest-management'] },
   { id: 'pests', label: 'Pest Library', match: ['/pests', '/pest-identifier', '/knowledge'] },
   { id: 'company', label: 'Company', match: ['/about', '/locations', '/careers', '/blog', '/contact'] },
@@ -52,6 +52,7 @@ const ServicesPanel = () => (
       <h4>Schedule a treatment in two minutes</h4>
       <p>See starting prices, pick a slot and get a confirmation call.</p>
       <Link to="/book" className="btn btn-primary btn-sm">Book now <ArrowRight size={14} /></Link>
+      <Link to="/pricing" className="mega-more">Rate list 2026–27 <ArrowRight size={14} /></Link>
       <Link to="/services" className="mega-more">All services & AMC plans <ArrowRight size={14} /></Link>
     </div>
   </div>
@@ -241,7 +242,7 @@ const Navbar = () => {
         <Link to="/shop" className="mobile-shop"><Store size={20} /><span><strong>PCO Shop</strong><small>Envu, Syngenta, Heranba, Arbuda, Kalyani</small></span><ArrowRight size={18} /></Link>
         <button type="button" className="mobile-search" onClick={() => { setMobileOpen(false); setSearchOpen(true); }}><Search size={18} /> Search services, pests, cities</button>
         {[
-          { id: 'services', label: 'Services', items: services.map((s) => ({ name: s.name, path: s.path })) },
+          { id: 'services', label: 'Services', items: [{ name: 'Rate list 2026–27 (all prices)', path: '/pricing' }, ...services.map((s) => ({ name: s.name, path: s.path }))] },
           { id: 'business', label: 'For Business', items: [{ name: 'Commercial solutions', path: '/business' }, { name: 'Integrated Pest Management', path: '/integrated-pest-management' }, ...sectors.map((s) => ({ name: s.name, path: `/business/${s.slug}` }))] },
           { id: 'pests', label: 'Pest Library', items: [{ name: 'Pest Identifier — what is it?', path: '/pest-identifier' }, { name: 'Knowledge Centre (English / हिन्दी)', path: '/knowledge' }, { name: 'All pests', path: '/pests' }, ...pests.map((p) => ({ name: p.name, path: `/pests/${p.slug}` }))] },
           { id: 'company', label: 'Company', items: companyLinks },

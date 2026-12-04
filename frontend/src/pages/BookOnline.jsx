@@ -37,8 +37,13 @@ const upcomingDays = () => {
 
 export const estimateFor = (service, property) => {
   if (!service) return null;
-  if (property.type === 'business') return { text: 'Quote after site survey', note: 'Commercial pricing depends on area and risk level.' };
   const p = service.pricing;
+  if (property.type === 'business') {
+    const c = p?.commercial;
+    return c
+      ? { text: `From ${inr(c.price)} ${c.unit} + GST`, note: `Commercial rate${c.from ? ' (starting price)' : ''}, exclusive of GST. Final quotation after a free site survey.` }
+      : { text: 'Quote after site survey', note: 'Commercial pricing depends on area and risk level.' };
+  }
   if (!p) return { text: 'Quote after inspection', note: 'Our specialist confirms the price on the inspection call.' };
   if (p.unit === 'bhk') {
     const price = p.tiers[property.size];
@@ -46,6 +51,8 @@ export const estimateFor = (service, property) => {
       ? { text: `From ${inr(price)} + GST`, note: 'Starting price, exclusive of GST. Final price is confirmed after inspection.' }
       : { text: 'Quote after inspection', note: 'Larger homes are priced after inspection.' };
   }
+  if (p.unit === 'visit') return { text: `${p.label} + GST`, note: 'Starting price, exclusive of GST. Final price is confirmed after inspection.' };
+  if (p.unit === 'range') return { text: `${p.label} + GST`, note: 'Indicative rate, exclusive of GST. Final quote after measuring on site.' };
   if (p.unit === 'flat') return { text: `From ${inr(p.from)} + GST`, note: 'Starting price per visit, exclusive of GST. Final price is confirmed after inspection.' };
   if (p.unit === 'sqft') {
     const area = Number(property.area);
