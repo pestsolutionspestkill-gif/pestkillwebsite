@@ -760,6 +760,119 @@ test('invoices: warranty period, start, terms and validity; booking and customer
   assert.ok(log.some((a) => a.action === 'invoice.edit' && a.target_id === inv.number && /warranty/.test(a.details)), 'warranty changes are audited');
 });
 
+test('orders: owner edits quantities, rates and delivery; deletes with stock returned; others cannot', async () => {
+  const P = await register('Edit Order Pco', 'edit.order.pco@example.com');
+  const pdf = `data:application/pdf;base64,${Buffer.from('%PDF-1.4\n% licence\n').toString('base64')}`;
+  await call('POST', '/buyers/documents/licence', { dataUrl: pdf }, P);
+  const validTill = new Date(Date.now() + 200 * 86400e3).toISOString().slice(0, 10);
+  await call('POST', '/buyers/apply', { firmName: 'Edit Order Pco', licenceNo: 'RJ/PCO/555', licenceValidTill: validTill, address: 'Shop 9, Ajmer Road', city: 'Jaipur', state: 'Rajasthan' }, P);
+  const me = (await call('GET', '/admin/users?q=edit.order.pco@example.com', null, O)).j[0];
+  await call('PATCH', `/buyers/${me.id}`, { status: 'approved' }, O);
+  const packs = (await call('GET', '/products?q=Premise')).j.products.filter((p) => p.mrp != null).slice(0, 2);
+  assert.equal(packs.length, 2);
+  for (const p of packs) await call('PATCH', '/products/bulk', { updates: [{ id: p.id, stock: 50 }] }, O);
+  const stockOf = async (id) => (await call('GET', `/products/${packs.find((p) => p.id === id).slug}`, null, O)).j.stock;
+  let r = await call('POST', '/orders', { items: [{ productId: packs[0].id, quantity: 3 }, { productId: packs[1].id, quantity: 2 }], address: 'Shop 9, Ajmer Road', city: 'Jaipur' }, P);
+  assert.equal(r.s, 201, JSON.stringify(r.j));
+  const order = r.j;
+  assert.equal(await stockOf(packs[0].id), 47);
+
+  const edit = { address: 'Godown 2, VKI Area', city: 'Jaipur', pincode: '302013', phone: '9829011111', paymentMethod: 'bank', notes: 'Call before delivery', adminNote: 'Dispatch Monday',
+    items: [{ productId: packs[0].id, quantity: 5, price: 1000 }] };
+  const M = await register('Order Manager', 'order.manager@example.com');
+  const mId = (await call('GET', '/admin/users?q=order.manager@example.com', null, O)).j[0].id;
+  await call('PATCH', `/admin/users/${mId}`, { role: 'manager' }, O);
+  await call('PUT', `/admin/managers/${mId}/permissions`, { permissions: ['orders.manage'] }, O);
+  assert.equal((await call('PUT', `/orders/${order.id}`, edit, M)).s, 403, 'managers cannot edit orders');
+  assert.equal((await call('DELETE', `/orders/${order.id}`, null, M)).s, 403, 'managers cannot delete orders');
+  assert.equal((await call('PUT', `/orders/${order.id}`, edit, P)).s, 403, 'buyers cannot edit');
+  assert.equal((await call('PUT', `/orders/${order.id}`, { ...edit, items: [] }, O)).s, 400, 'at least one item');
+  assert.equal((await call('PUT', `/orders/${order.id}`, { ...edit, items: [{ productId: 999999, quantity: 1, price: 1 }] }, O)).s, 400, 'no new products');
+  assert.equal((await call('PUT', `/orders/${order.id}`, { ...edit, items: [{ productId: packs[0].id, quantity: 60, price: 1 }] }, O)).s, 400, 'not more than in stock');
+
+  r = await call('PUT', `/orders/${order.id}`, edit, O);
+  assert.equal(r.s, 200, JSON.stringify(r.j));
+  assert.deepEqual([r.j.total, r.j.item_count, r.j.items.length, r.j.address, r.j.pincode, r.j.payment_method, r.j.admin_note], [5000, 5, 1, 'Godown 2, VKI Area', '302013', 'bank', 'Dispatch Monday']);
+  assert.equal(await stockOf(packs[0].id), 45, 'two more taken from stock');
+  assert.equal(await stockOf(packs[1].id), 50, 'removed line returned to stock');
+  assert.equal((await call('GET', `/orders/${order.id}`, null, P)).j.total, 5000, 'the buyer sees the corrected order');
+
+  r = await call('DELETE', `/orders/${order.id}`, null, O);
+  assert.equal(r.s, 200);
+  assert.equal(await stockOf(packs[0].id), 50, 'deleted order returns its stock');
+  assert.equal((await call('GET', `/orders/${order.id}`, null, O)).s, 404);
+  assert.equal((await call('DELETE', `/orders/${order.id}`, null, O)).s, 404);
+  const log = (await call('GET', '/admin/audit', null, O)).j;
+  assert.ok(log.some((a) => a.action === 'order.edit' && a.target_id === String(order.id)));
+  assert.ok(log.some((a) => a.action === 'order.delete' && a.target_id === String(order.id)));
+});
+
+test('field work: attendance with location, job start and finish times, chemicals, work report', async () => {
+  const T = await register('Mohan Technician', 'mohan.tech@example.com');
+  const tId = (await call('GET', '/admin/users?q=mohan.tech@example.com', null, O)).j[0].id;
+  await call('PATCH', `/admin/users/${tId}`, { role: 'technician' }, O);
+  const C = await register('Field Customer', 'field.customer@example.com');
+  assert.equal((await call('GET', '/attendance/me', null, C)).s, 403, 'customers have no attendance');
+  assert.equal((await call('GET', '/attendance/report', null, T)).s, 403, 'technicians cannot see the office report');
+
+  let r = await call('GET', '/attendance/me', null, T);
+  assert.equal(r.j.today, null);
+  assert.equal((await call('POST', '/attendance/check-out', {}, T)).s, 409, 'check in first');
+  assert.equal((await call('POST', '/attendance/check-in', { location: { lat: 123, lng: 75 } }, T)).s, 400, 'bad location');
+  r = await call('POST', '/attendance/check-in', { location: { lat: 26.9124, lng: 75.7873 } }, T);
+  assert.equal(r.s, 201, JSON.stringify(r.j));
+  assert.deepEqual([r.j.check_in_lat, r.j.check_in_lng, r.j.open], [26.9124, 75.7873, true]);
+  assert.equal((await call('POST', '/attendance/check-in', {}, T)).s, 409, 'once a day');
+
+  // A job assigned to the technician: start at site, report chemicals, complete.
+  r = await call('POST', '/leads', { type: 'booking', service: 'Cockroach Control', preferredDate: '2026-12-10', name: 'Field Customer', phone: '9829033333', city: 'Jaipur', address: 'C-12, Malviya Nagar' }, C);
+  const lead = (await call('GET', `/leads?q=${r.j.ref}`, null, O)).j[0];
+  await call('PATCH', `/leads/${lead.id}`, { technicianId: tId, status: 'scheduled', scheduledAt: '2026-12-10T10:00' }, O);
+  r = await call('PATCH', `/jobs/${lead.id}`, { status: 'in_progress', location: { lat: 26.8535, lng: 75.8048 } }, T);
+  assert.equal(r.s, 200, JSON.stringify(r.j));
+  assert.ok(r.j.started_at, 'start time saved');
+  assert.deepEqual([r.j.start_lat, r.j.start_lng], [26.8535, 75.8048]);
+  const started = r.j.started_at;
+  assert.equal((await call('POST', '/attendance/check-out', {}, T)).j.code, 'JOB_IN_PROGRESS', 'warned about the open job');
+  assert.equal((await call('PATCH', `/jobs/${lead.id}`, { chemicals: [{ name: 'Gel', qty: 0, unit: 'g' }] }, T)).s, 400, 'quantity needed');
+  assert.equal((await call('PATCH', `/jobs/${lead.id}`, { chemicals: [{ name: 'Gel', qty: 5, unit: 'bucket' }] }, T)).s, 400, 'known units only');
+  const chemicals = [{ name: 'Envu Maxforce Gel', qty: 20, unit: 'g' }, { name: 'Envu Premise SC', qty: 50, unit: 'ml' }];
+  r = await call('PATCH', `/jobs/${lead.id}`, { status: 'completed', completionNotes: 'Kitchen and bathrooms gelled.', chemicals, location: { lat: 26.8536, lng: 75.8049 } }, T);
+  assert.equal(r.s, 200, JSON.stringify(r.j));
+  assert.deepEqual(r.j.chemicals, chemicals);
+  assert.equal(r.j.chemicals_used, 'Envu Maxforce Gel 20 g, Envu Premise SC 50 ml', 'summary for the certificate');
+  assert.equal(r.j.started_at, started, 'start time kept');
+  assert.ok(r.j.completed_at && r.j.service_minutes >= 0);
+  assert.deepEqual([r.j.end_lat, r.j.end_lng], [26.8536, 75.8049]);
+  assert.equal((await call('PATCH', `/jobs/${lead.id}`, { status: 'in_progress' }, T)).s, 409, 'a completed job cannot restart');
+  assert.match((await call('GET', `/leads/${lead.ref}/certificate`, null, O)).j.chemicals_used, /Maxforce Gel 20 g/);
+
+  r = await call('GET', '/attendance/me', null, T);
+  assert.equal(r.j.todayWork.jobs, 1);
+  r = await call('POST', '/attendance/check-out', { location: { lat: 26.9, lng: 75.78 } }, T);
+  assert.equal(r.s, 200, JSON.stringify(r.j));
+  assert.equal(r.j.open, false);
+  assert.equal((await call('POST', '/attendance/check-out', {}, T)).s, 409, 'once a day');
+
+  // Office report and owner correction.
+  r = await call('GET', `/attendance/report?userId=${tId}`, null, O);
+  assert.equal(r.s, 200, JSON.stringify(r.j));
+  const me = r.j.people[0];
+  assert.equal(me.name, 'Mohan Technician');
+  assert.deepEqual([me.summary.days_present, me.summary.jobs_completed, me.summary.missing_check_out], [1, 1, 0]);
+  assert.deepEqual(me.chemicals.map((c) => [c.name, c.qty, c.unit]), [['Envu Maxforce Gel', 20, 'g'], ['Envu Premise SC', 50, 'ml']]);
+  assert.equal(me.days[0].jobs[0].ref, lead.ref);
+  const att = me.days[0].attendance;
+  assert.equal((await call('PATCH', `/attendance/${att.id}`, { checkIn: '09:00', checkOut: '08:00' }, O)).s, 400, 'out after in');
+  assert.equal((await call('PATCH', `/attendance/${att.id}`, { checkIn: '09:00', checkOut: '18:30' }, T)).s, 403, 'only the owner corrects');
+  r = await call('PATCH', `/attendance/${att.id}`, { checkIn: '09:00', checkOut: '18:30', note: 'Phone was off' }, O);
+  assert.equal(r.s, 200, JSON.stringify(r.j));
+  assert.equal(r.j.worked_minutes, 570);
+  assert.equal((await call('GET', '/attendance/report?from=2026-01-01&to=2026-12-31', null, O)).s, 400, 'at most 3 months');
+  const log = (await call('GET', '/admin/audit', null, O)).j;
+  assert.ok(['attendance.check_in', 'attendance.check_out', 'attendance.edit'].every((x) => log.some((l) => l.action === x)));
+});
+
 test('shop: formulation filter and missing-photo list', async () => {
   const sc = (await call('GET', '/products?formulation=SC')).j;
   assert.ok(sc.products.length > 0 && sc.products.every((p) => p.formulation === 'SC'));

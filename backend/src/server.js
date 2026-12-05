@@ -18,6 +18,7 @@ import productRoutes from './routes/productRoutes.js';
 import orderRoutes from './routes/orderRoutes.js';
 import replacementRoutes from './routes/replacementRoutes.js';
 import jobRoutes from './routes/jobRoutes.js';
+import attendanceRoutes from './routes/attendanceRoutes.js';
 import invoiceRoutes from './routes/invoiceRoutes.js';
 import buyerRoutes from './routes/buyerRoutes.js';
 import claimRoutes from './routes/claimRoutes.js';
@@ -75,7 +76,8 @@ app.use((_req, res, next) => {
     'X-Content-Type-Options': 'nosniff',
     'X-Frame-Options': 'DENY',
     'Referrer-Policy': 'strict-origin-when-cross-origin',
-    'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
+    // Location only for this site (technicians' check-in and job start/finish, when they allow it).
+    'Permissions-Policy': 'camera=(), microphone=(), geolocation=(self)',
   });
   if (process.env.NODE_ENV === 'production' || process.env.TRUST_PROXY) res.set('Strict-Transport-Security', 'max-age=15552000');
   next();
@@ -102,6 +104,7 @@ app.use('/api/products', productRoutes);
 app.use('/api/orders', orderRoutes);
 app.use('/api/replacements', replacementRoutes);
 app.use('/api/jobs', jobRoutes);
+app.use('/api/attendance', attendanceRoutes);
 app.use('/api/invoices', invoiceRoutes);
 app.use('/api/buyers', buyerRoutes);
 app.use('/api/claims', claimRoutes);

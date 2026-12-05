@@ -631,6 +631,34 @@ const SCHEMA = `
   );
   CREATE INDEX IF NOT EXISTS idx_ai_usage_created ON ai_usage(created_at);
   CREATE INDEX IF NOT EXISTS idx_ai_conversations_updated ON ai_conversations(updated_at);
+
+  -- Field work: when the technician started and finished at the customer's place (with the phone's
+  -- location if they allowed it), and the chemicals used as a list of name, quantity and unit.
+  ALTER TABLE leads ADD COLUMN IF NOT EXISTS started_at TIMESTAMP;
+  ALTER TABLE leads ADD COLUMN IF NOT EXISTS start_lat DOUBLE PRECISION;
+  ALTER TABLE leads ADD COLUMN IF NOT EXISTS start_lng DOUBLE PRECISION;
+  ALTER TABLE leads ADD COLUMN IF NOT EXISTS end_lat DOUBLE PRECISION;
+  ALTER TABLE leads ADD COLUMN IF NOT EXISTS end_lng DOUBLE PRECISION;
+  ALTER TABLE leads ADD COLUMN IF NOT EXISTS chemicals_json TEXT;
+  CREATE INDEX IF NOT EXISTS idx_leads_completed ON leads(technician_id, completed_at);
+
+  -- Daily attendance of field staff: one row per person per Indian calendar day.
+  CREATE TABLE IF NOT EXISTS attendance (
+    id SERIAL PRIMARY KEY,
+    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    day TEXT NOT NULL,
+    check_in TIMESTAMP NOT NULL,
+    check_in_lat DOUBLE PRECISION,
+    check_in_lng DOUBLE PRECISION,
+    check_out TIMESTAMP,
+    check_out_lat DOUBLE PRECISION,
+    check_out_lng DOUBLE PRECISION,
+    note TEXT,
+    auto INTEGER NOT NULL DEFAULT 0,
+    edited_by INTEGER REFERENCES users(id) ON DELETE SET NULL,
+    UNIQUE (user_id, day)
+  );
+  CREATE INDEX IF NOT EXISTS idx_attendance_day ON attendance(day);
 `;
 
 export const slugify = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 80);

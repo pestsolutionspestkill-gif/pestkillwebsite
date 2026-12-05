@@ -73,6 +73,23 @@ Only the owner can edit or delete an invoice (Admin → Invoices, pencil and bin
 from the line items, the invoice number never changes, a deleted invoice's number is never issued again, and
 every edit and deletion is written to the audit log.
 
+**Shop orders (owner).** In Admin → Shop orders, open an order: *Edit order* changes the quantity or rate of each
+line (or removes a line), the delivery address, mobile, payment method and notes; the total is recalculated and
+tracked stock moves by the difference. *Delete* removes the order for good and returns its stock. Managers keep
+status and payment updates only. Every edit and deletion is in the audit log.
+
+**Field work and attendance.** Technicians (and managers) see an attendance card at the top of *My jobs*:
+- *Check in* / *Check out* once a day, with the phone's location if they allow it. Starting a job without checking
+  in checks them in automatically. Checking out while a job is still in progress asks first.
+- *Start job at site* saves the start time and location; *Mark completed* saves the finish time and location, so the
+  time spent at the customer's place is known.
+- *Chemicals used* is a list of product, quantity and unit (ml, L, g, kg, nos, tube, sachet, station), with names
+  suggested from the shop catalogue. The list also appears on the treatment certificate.
+- **Admin → Attendance & work** (owner, and managers with reports or assigning rights): for today, 7 days, 30 days
+  or any range up to 3 months, per person: days present, hours worked, services done, time at customers' places,
+  days without check-out and total chemicals used, and each day's check-in/out (with map links) and jobs. The owner
+  can correct a day's times with a note. *Export CSV* downloads it all.
+
 **Warranty on invoices.** In the invoice form, choose a warranty period (30 days to 10 years, or *Custom…* such as
 "18 months"), the start date and the terms (standard terms are filled in and can be changed). The start date
 defaults to the treatment date of the booking. The invoice list shows the period and the days left, the printed

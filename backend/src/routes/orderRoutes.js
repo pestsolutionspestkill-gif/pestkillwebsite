@@ -1,6 +1,6 @@
 import express from 'express';
 import db, { audit, NOW } from '../db.js';
-import { auth, requirePermission, can, ah } from '../middleware/rbac.js';
+import { auth, requirePermission, ownerOnly, can, ah } from '../middleware/rbac.js';
 import { str, phone, oneOf, intId, ValidationError } from '../utils/validate.js';
 import { isApprovedBuyer, bestPrice, refCols } from './productRoutes.js';
 
@@ -143,6 +143,91 @@ router.patch('/:id/payment', requirePermission('orders.manage'), ah(async (req, 
   ...(status === 'paid' ? [ref, req.user.id, id] : [req.user.id, id]));
   audit(req, `order.payment_${status}`, 'order', id, { reference: ref });
   res.json((await withItems([row]))[0]);
+}));
+
+// Owner only: edit an order — delivery details, payment method, notes, and the quantity or rate of each
+// line (a line left out is removed). Tracked stock moves by the difference; the total is recalculated.
+router.put('/:id', ownerOnly, ah(async (req, res) => {
+  const id = intId(req.params.id);
+  const b = req.body || {};
+  const fields = {
+    address: str(b.address, { field: 'Delivery address', min: 6, max: 300, required: true }),
+    city: str(b.city, { field: 'City', min: 2, max: 60, required: true }),
+    pincode: str(b.pincode, { field: 'PIN code', max: 6 }) || null,
+    phone: phone(b.phone),
+    payment_method: oneOf(b.paymentMethod, PAYMENT, 'payment method'),
+    notes: str(b.notes, { field: 'Buyer note', max: 500 }) || null,
+    admin_note: str(b.adminNote, { field: 'Note to buyer', max: 500 }) || null,
+  };
+  if (fields.pincode && !/^[1-9][0-9]{5}$/.test(fields.pincode)) throw new ValidationError('Enter a valid 6-digit PIN code.');
+  const lines = Array.isArray(b.items) ? b.items : null;
+  if (!lines || !lines.length || lines.length > 50) throw new ValidationError('An order needs at least one item. To remove the whole order, delete it.');
+  const wanted = new Map();
+  for (const it of lines) {
+    const qty = Number(it.quantity);
+    const price = Number(it.price);
+    if (!Number.isInteger(qty) || qty < 1 || qty > 999) throw new ValidationError('Invalid quantity.');
+    if (!(price >= 0) || price > 10000000) throw new ValidationError('Invalid rate.');
+    const pid = intId(it.productId);
+    if (wanted.has(pid)) throw new ValidationError('A product is listed twice.');
+    wanted.set(pid, { qty, price: round2(price) });
+  }
+
+  const result = await db.tx(async (t) => {
+    const o = await t.get('SELECT * FROM orders WHERE id = ? FOR UPDATE', id);
+    if (!o) return null;
+    const old = await t.all('SELECT product_id, quantity, price FROM order_items WHERE order_id = ? ORDER BY product_id', id);
+    for (const pid of wanted.keys()) if (!old.some((l) => l.product_id === pid)) throw new ValidationError('Only items already in the order can be changed.');
+    if (o.status === 'cancelled' && old.some((l) => wanted.get(l.product_id)?.qty !== l.quantity || wanted.get(l.product_id)?.price !== l.price)) {
+      throw new ValidationError('Items of a cancelled order cannot be changed.');
+    }
+    // Stock follows the change (cancelled orders already returned theirs). Rows are locked in id order.
+    if (o.status !== 'cancelled') {
+      for (const l of old) {
+        const diff = (wanted.get(l.product_id)?.qty || 0) - l.quantity;
+        if (!diff) continue;
+        const p = await t.get('SELECT name, pack_size, stock FROM products WHERE id = ? FOR UPDATE', l.product_id);
+        if (p && p.stock != null) {
+          if (diff > 0 && p.stock < diff) throw new ValidationError(`Only ${p.stock} more of ${p.name} (${p.pack_size}) in stock.`);
+          await t.run('UPDATE products SET stock = stock - ? WHERE id = ?', diff, l.product_id);
+        }
+      }
+    }
+    for (const l of old) {
+      const w = wanted.get(l.product_id);
+      if (!w) await t.run('DELETE FROM order_items WHERE order_id = ? AND product_id = ?', id, l.product_id);
+      else await t.run('UPDATE order_items SET quantity = ?, price = ? WHERE order_id = ? AND product_id = ?', w.qty, w.price, id, l.product_id);
+    }
+    const total = round2([...wanted.values()].reduce((s, w) => s + w.qty * w.price, 0));
+    const count = [...wanted.values()].reduce((s, w) => s + w.qty, 0);
+    const row = await t.get(`UPDATE orders SET address = ?, city = ?, pincode = ?, phone = ?, payment_method = ?, notes = ?, admin_note = ?,
+        total = ?, item_count = ?, updated_at = ${NOW} WHERE id = ? RETURNING *`,
+    fields.address, fields.city, fields.pincode, fields.phone, fields.payment_method, fields.notes, fields.admin_note, total, count, id);
+    return { before: o, row, removed: old.filter((l) => !wanted.has(l.product_id)).length };
+  });
+  if (!result) return res.status(404).json({ error: 'Order not found.' });
+  audit(req, 'order.edit', 'order', id, { before: { total: result.before.total, items: result.before.item_count }, after: { total: result.row.total, items: result.row.item_count }, removedLines: result.removed });
+  const full = await db.get('SELECT o.*, u.name AS user_name, u.email AS user_email FROM orders o LEFT JOIN users u ON u.id = o.user_id WHERE o.id = ?', id);
+  res.json((await withItems([full]))[0]);
+}));
+
+// Owner only: delete an order for good. Stock that was taken by it comes back.
+router.delete('/:id', ownerOnly, ah(async (req, res) => {
+  const id = intId(req.params.id);
+  const o = await db.tx(async (t) => {
+    const row = await t.get('SELECT * FROM orders WHERE id = ? FOR UPDATE', id);
+    if (!row) return null;
+    if (row.status !== 'cancelled') {
+      const lines = await t.all('SELECT product_id, quantity FROM order_items WHERE order_id = ? ORDER BY product_id', id);
+      for (const l of lines) await t.run('UPDATE products SET stock = stock + ? WHERE id = ? AND stock IS NOT NULL', l.quantity, l.product_id);
+    }
+    await t.run('DELETE FROM order_items WHERE order_id = ?', id);
+    await t.run('DELETE FROM orders WHERE id = ?', id);
+    return row;
+  });
+  if (!o) return res.status(404).json({ error: 'Order not found.' });
+  audit(req, 'order.delete', 'order', id, { total: o.total, status: o.status, firm: o.firm_name, payment: o.payment_status });
+  res.json({ message: `Order #${id} deleted.` });
 }));
 
 // Buyers can cancel their own order until it is confirmed.

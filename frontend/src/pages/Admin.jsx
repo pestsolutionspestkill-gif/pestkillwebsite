@@ -3,14 +3,14 @@ import { Navigate, useLocation } from 'react-router-dom';
 import {
   LayoutDashboard, CalendarCheck, MessageSquareWarning, Briefcase, Users, UserCog, KeyRound, ScrollText,
   LogOut, Search, X, Phone, MessageCircle, Mail, MapPin, RefreshCw, Trash2, Plus, Lock, ShieldCheck, CheckCircle,
-  BarChart3, CalendarDays, Wrench, ReceiptText, Award, Package, ShoppingBag, Store, RotateCcw, FileText, Tags, BadgeCheck, BookOpen, IndianRupee, Download, Sparkles,
-} from 'lucide-react';
+  BarChart3, CalendarDays, Wrench, ReceiptText, Award, Package, ShoppingBag, Store, RotateCcw, FileText, Tags, BadgeCheck, BookOpen, IndianRupee, Download, Sparkles, UserCheck } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { api, waLink } from '../lib/api';
-import { fmtDate, fmtDay, label, STATUS_TONE, LEAD_STATUSES, Badge, useLoad, State, downloadCsv, csvName } from './admin/shared';
+import { fmtDate, fmtDay, parseDate, label, STATUS_TONE, LEAD_STATUSES, Badge, useLoad, State, downloadCsv, csvName } from './admin/shared';
 import { Logo } from '../components/Navbar';
 import Analytics from './admin/Analytics';
 import AiAdmin from './admin/AiAdmin';
+import AttendanceAdmin from './admin/Attendance';
 import Schedule from './admin/Schedule';
 import MyJobs from './admin/MyJobs';
 import Invoices from './admin/Invoices';
@@ -243,6 +243,13 @@ const LeadDrawer = ({ lead, staff, canAssign, canManage, canDelete, canInvoice, 
               <label>Warranty<input value={job.warranty} onChange={(e) => setJob({ ...job, warranty: e.target.value })} placeholder="e.g. 5 years, 90 days" /></label>
               <button type="button" className="btn btn-sm btn-primary" disabled={!jobDirty} onClick={() => onSave(job)}>Save job details</button>
               {lead.completion_notes && <p className="visit-report"><strong>Visit report:</strong> {lead.completion_notes}{lead.chemicals_used ? ` · ${lead.chemicals_used}` : ''}</p>}
+              {(lead.started_at || lead.completed_at) && (
+                <p className="visit-report">
+                  <strong>On site:</strong> {lead.started_at ? `started ${fmtDate(lead.started_at)}` : 'start not recorded'}
+                  {lead.completed_at ? ` · finished ${fmtDate(lead.completed_at)}` : ''}
+                  {lead.started_at && lead.completed_at ? ` · ${Math.max(0, Math.round((parseDate(lead.completed_at) - parseDate(lead.started_at)) / 60000))} min` : ''}
+                </p>
+              )}
             </div>
           )}
           {canManage && <JobPhotos jobId={lead.id} notify={notify} />}
@@ -553,6 +560,7 @@ const Admin = () => {
     { id: 'analytics', label: 'Analytics', icon: BarChart3, show: can('reports.view') },
     { id: 'bookings', label: 'Bookings', icon: CalendarCheck, show: can('services.view') || can('services.assign') },
     { id: 'schedule', label: 'Schedule', icon: CalendarDays, show: can('services.view') || can('services.assign') },
+    { id: 'attendance', label: 'Attendance & work', icon: UserCheck, show: can('reports.view') || can('services.assign') },
     { id: 'claims', label: 'Warranty claims', icon: RotateCcw, show: can('services.view') || can('services.assign') || can('services.manage') },
     { id: 'invoices', label: 'Invoices', icon: ReceiptText, show: can('invoices.manage') },
     { id: 'orders', label: 'Shop orders', icon: ShoppingBag, show: can('orders.view') || can('orders.manage') },
@@ -650,6 +658,7 @@ const Admin = () => {
             {current.id === 'team' && <People notify={notify} team onPermissions={openPermissions} />}
             {current.id === 'permissions' && <Permissions notify={notify} managerId={permManager} setManagerId={setPermManager} />}
             {current.id === 'ai' && <AiAdmin notify={notify} />}
+            {current.id === 'attendance' && <AttendanceAdmin notify={notify} />}
             {current.id === 'audit' && <Audit />}
           </>
         )}

@@ -450,8 +450,71 @@ export const ShopProducts = ({ notify }) => {
   );
 };
 
-const OrderDrawer = ({ order, onClose, onSaved, notify }) => {
-  const { can } = useAuth();
+// Owner: change delivery details, payment method, notes and each line's quantity or rate.
+const OrderEdit = ({ order, onCancel, onSaved, notify }) => {
+  const [form, setForm] = useState({ address: order.address || '', city: order.city || '', pincode: order.pincode || '', phone: order.phone || '',
+    paymentMethod: order.payment_method || 'cod', notes: order.notes || '', adminNote: order.admin_note || '' });
+  const [items, setItems] = useState(order.items.map((i) => ({ productId: i.product_id, label: `${i.brand} ${i.name} · ${i.pack_size}`, quantity: i.quantity, price: i.price })));
+  const [busy, setBusy] = useState(false);
+  const locked = order.status === 'cancelled';
+  const total = items.reduce((s, i) => s + (Number(i.quantity) || 0) * (Number(i.price) || 0), 0);
+  const set = (k) => (e) => setForm({ ...form, [k]: e.target.value });
+  const setItem = (idx, k, v) => setItems((rows) => rows.map((r, i) => (i === idx ? { ...r, [k]: v } : r)));
+  const submit = async (e) => {
+    e.preventDefault();
+    const removed = order.items.length - items.length;
+    if (removed > 0 && !window.confirm(`Remove ${removed} item${removed > 1 ? 's' : ''} from order #${order.id}? Stock will be returned.`)) return;
+    setBusy(true);
+    try {
+      const o = await api(`/orders/${order.id}`, { method: 'PUT', body: { ...form, items: items.map((i) => ({ productId: i.productId, quantity: Number(i.quantity), price: Number(i.price) })) } });
+      notify(`Order #${o.id} updated`);
+      onSaved(o);
+    } catch (err) { notify(err.message, 'error'); }
+    setBusy(false);
+  };
+  return (
+    <form className="drawer-form order-edit" onSubmit={submit}>
+      <h4>Edit order</h4>
+      {locked && <small className="adm-muted">This order is cancelled: only delivery details and notes can be changed.</small>}
+      <div className="order-edit-items">
+        <div className="order-edit-row head"><span>Item</span><span>Qty</span><span>Rate (₹)</span><span /></div>
+        {items.map((it, idx) => (
+          <div key={it.productId} className="order-edit-row">
+            <span className="clip">{it.label}</span>
+            <input type="number" min="1" max="999" step="1" value={it.quantity} disabled={locked} onChange={(e) => setItem(idx, 'quantity', e.target.value)} aria-label={`Quantity of ${it.label}`} required />
+            <input type="number" min="0" step="0.01" value={it.price} disabled={locked} onChange={(e) => setItem(idx, 'price', e.target.value)} aria-label={`Rate of ${it.label}`} required />
+            <button type="button" className="icon-btn danger" disabled={locked || items.length === 1} onClick={() => setItems(items.filter((_, i) => i !== idx))} aria-label={`Remove ${it.label}`}><Trash2 size={14} /></button>
+          </div>
+        ))}
+        <p className="order-edit-total">New total <strong>{rupees(total)}</strong></p>
+      </div>
+      <label>Delivery address<input value={form.address} onChange={set('address')} required /></label>
+      <div className="order-edit-grid">
+        <label>City<input value={form.city} onChange={set('city')} required /></label>
+        <label>PIN code<input value={form.pincode} onChange={set('pincode')} inputMode="numeric" maxLength={6} /></label>
+        <label>Mobile<input value={form.phone} onChange={set('phone')} required /></label>
+        <label>Payment method<select value={form.paymentMethod} onChange={set('paymentMethod')}>{Object.entries(PAYMENT_LABELS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>
+      </div>
+      <label>Buyer note<textarea rows="2" value={form.notes} onChange={set('notes')} /></label>
+      <label>Note to buyer<textarea rows="2" value={form.adminNote} onChange={set('adminNote')} /></label>
+      <div className="drawer-foot">
+        <button type="button" className="btn btn-sm btn-outline" onClick={onCancel}>Cancel</button>
+        <button type="submit" className="btn btn-sm btn-primary" disabled={busy}>{busy ? 'Saving…' : 'Save changes'}</button>
+      </div>
+    </form>
+  );
+};
+
+const OrderDrawer = ({ order, onClose, onSaved, onDeleted, notify }) => {
+  const { can, user } = useAuth();
+  const isOwner = user?.role === 'owner';
+  const [editing, setEditing] = useState(false);
+  const remove = async () => {
+    if (!window.confirm(`Delete order #${order.id} (${order.firm_name || order.user_name}, ${rupees(order.total)}) permanently?
+
+This cannot be undone.${order.status !== 'cancelled' ? ' Stock will be returned.' : ''}`)) return;
+    try { const r = await api(`/orders/${order.id}`, { method: 'DELETE' }); notify(r.message); onDeleted(order); } catch (e) { notify(e.message, 'error'); }
+  };
   const [status, setStatus] = useState(order.status);
   const [note, setNote] = useState(order.admin_note || '');
   const [busy, setBusy] = useState(false);
@@ -480,7 +543,10 @@ const OrderDrawer = ({ order, onClose, onSaved, notify }) => {
         </header>
         <div className="drawer-actions">
           <a className="btn btn-sm btn-navy" href={`tel:${order.phone}`}><Phone size={14} /> {order.phone}</a>
+          {isOwner && !editing && <button type="button" className="btn btn-sm btn-outline" onClick={() => setEditing(true)}><Pencil size={14} /> Edit order</button>}
+          {isOwner && <button type="button" className="btn btn-sm btn-outline danger" onClick={remove}><Trash2 size={14} /> Delete</button>}
         </div>
+        {editing && <OrderEdit order={order} notify={notify} onCancel={() => setEditing(false)} onSaved={(o) => { setEditing(false); onSaved(o); }} />}
         <ul className="order-items">
           {order.items.map((i) => (
             <li key={`${i.product_id}-${i.pack_size}`}><span><strong>{i.brand} {i.name}</strong> · {i.pack_size}<small>{rupees(i.price)} × {i.quantity}</small></span><strong>{rupees(i.price * i.quantity)}</strong></li>
@@ -548,7 +614,9 @@ export const ShopOrders = ({ notify }) => {
           </table>
         </div>
       </State>
-      {open && <OrderDrawer key={open.id} order={open} notify={notify} onClose={() => setOpen(null)} onSaved={(o) => { setData((rows) => rows.map((r) => (r.id === o.id ? o : r))); setOpen(o); }} />}
+      {open && <OrderDrawer key={`${open.id}-${open.updated_at}`} order={open} notify={notify} onClose={() => setOpen(null)}
+        onSaved={(o) => { setData((rows) => rows.map((r) => (r.id === o.id ? o : r))); setOpen(o); }}
+        onDeleted={(o) => { setData((rows) => rows.filter((r) => r.id !== o.id)); setOpen(null); }} />}
       <Replacements notify={notify} />
     </>
   );

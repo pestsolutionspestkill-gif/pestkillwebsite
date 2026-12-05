@@ -262,7 +262,7 @@
 .job-report { display: flex; flex-direction: column; gap: 12px; }
 .job-report label { display: flex; flex-direction: column; gap: 6px; font-size: 0.8rem; font-weight: 600; color: #424245; }
 .job-report-actions { display: flex; justify-content: flex-end; gap: 8px; }
-.job-done-note { display: flex; align-items: center; gap: 8px; padding: 12px 14px; font-size: 0.86rem; color: #0A7A55; background: #EEF9F4; border-radius: 12px; }
+.job-done-note { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 12px 14px; font-size: 0.86rem; color: #0A7A55; background: #EEF9F4; border-radius: 12px; }
 .job-map-link { display: inline-flex; align-items: center; gap: 5px; font-size: 0.8rem; color: #6E6E73; }
 .job-map-link:hover { color: #1D1D1F; }
 
@@ -545,3 +545,70 @@ fieldset.plain { display: contents; border: none; padding: 0; margin: 0; }
 .ai-line .who { display: flex; align-items: center; gap: 4px; margin-bottom: 4px; font-size: 0.74rem; font-weight: 600; color: #6E6E73; }
 .ai-line p { white-space: pre-wrap; font-size: 0.9rem; line-height: 1.55; }
 .ai-line small { display: flex; align-items: center; gap: 4px; margin-top: 6px; }
+
+/* Shop order edit (owner) */
+.order-edit { margin: 0 0 18px; padding: 16px; border: 1px solid #E5E5EA; border-radius: 14px; }
+.order-edit h4 { font-size: 0.95rem; }
+.order-edit-items { display: flex; flex-direction: column; gap: 6px; }
+.order-edit-row { display: grid; grid-template-columns: minmax(0, 1fr) 70px 96px 32px; gap: 6px; align-items: center; font-size: 0.84rem; }
+.order-edit-row.head { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #8E8E93; }
+.order-edit-row input { min-width: 0; width: 100%; height: 36px; padding: 0 8px; border: 1px solid #D2D2D7; border-radius: 9px; font: inherit; }
+.order-edit-total { text-align: right; font-size: 0.88rem; }
+.order-edit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.btn.danger { color: #B42318; }
+
+/* Field work: attendance, job times, chemicals */
+.att-card { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-bottom: 22px; padding: 18px 22px; background: #fff; border-radius: 20px; box-shadow: 0 1px 2px rgba(0,0,0,0.04); }
+.att-main { display: flex; align-items: center; gap: 12px; flex: 1 1 260px; }
+.att-main strong { display: block; font-size: 1rem; }
+.att-main small { color: #6E6E73; font-size: 0.82rem; }
+.att-dot { flex: none; width: 12px; height: 12px; border-radius: 50%; background: #D2D2D7; }
+.att-dot.on { background: #0E9F6E; box-shadow: 0 0 0 4px rgba(14,159,110,0.18); }
+.att-dot.off { background: #8E8E93; }
+.att-stats { display: flex; gap: 22px; margin: 0; }
+.att-stats div { display: flex; flex-direction: column; }
+.att-stats dt { font-size: 0.72rem; color: #8E8E93; }
+.att-stats dd { margin: 0; font-size: 1.05rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.job-times { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0; padding: 10px 12px; font-size: 0.82rem; color: #424245; background: #F5F5F7; border-radius: 12px; }
+.job-times li { display: inline-flex; align-items: center; gap: 5px; }
+.job-times svg { color: #0A7A55; }
+.job-times a { color: #0A7A55; font-size: 0.76rem; }
+.chem-rows { display: flex; flex-direction: column; gap: 6px; }
+.chem-title { display: inline-flex; align-items: center; gap: 6px; font-size: 0.8rem; font-weight: 600; color: #424245; }
+.chem-row { display: grid; grid-template-columns: minmax(0, 1fr) 76px 88px 32px; gap: 6px; }
+.chem-row input, .chem-row select { min-width: 0; height: 38px; padding: 0 10px; border: 1px solid #D2D2D7; border-radius: 10px; background: #fff; font: inherit; font-size: 0.86rem; }
+.chem-rows .link-btn { align-self: flex-start; }
+.chem-list { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
+.chem-list li { padding: 3px 10px; font-size: 0.78rem; color: #1D1D1F; background: #fff; border-radius: 999px; }
+.att-date { display: inline-flex; align-items: center; gap: 6px; font-size: 0.8rem; color: #6E6E73; }
+.att-date input { height: 36px; padding: 0 8px; border: 1px solid #D2D2D7; border-radius: 10px; font: inherit; }
+.att-people { display: flex; flex-direction: column; gap: 14px; }
+.att-person { padding: 0; overflow: hidden; }
+.att-person-head { display: flex; align-items: center; gap: 20px; width: 100%; padding: 18px 22px; text-align: left; background: none; border: 0; cursor: pointer; }
+.att-person-head > div { flex: 1 1 180px; }
+.att-person-head h3 { font-size: 1.05rem; }
+.att-person-head small { color: #6E6E73; }
+.att-person-head dl { display: flex; gap: 22px; margin: 0; }
+.att-person-head dl div { display: flex; flex-direction: column; min-width: 80px; }
+.att-person-head dt { font-size: 0.7rem; color: #8E8E93; }
+.att-person-head dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+.att-person-head svg { flex: none; color: #8E8E93; transition: transform 0.2s ease; }
+.att-person-head svg.rot { transform: rotate(180deg); }
+.att-warn { display: flex; align-items: center; gap: 6px; margin: -6px 22px 14px; font-size: 0.8rem; color: #8A5A00; }
+.att-detail { display: flex; flex-direction: column; gap: 14px; padding: 0 22px 20px; border-top: 1px solid #F0F0F2; padding-top: 16px; }
+.att-chem ul { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; }
+.att-chem li { padding: 4px 10px; font-size: 0.8rem; background: #EEF9F4; border-radius: 999px; }
+.att-day { display: flex; flex-direction: column; gap: 8px; }
+.att-day-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; font-size: 0.86rem; }
+.att-day-head > span { flex: 1; color: #424245; }
+.att-loc { display: inline-flex; align-items: center; gap: 2px; font-size: 0.74rem; color: #0A7A55; }
+.att-jobs td small { display: block; }
+.att-edit { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; padding: 12px; background: #F5F5F7; border-radius: 12px; }
+.att-edit label { display: flex; flex-direction: column; gap: 4px; font-size: 0.76rem; font-weight: 600; color: #424245; }
+.att-edit label.grow { flex: 1 1 200px; }
+.att-edit input { height: 36px; padding: 0 8px; border: 1px solid #D2D2D7; border-radius: 9px; font: inherit; }
+@media (max-width: 760px) {
+  .att-person-head { flex-wrap: wrap; }
+  .att-person-head dl { flex-wrap: wrap; gap: 12px 18px; }
+  .chem-row { grid-template-columns: minmax(0, 1fr) 64px 76px 32px; }
+}

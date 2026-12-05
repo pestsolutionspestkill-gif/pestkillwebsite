@@ -1096,6 +1096,94 @@ test('PestKill AI console: switch off and on, knowledge note, conversations', as
   await page.context().close();
 });
 
+test('shop orders: the owner edits quantity and delivery, then deletes the order', async () => {
+  const O = await ownerToken();
+  const P = await signUp('Order Edit Pco', 'order.edit.e2e@gmail.com', '9829044441', 'OrderEdit#2026');
+  await api('POST', '/buyers/documents/licence', { dataUrl: pdfData('pco licence') }, P);
+  const validTill = new Date(Date.now() + 300 * 86400e3).toISOString().slice(0, 10);
+  await api('POST', '/buyers/apply', { firmName: 'Order Edit Pco', licenceNo: 'RJ/PCO/880', licenceValidTill: validTill, address: 'Plot 3, Sitapura', city: 'Jaipur', state: 'Rajasthan' }, P);
+  const me = (await api('GET', '/admin/users?q=order.edit.e2e@gmail.com', null, O)).j[0];
+  await api('PATCH', `/buyers/${me.id}`, { status: 'approved' }, O);
+  const pack = (await api('GET', '/products?q=Premise')).j.products.find((p) => p.mrp != null);
+  const order = (await api('POST', '/orders', { items: [{ productId: pack.id, quantity: 1 }], address: 'Plot 3, Sitapura', city: 'Jaipur' }, P)).j;
+  assert.ok(order.id, JSON.stringify(order));
+
+  const page = await openPage();
+  page.on('dialog', (d) => d.accept());
+  await loginUi(page, OWNER.email, OWNER.password);
+  await page.waitForURL('**/admin**');
+  await page.click('aside button:has-text("Shop orders")');
+  await page.click(`.adm-table tr:has-text("#${order.id}")`);
+  await page.click('.drawer button:has-text("Edit order")');
+  await page.fill(`.order-edit input[aria-label^="Quantity of"]`, '3');
+  await page.fill('.order-edit label:has-text("Delivery address") input', 'Godown 7, Sitapura');
+  assert.match(await page.textContent('.order-edit-total'), new RegExp(`₹${(pack.mrp * 3).toLocaleString('en-IN')}`));
+  await page.click('.order-edit button[type="submit"]');
+  await page.waitForSelector('.drawer .order-items li:has-text("× 3")');
+  assert.match(await page.textContent('.drawer'), /Godown 7, Sitapura/);
+  const saved = (await api('GET', `/orders/${order.id}`, null, O)).j;
+  assert.deepEqual([saved.item_count, saved.address], [3, 'Godown 7, Sitapura']);
+  await page.click('.drawer button:has-text("Delete")');
+  await page.waitForFunction((id) => ![...document.querySelectorAll('.adm-table tr')].some((tr) => tr.textContent.includes(`#${id}`)), order.id);
+  assert.equal((await api('GET', `/orders/${order.id}`, null, O)).s, 404);
+  assert.deepEqual(await page.problems(), []);
+  await page.context().close();
+});
+
+test('field work: technician checks in, starts and finishes a job with chemicals; the office sees the report', async () => {
+  const O = await ownerToken();
+  await signUp('Suresh Technician', 'suresh.tech.e2e@gmail.com', '9829044442', 'Suresh#2026');
+  const tech = (await api('GET', '/admin/users?q=suresh.tech.e2e@gmail.com', null, O)).j[0];
+  await api('PATCH', `/admin/users/${tech.id}`, { role: 'technician' }, O);
+  const ref = (await api('POST', '/leads', { type: 'booking', service: 'Bed Bug Treatment', preferredDate: '2026-12-12', name: 'Field Test Customer', phone: '9829044443', city: 'Jaipur', address: 'B-4, Vaishali Nagar' })).j.ref;
+  const lead = (await api('GET', `/leads?q=${ref}`, null, O)).j[0];
+  await api('PATCH', `/leads/${lead.id}`, { technicianId: tech.id, status: 'scheduled', scheduledAt: '2026-12-12T11:00' }, O);
+
+  const page = await openPage({ mobile: true });
+  await page.context().grantPermissions(['geolocation'], { origin: BASE });
+  await page.context().setGeolocation({ latitude: 26.9115, longitude: 75.7389 });
+  await loginUi(page, 'suresh.tech.e2e@gmail.com', 'Suresh#2026');
+  await page.goto(`${BASE}/admin`, { waitUntil: 'load' });
+  await page.waitForSelector('.att-card');
+  assert.match(await page.textContent('.att-card'), /Not checked in today/);
+  await page.click('.att-card button:has-text("Check in")');
+  await page.waitForSelector('.att-card :text("Checked in at")');
+  const card = page.locator('.job-card', { hasText: ref });
+  await card.locator('button:has-text("Start job at site")').click();
+  await card.locator('.job-times').waitFor();
+  assert.match(await card.locator('.job-times').textContent(), /Started/);
+  await card.locator('textarea').fill('All bedrooms and sofa treated.');
+  await card.locator('button:has-text("Add chemical")').click();
+  await card.locator('.chem-row input[aria-label="Chemical name"]').fill('Bayer Solfac WP');
+  await card.locator('.chem-row input[aria-label="Quantity used"]').fill('25');
+  await card.locator('.chem-row select').selectOption('g');
+  await card.locator('button:has-text("Mark completed")').click();
+  await page.waitForSelector(`.job-card.done:has-text("${ref}") .chem-list`);
+  assert.match(await page.textContent(`.job-card.done:has-text("${ref}")`), /Time on site[\s\S]*Bayer Solfac WP\s*25 g/);
+  const job = (await api('GET', `/leads?q=${ref}`, null, O)).j[0];
+  assert.deepEqual([job.start_lat, job.start_lng, job.chemicals_used], [26.9115, 75.7389, 'Bayer Solfac WP 25 g']);
+  assert.ok(job.started_at && job.completed_at);
+  await page.click('.att-card button:has-text("Check out")');
+  await page.waitForSelector('.att-card :text("Day done")');
+  assert.deepEqual(await page.problems(), []);
+  await page.context().close();
+
+  // Office: Attendance & work.
+  const office = await openPage();
+  await loginUi(office, OWNER.email, OWNER.password);
+  await office.waitForURL('**/admin**');
+  await office.click('aside button:has-text("Attendance & work")');
+  const person = office.locator('.att-person', { hasText: 'Suresh Technician' });
+  await person.waitFor();
+  assert.match(await person.textContent(), /Days present1[\s\S]*Services done1/);
+  await person.locator('.att-person-head').click();
+  await person.locator('.att-jobs').waitFor();
+  assert.match(await person.textContent(), new RegExp(`Bayer Solfac WP 25 g[\\s\\S]*${ref}|${ref}[\\s\\S]*Bayer Solfac WP 25 g`));
+  assert.ok(await person.locator('a.att-loc').count() >= 2, 'check-in and job locations open in maps');
+  assert.deepEqual(await office.problems(), []);
+  await office.context().close();
+});
+
 test('shop: recently viewed products and sharing a product', async () => {
   const page = await openPage();
   await page.goto(`${BASE}/shop/envu-premise-sc-1-l`, { waitUntil: 'load' });
