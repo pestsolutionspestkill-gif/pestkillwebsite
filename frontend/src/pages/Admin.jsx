@@ -354,7 +354,7 @@ const UserTable = ({ rows, me, canEdit, canDelete, canRoles, onUpdate, onDelete,
               <td>
                 {canRoles && !self && !protectedOwner ? (
                   <select value={u.role} onChange={(e) => onUpdate(u, { role: e.target.value })}>
-                    <option value="client">Client</option><option value="manager">Manager</option><option value="owner">Owner</option>
+                    <option value="client">Client</option><option value="technician">Technician</option><option value="manager">Manager</option><option value="owner">Owner</option>
                   </select>
                 ) : <span className={`role role-${u.role}`}>{label(u.role)}</span>}
               </td>
@@ -443,7 +443,7 @@ const People = ({ notify, team, onPermissions }) => {
         <span className="toolbar-count">{rows.length} {team ? 'team members' : 'customers'}</span>
         {createRoles.length > 0 && <CreateUser roles={createRoles} notify={notify} onCreated={(u) => setData((all) => [u, ...(all || [])])} />}
       </div>
-      <State loading={loading} error={error} empty={rows.length === 0 && (q ? 'No matches.' : team ? 'No managers yet. Add one to share the workload.' : 'No customers yet.')}>
+      <State loading={loading} error={error} empty={rows.length === 0 && (q ? 'No matches.' : team ? 'No team members yet. Add a manager or technician.' : 'No customers yet.')}>
         <UserTable
           rows={rows}
           me={user}

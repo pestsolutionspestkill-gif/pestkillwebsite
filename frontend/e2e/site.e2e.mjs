@@ -1130,6 +1130,28 @@ test('shop orders: the owner edits quantity and delivery, then deletes the order
   await page.context().close();
 });
 
+test('team: the owner makes a customer a technician from the role list', async () => {
+  await signUp('Ramesh New Tech', 'ramesh.newtech.e2e@gmail.com', '9829044445', 'Ramesh#2026');
+  const page = await openPage();
+  page.on('dialog', (d) => d.accept());
+  await loginUi(page, OWNER.email, OWNER.password);
+  await page.waitForURL('**/admin**');
+  await page.click('aside button:has-text("Customers")');
+  const row = page.locator('.adm-table tr', { hasText: 'ramesh.newtech.e2e@gmail.com' });
+  const options = await row.locator('select option').allTextContents();
+  assert.deepEqual(options, ['Client', 'Technician', 'Manager', 'Owner']);
+  await row.locator('select').selectOption('technician');
+  await page.waitForFunction(() => ![...document.querySelectorAll('.adm-table tr')].some((tr) => tr.textContent.includes('ramesh.newtech.e2e@gmail.com')));
+  await page.click('aside button:has-text("Team")');
+  const member = page.locator('.adm-table tr', { hasText: 'ramesh.newtech.e2e@gmail.com' });
+  await member.waitFor();
+  assert.equal(await member.locator('select').inputValue(), 'technician');
+  const me = (await api('GET', '/admin/users?q=ramesh.newtech.e2e@gmail.com', null, await ownerToken())).j[0];
+  assert.equal(me.role, 'technician');
+  assert.deepEqual(await page.problems(), []);
+  await page.context().close();
+});
+
 test('field work: technician checks in, starts and finishes a job with chemicals; the office sees the report', async () => {
   const O = await ownerToken();
   await signUp('Suresh Technician', 'suresh.tech.e2e@gmail.com', '9829044442', 'Suresh#2026');
