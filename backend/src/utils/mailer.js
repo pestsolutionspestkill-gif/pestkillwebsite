@@ -20,6 +20,10 @@ export const mailConfigured = () => {
 // Live hosting (Render) or an explicit production flag.
 export const isProduction = () => process.env.NODE_ENV === 'production' || Boolean(process.env.RENDER);
 
+// One-time codes may be shown on screen (no email set up) only when the server is explicitly in
+// development or test mode, never on a live host. Anything else fails closed.
+export const devCodesAllowed = () => ['development', 'test'].includes(process.env.NODE_ENV) && !isProduction();
+
 let transporter;
 const getTransporter = () => {
   if (!transporter) {

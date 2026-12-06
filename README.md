@@ -104,8 +104,9 @@ or invoices created from those bookings).
 - **Email OTP:** a 6-digit code is emailed before the account is created (valid 10 minutes, 5 tries,
   resend after 60 s, max 5 codes/hour per email, rate-limited per IP; stored only as a hash). Free with
   Gmail: set `GMAIL_USER` and `GMAIL_APP_PASSWORD` (Google Account → Security → 2-Step Verification →
-  App passwords). Locally without these, the code is shown on screen; the live site refuses sign-ups
-  until they are set.
+  App passwords). Without these, the code is shown on screen only when `NODE_ENV=development` (set in
+  `backend/.env` for local work) or `test`; anywhere else sign-ups and password resets are refused until
+  email is set up, so a code can never leak on a live server.
 - **Real emails only:** temporary inboxes (mailinator, yopmail, 10minutemail…) and common typos
   (gmial.com) are rejected; on the live site the domain must accept mail (DNS MX check).
 - **Real mobiles only:** exactly 10 digits starting 6–9 (optional +91), no fakes like 9999999999 /

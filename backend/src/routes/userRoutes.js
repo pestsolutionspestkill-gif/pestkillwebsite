@@ -5,7 +5,7 @@ import { auth, signToken, rateLimit, ah } from '../middleware/rbac.js';
 import { str, email, password, phone } from '../utils/validate.js';
 import { checkPersonName, checkEmailDomain } from '../utils/antiAbuse.js';
 import { issueOtp, verifyOtp } from '../utils/otp.js';
-import { mailConfigured, isProduction, sendMail, otpEmail } from '../utils/mailer.js';
+import { mailConfigured, isProduction, devCodesAllowed, sendMail, otpEmail } from '../utils/mailer.js';
 
 const router = express.Router();
 const authLimiter = rateLimit({ windowMs: 15 * 60 * 1000, max: 20 });
@@ -46,7 +46,7 @@ const readSignup = async (body) => {
 router.post('/register/start', otpLimiter, ah(async (req, res) => {
   const { name, mail } = await readSignup(req.body || {});
   if (!otpRequired()) return res.json({ sent: false, otpRequired: false });
-  if (!mailConfigured() && isProduction()) {
+  if (!mailConfigured() && !devCodesAllowed()) {
     console.error('Email OTP cannot be sent: set GMAIL_USER and GMAIL_APP_PASSWORD (or SMTP_*) in the environment.');
     return res.status(503).json({ error: 'Email verification is not available right now. Please contact us on WhatsApp to register.' });
   }
@@ -61,7 +61,7 @@ router.post('/register/start', otpLimiter, ah(async (req, res) => {
     }
     return res.json({ sent: true, email: mail, expiresInMinutes: 10 });
   }
-  // Local development without email set up: show the code in the server log and on screen.
+  // Local development (NODE_ENV=development or test) without email set up: show the code on screen.
   console.log(`[dev] Email OTP for ${mail}: ${code}`);
   res.json({ sent: true, email: mail, expiresInMinutes: 10, devCode: code });
 }));
@@ -123,7 +123,7 @@ router.post('/password/forgot', otpLimiter, ah(async (req, res) => {
   const generic = { sent: true, message: 'If an account exists for this email, a 6-digit code has been sent to it.' };
   const user = await db.get('SELECT id, name, is_active FROM users WHERE email = ?', mail);
   if (!user || !user.is_active) return res.json(generic);
-  if (!mailConfigured() && isProduction()) {
+  if (!mailConfigured() && !devCodesAllowed()) {
     console.error('Password reset email cannot be sent: set GMAIL_USER and GMAIL_APP_PASSWORD (or SMTP_*).');
     return res.status(503).json({ error: 'Password reset by email is not available right now. Please contact us on WhatsApp.' });
   }

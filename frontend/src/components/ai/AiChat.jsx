@@ -33,7 +33,7 @@ const suggestionsFor = (path) => PAGE_SUGGESTIONS.find(([re]) => re.test(path))?
 /** Renders the assistant's plain-text answer: paragraphs, bullets, **bold**, links and [S1] source refs. */
 const Inline = ({ text, sources }) => {
   const parts = [];
-  const re = /(\*\*[^*]+\*\*|\[S\d+(?:\s*,\s*S\d+)*\]|\[[^\]]+\]\((?:\/[^)\s]*|https:\/\/[^)\s]+)\)|(?:^|\s)\/(?:[a-z0-9-]+\/?)+[a-z0-9-]*)/g;
+  const re = /(\*\*[^*]+\*\*|\[S\d+(?:\s*,\s*S\d+)*\]|\[[^\]]+\]\((?:\/(?![/\\])[^)\s]*|https:\/\/[^)\s]+)\)|(?:^|\s)\/(?:[a-z0-9-]+\/?)+[a-z0-9-]*)/g;
   let last = 0;
   let m;
   while ((m = re.exec(text))) {

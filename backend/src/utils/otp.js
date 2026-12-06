@@ -38,12 +38,20 @@ export const verifyOtp = async (email, purpose, code) => {
   if (!row) throw fail('Please request a verification code first.');
   if (!row.live) throw fail('This code has expired. Please request a new one.');
   if (row.attempts >= MAX_ATTEMPTS) throw fail('Too many wrong attempts. Please request a new code.');
+  // Every check first takes one attempt in a single atomic update, so requests sent in parallel
+  // cannot all read the same count and get more than MAX_ATTEMPTS guesses. Bound to this exact code
+  // (code_hash), so a code re-issued meanwhile is never charged for a guess at the old one.
+  const taken = await db.get(`UPDATE email_otps SET attempts = attempts + 1
+    WHERE email = ? AND purpose = ? AND code_hash = ? AND attempts < ? AND expires_at > ${NOW} RETURNING attempts`,
+  email, purpose, row.code_hash, MAX_ATTEMPTS);
+  if (!taken) throw fail('Too many wrong attempts. Please request a new code.');
   const ok = crypto.timingSafeEqual(Buffer.from(hash(row.salt, input)), Buffer.from(row.code_hash));
   if (!ok) {
-    await db.run('UPDATE email_otps SET attempts = attempts + 1 WHERE email = ? AND purpose = ?', email, purpose);
-    const left = MAX_ATTEMPTS - row.attempts - 1;
+    const left = MAX_ATTEMPTS - taken.attempts;
     throw fail(left > 0 ? `Wrong code. ${left} ${left === 1 ? 'try' : 'tries'} left.` : 'Too many wrong attempts. Please request a new code.');
   }
-  await db.run('DELETE FROM email_otps WHERE email = ? AND purpose = ?', email, purpose);
+  // Used up exactly once: of two parallel requests with the right code, only one succeeds.
+  const used = await db.run('DELETE FROM email_otps WHERE email = ? AND purpose = ? AND code_hash = ?', email, purpose, row.code_hash);
+  if (!used.changes) throw fail('This code has already been used. Please request a new one.');
   return true;
 };

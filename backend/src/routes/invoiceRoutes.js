@@ -19,7 +19,8 @@ const parse = (row) => row && { ...row, items: JSON.parse(row.items), warranty_s
 // The number of a deleted invoice is remembered, so a number is never issued twice.
 const seqKey = (year) => `invoice_seq_${year}`;
 const nextNumber = async (t) => {
-  const year = new Date().getFullYear();
+  // The business's (Indian) calendar year, not the server's: 1 Jan 00:00–05:30 IST is still the old year in UTC.
+  const year = istToday().slice(0, 4);
   const prefix = `PK-INV-${year}-`;
   const row = await t.get('SELECT MAX(CAST(SUBSTRING(number FROM ?::int) AS INTEGER)) n FROM invoices WHERE number LIKE ?', prefix.length + 1, `${prefix}%`);
   const kept = Number((await t.get('SELECT value FROM app_settings WHERE key = ?', seqKey(year)))?.value || 0);

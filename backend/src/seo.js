@@ -122,8 +122,10 @@ export const mountWebsite = async (app, distDir) => {
     }
     const [p, q = ''] = req.originalUrl.split(/\?(.*)/s);
     const query = q ? `?${q}` : '';
-    // Trailing slash and moved pages resolve in a single 301.
-    const clean = p.length > 1 ? p.replace(/\/+$/, '') || '/' : p;
+    // Trailing slash and moved pages resolve in a single 301. Repeated leading slashes (or
+    // backslashes) collapse to one, so "//other-site.com/" can never redirect off this site.
+    const single = `/${p.replace(/^[/\\]+/, '')}`;
+    const clean = single.length > 1 ? single.replace(/\/+$/, '') || '/' : single;
     const target = seo?.REDIRECTS?.[clean] || clean;
     if (target !== p) return res.redirect(301, `${target}${query}`);
     next();
@@ -179,7 +181,10 @@ export const mountWebsite = async (app, distDir) => {
   const rendered = new Map();
   const jsonForScript = (obj) => JSON.stringify(obj).replace(/</g, '\\u003c');
   const renderDynamic = async (p, meta, site) => {
-    const hit = rendered.get(p);
+    // Keyed by site address too: the page carries absolute URLs (structured data, images), so a
+    // request with another Host header must never fill the cache other visitors are served from.
+    const cacheKey = `${site}|${p}`;
+    const hit = rendered.get(cacheKey);
     if (hit && Date.now() - hit.at < TTL) return hit;
     let data;
     if (meta.dynamic === 'product') {
@@ -199,7 +204,7 @@ export const mountWebsite = async (app, distDir) => {
       .replace('<div id="root"></div>', `<div id="root">${body}</div>`);
     const out = { at: Date.now(), html, status: 200 };
     if (rendered.size > 500) rendered.clear();
-    rendered.set(p, out);
+    rendered.set(cacheKey, out);
     return out;
   };
 

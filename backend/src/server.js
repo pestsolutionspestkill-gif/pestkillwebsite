@@ -144,6 +144,9 @@ try {
   await initDb();
   setJwtSecret(await resolveJwtSecret());
   await syncOwnerFromEnv();
+  if ((process.env.NODE_ENV === 'production' || process.env.RENDER) && !String(process.env.SITE_URL || '').trim()) {
+    console.warn('SITE_URL is not set: canonical links and the sitemap will follow the host of each request. Set SITE_URL (e.g. https://www.your-domain.in).');
+  }
 } catch (e) {
   console.error(`\n*** PestKill could not start: ${e.message}\n`);
   process.exit(1);

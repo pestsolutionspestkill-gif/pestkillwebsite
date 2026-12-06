@@ -87,6 +87,46 @@ test('OTP locks after 5 wrong attempts', async () => {
   assert.match(r.j.error, /Too many wrong attempts/);
 });
 
+test('OTP: parallel guesses cannot get more than 5 tries, and a code works only once', async () => {
+  const body = { name: 'Race Test', email: 'race@example.com', phone: '9829044444', password: 'RacePass123' };
+  const start = await call('POST', '/users/register/start', body);
+  const wrong = start.j.devCode === '111111' ? '222222' : '111111';
+  const results = await Promise.all(Array.from({ length: 12 }, () => call('POST', '/users/register', { ...body, otp: wrong })));
+  const errors = results.map((r) => r.j?.error);
+  assert.equal(errors.filter((e) => /tr(?:y|ies) left|Too many wrong attempts/.test(e)).length, 12, JSON.stringify(errors));
+  assert.ok(errors.filter((e) => /tr(?:y|ies) left/.test(e)).length <= 4, 'at most 4 "tries left" answers');
+  const r = await call('POST', '/users/register', { ...body, otp: start.j.devCode });
+  assert.equal(r.s, 400, 'the right code is refused after 5 counted attempts');
+  assert.match(r.j.error, /Too many wrong attempts/);
+
+  // Two parallel requests with the right code: exactly one account is created.
+  const body2 = { name: 'Twin Test', email: 'twin@example.com', phone: '9829055555', password: 'TwinPass123' };
+  const s2 = await call('POST', '/users/register/start', body2);
+  const both = await Promise.all([1, 2].map(() => call('POST', '/users/register', { ...body2, otp: s2.j.devCode })));
+  assert.equal(both.filter((x) => x.s === 201).length, 1, JSON.stringify(both.map((x) => x.j)));
+  assert.ok(both.some((x) => [400, 409].includes(x.s)), 'the second request is refused (code used up, or email taken)');
+});
+
+test('OTP codes are shown on screen only in development or test mode', async () => {
+  const { devCodesAllowed } = await import('../src/utils/mailer.js');
+  const saved = { NODE_ENV: process.env.NODE_ENV, RENDER: process.env.RENDER };
+  try {
+    const at = (NODE_ENV, RENDER) => {
+      if (NODE_ENV === undefined) delete process.env.NODE_ENV; else process.env.NODE_ENV = NODE_ENV;
+      if (RENDER === undefined) delete process.env.RENDER; else process.env.RENDER = RENDER;
+      return devCodesAllowed();
+    };
+    assert.equal(at('development'), true);
+    assert.equal(at('test'), true);
+    assert.equal(at(undefined), false, 'NODE_ENV not set: fail closed');
+    assert.equal(at('staging'), false);
+    assert.equal(at('production'), false);
+    assert.equal(at('development', 'true'), false, 'never on Render');
+  } finally {
+    for (const [k, v] of Object.entries(saved)) { if (v === undefined) delete process.env[k]; else process.env[k] = v; }
+  }
+});
+
 test('sign-up blocks abusive names, fake mobiles, temporary emails and reused mobiles', async () => {
   const base = { name: 'Real Person', email: 'real@example.com', phone: '9829033333', password: 'RealPass123' };
   const cases = [
@@ -342,6 +382,12 @@ test('search engines: pre-rendered pages, 404s, redirects, sitemap and robots', 
   assert.deepEqual(await page('/jaipur').then((r) => [r.s, r.loc]), [301, '/pest-control/jaipur']);
   assert.deepEqual(await page('/kota/').then((r) => [r.s, r.loc]), [301, '/pest-control/kota']);
   assert.deepEqual(await page('/about/?x=1').then((r) => [r.s, r.loc]), [301, '/about?x=1']);
+  // Never redirects off the site: repeated leading slashes or backslashes collapse to one.
+  for (const p of ['//evil.example/', '///evil.example', '/%5Cevil.example/', '//evil.example/about/?x=1']) {
+    const r = await page(p);
+    assert.ok(!r.loc || (r.loc.startsWith('/') && !/^\/[/\\]/.test(r.loc)), `${p} redirected to ${r.loc}`);
+  }
+  assert.deepEqual(await page('//about/').then((r) => [r.s, r.loc]), [301, '/about']);
 
   const login = await page('/login');
   assert.equal(login.s, 200);
