@@ -33,6 +33,15 @@ export const mountWebsite = async (app, distDir) => {
   }
   const shell = fs.existsSync(shellFile) ? fs.readFileSync(shellFile, 'utf8') : fs.readFileSync(indexFile, 'utf8');
   const prerendered = new Set(seo?.PRERENDER_PATHS || []);
+  // Each page's own stylesheet and code (written by the frontend build), so pages rendered here on
+  // request are styled from the first paint, like the pre-rendered ones.
+  let pageAssets = { rules: [], assets: {} };
+  try { pageAssets = JSON.parse(fs.readFileSync(path.join(distDir, 'page-assets.json'), 'utf8')); } catch { /* older build */ }
+  const pageRules = pageAssets.rules.map(([re, mod]) => [new RegExp(re), mod]);
+  const assetTags = (p) => {
+    const a = pageAssets.assets[pageRules.find(([re]) => re.test(p))?.[1]];
+    return a ? [...a.css.map((f) => `<link rel="stylesheet" crossorigin href="${esc(f)}">`), ...a.js.map((f) => `<link rel="modulepreload" crossorigin href="${esc(f)}">`)].join('\n    ') : '';
+  };
   let builtAt = new Date().toISOString().slice(0, 10);
   try { builtAt = JSON.parse(fs.readFileSync(path.join(distDir, 'prerendered.json'), 'utf8')).builtAt.slice(0, 10); } catch { /* older build */ }
 
@@ -201,6 +210,7 @@ export const mountWebsite = async (app, distDir) => {
     const html = shell
       .replace(/<title>[\s\S]*?<\/title>/, '')
       .replace('<!--pk-head-->', `${seo.headTags(meta)}\n    <script type="application/json" id="pk-data">${jsonForScript(preload)}</script>`)
+      .replace('</head>', `  ${assetTags(p)}\n  </head>`)
       .replace('<div id="root"></div>', `<div id="root">${body}</div>`);
     const out = { at: Date.now(), html, status: 200 };
     if (rendered.size > 500) rendered.clear();

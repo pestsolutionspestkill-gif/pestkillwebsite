@@ -14,7 +14,10 @@ const businessConfig = {
   // PMAR membership is current; the membership number is shown only once the owner provides it.
   pmarMember: true,
   pmarNumber: "",
-  googleMapEmbed: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3502.567974718769!3d75.924789!3d26.924789!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzbCsDU1JzQ2LjYiTiA3NcKwNTUnMjQuMk4!5e0!3m2!1sen!2sin!4v1600000000000",
+  // Map of the office building (a place search, so the pin is on the building; the old fixed
+  // coordinates pointed about 13 km east of it). The search leaves out "F-52": with the shop number
+  // Google shows several "Balaji Tower" results instead of one pin. Allowed by the frame-src policy.
+  googleMapEmbed: "https://www.google.com/maps?q=" + encodeURIComponent("Balaji Tower 1st, Vidhyadhar Nagar, Jaipur, Rajasthan") + "&output=embed",
   googleMapLink: "https://www.google.com/maps/search/F-52+Balaji+Tower+Vidhyadhar+Nagar+Jaipur",
   workingHours: "Mon-Sat: 9:00 AM - 7:00 PM",
   // Business licences, exactly as printed on the licences. Shown site-wide; the owner manages

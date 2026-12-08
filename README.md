@@ -347,7 +347,7 @@ Run `npm test` in `backend/` to run the API tests, which cover these features.
   - homes, per service (1BHK / 2BHK / 3BHK): general pest control ₹1,200 / 1,500 / 1,800; cockroach ₹900 / 1,200 / 1,500;
     ant ₹800 / 1,000 / 1,300; bed bug ₹1,800 / 2,500 / 3,200; mosquito ₹1,000 / 1,300 / 1,600; lizard ₹900 / 1,200 / 1,500;
     silverfish ₹1,000 / 1,300 / 1,600; rodent ₹1,200 / 1,600 / 2,000;
-  - anti-termite per sq.ft. (unchanged): post-construction ₹7–9, pre-construction ₹12–15, porous pipe ₹22–27;
+  - anti-termite per sq.ft.: post-construction ₹6–10 (from Dec 2026), pre-construction ₹12–15, porous pipe ₹22–27;
   - commercial: general ₹1,500 and cockroach ₹1,200 per 1,000 sq.ft.; warehouse ₹1,800 per 1,000 sq.ft.; rodent ₹2,000+ per
     visit; mosquito fogging ₹2,500+ per acre; fly control ₹2,000+ per visit; restaurant / office ₹1,500+ per visit;
   - specialised: bird net ₹18–30/sq.ft.; bird spikes ₹120–180/running ft.; bee hive ₹1,500–5,000/hive; wood borer ₹15–25/sq.ft.;

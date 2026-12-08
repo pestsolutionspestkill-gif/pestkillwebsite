@@ -215,7 +215,8 @@
 .price-offer-tag { align-self: flex-start; margin-bottom: 4px; padding: 3px 9px; font-size: 0.72rem; font-weight: 700; color: #fff; background: #C2410C; border-radius: 6px; }
 .pcard-deal { position: absolute; top: 12px; right: 12px; padding: 3px 9px; font-size: 0.74rem; font-weight: 800; color: #fff; background: #C2410C; border-radius: 999px; }
 .pcard-media img.packshot { mix-blend-mode: multiply; }
-.pd-media img.packshot { max-height: 520px; mix-blend-mode: multiply; }
+/* Square box reserved before the photo arrives, so the details below do not jump when it loads. */
+.pd-media img.packshot { max-height: 520px; height: auto; aspect-ratio: 1 / 1; mix-blend-mode: multiply; }
 .cart-offer { margin-left: 6px; font-style: normal; font-size: 0.78rem; font-weight: 700; color: #C2410C; }
 
 /* Bulk enquiry and same-ingredient alternatives on the product page */

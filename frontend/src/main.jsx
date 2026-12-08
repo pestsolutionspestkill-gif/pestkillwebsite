@@ -5,10 +5,16 @@ import App from './App';
 import { AuthProvider } from './context/AuthContext';
 import { CartProvider } from './context/CartContext';
 import { PreloadProvider, readEmbeddedData } from './lib/preload';
+import ErrorBoundary, { reloadForNewVersion } from './components/ErrorBoundary';
 import './styles/index.css';
+
+// A tab opened before a new deploy may ask for page code that no longer exists: load the new
+// version once instead of failing (guarded against reload loops).
+window.addEventListener('vite:preloadError', (event) => { if (reloadForNewVersion()) event.preventDefault(); });
 
 const app = (
   <React.StrictMode>
+    <ErrorBoundary>
     <PreloadProvider data={readEmbeddedData()}>
     <BrowserRouter>
       <AuthProvider>
@@ -18,6 +24,7 @@ const app = (
       </AuthProvider>
     </BrowserRouter>
     </PreloadProvider>
+    </ErrorBoundary>
   </React.StrictMode>
 );
 

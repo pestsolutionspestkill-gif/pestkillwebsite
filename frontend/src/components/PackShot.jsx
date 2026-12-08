@@ -100,8 +100,17 @@ const Shapes = {
 // Slim packs are enlarged so their labels stay readable in small cards.
 const SCALE = { bottle: 1.18, tub: 1.12, box: 1.08, gel: 1.06, sachet: 1, jerrycan: 1 };
 
-const PackShot = ({ product: p, className = '' }) => {
-  if (p.image_url) return <img className={`packshot ${className}`} src={p.image_url} alt={`${p.brand} ${p.name} ${p.pack_size}`} loading="lazy" />;
+// priority: the main image of the page (product page). It loads straight away instead of lazily.
+const PackShot = ({ product: p, className = '', priority = false }) => {
+  if (p.image_url) {
+    return (
+      <img className={`packshot ${className}`} src={p.image_url} alt={`${p.brand} ${p.name} ${p.pack_size}`}
+        loading={priority ? 'eager' : 'lazy'} decoding="async"
+        // React 18 passes only the lowercase attribute through to the HTML.
+        // eslint-disable-next-line react/no-unknown-property
+        fetchpriority={priority ? 'high' : undefined} />
+    );
+  }
   const t = toneFor(p.brand);
   const draw = Shapes[p.pack_style] || Shapes.bottle;
   return (

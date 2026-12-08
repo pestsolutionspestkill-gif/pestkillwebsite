@@ -41,7 +41,7 @@ const Slide = ({ s, d, onSelect }) => {
     >
       <div className="ps-media">
         {s.photo && !broken
-          ? <img src={s.photo.src} alt={d === 0 ? s.photo.alt : ''} loading={Math.abs(d) <= 1 ? 'eager' : 'lazy'} onError={() => setBroken(true)} draggable="false" />
+          ? <img src={s.photo.src} alt={d === 0 ? s.photo.alt : ''} loading="lazy" onError={() => setBroken(true)} draggable="false" />
           : <div className="ps-fallback" aria-hidden="true"><Icon size={64} strokeWidth={1.4} /></div>}
         <div className="ps-shade" />
       </div>

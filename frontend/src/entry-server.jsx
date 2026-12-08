@@ -10,6 +10,7 @@ import { CartProvider } from './context/CartContext';
 import { seoFor, PRERENDER_PATHS, REDIRECTS, SITE_URL_TOKEN, sitemapPriority, lastModFor, SERVER_RENDERED_PATHS } from './seo/meta';
 import { headTags } from './seo/head';
 import { PreloadProvider } from './lib/preload';
+import ErrorBoundary from './components/ErrorBoundary';
 
 export { seoFor, PRERENDER_PATHS, REDIRECTS, SITE_URL_TOKEN, sitemapPriority, lastModFor, SERVER_RENDERED_PATHS, headTags };
 
@@ -21,6 +22,7 @@ export const render = (url, data = {}) => new Promise((resolve, reject) => {
   });
   const { pipe } = renderToPipeableStream(
     <StrictMode>
+      <ErrorBoundary>
       <PreloadProvider data={data}>
       <StaticRouter location={url}>
         <AuthProvider>
@@ -30,6 +32,7 @@ export const render = (url, data = {}) => new Promise((resolve, reject) => {
         </AuthProvider>
       </StaticRouter>
       </PreloadProvider>
+      </ErrorBoundary>
     </StrictMode>,
     {
       onAllReady() { pipe(sink); },

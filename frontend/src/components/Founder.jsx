@@ -9,6 +9,8 @@ export const founder = {
   company: 'PestKill Pest Solutions',
   full: '/images/founder/prerit-mudgal-full.png',
   portrait: '/images/founder/prerit-mudgal-portrait.png',
+  // 128 px square crop of the portrait for small round badges (4 KB instead of 106 KB).
+  portraitThumb: '/images/founder/prerit-mudgal-portrait-128.webp',
   promise: 'Every home we treat, I treat like my own.',
   message: [
     'I started PestKill with a simple belief: families and businesses deserve pest control they can trust completely. That means an honest inspection, genuine products from manufacturers like ENVU, Syngenta and Heranba, and a written warranty on every job.',

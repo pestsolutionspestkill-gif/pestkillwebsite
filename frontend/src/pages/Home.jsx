@@ -115,13 +115,16 @@ const Home = () => {
         </div>
         <div className="container fade-up d4">
           <figure className="hero-media photo-frame">
-            <img src={media.technician.src} alt={media.technician.alt} />
+            {/* Largest element of the first screen: fetched first, never lazily. React 18 passes the
+                lowercase HTML attribute through as is (camelCase fetchPriority needs React 19). */}
+            {/* eslint-disable-next-line react/no-unknown-property */}
+            <img src={media.technician.src} alt={media.technician.alt} width="1400" height="933" fetchpriority="high" decoding="async" />
             <figcaption className="hero-media-caption">
               <strong>From {pricesFrom} + GST</strong>
               <span>Inspection · Treatment · Written report · + GST</span>
             </figcaption>
             <Link to="/about" className="hero-founder">
-              <img src={founder.portrait} alt={founder.name} width="64" height="64" />
+              <img src={founder.portraitThumb} alt={founder.name} width="64" height="64" />
               <span><em>“{founder.promise}”</em><strong>{founder.name}</strong><small>{founder.title}, PestKill Pest Solutions</small></span>
             </Link>
           </figure>

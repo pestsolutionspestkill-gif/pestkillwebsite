@@ -1,5 +1,6 @@
 import { useParams, Link, Navigate } from 'react-router-dom';
 import { Bug, Zap, Shield, BedDouble, CloudRain, Leaf, Building2, HelpCircle, Sparkles, User } from 'lucide-react';
+import { RATES } from '../data/pricing';
 import './Blog.css';
 
 const catColors = {
@@ -97,7 +98,7 @@ Comparison: Porous Pipe vs Traditional Treatment
 
 | Feature | Porous Pipe System | Traditional Drilling |
 |---------|------------------|-------------------|
-| Cost | ₹22-27/sq.ft. (ek baar) | ₹7-9/sq.ft. (har treatment) |
+| Cost | ₹${RATES.porousPipe.min}-${RATES.porousPipe.max}/sq.ft. (ek baar) | ₹${RATES.termitePost.min}-${RATES.termitePost.max}/sq.ft. (har treatment) |
 | Longevity | 10-15 years | 5-7 years |
 | Re-treatment | Easy | Difficult |
 
@@ -113,7 +114,7 @@ Q1: Is porous pipe treatment necessary for every new home?
 Ans: Ji haan, highly recommended hai.
 
 Q2: How much does it cost in Rajasthan?
-Ans: Porous pipe system ₹22-27 per sq.ft. hota hai. Normal pre-construction soil treatment ₹12-15 per sq.ft. hai.
+Ans: Porous pipe system ₹${RATES.porousPipe.min}-${RATES.porousPipe.max} per sq.ft. hota hai. Normal pre-construction soil treatment ₹${RATES.termitePre.min}-${RATES.termitePre.max} per sq.ft. hai.
 
 Q3: Can we install after construction?
 Ans: Possible hai but costly aur difficult hai.
@@ -869,9 +870,9 @@ Call us or book online for inspection.`,
 
 *Anti-Termite Treatment:*
 
-- Post-construction (existing buildings): ₹7-9/sq ft
-- Pre-construction (soil treatment): ₹12-15/sq ft
-- Porous pipe system: ₹22-27/sq ft
+- Post-construction (existing buildings): ₹${RATES.termitePost.min}-${RATES.termitePost.max}/sq ft
+- Pre-construction (soil treatment): ₹${RATES.termitePre.min}-${RATES.termitePre.max}/sq ft
+- Porous pipe system: ₹${RATES.porousPipe.min}-${RATES.porousPipe.max}/sq ft
 
 *All prices are exclusive of GST. Applicable GST is charged separately.*
 

@@ -805,7 +805,7 @@ test('prices and claims: official rates with GST note; unverified claims are gon
   await page.goto(`${BASE}/termite-control`);
   await page.waitForSelector('.pricing-grid');
   const t = await page.textContent('main');
-  assert.match(t, /₹7–9/);
+  assert.match(t, /₹6–10/);
   assert.match(t, /₹12–15/);
   assert.match(t, /₹22–27/);
   assert.match(t, /exclusive of GST/);
@@ -816,11 +816,11 @@ test('prices and claims: official rates with GST note; unverified claims are gon
   await page.goto(`${BASE}/bed-bug-treatment`);
   await page.waitForSelector('.pricing-grid');
   assert.match(await page.textContent('.pricing-grid'), /₹1,800[\s\S]*₹2,500[\s\S]*₹3,200/);
-  // Rate list page: every section, termite rates unchanged, terms.
+  // Rate list page: every section, termite rates (post-construction ₹6–10 from Dec 2026), terms.
   await page.goto(`${BASE}/pricing`);
   await page.waitForSelector('.rl-table');
   const rl = await page.textContent('main');
-  for (const x of [/Silverfish Treatment₹1,000₹1,300₹1,600/, /Rodent Control₹1,200₹1,600₹2,000/, /Post-construction anti-termite[\s\S]*₹7–₹9/, /Pre-construction anti-termite[\s\S]*₹12–₹15/,
+  for (const x of [/Silverfish Treatment₹1,000₹1,300₹1,600/, /Rodent Control₹1,200₹1,600₹2,000/, /Post-construction anti-termite[\s\S]*₹6–₹10/, /Pre-construction anti-termite[\s\S]*₹12–₹15/,
     /Porous pipe[\s\S]*₹22–₹27/, /Warehouse Pest Control[\s\S]*₹1,800/, /Mosquito Fogging[\s\S]*per acre[\s\S]*₹2,500 onwards/, /Bird Spike Installation[\s\S]*₹120–₹180 per running ft\./,
     /Snake Rescue[\s\S]*Inspection based/, /Premium AMC[\s\S]*₹8,500/, /Hospital & Healthcare AMC/, /GST is charged additionally/]) assert.match(rl, x);
   await page.click('.rl-table a[aria-label="Book Bed Bug Treatment"]');
@@ -1225,4 +1225,74 @@ test('shop: recently viewed products and sharing a product', async () => {
   assert.match(wa, /^https:\/\/wa\.me\/\?text=/);
   assert.deepEqual(await page.problems(), []);
   await page.context().close();
+});
+
+test('intro: plays once per visit and only on the home page, with the approved tagline', async () => {
+  // A plain context: openPage() marks the intro as already seen.
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  const page = await ctx.newPage();
+  await page.goto(`${BASE}/pricing`, { waitUntil: 'load' });
+  assert.equal(await page.$('#pk-intro'), null, 'no intro on inner pages');
+  assert.equal(await page.evaluate(() => document.documentElement.classList.contains('pk-intro-on')), false);
+  await page.goto(`${BASE}/`, { waitUntil: 'domcontentloaded' });
+  assert.equal(await page.evaluate(() => document.documentElement.classList.contains('pk-intro-on')), true, 'intro on the first home visit');
+  assert.equal((await page.textContent('#pk-intro .pk-word i')).trim(), 'Pest-free. Done properly.');
+  await page.click('#pk-skip');
+  assert.equal(await page.$('#pk-intro'), null, 'Skip removes it');
+  await page.goto(`${BASE}/`, { waitUntil: 'load' });
+  assert.equal(await page.$('#pk-intro'), null, 'not shown again in the same visit');
+  await ctx.close();
+});
+
+test('page styles arrive with the HTML (pre-rendered and server-rendered pages)', async () => {
+  for (const [p, name] of [['/pest-control/jaipur', 'CityPage'], ['/pricing', 'Pricing'], ['/shop', 'Shop'],
+    ['/shop/pest/termite', 'ShopLanding'], ['/shop/envu-premise-sc-1-l', 'ProductDetail']]) {
+    const html = await (await fetch(BASE + p)).text();
+    const head = html.slice(0, html.indexOf('</head>'));
+    const css = [...head.matchAll(/<link rel="stylesheet" crossorigin href="(\/assets\/[^"]+\.css)">/g)].map((m) => m[1]);
+    assert.ok(css.some((f) => f.startsWith(`/assets/${name}-`)), `${p} links its own stylesheet (${css.join(', ')})`);
+    assert.match(head, new RegExp(`<link rel="modulepreload" crossorigin href="/assets/${name}-[^"]+\\.js">`), `${p} preloads its code`);
+    for (const f of css) {
+      const r = await fetch(BASE + f);
+      assert.equal(r.status, 200, f);
+      assert.match(r.headers.get('content-type') || '', /text\/css/, f);
+    }
+  }
+});
+
+test('error screen: when page code cannot be downloaded, the site reloads once and then offers help', async () => {
+  const page = await openPage();
+  const missing = [];
+  // Simulates a tab opened before a new deploy: the Pricing page's code no longer exists.
+  await page.route(/\/assets\/Pricing-[^/]+\.js$/, (route) => { missing.push(route.request().url()); return route.abort(); });
+  let loads = 0;
+  page.on('load', () => { loads += 1; });
+  await page.goto(`${BASE}/`, { waitUntil: 'load' });
+  await page.waitForSelector('h1');
+  await page.locator('a[href="/pricing"]:visible').first().click();
+  // First failure: one automatic reload of /pricing. Second failure (code still missing): the help screen.
+  for (let i = 0; i < 100 && loads < 2; i += 1) await page.waitForTimeout(200);
+  assert.equal(loads, 2, 'the page reloaded once by itself');
+  assert.equal(new URL(page.url()).pathname, '/pricing');
+  await page.waitForSelector('[role="alert"] h1:has-text("The website has been updated.")', { timeout: 20000 });
+  await page.waitForTimeout(2500);
+  assert.equal(loads, 2, 'no second reload: no reload loop');
+  assert.ok(missing.length > 0, 'the page code was requested');
+  assert.ok(await page.$('[role="alert"] button:has-text("Reload page")'));
+  assert.match(await page.getAttribute('[role="alert"] a[href^="tel:"]', 'href'), /^tel:\+?\d+/);
+  // The rest of the site keeps working: the menu still opens other pages.
+  await page.unroute(/\/assets\/Pricing-[^/]+\.js$/);
+  await page.goto(`${BASE}/contact`, { waitUntil: 'load' });
+  await page.waitForSelector('h1');
+  assert.equal(await page.$('[role="alert"] h1:has-text("The website has been updated.")'), null);
+  await page.context().close();
+});
+
+test('contact and about: the map shows the office address', async () => {
+  for (const p of ['/contact', '/about']) {
+    const html = await (await fetch(BASE + p)).text();
+    const src = html.match(/<iframe[^>]+src="([^"]+)"/)?.[1] || '';
+    assert.match(src, /^https:\/\/www\.google\.com\/maps\?q=Balaji%20Tower%201st%2C%20Vidhyadhar%20Nagar%2C%20Jaipur/, p);
+    assert.match(src, /output=embed/, p);
+  }
 });

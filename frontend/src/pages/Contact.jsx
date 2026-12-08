@@ -141,7 +141,7 @@ const Contact = () => {
           <h2 style={{textAlign: 'center', marginBottom: '32px', fontSize: '2rem'}}>Our Location</h2>
           <div style={{borderRadius: '16px', overflow: 'hidden', boxShadow: '0 4px 20px rgba(0,0,0,0.1)'}}>
             <iframe 
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3502.567974718769!2d75.924789!3d26.924789!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x396db00c2e53ffff%3A0x5e4c4c4c4c4c4c4c!2sVidhyadhar%20Nagar%2C%20Jaipur%2C%20Rajasthan!5e0!3m2!1sen!2sin!4v1600000000000"
+              src={businessConfig.googleMapEmbed}
               width="100%" 
               height="450" 
               style={{border: 0}} 

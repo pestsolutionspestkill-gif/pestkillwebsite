@@ -9,6 +9,7 @@ import Navbar from './components/Navbar';
 import SmoothScroll from './components/SmoothScroll';
 import { FounderStrip } from './components/Founder';
 import ChatWidget from './components/ai/ChatWidget';
+import ErrorBoundary from './components/ErrorBoundary';
 const AntiTermitePiping = lazy(() => import('./pages/AntiTermitePiping'));
 const BookOnline = lazy(() => import('./pages/BookOnline'));
 const PestLibrary = lazy(() => import('./pages/PestLibrary'));
@@ -76,6 +77,7 @@ function App() {
       {!consoleMode && <Motion />}
       {!consoleMode && <Navbar />}
       <main style={{ minHeight: '100vh', paddingTop: consoleMode ? 0 : 'var(--nav-h)' }}>
+        <ErrorBoundary resetKey={pathname}>
         <Suspense fallback={<PageLoading />}>
         <Routes>
           <Route path="/" element={<Home />} />
@@ -127,6 +129,7 @@ function App() {
           <Route path="*" element={<NotFound />} />
         </Routes>
         </Suspense>
+        </ErrorBoundary>
       </main>
       {!consoleMode && !hasFounderSection && <FounderStrip />}
       {!consoleMode && <Footer />}

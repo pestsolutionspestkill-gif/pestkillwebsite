@@ -107,7 +107,7 @@ test('AI chat: request format, verified sources with site prices, thoughts hidde
   const text = req.body.contents.at(-1).parts[0].text;
   assert.match(text, /General Pest Control ₹1,200 \(1BHK\) · ₹1,500 \(2BHK\)/, 'the official rate list is a source');
   assert.match(text, /Cockroach Control ₹900 \(1BHK\)/, 'each service has its own rate');
-  assert.match(text, /post-construction \(existing buildings\) ₹7–₹9 per sq\.ft\./, 'termite rates unchanged');
+  assert.match(text, /post-construction \(existing buildings\) ₹6–₹10 per sq\.ft\./, 'termite rates from the central rate list');
   assert.match(text, /Basic AMC from ₹3,500 per month/);
   assert.match(req.body.systemInstruction.parts[0].text, /Estimates: when the person gives an area/);
   assert.match(text, /page="\/cockroach-control"/);

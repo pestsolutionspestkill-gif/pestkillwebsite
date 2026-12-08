@@ -7,8 +7,8 @@
 export const RATE_LIST_YEAR = '2026–27';
 
 export const RATES = {
-  // Anti-termite (unchanged PestKill rates)
-  termitePost: { min: 7, max: 9 },
+  // Anti-termite. Post-construction ₹6–10 confirmed by the owner (Dec 2026); pre-construction and piping unchanged.
+  termitePost: { min: 6, max: 10 },
   termitePre: { min: 12, max: 15 },
   porousPipe: { min: 22, max: 27 },
   // General pest control for homes (also used as "home pest control from")
