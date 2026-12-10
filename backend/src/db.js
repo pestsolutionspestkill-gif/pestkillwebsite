@@ -661,6 +661,42 @@ const SCHEMA = `
   CREATE INDEX IF NOT EXISTS idx_attendance_day ON attendance(day);
 `;
 
+// Two-way sync with the PestKill Super app: every synced row has updated_at (set by a trigger on each
+// insert/update) and app_id (the app's id for rows that came from the app); deletions are recorded.
+// Statements run one by one because the trigger functions contain semicolons.
+const SYNC_TABLES = { invoices: 'invoices', leads: 'leads', complaints: 'complaints', users: 'customers' };
+const SYNC_SCHEMA = [
+  'ALTER TABLE invoices ADD COLUMN IF NOT EXISTS updated_at TIMESTAMP',
+  'ALTER TABLE users ADD COLUMN IF NOT EXISTS updated_at TIMESTAMP',
+  ...Object.keys(SYNC_TABLES).flatMap((t) => [
+    `ALTER TABLE ${t} ADD COLUMN IF NOT EXISTS app_id TEXT`,
+    `CREATE UNIQUE INDEX IF NOT EXISTS idx_${t}_app_id ON ${t}(app_id) WHERE app_id IS NOT NULL`,
+    `CREATE INDEX IF NOT EXISTS idx_${t}_updated ON ${t}(updated_at)`,
+  ]),
+  `CREATE TABLE IF NOT EXISTS sync_deletions (
+    id SERIAL PRIMARY KEY,
+    entity TEXT NOT NULL,
+    row_id INTEGER NOT NULL,
+    app_id TEXT,
+    deleted_at TIMESTAMP NOT NULL DEFAULT (clock_timestamp() AT TIME ZONE 'utc')
+  )`,
+  'CREATE INDEX IF NOT EXISTS idx_sync_deletions_at ON sync_deletions(deleted_at)',
+  `CREATE OR REPLACE FUNCTION pk_sync_touch() RETURNS trigger AS $$
+    BEGIN NEW.updated_at := clock_timestamp() AT TIME ZONE 'utc'; RETURN NEW; END
+  $$ LANGUAGE plpgsql`,
+  `CREATE OR REPLACE FUNCTION pk_sync_deleted() RETURNS trigger AS $$
+    BEGIN INSERT INTO sync_deletions (entity, row_id, app_id) VALUES (TG_ARGV[0], OLD.id, OLD.app_id); RETURN OLD; END
+  $$ LANGUAGE plpgsql`,
+  ...Object.entries(SYNC_TABLES).flatMap(([t, entity]) => [
+    `DROP TRIGGER IF EXISTS pk_sync_touch ON ${t}`,
+    `CREATE TRIGGER pk_sync_touch BEFORE INSERT OR UPDATE ON ${t} FOR EACH ROW EXECUTE FUNCTION pk_sync_touch()`,
+    `DROP TRIGGER IF EXISTS pk_sync_deleted ON ${t}`,
+    `CREATE TRIGGER pk_sync_deleted AFTER DELETE ON ${t} FOR EACH ROW EXECUTE FUNCTION pk_sync_deleted('${entity}')`,
+  ]),
+  // rows that existed before the triggers get a timestamp once, so the first pull includes them
+  ...Object.keys(SYNC_TABLES).map((t) => `UPDATE ${t} SET updated_at = COALESCE(updated_at, created_at, clock_timestamp() AT TIME ZONE 'utc') WHERE updated_at IS NULL`),
+];
+
 export const slugify = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 80);
 
 // Loads the starter PCO catalogue the first time the shop table has no catalogue products.
@@ -751,6 +787,7 @@ export const initDb = async () => {
   for (const stmt of SCHEMA.split(';').map((s) => s.trim()).filter(Boolean)) {
     await driver.exec(stmt, []);
   }
+  for (const stmt of SYNC_SCHEMA) await driver.exec(stmt, []);
   await db.run("UPDATE users SET role = 'owner' WHERE role = 'admin'");
   await db.run("UPDATE users SET role = 'client' WHERE role = 'user' OR role IS NULL");
   await seedProducts();
