@@ -84,7 +84,7 @@ test('app invoices are created, updated and deleted on the website', async () =>
   assert.equal(one.j.status, 'paid');
   assert.ok(one.j.paid_at);
   // the website's own numbering is not disturbed by app numbers
-  const own = await call('POST', '/invoices', { customerName: 'Next', gstRate: 18, items: [{ description: 'Service', qty: 1, rate: 100 }] }, { token: O });
+  const own = await call('POST', '/invoices', { customerName: 'Next Customer', customerPhone: '9829099999', gstRate: 18, items: [{ description: 'Service', qty: 1, rate: 100 }] }, { token: O });
   assert.equal(own.s, 201, JSON.stringify(own.j));
   assert.match(own.j.number, /^PK-INV-\d{4}-\d+$/);
   // delete
