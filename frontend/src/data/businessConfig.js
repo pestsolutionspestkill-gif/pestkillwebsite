@@ -14,8 +14,12 @@ const businessConfig = {
   // PMAR membership is current; the membership number is shown only once the owner provides it.
   pmarMember: true,
   pmarNumber: "",
-  googleMapEmbed: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3502.567974718769!3d75.924789!3d26.924789!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzbCsDU1JzQ2LjYiTiA3NcKwNTUnMjQuMk4!5e0!3m2!1sen!2sin!4v1600000000000",
-  googleMapLink: "https://www.google.com/maps/search/F-52+Balaji+Tower+Vidhyadhar+Nagar+Jaipur",
+  // Office location, as on the PestKill Google Business Profile (Balaji Tower, Vidhyadhar Nagar).
+  geo: { lat: 26.9701524, lng: 75.7737392 },
+  // Map on the Contact and About pages: shows the PestKill pin at the office.
+  googleMapEmbed: "https://www.google.com/maps?q=Pest+kill+Pest+Solutions,+Balaji+Tower,+F-52,+Vidhyadhar+Nagar,+Jaipur&ll=26.9701524,75.7737392&z=16&output=embed",
+  // Opens the PestKill listing on Google Maps (directions, reviews).
+  googleMapLink: "https://www.google.com/maps/search/?api=1&query=Pest+kill+Pest+Solutions&query_place_id=ChIJGUCK_KCzbTkRVv8XBfRnHFM",
   workingHours: "Mon-Sat: 9:00 AM - 7:00 PM",
   // Business licences, exactly as printed on the licences. Shown site-wide; the owner manages
   // visibility, the licence copy and the verified authority/validity in Admin → Licences.

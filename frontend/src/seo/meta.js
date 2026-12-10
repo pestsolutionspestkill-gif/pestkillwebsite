@@ -38,7 +38,7 @@ const business = () => ({
   '@type': ['LocalBusiness', 'HomeAndConstructionBusiness'],
   '@id': BUSINESS_ID,
   name: businessConfig.businessName,
-  alternateName: ['PestKill', 'Pest Kill Solutions'],
+  alternateName: ['PestKill', 'Pest Kill', 'Pest Kill Solutions', 'PestKill Jaipur', 'पेस्ट किल', 'पेस्टकिल पेस्ट सॉल्यूशंस'],
   description: 'Licensed pest control company based in Jaipur. Pest control services across India, with teams dispatched from Jaipur, and professional pesticide supply with delivery across India.',
   url: abs('/'),
   logo: abs('/images/brand/pestkill-emblem.png'),
@@ -51,8 +51,11 @@ const business = () => ({
     streetAddress: 'F-52, Balaji Tower 1st, Vidhyadhar Nagar',
     addressLocality: 'Jaipur',
     addressRegion: 'Rajasthan',
+    postalCode: '302039',
     addressCountry: 'IN',
   },
+  geo: { '@type': 'GeoCoordinates', latitude: businessConfig.geo.lat, longitude: businessConfig.geo.lng },
+  hasMap: businessConfig.googleMapLink,
   openingHoursSpecification: [{
     '@type': 'OpeningHoursSpecification',
     dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
@@ -62,7 +65,12 @@ const business = () => ({
   taxID: businessConfig.gstin || undefined,
   identifier: [{ '@type': 'PropertyValue', propertyID: 'GSTIN', value: businessConfig.gstin }, { '@type': 'PropertyValue', propertyID: 'Udyam', value: businessConfig.udyam }],
   founder: { '@type': 'Person', name: businessConfig.founder, jobTitle: businessConfig.founderTitle },
-  knowsAbout: ['Termite control', 'Anti-termite treatment', 'Cockroach control', 'Bed bug treatment', 'Rodent control', 'Mosquito control', 'Fumigation', 'Integrated pest management'],
+  knowsAbout: [
+    'Pest control', 'Termite control', 'Anti-termite treatment', 'Cockroach control', 'Bed bug treatment', 'Rodent control', 'Mosquito control', 'Fumigation', 'Integrated pest management',
+    // How people search in Hindi and Hinglish.
+    'पेस्ट कंट्रोल', 'दीमक नियंत्रण', 'दीमक का इलाज', 'कॉकरोच कंट्रोल', 'खटमल का इलाज', 'चूहा नियंत्रण', 'मच्छर नियंत्रण',
+    'Deemak treatment', 'Deemak control', 'Khatmal treatment', 'Chuha control', 'Machhar control',
+  ],
   ...(businessConfig.socialProfiles?.length ? { sameAs: businessConfig.socialProfiles } : {}),
 });
 
@@ -132,8 +140,8 @@ const svcPage = (slug, path, title, description) => {
 
 const STATIC = {
   '/': {
-    title: 'Pest Control in Jaipur & All Rajasthan | PestKill Pest Solutions',
-    description: `Licensed pest control across India from Jaipur. Homes from ${homeFrom} + GST, termite treatment from ${termiteFrom}. Inspection, written report, photo proof.`,
+    title: 'Pest Control in Jaipur & All Rajasthan | पेस्ट कंट्रोल | PestKill',
+    description: `Licensed pest control in Jaipur & all Rajasthan: दीमक (deemak), कॉकरोच, खटमल, चूहा, मच्छर. Homes from ${homeFrom} + GST, termite from ${termiteFrom}. Free inspection.`,
     schema: [business(), website(), faqPage(HOME_FAQS)],
   },
   '/pricing': {
@@ -150,17 +158,17 @@ const STATIC = {
     'Anti-Termite Piping (Porous Pipe System) in Jaipur | PestKill',
     `Pre-construction porous pipe anti-termite system at ₹${RATES.porousPipe.min}–${RATES.porousPipe.max}/sq.ft. Pipes laid under the floor and refilled from outside, without drilling. Jaipur and all Rajasthan.`),
   '/termite-control': svcPage('termite-control', '/termite-control',
-    'Termite Control & Deemak Treatment in Jaipur, Rajasthan | PestKill',
-    `Anti-termite treatment for existing homes from ₹${RATES.termitePost.min}–${RATES.termitePost.max}/sq.ft. and pre-construction from ₹${RATES.termitePre.min}/sq.ft. (+ GST), with a written repoanty. Free inspection across Rajasthan.`),
+    'Termite & Deemak (दीमक) Treatment in Jaipur, Rajasthan | PestKill',
+    `Deemak ka ilaj: anti-termite treatment for homes from ₹${RATES.termitePost.min}–${RATES.termitePost.max}/sq.ft., pre-construction from ₹${RATES.termitePre.min}/sq.ft. (+ GST), written warranty. Free inspection.`),
   '/cockroach-control': svcPage('cockroach-control', '/cockroach-control',
-    'Cockroach Control in Jaipur & Rajasthan from ₹1,200 | PestKill',
+    'Cockroach Control (कॉकरोच) in Jaipur & Rajasthan from ₹1,200 | PestKill',
     `Odourless gel and spray cockroach treatment for kitchens, homes, hotels and restaurants. 1BHK ${homeFrom}, 2BHK ${inr(RATES.home['2BHK'])}, 3BHK ${inr(RATES.home['3BHK'])} (+ GST), with photo proof.`),
   '/bed-bug-treatment': svcPage('bed-bugs', '/bed-bug-treatment',
-    'Bed Bug Treatment in Jaipur & Rajasthan | Khatmal Control | PestKill',
+    'Bed Bug & Khatmal (खटमल) Treatment in Jaipur, Rajasthan | PestKill',
     `Bed bug (khatmal) treatment for homes, hostels, PGs and hotels with a follow-up visit. Homes from ${homeFrom}. Inspection, written report, Safe Home plan.`),
   '/rodent-control': svcPage('rodent-control', '/rodent-control',
-    'Rodent & Rat Control in Jaipur & Rajasthan | PestKill',
-    'Rat and mouse control with bait stations, trapping and proofing for homes, shops, godowns and factories. Audit-ready reports for food and pharma units.'),
+    'Rat & Chuha (चूहा) Control in Jaipur & Rajasthan | PestKill',
+    'Rat and mouse (chuha) control with bait stations, trapping and proofing for homes, shops, godowns and factories. Audit-ready reports for food and pharma units.'),
   '/book': {
     title: 'Book Pest Control Online in Rajasthan | Instant Price | PestKill',
     description: `Book pest control in 60 seconds. Choose a service, see the starting price, pick a date and time slot. Homes from ${homeFrom} + GST. We confirm availability for your location by phone.`,
@@ -207,8 +215,8 @@ const STATIC = {
     crumbs: [{ name: 'Integrated pest management', path: '/integrated-pest-management' }],
   },
   '/locations': {
-    title: `Pest Control Across Rajasthan: ${CITIES.length} Cities | PestKill`,
-    description: `Pest control in ${CITIES.slice(0, 6).map((c) => c.name).join(', ')} and every district of Rajasthan. Head office in Jaipur. Free inspection.`,
+    title: `Pest Control Across Rajasthan: ${CITIES.length} Cities | राजस्थान | PestKill`,
+    description: `Pest control in ${CITIES.slice(0, 6).map((c) => c.name).join(', ')} and every district of Rajasthan (राजस्थान में पेस्ट कंट्रोल). Head office in Jaipur. Free inspection.`,
     crumbs: [{ name: 'Rajasthan', path: '/locations' }],
   },
   '/careers': {
@@ -271,6 +279,12 @@ const PRIVATE_TITLES = { '/login': 'Log in', '/register': 'Create an account', '
 // Alternate URLs that show the same page as a canonical one.
 export { REDIRECTS } from './redirects';
 
+// Hindi words people search with, added to service page titles.
+const SERVICE_HI = {
+  'mosquito-control': 'मच्छर', 'fly-control': 'मक्खी', 'general-pest-control': 'पेस्ट कंट्रोल', 'bird-control': 'कबूतर जाली', 'lizard-control': 'छिपकली',
+  'cockroach-control': 'कॉकरोच', 'termite-control': 'दीमक', 'rodent-control': 'चूहा', 'bed-bugs': 'खटमल',
+};
+
 const dynamicPage = (path) => {
   let m;
   if ((m = /^\/pest-control\/([a-z-]+)$/.exec(path))) {
@@ -278,9 +292,9 @@ const dynamicPage = (path) => {
     if (!city) return null;
     const region = REGIONS[city.region];
     const top = region.pests.slice(0, 3).map((p) => getPest(p.slug)?.name.toLowerCase()).filter(Boolean);
-    const description = `Pest control in ${city.name} for ${top.slice(0, 2).join(' and ')}. Homes from ${homeFrom}, termites from ${termiteFrom}. Teams dispatched from Jaipur. Call ${businessConfig.phoneNumber.replace('+91-', '')}.`;
+    const description = `${city.hi} में पेस्ट कंट्रोल: pest control in ${city.name} for ${top.slice(0, 2).join(' and ')}. Homes from ${homeFrom}, termites from ${termiteFrom}. Call ${businessConfig.phoneNumber.replace('+91-', '')}.`;
     return {
-      title: `Pest Control in ${city.name} | Termite & Cockroach | PestKill`,
+      title: `Pest Control in ${city.name} | ${city.hi} पेस्ट कंट्रोल | PestKill`,
       description,
       image: pestMedia[region.pests[0].slug]?.src,
       schema: [
@@ -295,7 +309,8 @@ const dynamicPage = (path) => {
     const svc = getService(slug);
     if (!svc || svc.path !== path) return null;
     const extra = extraServices[slug];
-    return svcPage(slug, path, `${extra?.name || svc.name} in Jaipur & Rajasthan | PestKill`, clip(`${extra?.desc || svc.summary} Written service report; teams dispatched from Jaipur.`));
+    const hi = SERVICE_HI[slug] ? ` (${SERVICE_HI[slug]})` : '';
+    return svcPage(slug, path, `${extra?.name || svc.name}${hi} in Jaipur & Rajasthan | PestKill`, clip(`${extra?.desc || svc.summary} Written service report; teams dispatched from Jaipur.`));
   }
   if ((m = /^\/pests\/([a-z-]+)$/.exec(path))) {
     const pest = getPest(m[1]);

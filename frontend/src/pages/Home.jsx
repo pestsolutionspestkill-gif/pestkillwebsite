@@ -28,6 +28,13 @@ const services = [
   { name: 'General Pest Control', slug: 'general-pest-control', icon: ShieldCheck, desc: 'Annual maintenance contracts covering ants, spiders, flies and crawling insects.', tag: 'Annual contract' },
 ];
 
+// Every service shown on the home page, for the free-inspection form.
+const inspectionOptions = [
+  ...services.map((s) => s.name),
+  'Mosquito Control', 'Fly Control', 'Ant Control', 'Bird Netting', 'Bird Spikes', 'Bee Hive Removal', 'Wildlife Management',
+  'Not sure / other',
+];
+
 const whyChooseUs = [
   { title: 'Trained Technicians', text: 'Trained staff carry out every treatment and explain what was done.', icon: Users },
   { title: 'Professional Equipment', text: 'Industrial sprayers, drilling rigs and ULV foggers.', icon: Wrench },
@@ -176,7 +183,7 @@ const Home = () => {
                 <input type="tel" placeholder="Phone number" aria-label="Phone number" autoComplete="tel" className="form-input" value={formData.phone} onChange={e => setFormData({ ...formData, phone: e.target.value })} required />
                 <select className="form-input" aria-label="Service needed" value={formData.service} onChange={e => setFormData({ ...formData, service: e.target.value })}>
                   <option value="">Select a service</option>
-                  {services.map(s => <option key={s.slug} value={s.name}>{s.name}</option>)}
+                  {inspectionOptions.map((name) => <option key={name} value={name}>{name}</option>)}
                 </select>
                 <FormError error={formError} />
                 <button type="submit" className="btn btn-primary btn-block btn-lg" disabled={sending}>{sending ? 'Sending…' : <>Request Inspection <ArrowRight size={18} /></>}</button>

@@ -18,7 +18,9 @@ const LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/;
 
 // SITE_URL (e.g. https://www.pestkill.in) is the one address search engines should index.
 const configuredSite = () => (process.env.SITE_URL || '').trim().replace(/\/+$/, '');
-const siteUrlFor = (req) => configuredSite() || `${req.protocol}://${req.get('host')}`;
+// Without SITE_URL, the live site is still https: Render ends https at its proxy, so the request
+// itself can look like http. Only local development keeps http.
+const siteUrlFor = (req) => configuredSite() || `${LOCAL.test(req.hostname) ? req.protocol : 'https'}://${req.get('host')}`;
 
 export const mountWebsite = async (app, distDir) => {
   const shellFile = path.join(distDir, '_shell.html');
