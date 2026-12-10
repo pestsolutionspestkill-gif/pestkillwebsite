@@ -694,7 +694,7 @@ const SYNC_SCHEMA = [
     `CREATE TRIGGER pk_sync_deleted AFTER DELETE ON ${t} FOR EACH ROW EXECUTE FUNCTION pk_sync_deleted('${entity}')`,
   ]),
   // rows that existed before the triggers get a timestamp once, so the first pull includes them
-  ...Object.keys(SYNC_TABLES).map((t) => `UPDATE ${t} SET updated_at = COALESCE(updated_at, created_at, clock_timestamp() AT TIME ZONE 'utc') WHERE updated_at IS NULL`),
+  ...Object.keys(SYNC_TABLES).map((t) => `UPDATE ${t} SET updated_at = clock_timestamp() AT TIME ZONE 'utc' WHERE updated_at IS NULL`),
 ];
 
 export const slugify = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 80);
