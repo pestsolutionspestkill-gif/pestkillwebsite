@@ -26,6 +26,7 @@ import verifyRoutes from './routes/verifyRoutes.js';
 import aiRoutes, { startAiHousekeeping } from './routes/aiRoutes.js';
 import documentRoutes from './routes/documentRoutes.js';
 import doseRoutes from './routes/doseRoutes.js';
+import syncRoutes from './routes/syncRoutes.js';
 import { licenceRouter, standardRouter, referencePriceRouter } from './routes/registryRoutes.js';
 import { ah, setJwtSecret } from './middleware/rbac.js';
 import { mountWebsite } from './seo.js';
@@ -90,7 +91,7 @@ const imageJson = express.json({ limit: '2.5mb' });
 // PDF datasheets and licence copies: up to 5 MB files, about 6.7 MB as base64.
 const documentJson = express.json({ limit: '7mb' });
 app.use((req, res, next) => {
-  if (/^\/api\/(products\/\d+\/documents\/[a-z]+|buyers\/documents\/[a-z]+|documents|documents\/\d+|licences\/\d+\/document|replacements|ai\/chat)$/.test(req.path)) return documentJson(req, res, next);
+  if (/^\/api\/(products\/\d+\/documents\/[a-z]+|buyers\/documents\/[a-z]+|documents|documents\/\d+|licences\/\d+\/document|replacements|ai\/chat|sync\/push|sync\/delete|sync\/ai)$/.test(req.path)) return documentJson(req, res, next);
   return (/^\/api\/(products\/\d+\/image|jobs\/\d+\/photos)$/.test(req.path) ? imageJson : smallJson)(req, res, next);
 });
 
@@ -112,6 +113,7 @@ app.use('/api/verify', verifyRoutes);
 app.use('/api/ai', aiRoutes);
 app.use('/api/documents', documentRoutes);
 app.use('/api/doses', doseRoutes);
+app.use('/api/sync', syncRoutes);
 app.use('/api/licences', licenceRouter);
 app.use('/api/standards', standardRouter);
 app.use('/api/reference-prices', referencePriceRouter);
