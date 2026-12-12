@@ -92,7 +92,7 @@ const imageJson = express.json({ limit: '2.5mb' });
 // PDF datasheets and licence copies: up to 5 MB files, about 6.7 MB as base64.
 const documentJson = express.json({ limit: '7mb' });
 app.use((req, res, next) => {
-  if (/^\/api\/(products\/\d+\/documents\/[a-z]+|buyers\/documents\/[a-z]+|documents|documents\/\d+|licences\/\d+\/document|replacements|ai\/chat|sync\/push|sync\/delete|sync\/ai)$/.test(req.path)) return documentJson(req, res, next);
+  if (/^\/api\/(products\/\d+\/documents\/[a-z]+|buyers\/documents\/[a-z]+|documents|documents\/\d+|licences\/\d+\/document|replacements|ai\/chat|sync\/push|sync\/delete|sync\/ai|sync\/products)$/.test(req.path)) return documentJson(req, res, next);
   return (/^\/api\/(products\/\d+\/image|jobs\/\d+\/photos)$/.test(req.path) ? imageJson : smallJson)(req, res, next);
 });
 

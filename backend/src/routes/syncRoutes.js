@@ -156,6 +156,45 @@ router.post('/push', ah(async (req, res) => {
   res.json({ results });
 }));
 
+
+// ---------------------------------------------------------------- products from the app (MRP and photo)
+// The app sends a product's MRP and/or main photo when they change there. Matched by website id, or by brand + name
+// + pack size. The MRP is shown at once (Owner's rule) and the photo replaces the website photo.
+const IMG_TYPES = { 'image/jpeg': [0xff, 0xd8], 'image/png': [0x89, 0x50], 'image/webp': [0x52, 0x49] };
+router.post('/products', ah(async (req, res) => {
+  const rows = Array.isArray(req.body?.rows) ? req.body.rows.slice(0, 50) : [];
+  const results = [];
+  for (const r of rows) {
+    try {
+      let p = r.website_id ? await db.get('SELECT id FROM products WHERE id = ?', Number(r.website_id)) : null;
+      if (!p && r.brand && r.name) {
+        p = await db.get(`SELECT id FROM products WHERE LOWER(brand) = LOWER(?) AND LOWER(name) = LOWER(?)
+          AND LOWER(COALESCE(pack_size, '')) = LOWER(COALESCE(?, '')) ORDER BY id LIMIT 1`, String(r.brand), String(r.name), r.pack_size || '');
+      }
+      if (!p) { results.push({ app_id: r.app_id, ok: false, error: 'not found' }); continue; }
+      if (r.mrp != null && Number(r.mrp) > 0) {
+        const mrp = money(r.mrp);
+        await db.run(`UPDATE products SET mrp = ?, price = ?, mrp_verified = 1, mrp_verified_at = (now() AT TIME ZONE 'utc'),
+          mrp_note = COALESCE(?, mrp_note) WHERE id = ?`, mrp, mrp, text(r.mrp_note, 200), p.id);
+      }
+      if (r.image_b64 && IMG_TYPES[r.image_mime]) {
+        const data = Buffer.from(String(r.image_b64), 'base64');
+        const magic = IMG_TYPES[r.image_mime];
+        if (data.length < 100 || data.length > 5 * 1024 * 1024 || data[0] !== magic[0] || data[1] !== magic[1]) throw new Error('bad image');
+        await db.run(`INSERT INTO product_images (product_id, mime, data, updated_at, source_url, credit, licence_note)
+          VALUES (?, ?, ?, (now() AT TIME ZONE 'utc'), ?, 'PestKill Super app', NULL)
+          ON CONFLICT (product_id) DO UPDATE SET mime = EXCLUDED.mime, data = EXCLUDED.data, updated_at = EXCLUDED.updated_at,
+            source_url = EXCLUDED.source_url, credit = EXCLUDED.credit`, p.id, r.image_mime, data, text(r.image_source, 500));
+      }
+      results.push({ app_id: r.app_id, id: p.id, ok: true });
+    } catch (e) {
+      results.push({ app_id: r.app_id, ok: false, error: String(e.message || e).slice(0, 200) });
+    }
+  }
+  audit(req, 'sync.products', 'product', null, { rows: rows.length, ok: results.filter((x) => x.ok).length });
+  res.json({ results });
+}));
+
 router.post('/delete', ah(async (req, res) => {
   const entity = String(req.body?.entity || '');
   if (!['invoices', 'leads', 'complaints'].includes(entity)) return res.status(400).json({ error: 'Unknown entity.' });
