@@ -31,7 +31,7 @@ export const strengthOf = (technical) => {
 };
 
 /** Solid formulations are measured in grams; the rest in millilitres. */
-export const unitFor = (product) => (/^(WP|WG|SG|GR|DP|RB|Powder|Bait|Cake|Block|Chalk|Granules?)$/i.test(product?.formulation || '') ? 'g' : 'ml');
+export const unitFor = (product) => (/^(WP|WG|SG|GR|DP|RB|Gel|Powder|Bait|Cake|Block|Chalk|Granules?)$/i.test(product?.formulation || '') ? 'g' : 'ml');
 
 /**
  * Dilution from the standard for a concentrate the standard lists.

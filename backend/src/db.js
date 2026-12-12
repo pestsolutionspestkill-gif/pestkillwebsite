@@ -470,6 +470,42 @@ const SCHEMA = `
   CREATE INDEX IF NOT EXISTS idx_reference_prices_product ON reference_prices(product_id);
 
   CREATE INDEX IF NOT EXISTS idx_dose_records_activity ON dose_records(activity, status);
+  -- Product ratings, reviews and customer questions (one review per person per product; all pack sizes share them).
+  CREATE TABLE IF NOT EXISTS product_reviews (
+    id SERIAL PRIMARY KEY,
+    product_key TEXT NOT NULL,
+    product_id INTEGER REFERENCES products(id) ON DELETE SET NULL,
+    user_id INTEGER REFERENCES users(id) ON DELETE CASCADE,
+    author_name TEXT NOT NULL,
+    rating INTEGER NOT NULL CHECK (rating BETWEEN 1 AND 5),
+    title TEXT,
+    body TEXT,
+    verified_buyer INTEGER NOT NULL DEFAULT 0,
+    status TEXT NOT NULL DEFAULT 'published',
+    hidden_reason TEXT,
+    created_at TIMESTAMP DEFAULT ${NOW},
+    updated_at TIMESTAMP DEFAULT ${NOW},
+    UNIQUE (product_key, user_id)
+  );
+  CREATE INDEX IF NOT EXISTS idx_product_reviews_key ON product_reviews(product_key, status);
+  CREATE TABLE IF NOT EXISTS product_questions (
+    id SERIAL PRIMARY KEY,
+    product_key TEXT NOT NULL,
+    product_id INTEGER REFERENCES products(id) ON DELETE SET NULL,
+    user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
+    author_name TEXT NOT NULL,
+    question TEXT NOT NULL,
+    answer TEXT,
+    answered_by INTEGER REFERENCES users(id) ON DELETE SET NULL,
+    answered_at TIMESTAMP,
+    status TEXT NOT NULL DEFAULT 'published',
+    created_at TIMESTAMP DEFAULT ${NOW}
+  );
+  CREATE INDEX IF NOT EXISTS idx_product_questions_key ON product_questions(product_key, status);
+  -- Gel/bait/dust (amount per m²) and fogging (per hectare) label rates.
+  ALTER TABLE dose_records ADD COLUMN IF NOT EXISTS amount_per_sqm DOUBLE PRECISION;
+  ALTER TABLE dose_records ADD COLUMN IF NOT EXISTS product_per_ha DOUBLE PRECISION;
+  ALTER TABLE dose_records ADD COLUMN IF NOT EXISTS diluent_per_ha DOUBLE PRECISION;
 
   -- Licence and GST certificate copies uploaded by PCO buyers for verification.
   CREATE TABLE IF NOT EXISTS buyer_documents (
@@ -823,6 +859,123 @@ const applyArbudaBrochure = async () => {
   return summary;
 };
 
+// Envu catalogue 2024: names, active ingredients, pack sizes and details for every product in it; missing packs are
+// added (with the photo of another pack of the same product). Prices, MRPs and photos stay. Runs once per version.
+const applyEnvuCatalogue = async () => {
+  const cat = JSON.parse(fs.readFileSync(path.join(__dirname, 'data/envuCatalogue.json'), 'utf8'));
+  const key = `catalog:${cat.version}`;
+  if (await db.get('SELECT 1 FROM app_settings WHERE key = ?', key)) return null;
+  const brand = cat.brand;
+  let added = 0; let updated = 0;
+  let sort = Number((await db.get('SELECT COALESCE(MAX(sort), 0) AS m FROM products'))?.m || 0);
+  await db.tx(async (t) => {
+    for (const p of cat.products) {
+      if (p.rename_from) {
+        for (const r of await t.all('SELECT id, pack_size FROM products WHERE brand = ? AND name = ?', brand, p.rename_from)) {
+          const slug = slugify(`${brand} ${p.name} ${r.pack_size}`);
+          const clash = await t.get('SELECT id FROM products WHERE slug = ? AND id <> ?', slug, r.id);
+          await t.run('UPDATE products SET name = ?, slug = ? WHERE id = ?', p.name, clash ? `${slug}-${r.id}` : slug, r.id);
+        }
+      }
+      for (const [oldPack, newPack] of Object.entries(p.pack_renames || {})) {
+        const r = await t.get('SELECT id FROM products WHERE brand = ? AND name = ? AND pack_size = ?', brand, p.name, oldPack);
+        const exists = await t.get('SELECT id FROM products WHERE brand = ? AND name = ? AND pack_size = ?', brand, p.name, newPack);
+        if (r && !exists) {
+          const slug = slugify(`${brand} ${p.name} ${newPack}`);
+          const clash = await t.get('SELECT id FROM products WHERE slug = ? AND id <> ?', slug, r.id);
+          await t.run('UPDATE products SET pack_size = ?, slug = ? WHERE id = ?', newPack, clash ? `${slug}-${r.id}` : slug, r.id);
+        }
+      }
+      const photo = await t.get(`SELECT i.mime, i.data, i.credit, i.source_url FROM product_images i JOIN products x ON x.id = i.product_id
+        WHERE x.brand = ? AND x.name = ? ORDER BY x.id LIMIT 1`, brand, p.name);
+      for (const pack of p.packs) {
+        const text = [p.technical, p.formulation, p.category, p.packStyle, p.usage, p.description, p.specs];
+        const row = await t.get('SELECT id FROM products WHERE brand = ? AND name = ? AND pack_size = ?', brand, p.name, pack);
+        if (row) {
+          await t.run(`UPDATE products SET technical = ?, formulation = ?, category = ?, pack_style = ?, usage_info = ?, description = ?,
+            how_to_use = ?, is_active = 1 WHERE id = ?`, ...text, row.id);
+          updated += 1;
+        } else {
+          sort += 10;
+          let slug = slugify(`${brand} ${p.name} ${pack}`);
+          if (await t.get('SELECT id FROM products WHERE slug = ?', slug)) slug = `${slug}-${sort}`;
+          const id = (await t.get(`INSERT INTO products (name, brand, technical, formulation, category, pack_style, usage_info, description,
+            how_to_use, pack_size, sort, slug, stock, mrp, price) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NULL, NULL, NULL) RETURNING id`,
+          p.name, brand, ...text, pack, sort, slug)).id;
+          if (photo) {
+            await t.run(`INSERT INTO product_images (product_id, mime, data, updated_at, credit, source_url) VALUES (?, ?, ?, ${NOW}, ?, ?)`,
+              id, photo.mime, photo.data, photo.credit || null, photo.source_url || null);
+          }
+          added += 1;
+        }
+      }
+    }
+  });
+  const summary = { added, updated };
+  await db.run('INSERT INTO app_settings (key, value) VALUES (?, ?) ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value', key, JSON.stringify(summary));
+  console.log(`Envu catalogue applied: ${JSON.stringify(summary)}`);
+  return summary;
+};
+
+// Dose records from the Arbuda brochure and the Envu catalogue (label rates; termite solution volumes from IS 6313).
+// "Chemical-wise": a spray record without a coverage rate takes it from the same chemical's record, and every other
+// shop product with exactly the same active ingredient, strength and formulation gets the same figures, marked as such.
+const DOSE_COLS = ['product_per_litre', 'rate_horizontal', 'rate_vertical', 'rate_running', 'product_per_1000l', 'bait_per_point',
+  'amount_per_sqm', 'product_per_ha', 'diluent_per_ha'];
+const chemKey = (t) => String(t || '').toLowerCase().replace(/chlorpyriphos/g, 'chlorpyrifos').replace(/w\/w/g, '').replace(/[^a-z0-9.%+]/g, '');
+export const brochureDosePlan = (products, seed) => {
+  const byName = new Map();
+  for (const p of products) { const k = `${p.brand.toLowerCase()}|${p.name.toLowerCase()}`; if (!byName.has(k)) byName.set(k, p); }
+  const rows = [];
+  for (const r of seed.records) {
+    const p = byName.get(`${r.brand.toLowerCase()}|${r.name.toLowerCase()}`);
+    if (!p) continue;
+    for (const act of r.activities) {
+      const vals = Object.fromEntries(DOSE_COLS.map((k) => [k, r[k] ?? null]));
+      let src = `${r.src} (${r.brand} ${r.name})`;
+      if (r.is6313) { Object.assign(vals, seed.is6313[act] || {}); src += `; ${seed.is6313.note}`; }
+      rows.push({ product: p, activity: act, method: r.method, unit: r.unit, vals, notes: r.notes || null, src, chem: chemKey(p.technical) });
+    }
+  }
+  const spray = ['cockroach', 'general', 'mosquito_residual', 'bedbug'];
+  for (const row of rows) {
+    if (row.vals.product_per_litre && !row.vals.rate_horizontal && spray.includes(row.activity)) {
+      const twin = rows.find((o) => o !== row && o.chem === row.chem && o.activity === row.activity && o.vals.rate_horizontal);
+      if (twin) { row.vals.rate_horizontal = twin.vals.rate_horizontal; row.src += `; coverage rate as for ${twin.product.brand} ${twin.product.name} (same chemical)`; }
+    }
+  }
+  const covered = new Set(rows.map((r) => `${r.product.brand.toLowerCase()}|${r.product.name.toLowerCase()}`));
+  const extra = [];
+  for (const [k, p] of byName) {
+    const ck = chemKey(p.technical);
+    if (covered.has(k) || !ck.includes('%')) continue;
+    for (const r of rows) {
+      if (r.chem === ck && r.product !== p) {
+        extra.push({ ...r, product: p, vals: { ...r.vals }, src: `Same chemical and strength as ${r.product.brand} ${r.product.name} — ${r.src}. Check this product's own label.` });
+      }
+    }
+  }
+  return [...rows, ...extra];
+};
+
+const applyBrochureDoses = async () => {
+  const seed = JSON.parse(fs.readFileSync(path.join(__dirname, 'data/doseSeed.json'), 'utf8'));
+  const key = `catalog:${seed.version}`;
+  if (await db.get('SELECT 1 FROM app_settings WHERE key = ?', key)) return null;
+  const products = await db.all('SELECT id, brand, name, technical FROM products WHERE is_active = 1 ORDER BY id');
+  let n = 0;
+  for (const row of brochureDosePlan(products, seed)) {
+    if (await db.get('SELECT 1 FROM dose_records WHERE product_id = ? AND activity = ? AND method = ?', row.product.id, row.activity, row.method)) continue;
+    await db.run(`INSERT INTO dose_records (product_id, activity, method, amount_unit, notes, source_note, status, verified_at, updated_at, ${DOSE_COLS.join(', ')})
+      VALUES (?, ?, ?, ?, ?, ?, 'verified', ${NOW}, ${NOW}, ${DOSE_COLS.map(() => '?').join(', ')})`,
+    row.product.id, row.activity, row.method, row.unit, row.notes, row.src, ...DOSE_COLS.map((c) => row.vals[c]));
+    n += 1;
+  }
+  await db.run('INSERT INTO app_settings (key, value) VALUES (?, ?) ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value', key, JSON.stringify({ records: n }));
+  console.log(`Brochure dose records added: ${n}`);
+  return n;
+};
+
 // Login-token signing key. Uses JWT_SECRET when it is set to 32+ characters; otherwise a random
 // key is generated once and kept in the database, so sessions survive restarts without manual setup.
 export const resolveJwtSecret = async () => {
@@ -844,6 +997,8 @@ export const initDb = async () => {
   await db.run("UPDATE users SET role = 'client' WHERE role = 'user' OR role IS NULL");
   await seedProducts();
   await applyArbudaBrochure();
+  await applyEnvuCatalogue();
+  await applyBrochureDoses();
   await seedRegistry();
   await seedMrpSources();
   return db;
