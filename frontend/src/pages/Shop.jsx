@@ -12,6 +12,7 @@ import { priceInfo, priceNote, rupees, quoteLink, fmtEnds, PEST_OPTIONS, pestLab
 import './Shop.css';
 import Credentials, { LicenceLine } from '../components/Credentials';
 import { RecentlyViewed } from '../components/RecentlyViewed';
+import { RatingPill } from '../components/ProductReviews';
 
 export const BuyerBanner = () => {
   const { user } = useAuth();
@@ -75,6 +76,7 @@ export const ProductCard = ({ p }) => (
       <span className="pcard-brand">{p.brand}</span>
       <Link to={`/shop/${p.slug}`} className="pcard-name">{p.name}</Link>
       <span className="pcard-tech">{p.technical}</span>
+      {p.rating_avg != null && <RatingPill avg={p.rating_avg} count={p.rating_count} />}
       <span className="pcard-pack">{p.pack_size}{p.stock != null && p.stock > 0 && p.stock <= 10 ? <em> · Only {p.stock} left</em> : ''}</span>
       <Price product={p} />
       <AddToCart product={p} block />
@@ -82,7 +84,7 @@ export const ProductCard = ({ p }) => (
   </article>
 );
 
-const SORTS = [['', 'Featured'], ['price-asc', 'Price: low to high'], ['price-desc', 'Price: high to low'], ['name', 'Name A–Z']];
+const SORTS = [['', 'Featured'], ['price-asc', 'Price: low to high'], ['price-desc', 'Price: high to low'], ['rating', 'Customer rating'], ['name', 'Name A–Z']];
 
 const Shop = () => {
   const [params, setParams] = useSearchParams();
