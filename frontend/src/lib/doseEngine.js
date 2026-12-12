@@ -110,6 +110,28 @@ export const calculate = ({ activity, record, measures }) => {
     return { components: [{ key: 'points', label: 'Bait points', quantity: n, unit: 'points', rate: record.bait_per_point, rateUnit: 'g per point', solutionL: null }],
       skipped: [], solutionL: null, product: { amount: n * record.bait_per_point, unit: 'g' }, waterL: null };
   }
+  if (activity === 'spot_bait') {
+    const a = pos(measures.surfaceSqm);
+    if (!a) return { error: 'Enter the area to treat.' };
+    if (!record.amount_per_sqm) return { error: 'The label amount per m² has not been entered for this product.' };
+    return { components: [{ key: 'area', label: 'Area treated', quantity: a, unit: 'm²', rate: record.amount_per_sqm, rateUnit: `${unit} per m²`, solutionL: null }],
+      skipped: [], solutionL: null, product: { amount: a * record.amount_per_sqm, unit }, waterL: null };
+  }
+  if (activity === 'fogging') {
+    const ha = pos(measures.hectares);
+    if (!ha) return { error: 'Enter the area to fog in hectares.' };
+    if (!record.product_per_ha) return { error: 'The label rate per hectare has not been entered for this product.' };
+    const diluent = record.diluent_per_ha ? ha * record.diluent_per_ha : null;
+    return { components: [{ key: 'area', label: 'Area fogged', quantity: ha, unit: 'ha', rate: record.product_per_ha, rateUnit: `${unit} per ha`, solutionL: diluent }],
+      skipped: [], solutionL: diluent, product: { amount: ha * record.product_per_ha, unit }, waterL: diluent };
+  }
+  // Surface sprays: "litres of solution to make" works with the label dilution alone.
+  if (parts && pos(measures.solutionL) && record.product_per_litre && (!pos(measures.surfaceSqm) || !record.rate_horizontal)) {
+    const sol = pos(measures.solutionL);
+    const amount = sol * record.product_per_litre;
+    return { components: [{ key: 'solution', label: 'Spray solution', quantity: sol, unit: 'L', rate: record.product_per_litre, rateUnit: `${unit} per L`, solutionL: sol }],
+      skipped: [], solutionL: sol, product: { amount, unit }, waterL: unit === 'ml' ? sol - amount / 1000 : sol };
+  }
   if (!parts) return { error: 'This activity is not supported.' };
   if (!record.product_per_litre) return { error: 'The label dilution has not been entered for this product.' };
 

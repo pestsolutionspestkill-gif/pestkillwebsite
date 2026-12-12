@@ -18,10 +18,12 @@ export const ACTIVITIES = [
   { key: 'mosquito_residual', label: 'Mosquito: indoor residual spray', hint: 'Walls and ceilings' },
   { key: 'larvicide', label: 'Mosquito: larvicide', hint: 'Water in tanks, drains and ponds' },
   { key: 'rodent', label: 'Rodent', hint: 'Bait placement' },
+  { key: 'spot_bait', label: 'Gel, bait or dust', hint: 'Amount per m² (cockroach/ant gel, fly bait, dust)' },
+  { key: 'fogging', label: 'Mosquito: fogging', hint: 'Thermal or ULV fogging per hectare' },
 ];
 const SURFACE = ['cockroach', 'bedbug', 'general', 'mosquito_residual'];
 // Which catalogue products to offer for each activity ('' = all).
-const PEST_OF = { termite_pre: 'termite', termite_post: 'termite', cockroach: 'cockroach', bedbug: 'bedbug', general: '', mosquito_residual: 'mosquito', larvicide: 'mosquito', rodent: 'rodent' };
+const PEST_OF = { termite_pre: 'termite', termite_post: 'termite', cockroach: 'cockroach', bedbug: 'bedbug', general: '', mosquito_residual: 'mosquito', larvicide: 'mosquito', rodent: 'rodent', spot_bait: '', fogging: 'mosquito' };
 // Dose figures each activity needs, in the order shown.
 const DOSE_FIELDS = {
   termite_pre: ['product_per_litre', 'rate_horizontal', 'rate_vertical', 'rate_running'],
@@ -29,12 +31,15 @@ const DOSE_FIELDS = {
   cockroach: ['product_per_litre', 'rate_horizontal'], bedbug: ['product_per_litre', 'rate_horizontal'],
   general: ['product_per_litre', 'rate_horizontal'], mosquito_residual: ['product_per_litre', 'rate_horizontal'],
   larvicide: ['product_per_1000l'], rodent: ['bait_per_point'],
+  spot_bait: ['amount_per_sqm'], fogging: ['product_per_ha', 'diluent_per_ha'],
 };
 const DOSE_LABEL = {
   product_per_litre: (u) => `Dilution: product per litre of solution (${u})`,
   rate_horizontal: () => 'Solution per m² of horizontal surface (L)', rate_vertical: () => 'Solution per m² of vertical surface (L)',
   rate_running: () => 'Solution per running metre (L)', rate_per_hole: () => 'Solution per drill hole, maximum (L)',
   product_per_1000l: (u) => `Product per 1000 L of water (${u})`, bait_per_point: () => 'Bait per point (g)',
+  amount_per_sqm: (u) => `Product per m² (${u})`, product_per_ha: (u) => `Product per hectare (${u})`,
+  diluent_per_ha: () => 'Water / diesel to dilute in, per hectare (L)',
 };
 const fmt = (n, d = 2) => (n == null ? '—' : Number(n).toLocaleString('en-IN', { maximumFractionDigits: d }));
 const inr = (n) => `₹${Number(n).toLocaleString('en-IN', { maximumFractionDigits: 2 })}`;
@@ -51,7 +56,7 @@ const DosageCalculator = () => {
   const [params, setParams] = useSearchParams();
   const activity = ACTIVITIES.some((a) => a.key === params.get('activity')) ? params.get('activity') : 'termite_pre';
   const [system, setSystem] = useState('metric');
-  const [m, setM] = useState({ length: '', width: '', plinthArea: '', perimeter: '', floorArea: '', junction: '', surface: '', water: '', points: '',
+  const [m, setM] = useState({ length: '', width: '', plinthArea: '', perimeter: '', floorArea: '', junction: '', surface: '', water: '', points: '', hectares: '', solution: '',
     foundation: 'strip', trenchLength: '', trenchWidth: '', trenchDepth: '', pits: '', pitLength: '', pitWidth: '', pitDepth: '' });
   const [data, setData] = useState(null);
   const [error, setError] = useState('');
@@ -153,7 +158,9 @@ const DosageCalculator = () => {
       const holes = junctionM ? Math.ceil(junctionM / 0.3) + 1 : null;
       return { perimeterM: g.perimeterM, floorSqm: toSqm(m.floorArea, system), holes, derived: holes ? [...g.derived, `${holes} drill holes at 300 mm spacing`] : g.derived };
     }
-    if (SURFACE.includes(activity)) return { surfaceSqm: toSqm(m.surface, system), derived: [] };
+    if (SURFACE.includes(activity)) return { surfaceSqm: toSqm(m.surface, system), solutionL: Number(m.solution) > 0 ? Number(m.solution) : null, derived: [] };
+    if (activity === 'spot_bait') return { surfaceSqm: toSqm(m.surface, system), derived: [] };
+    if (activity === 'fogging') return { hectares: Number(m.hectares) > 0 ? Number(m.hectares) : null, derived: [] };
     if (activity === 'larvicide') return { waterLitres: Number(m.water) || null, derived: [] };
     return { baitPoints: Number(m.points) || null, derived: [] };
   }, [activity, m, system]);
@@ -190,7 +197,7 @@ const DosageCalculator = () => {
         <section className="dc-card">
           <div className="dc-row-head">
             <h2><span className="dc-step">2</span> Measurements</h2>
-            {activity !== 'larvicide' && activity !== 'rodent' && (
+            {!['larvicide', 'rodent', 'fogging'].includes(activity) && (
               <div className="dc-units" role="group" aria-label="Units">
                 <button type="button" className={system === 'metric' ? 'on' : ''} aria-pressed={system === 'metric'} onClick={() => setSystem('metric')}>Metric (m)</button>
                 <button type="button" className={system === 'imperial' ? 'on' : ''} aria-pressed={system === 'imperial'} onClick={() => setSystem('imperial')}>Imperial (ft)</button>
@@ -235,7 +242,14 @@ const DosageCalculator = () => {
               )}
             </>
           )}
-          {SURFACE.includes(activity) && <div className="dc-grid"><Field label="Surface area to treat" unit={u.area} value={m.surface} onChange={set('surface')} hint="Walls, floors and other treated surfaces together" /></div>}
+          {SURFACE.includes(activity) && (
+            <div className="dc-grid">
+              <Field label="Surface area to treat" unit={u.area} value={m.surface} onChange={set('surface')} hint="Walls, floors and other treated surfaces together" />
+              <Field label="Or: spray solution you will make" unit="litres" value={m.solution} onChange={set('solution')} hint="Use this when the label gives only the dilution" />
+            </div>
+          )}
+          {activity === 'spot_bait' && <div className="dc-grid"><Field label="Area to treat" unit={u.area} value={m.surface} onChange={set('surface')} hint="Kitchen, store or infested area" /></div>}
+          {activity === 'fogging' && <div className="dc-grid"><Field label="Area to fog" unit="hectares" value={m.hectares} onChange={set('hectares')} hint="1 hectare = 10,000 m² (about 2.5 acres)" /></div>}
           {activity === 'larvicide' && <div className="dc-grid"><Field label="Water to treat" unit="litres" value={m.water} onChange={set('water')} hint="Tank, drain or pond volume" /></div>}
           {activity === 'rodent' && <div className="dc-grid"><Field label="Number of bait points" value={m.points} onChange={set('points')} /></div>}
 

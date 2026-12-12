@@ -1,4 +1,5 @@
 import express from 'express';
+import { ratingSummaries, productKey } from './reviewRoutes.js';
 import db, { audit, NOW, slugify } from '../db.js';
 import { requirePermission, optionalAuth, can, ah } from '../middleware/rbac.js';
 import { str, intId, ValidationError } from '../utils/validate.js';
@@ -153,7 +154,10 @@ export const listProducts = async (query, v = { staff: false, pco: false }) => {
   const facets = await db.all('SELECT brand, category, formulation, COUNT(*)::int n FROM products WHERE is_active = 1 GROUP BY brand, category, formulation');
   const count = (key) => Object.entries(facets.reduce((m, f) => ({ ...m, [f[key]]: (m[f[key]] || 0) + f.n }), {}))
     .filter(([k]) => k && k !== 'null').map(([name, n]) => ({ name, n })).sort((a, b) => a.name.localeCompare(b.name));
-  return { products: rows.map((p) => shape(p, v)), brands: count('brand'), categories: count('category'), formulations: count('formulation'), pests };
+  const ratings = await ratingSummaries(rows.map(productKey));
+  const withRating = (p) => { const r = ratings[productKey(p)]; return { ...shape(p, v), rating_avg: r?.avg ?? null, rating_count: r?.count ?? 0 }; };
+  if (req.query.sort === 'rating') rows = [...rows].sort((a, b) => (ratings[productKey(b)]?.avg ?? 0) - (ratings[productKey(a)]?.avg ?? 0));
+  return { products: rows.map(withRating), brands: count('brand'), categories: count('category'), formulations: count('formulation'), pests };
 };
 
 router.get('/', optionalAuth, ah(async (req, res) => { res.json(await listProducts(req.query, await viewer(req))); }));
@@ -202,7 +206,8 @@ export const productDetail = async (key, v = { staff: false, pco: false }) => {
         ORDER BY p.brand, p.name, p.mrp ASC NULLS LAST LIMIT 4`, p.technical, p.brand, p.name)
     : [];
   // `price` is what a customer pays for that pack (null = price on request).
-  return { ...shape(p, v), variants: variants.map((x) => ({ id: x.id, slug: x.slug, pack_size: x.pack_size, mrp: shopMrp(x), price: bestPrice(x, { pco: false }) })),
+  const rating = (await ratingSummaries([productKey(p)]))[productKey(p)];
+  return { ...shape(p, v), rating_avg: rating?.avg ?? null, rating_count: rating?.count ?? 0, variants: variants.map((x) => ({ id: x.id, slug: x.slug, pack_size: x.pack_size, mrp: shopMrp(x), price: bestPrice(x, { pco: false }) })),
     equivalents: equivalents.map((e) => ({ id: e.id, slug: e.slug, name: e.name, brand: e.brand, pack_size: e.pack_size, technical: e.technical, mrp: shopMrp(e), price: bestPrice(e, { pco: false }) })),
     documents: await documentsFor(p.id, levelsFor(v)),
     // Verified label dosage records (used by the dosage calculator).

@@ -13,6 +13,7 @@ import { priceInfo, rupees } from '../lib/shop';
 import './Shop.css';
 import { LicenceLine } from '../components/Credentials';
 import { RecentlyViewed, ShareProduct, rememberProduct } from '../components/RecentlyViewed';
+import ProductReviews, { RatingPill } from '../components/ProductReviews';
 
 const ProductDetail = () => {
   const { slug } = useParams();
@@ -73,6 +74,9 @@ const ProductDetail = () => {
             <Link to={`/shop?brand=${encodeURIComponent(p.brand)}`} className="pcard-brand">{p.brand}</Link>
             <h1>{p.name} <span>{p.pack_size}</span></h1>
             {p.technical && <p className="pd-tech">{p.technical}</p>}
+            {p.rating_avg != null
+              ? <a href="#reviews" className="pd-rating"><RatingPill avg={p.rating_avg} count={p.rating_count} large /> <span>ratings &amp; reviews</span></a>
+              : <a href="#reviews" className="pd-rating pd-rating-none">Be the first to rate this product</a>}
 
             <Price product={p} large />
 
@@ -137,6 +141,8 @@ const ProductDetail = () => {
           </div>
         </div>
 
+        <ProductReviews product={p} />
+
         {p.equivalents?.length > 0 && (
           <section className="pd-equiv">
             <h2>Same active ingredient, other brands</h2>
@@ -155,6 +161,13 @@ const ProductDetail = () => {
 
         <RecentlyViewed exclude={p.slug} />
       </div>
+      {!info.onRequest && p.in_stock && (
+        <div className="pd-sticky" role="region" aria-label="Buy">
+          <div><strong>{rupees(info.pay)}</strong>{info.off > 0 && <span>{info.off}% off</span>}</div>
+          <AddToCart product={p} qty={qty} />
+          <button type="button" className="btn btn-navy btn-sm" onClick={buyNow}><Zap size={15} /> Buy now</button>
+        </div>
+      )}
     </div>
   );
 };

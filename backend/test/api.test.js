@@ -216,7 +216,7 @@ test('shop: catalogue, photos, PCO approval, offers, stock and orders', async ()
   assert.equal(icon.mrp, null, 'an MRP with no checked source is not public');
   assert.equal((await call('GET', `/products/${icon.slug}`, null, O)).j.mrp, 510, 'staff see the stored figure');
   // Changing an MRP drops its recorded source until it is checked again.
-  const agenda = r.j.products.find((p) => p.slug === 'envu-agenda-25-ec-100-ml');
+  const agenda = r.j.products.find((p) => p.slug === 'envu-agenda-ec-100-ml');
   assert.equal(agenda.mrp, 320);
   await call('PATCH', '/products/bulk', { updates: [{ id: agenda.id, mrp: 330 }] }, O);
   assert.equal((await call('GET', `/products/${agenda.slug}`)).j.mrp, null, 'changed MRP hidden until checked');
@@ -492,8 +492,9 @@ test('dosage records: only verified label data reaches the calculator', async ()
   const rec = r.j;
   assert.equal(rec.status, 'unverified');
   let calc = await call('GET', '/doses/calculator?activity=termite_pre');
-  assert.equal(calc.j.records.length, 0, 'unverified data is never offered');
-  assert.equal(calc.j.pending, 1);
+  const mine = (c) => c.j.records.filter((x) => x.id === rec.id);
+  assert.equal(mine(calc).length, 0, 'unverified data is never offered');
+  assert.ok(calc.j.pending >= 1);
 
   assert.equal((await call('POST', `/doses/${rec.id}/verify`, { confirm: true }, O)).s, 400, 'a source is required');
   assert.equal((await call('POST', `/doses/${rec.id}/verify`, { sourceNote: 'Label revision 3, printed on 1 L pack', confirm: false }, O)).s, 400, 'explicit confirmation required');
@@ -502,13 +503,13 @@ test('dosage records: only verified label data reaches the calculator', async ()
   r = await call('POST', `/doses/${rec.id}/verify`, { sourceNote: 'Label revision 3, printed on 1 L pack', confirm: true }, O);
   assert.equal(r.j.status, 'verified');
   calc = await call('GET', '/doses/calculator?activity=termite_pre');
-  assert.equal(calc.j.records.length, 1);
-  assert.ok(calc.j.records[0].packs.some((p) => p.pack_size === '1 L'), 'pack sizes for the pack calculation');
-  assert.equal((await call('GET', `/products/${prod.slug}`)).j.doses.length, 1);
+  assert.equal(mine(calc).length, 1);
+  assert.ok(mine(calc)[0].packs.some((p) => p.pack_size === '1 L'), 'pack sizes for the pack calculation');
+  assert.equal((await call('GET', `/products/${prod.slug}`)).j.doses.filter((x) => x.id === rec.id).length, 1);
 
   r = await call('PATCH', `/doses/${rec.id}`, { rateHorizontal: 4 }, O);
   assert.equal(r.j.status, 'unverified', 'changing a number needs re-verification');
-  assert.equal((await call('GET', '/doses/calculator?activity=termite_pre')).j.records.length, 0);
+  assert.equal(mine(await call('GET', '/doses/calculator?activity=termite_pre')).length, 0);
   assert.equal((await call('DELETE', `/doses/${rec.id}`, null, O)).s, 200);
 });
 

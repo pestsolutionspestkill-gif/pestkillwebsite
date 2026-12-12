@@ -81,3 +81,15 @@ test('larvicide and rodent bait', () => {
   assert.equal(packPlan(b.product.amount, 'g', '1 kg').packs, 1);
   assert.equal(packPlan(b.product.amount, 'ml', '1 kg'), null, 'unit mismatch gives no pack plan');
 });
+
+test('gel/bait per m², fogging per hectare and spray from solution litres', () => {
+  const gel = calculate({ activity: 'spot_bait', record: { status: 'verified', amount_unit: 'g', amount_per_sqm: 0.3 }, measures: { surfaceSqm: 10 } });
+  assert.equal(gel.product.amount, 3);
+  const fog = calculate({ activity: 'fogging', record: { status: 'verified', amount_unit: 'ml', product_per_ha: 50, diluent_per_ha: 10 }, measures: { hectares: 2 } });
+  assert.equal(fog.product.amount, 100);
+  assert.equal(fog.solutionL, 20);
+  const spray = calculate({ activity: 'cockroach', record: { status: 'verified', amount_unit: 'ml', product_per_litre: 10 }, measures: { solutionL: 5 } });
+  assert.equal(spray.product.amount, 50);
+  const area = calculate({ activity: 'cockroach', record: { status: 'verified', amount_unit: 'ml', product_per_litre: 4, rate_horizontal: 0.05 }, measures: { surfaceSqm: 20 } });
+  assert.equal(area.product.amount, 4);
+});

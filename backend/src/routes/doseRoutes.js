@@ -22,9 +22,11 @@ export const ACTIVITIES = {
   mosquito_residual: { label: 'Mosquito: indoor residual spray', dilution: true, rates: ['rate_horizontal'] },
   larvicide: { label: 'Mosquito: larvicide in water', dilution: false, rates: ['product_per_1000l'] },
   rodent: { label: 'Rodent: bait placement', dilution: false, rates: ['bait_per_point'] },
+  spot_bait: { label: 'Gel, bait or dust: amount per m²', dilution: false, rates: ['amount_per_sqm'] },
+  fogging: { label: 'Mosquito: fogging (per hectare)', dilution: false, rates: ['product_per_ha'] },
 };
-const NUMBERS = ['product_per_litre', 'rate_horizontal', 'rate_vertical', 'rate_running', 'product_per_1000l', 'bait_per_point'];
-const LIMITS = { product_per_litre: 1000, rate_horizontal: 50, rate_vertical: 50, rate_running: 50, product_per_1000l: 100000, bait_per_point: 5000 };
+const NUMBERS = ['product_per_litre', 'rate_horizontal', 'rate_vertical', 'rate_running', 'product_per_1000l', 'bait_per_point', 'amount_per_sqm', 'product_per_ha', 'diluent_per_ha'];
+const LIMITS = { product_per_litre: 1000, rate_horizontal: 50, rate_vertical: 50, rate_running: 50, product_per_1000l: 100000, bait_per_point: 5000, amount_per_sqm: 1000, product_per_ha: 100000, diluent_per_ha: 10000 };
 
 const num = (v, field) => {
   if (v === undefined) return undefined;
@@ -39,6 +41,7 @@ const shape = (r) => ({
   method: r.method, amount_unit: r.amount_unit, notes: r.notes,
   product_per_litre: r.product_per_litre, rate_horizontal: r.rate_horizontal, rate_vertical: r.rate_vertical,
   rate_running: r.rate_running, product_per_1000l: r.product_per_1000l, bait_per_point: r.bait_per_point,
+  amount_per_sqm: r.amount_per_sqm, product_per_ha: r.product_per_ha, diluent_per_ha: r.diluent_per_ha,
   status: r.status, verified_at: r.verified_at, verified_by_name: r.verified_by_name || null,
   source_note: r.source_note || null,
   manufacturer: r.manufacturer || null,

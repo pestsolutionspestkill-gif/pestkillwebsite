@@ -67,7 +67,7 @@ const NOT_SHOWN = 'No price shown on the reference site';
 const MRP_ONLY = 'Only the MRP was recorded; the sale price was not recorded at the check';
 
 export const REFERENCE_PRICES = [
-  r('Envu', 'Agenda 25 EC', '100 ml', null, 320, 'envu-agenda-25-ec', ['Agenda 25 EC', '100 ml'], 'Price shown for the 100 ml pack; MRP not shown'),
+  r('Envu', 'Agenda EC', '100 ml', null, 320, 'envu-agenda-25-ec', ['Agenda EC', '100 ml'], 'Price shown for the 100 ml pack; MRP not shown'),
   r('Envu', 'Premise SC', '1 L', 4630, 3900, 'envu-premise-sc', ['Premise SC', '1 L']),
   r('Envu', 'Biflex TC', '1 L', 780, 750, 'envu-biflex-tc', ['Biflex TC', '1 L']),
   r('Envu', 'Durmet TC', '1 L', 555, 500, 'envu-durmet-tc', ['Durmet TC', '1 L']),
