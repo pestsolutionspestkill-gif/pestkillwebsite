@@ -62,11 +62,11 @@ test('dose calculator has brochure records, chemical-wise copies and new activit
   for (const k of ['spot_bait', 'fogging']) assert.ok(acts.includes(k), k);
   const pre = (await call('GET', '/doses/calculator?activity=termite_pre')).j.records;
   const premise = pre.find((r) => r.product.name === 'Premise SC');
-  assert.equal(premise.product_per_litre, 2.1);
+  assert.equal(premise.product_per_litre, 2.5); // Owner's standard dose
   assert.equal(premise.rate_horizontal, 5);
-  assert.match(premise.source_note, /Envu catalogue 2024/);
+  assert.match(premise.source_note, /PestKill standard dose/);
   const durmet = pre.find((r) => r.product.name === 'Durmet TC');
-  assert.ok(durmet && durmet.product_per_litre === 50 && /Same chemical/.test(durmet.source_note));
+  assert.ok(durmet && durmet.product_per_litre === 20); // Chlorpyriphos: 20 ml/L
   const gel = (await call('GET', '/doses/calculator?activity=spot_bait')).j.records.find((r) => r.product.name === 'Maxforce Forte');
   assert.equal(gel.amount_per_sqm, 0.3);
   const fog = (await call('GET', '/doses/calculator?activity=fogging')).j.records.filter((r) => r.product.name === 'Kingfog ULV');

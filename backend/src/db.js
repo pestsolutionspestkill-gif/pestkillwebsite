@@ -976,6 +976,46 @@ const applyBrochureDoses = async () => {
   return n;
 };
 
+// Owner's standard spray dilution (Dec 2026): Chlorpyriphos concentrates 20 ml per litre of water, every other liquid
+// concentrate 2.5 ml per litre. Gels, baits, granules, powders (grams), ready-to-use and fogging products keep their label
+// figures. Existing spray records are updated; liquid concentrates with no record get one.
+const OWNER_DOSE_KEY = 'catalog:doses-owner-rule-1';
+const LIQUID_CONCENTRATES = new Set(['EC', 'SC', 'CS', 'EW', 'SL', 'ME']);
+const OWNER_DOSE_NOTE = 'PestKill standard dose (Owner): Chlorpyriphos 20 ml/L, other liquid concentrates 2.5 ml/L.';
+export const ownerDoseMl = (technical) => (/chlorpyri/i.test(technical || '') ? 20 : 2.5);
+const IS6313 = { termite_pre: { rate_horizontal: 5, rate_vertical: 7.5, rate_running: 2.25 }, termite_post: { rate_running: 2.25 } };
+
+const applyOwnerDoseRule = async () => {
+  if (await db.get('SELECT 1 FROM app_settings WHERE key = ?', OWNER_DOSE_KEY)) return null;
+  const products = await db.all('SELECT id, brand, name, technical, formulation, category FROM products WHERE is_active = 1 ORDER BY id');
+  const first = new Map();
+  for (const p of products) { const k = `${p.brand}|${p.name}`.toLowerCase(); if (!first.has(k)) first.set(k, p); }
+  let n = 0;
+  for (const p of first.values()) {
+    if (!LIQUID_CONCENTRATES.has(String(p.formulation || '').toUpperCase())) continue;
+    const ml = ownerDoseMl(p.technical);
+    const existing = await db.all('SELECT id FROM dose_records WHERE product_id = ? AND product_per_litre IS NOT NULL', p.id);
+    for (const r of existing) {
+      await db.run(`UPDATE dose_records SET product_per_litre = ?, amount_unit = 'ml', source_note = ?, status = 'verified', verified_at = ${NOW}, updated_at = ${NOW} WHERE id = ?`, ml, OWNER_DOSE_NOTE, r.id);
+      n += 1;
+    }
+    if (existing.length) continue;
+    const termite = /termite/i.test(p.category || '') || /chlorpyri/i.test(p.technical || '');
+    for (const act of termite ? ['termite_pre', 'termite_post'] : ['general']) {
+      const vals = Object.fromEntries(DOSE_COLS.map((k) => [k, null]));
+      vals.product_per_litre = ml;
+      if (termite) Object.assign(vals, IS6313[act]);
+      await db.run(`INSERT INTO dose_records (product_id, activity, method, amount_unit, notes, source_note, status, verified_at, updated_at, ${DOSE_COLS.join(', ')})
+        VALUES (?, ?, ?, 'ml', NULL, ?, 'verified', ${NOW}, ${NOW}, ${DOSE_COLS.map(() => '?').join(', ')})`,
+      p.id, act, termite ? 'Soil treatment (IS 6313)' : 'Residual spray', OWNER_DOSE_NOTE, ...DOSE_COLS.map((c) => vals[c]));
+      n += 1;
+    }
+  }
+  await db.run('INSERT INTO app_settings (key, value) VALUES (?, ?) ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value', OWNER_DOSE_KEY, JSON.stringify({ records: n }));
+  console.log(`Owner standard doses applied: ${n}`);
+  return n;
+};
+
 // Login-token signing key. Uses JWT_SECRET when it is set to 32+ characters; otherwise a random
 // key is generated once and kept in the database, so sessions survive restarts without manual setup.
 export const resolveJwtSecret = async () => {
@@ -999,6 +1039,7 @@ export const initDb = async () => {
   await applyArbudaBrochure();
   await applyEnvuCatalogue();
   await applyBrochureDoses();
+  await applyOwnerDoseRule();
   await seedRegistry();
   await seedMrpSources();
   return db;
