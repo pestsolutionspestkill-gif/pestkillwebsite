@@ -1,6 +1,6 @@
 import express from 'express';
 import bcrypt from 'bcryptjs';
-import db, { PERMISSIONS, GRANTABLE, DEFAULT_MANAGER_PERMISSIONS, ROLES, permissionsFor, audit, NOW, IST_DATE } from '../db.js';
+import db, { PERMISSIONS, GRANTABLE, DEFAULT_MANAGER_PERMISSIONS, ROLES, permissionsFor, audit, NOW, IST_DATE, isPrimaryOwner } from '../db.js';
 import { ownerOnly, staffOnly, requirePermission, can, ah } from '../middleware/rbac.js';
 import { email, password, phone, oneOf, intId, ValidationError } from '../utils/validate.js';
 import { checkPersonName } from '../utils/antiAbuse.js';
@@ -43,6 +43,7 @@ router.post('/users', requirePermission('users.create', 'users.assign_roles'), a
   const role = oneOf(req.body.role || 'client', ROLES, 'role');
   if (role !== 'client' && !can(req.user, 'users.assign_roles')) throw forbidden('Only the owner can create staff accounts.');
   if (role === 'client' && !can(req.user, 'users.create')) throw forbidden('You cannot create client accounts.');
+  if (role === 'owner' && !await isPrimaryOwner(req.user)) throw forbidden('Only the main owner can make someone an owner.');
 
   const name = checkPersonName(req.body.name, 'Name');
   const mail = email(req.body.email, { required: true });
@@ -68,7 +69,7 @@ router.patch('/users/:id', requirePermission('users.edit', 'users.assign_roles')
   const id = intId(req.params.id);
   const target = await db.get('SELECT * FROM users WHERE id = ?', id);
   assertCanActOn(req.user, target);
-  if (target.role === 'owner' && target.id !== req.user.id) throw forbidden('Owner accounts cannot be edited by others.');
+  if (target.role === 'owner' && target.id !== req.user.id && !await isPrimaryOwner(req.user)) throw forbidden('Owner accounts cannot be edited by others.');
 
   const changes = {};
   if (req.body.name !== undefined) changes.name = checkPersonName(req.body.name, 'Name');
@@ -81,6 +82,9 @@ router.patch('/users/:id', requirePermission('users.edit', 'users.assign_roles')
     if (req.user.role !== 'owner') throw forbidden('Only the owner can change roles.');
     if (id === req.user.id) throw new ValidationError('You cannot change your own role.');
     changes.role = oneOf(req.body.role, ROLES, 'role');
+    if ((changes.role === 'owner' || target.role === 'owner') && !await isPrimaryOwner(req.user)) {
+      throw forbidden('Only the main owner can make or remove an owner.');
+    }
   }
   const keys = Object.keys(changes);
   if (!keys.length) return res.status(400).json({ error: 'Nothing to update.' });
@@ -103,7 +107,7 @@ router.delete('/users/:id', requirePermission('users.delete', 'users.assign_role
   const target = await db.get('SELECT * FROM users WHERE id = ?', id);
   assertCanActOn(req.user, target);
   if (id === req.user.id) throw new ValidationError('You cannot delete your own account.');
-  if (target.role === 'owner') throw forbidden('Owner accounts cannot be deleted.');
+  if (target.role === 'owner' && !await isPrimaryOwner(req.user)) throw forbidden('Owner accounts cannot be deleted.');
   if (target.role !== 'client' && req.user.role !== 'owner') throw forbidden('Only the owner can delete staff accounts.');
   if (target.role === 'client' && !can(req.user, 'users.delete')) throw forbidden('You cannot delete clients.');
 

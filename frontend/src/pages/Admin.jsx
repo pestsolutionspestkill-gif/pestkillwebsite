@@ -346,7 +346,7 @@ const UserTable = ({ rows, me, canEdit, canDelete, canRoles, onUpdate, onDelete,
       <tbody>
         {rows.map((u) => {
           const self = u.id === me.id;
-          const protectedOwner = u.role === 'owner' && !self;
+          const protectedOwner = u.role === 'owner' && !self && !me.primary_owner;
           return (
             <tr key={u.id}>
               <td><strong>{u.name}</strong>{self && <small>You</small>}</td>
@@ -354,7 +354,7 @@ const UserTable = ({ rows, me, canEdit, canDelete, canRoles, onUpdate, onDelete,
               <td>
                 {canRoles && !self && !protectedOwner ? (
                   <select value={u.role} onChange={(e) => onUpdate(u, { role: e.target.value })}>
-                    <option value="client">Client</option><option value="technician">Technician</option><option value="manager">Manager</option><option value="owner">Owner</option>
+                    <option value="client">Client</option><option value="technician">Technician</option><option value="manager">Manager</option>{(me.primary_owner || u.role === 'owner') && <option value="owner">{me.primary_owner ? 'Owner (co-owner, full access)' : 'Owner'}</option>}
                   </select>
                 ) : <span className={`role role-${u.role}`}>{label(u.role)}</span>}
               </td>
@@ -366,7 +366,7 @@ const UserTable = ({ rows, me, canEdit, canDelete, canRoles, onUpdate, onDelete,
                 {canEdit && !self && !protectedOwner && (
                   <button type="button" className="text-btn" onClick={() => onUpdate(u, { isActive: !u.is_active })}>{u.is_active ? 'Suspend' : 'Activate'}</button>
                 )}
-                {canDelete(u) && !self && u.role !== 'owner' && (
+                {canDelete(u) && !self && (u.role !== 'owner' || me.primary_owner) && (
                   <button type="button" className="icon-btn danger" title="Delete" onClick={() => onDelete(u)}><Trash2 size={15} /></button>
                 )}
               </td>
@@ -435,7 +435,7 @@ const People = ({ notify, team, onPermissions }) => {
     } catch (e) { notify(e.message, 'error'); }
   };
 
-  const createRoles = team ? (isOwner ? ['manager', 'technician', 'owner'] : []) : (can('users.create') ? ['client'] : []);
+  const createRoles = team ? (isOwner ? ['manager', 'technician', ...(user?.primary_owner ? ['owner'] : [])] : []) : (can('users.create') ? ['client'] : []);
   return (
     <>
       <div className="toolbar">

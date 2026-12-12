@@ -771,6 +771,58 @@ const seedProducts = async () => {
   console.log(`Shop catalogue updated to version ${CATALOG_VERSION} (${PRODUCT_SEED.length} products).`);
 };
 
+// Arbuda: the company's brochure is the full Arbuda list. Every brochure product and pack is added or
+// refreshed with its brochure photo; other Arbuda products are hidden (kept for old orders), except the
+// ones the owner asked to keep (also_keep). Prices and MRPs are never changed here. Runs once per version.
+const applyArbudaBrochure = async () => {
+  const cat = JSON.parse(fs.readFileSync(path.join(__dirname, 'data/arbudaBrochure.json'), 'utf8'));
+  const key = `catalog:${cat.version}`;
+  if (await db.get('SELECT 1 FROM app_settings WHERE key = ?', key)) return null;
+  const keep = new Set();
+  const also = new Set((cat.also_keep || []).map((n) => n.toLowerCase()));
+  let sort = Number((await db.get('SELECT COALESCE(MAX(sort), 0) AS m FROM products'))?.m || 0);
+  let added = 0; let updated = 0;
+  await db.tx(async (t) => {
+    for (const p of cat.products) {
+      const file = path.join(__dirname, 'data/arbuda-brochure', `arbuda-${p.img}.webp`);
+      const photo = fs.existsSync(file) ? fs.readFileSync(file) : null;
+      for (const pack of p.packs) {
+        const slug = slugify(`Arbuda ${p.name} ${pack}`);
+        keep.add(slug);
+        const text = [p.name, 'Arbuda', p.technical, p.formulation, p.category, pack, p.packStyle, p.usage, p.description, p.specs];
+        const row = await t.get('SELECT id FROM products WHERE slug = ?', slug);
+        let id = row?.id;
+        if (row) {
+          await t.run(`UPDATE products SET name = ?, brand = ?, technical = ?, formulation = ?, category = ?, pack_size = ?, pack_style = ?,
+            usage_info = ?, description = ?, how_to_use = ?, is_active = 1 WHERE id = ?`, ...text, id);
+          updated += 1;
+        } else {
+          sort += 10;
+          id = (await t.get(`INSERT INTO products (name, brand, technical, formulation, category, pack_size, pack_style, usage_info, description,
+            how_to_use, sort, slug, stock, mrp, price) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NULL, NULL, NULL) RETURNING id`, ...text, sort, slug)).id;
+          added += 1;
+        }
+        if (photo) {
+          await t.run('DELETE FROM product_images WHERE product_id = ?', id);
+          await t.run(`INSERT INTO product_images (product_id, mime, data, updated_at, credit) VALUES (?, 'image/webp', ?, ${NOW}, ?)`,
+            id, photo, 'Arbuda Agrochemicals brochure (authorised seller)');
+        }
+      }
+    }
+  });
+  let hidden = 0;
+  for (const r of await db.all("SELECT id, slug, name FROM products WHERE LOWER(brand) = 'arbuda' AND is_active = 1")) {
+    if (!keep.has(r.slug) && !also.has(String(r.name).toLowerCase())) {
+      await db.run('UPDATE products SET is_active = 0 WHERE id = ?', r.id);
+      hidden += 1;
+    }
+  }
+  const summary = { added, updated, hidden };
+  await db.run('INSERT INTO app_settings (key, value) VALUES (?, ?) ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value', key, JSON.stringify(summary));
+  console.log(`Arbuda brochure catalogue applied: ${JSON.stringify(summary)}`);
+  return summary;
+};
+
 // Login-token signing key. Uses JWT_SECRET when it is set to 32+ characters; otherwise a random
 // key is generated once and kept in the database, so sessions survive restarts without manual setup.
 export const resolveJwtSecret = async () => {
@@ -791,12 +843,18 @@ export const initDb = async () => {
   await db.run("UPDATE users SET role = 'owner' WHERE role = 'admin'");
   await db.run("UPDATE users SET role = 'client' WHERE role = 'user' OR role IS NULL");
   await seedProducts();
+  await applyArbudaBrochure();
   await seedRegistry();
   await seedMrpSources();
   return db;
 };
 
 export const ROLES = ['owner', 'manager', 'technician', 'client'];
+
+// The main owner is the first owner account. Other owners (co-owners) have every owner power,
+// but only the main owner can make or remove an owner, and nobody else can change the main owner.
+export const primaryOwnerId = async () => (await db.get("SELECT MIN(id) AS id FROM users WHERE role = 'owner'"))?.id ?? null;
+export const isPrimaryOwner = async (u) => Boolean(u && u.role === 'owner' && u.id === await primaryOwnerId());
 export const STAFF_ROLES = ['owner', 'manager', 'technician'];
 
 export const PERMISSIONS = [

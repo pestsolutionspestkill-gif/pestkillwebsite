@@ -1,0 +1,749 @@
+{
+"source": "Arbuda Agrochemicals product brochure (updated)",
+"version": "arbuda-brochure-1",
+"products": [
+{
+"name": "Roachnil",
+"img": "roachnil",
+"technical": "Alphacypermethrin 10% SC",
+"formulation": "SC",
+"category": "General Pest Control",
+"packStyle": "bottle",
+"packs": [
+"100 ml",
+"250 ml",
+"1 L"
+],
+"usage": "Cockroaches, mosquitoes and flies; indoor (IRS) and outdoor spray.",
+"description": "Long residual action, low dose, broad spectrum and odourless. Contact and stomach poison with quick knockdown.",
+"specs": "Dose: 10 ml per 1 L water."
+},
+{
+"name": "Flyquit",
+"img": "flyquit",
+"technical": "Propoxur 20% EC",
+"formulation": "EC",
+"category": "General Pest Control",
+"packStyle": "bottle",
+"packs": [
+"100 ml",
+"1 L",
+"5 L"
+],
+"usage": "Flies, mosquitoes, cockroaches, ants and bed bugs.",
+"description": "Broad spectrum with long residual effect and strong flushing action. Contact and ingestion poison with rapid knockdown. IS 9665.",
+"specs": "Dose: 25 ml formulation per 1 L water."
+},
+{
+"name": "Roachbait Gel",
+"img": "roachbait",
+"technical": "Fipronil 0.05% Gel",
+"formulation": "Gel",
+"category": "Cockroach Control",
+"packStyle": "gel",
+"packs": [
+"20 g",
+"35 g"
+],
+"usage": "American and German cockroaches.",
+"description": "Bait attracts cockroaches as food; low dose, domino effect and long-lasting control.",
+"specs": "Dose: 0.3–0.5 g per sq. m (3–4 gel dots), dots 1.5–2 ft apart."
+},
+{
+"name": "Deltafog",
+"img": "deltafog",
+"technical": "Deltamethrin 1.25% ULV",
+"formulation": "ULV",
+"category": "Mosquito Control",
+"packStyle": "bottle",
+"packs": [
+"1 L"
+],
+"usage": "All adult mosquitoes; thermal or ULV fogging, indoor and outdoor.",
+"description": "Effective against Anopheles, Culex and Aedes mosquitoes; very low dose; WHO approved. IS 15227.",
+"specs": "Thermal fogging: 50 ml in 10 L diesel per hectare. ULV: 50 ml in 0.5 L diesel per hectare."
+},
+{
+"name": "Mosquil",
+"img": "mosquil",
+"technical": "Deltamethrin 2.5% SC",
+"formulation": "SC",
+"category": "General Pest Control",
+"packStyle": "bottle",
+"packs": [
+"100 ml",
+"250 ml",
+"1 L"
+],
+"usage": "Mosquitoes, cockroaches and house flies; residual spray and bed-net treatment.",
+"description": "Broad spectrum, odourless, non-staining, non-greasy; WHO approved; low dose.",
+"specs": "Dose: 10 ml per 1 L water."
+},
+{
+"name": "Termiquit",
+"img": "termiquit",
+"technical": "Imidacloprid 30.5% SC",
+"formulation": "SC",
+"category": "Termite Control",
+"packStyle": "bottle",
+"packs": [
+"250 ml",
+"1 L",
+"5 L"
+],
+"usage": "Termites — pre-construction and post-construction treatment.",
+"description": "Spreads sideways in soil for full coverage; odourless, low toxicity, low dose; destroys the colony. IS 16131.",
+"specs": "Dose: 2.1 ml formulation per 1 L water."
+},
+{
+"name": "Armiphos",
+"img": "armiphos",
+"technical": "Temephos 50% EC",
+"formulation": "EC",
+"category": "Mosquito Control",
+"packStyle": "bottle",
+"packs": [
+"1 L",
+"5 L"
+],
+"usage": "Mosquito larvae in stagnant water (larvicide).",
+"description": "Highly effective, eco-friendly larvicide that kills larvae before they become adults. IS 8498.",
+"specs": "Clean water: 0.75 ml/L; moderately polluted: 1.5 ml/L; highly polluted: 2 ml/L."
+},
+{
+"name": "Termaout",
+"img": "termaout",
+"technical": "Fipronil 2.92% EC",
+"formulation": "EC",
+"category": "Termite Control",
+"packStyle": "bottle",
+"packs": [
+"100 ml",
+"500 ml",
+"5 L"
+],
+"usage": "Termites (pre and post construction) and wood borers.",
+"description": "Odourless, low toxicity, low dose with domino effect.",
+"specs": "Dose: 15 ml/L post-construction, 25 ml/L pre-construction."
+},
+{
+"name": "Termi-Secure",
+"img": "termi-secure",
+"technical": "Bifenthrin 2.5% EC",
+"formulation": "EC",
+"category": "Termite Control",
+"packStyle": "bottle",
+"packs": [
+"100 ml",
+"1 L",
+"5 L",
+"20 L"
+],
+"usage": "Termites in buildings — pre and post construction; wood borers.",
+"description": "Anti-termite chemical barrier for foundations, plinth, floors and walls.",
+"specs": "Pre-construction: 0.05% a.i. (20 ml in 1 L water)."
+},
+{
+"name": "Fly Bait",
+"img": "fly-bait",
+"technical": "Propoxur 2% Bait",
+"formulation": "Bait",
+"category": "Fly Control",
+"packStyle": "tub",
+"packs": [
+"1 kg"
+],
+"usage": "Flies and cockroaches.",
+"description": "Very low dose, rapid knockdown, long-lasting, domino effect. For trained personnel in homes.",
+"specs": "Dose: 1–2 g per sq. m; residual effect up to 36 m."
+},
+{
+"name": "Rat Bait",
+"img": "rat-bait",
+"technical": "Zinc Phosphide 2% RB",
+"formulation": "Bait",
+"category": "Rodent Control",
+"packStyle": "box",
+"packs": [
+"1 kg"
+],
+"usage": "Rats, mice and field rodents in buildings, godowns, fields and orchards.",
+"description": "Ready-to-use rodent bait with rapid knockdown. For use under trained supervision in homes.",
+"specs": "Dose: 50 g per bait station / burrow."
+},
+{
+"name": "Fytox",
+"img": "fytox",
+"technical": "Cypermethrin 0.25% DP",
+"formulation": "DP",
+"category": "Cockroach Control",
+"packStyle": "box",
+"packs": [
+"100 g",
+"1 kg"
+],
+"usage": "Cockroaches and other crawling insects; fruit and shoot borers.",
+"description": "Dusting powder, attractive to cockroaches, best residual effect, ready to use.",
+"specs": "Public health: 10–20 g per sq. m. Apply with duster."
+},
+{
+"name": "Arban TC",
+"img": "arban-tc",
+"technical": "Chlorpyriphos 20% EC",
+"formulation": "EC",
+"category": "Termite Control",
+"packStyle": "bottle",
+"packs": [
+"100 ml",
+"250 ml",
+"500 ml",
+"1 L",
+"5 L",
+"20 L"
+],
+"usage": "Termites in buildings and wood borers — pre and post construction.",
+"description": "Anti-termite soil and masonry treatment. IS 8944.",
+"specs": "Mix 1 L in 19 L water (50 ml per 1 L water)."
+},
+{
+"name": "Lambdar-10 WP",
+"img": "lambdar-10-wp",
+"technical": "Lambdacyhalothrin 10% WP",
+"formulation": "WP",
+"category": "General Pest Control",
+"packStyle": "sachet",
+"packs": [
+"62.5 g"
+],
+"usage": "Cockroaches, mosquitoes and house flies.",
+"description": "Odourless, low dose, long residual effect; good for indoor residual spray against mosquitoes.",
+"specs": "Household: 100 g per hectare in 10 L water. Public health: 75–150 g per hectare."
+},
+{
+"name": "Invader",
+"img": "invader",
+"technical": "Beta-cyfluthrin 2.45% SC",
+"formulation": "SC",
+"category": "General Pest Control",
+"packStyle": "bottle",
+"packs": [
+"1 L"
+],
+"usage": "Mosquitoes, cockroaches and house flies.",
+"description": "Odourless, non-staining, non-greasy, long residual effect with rapid knockdown; indoor and outdoor.",
+"specs": "Surfaces: 20 ml per 1 L water."
+},
+{
+"name": "Bait-O-Roach Gel",
+"img": "bait-o-roach",
+"technical": "Imidacloprid 2.15% Gel",
+"formulation": "Gel",
+"category": "Cockroach Control",
+"packStyle": "gel",
+"packs": [
+"35 g"
+],
+"usage": "American and German cockroaches.",
+"description": "Attractive bait, very low dose, domino effect, destroys the colony; ready to use.",
+"specs": "Dose: 0.3–0.5 g per sq. m, dots 2–3 ft apart."
+},
+{
+"name": "Benzema",
+"img": "benzema",
+"technical": "Emamectin Benzoate 1.9% EC",
+"formulation": "EC",
+"category": "Crop Protection",
+"packStyle": "bottle",
+"packs": [
+"1 L"
+],
+"usage": "Cotton bollworms, tomato fruit borer, rice leaf folder and hispa.",
+"description": "Broad-spectrum crop insecticide; rain-fast in two hours; kills newly hatched larvae.",
+"specs": "Cotton: 580 ml/ha in 500 L water; waiting period 15 days."
+},
+{
+"name": "Attack",
+"img": "attack",
+"technical": "Bifenthrin 10% EC",
+"formulation": "EC",
+"category": "Crop Protection",
+"packStyle": "bottle",
+"packs": [
+"1 L"
+],
+"usage": "Bollworm, white fly (cotton), rice pests and termite in sugarcane.",
+"description": "Broad-spectrum contact and stomach insecticide with long residual effect.",
+"specs": "Cotton: 800 ml/ha; sugarcane termite: 1000 ml/ha in 500 L water."
+},
+{
+"name": "Strike-505",
+"img": "strike-505",
+"technical": "Chlorpyriphos 50% + Cypermethrin 5% EC",
+"formulation": "EC",
+"category": "Crop Protection",
+"packStyle": "bottle",
+"packs": [
+"100 ml",
+"250 ml",
+"500 ml",
+"1 L"
+],
+"usage": "Rice stem borer and leaf folder; cotton aphid, jassid, whitefly and bollworms.",
+"description": "Combination product with long persistence on leaves; contact, stomach and fumigant action.",
+"specs": "Rice: 0.75 L per 500 L water/ha. Cotton: 1 L per 500 L water/ha."
+},
+{
+"name": "Argent",
+"img": "argent",
+"technical": "Fipronil 5% SC",
+"formulation": "SC",
+"category": "Crop Protection",
+"packStyle": "bottle",
+"packs": [
+"1 L"
+],
+"usage": "Sugarcane shoot and root borer, rice hoppers and leaf folder, chilli thrips.",
+"description": "Phenyl-pyrazole insecticide, effective on resistant insects, with plant growth benefit.",
+"specs": "1500–2000 ml per 500 L water/ha (3–4 ml per 1 L)."
+},
+{
+"name": "Lambdar-5",
+"img": "lambdar-5",
+"technical": "Lambdacyhalothrin 5% EC",
+"formulation": "EC",
+"category": "Crop Protection",
+"packStyle": "bottle",
+"packs": [
+"1 L"
+],
+"usage": "Cotton bollworms, jassids and thrips; rice, brinjal and tomato pests.",
+"description": "Fast-acting contact and stomach insecticide with long residual activity.",
+"specs": "Cotton: 550–600 ml per 450 L water/ha."
+},
+{
+"name": "Propunch-404",
+"img": "propunch-404",
+"technical": "Profenofos 40% + Cypermethrin 4% EC",
+"formulation": "EC",
+"category": "Crop Protection",
+"packStyle": "bottle",
+"packs": [
+"1 L"
+],
+"usage": "Bollworm complex in cotton.",
+"description": "Non-systemic, broad-spectrum contact and stomach insecticide with translaminar action.",
+"specs": "400–600 ml per 500 L water/ha."
+},
+{
+"name": "Armethrin 10% EC",
+"img": "armethrin-10-ec",
+"technical": "Cypermethrin 10% EC",
+"formulation": "EC",
+"category": "Crop Protection",
+"packStyle": "bottle",
+"packs": [
+"250 ml",
+"500 ml",
+"1 L"
+],
+"usage": "Diamond back moth, fruit and shoot borers, hairy caterpillar, cotton bollworms.",
+"description": "Contact and stomach action; quick effect; low residue on crops.",
+"specs": "220–300 ml per hectare."
+},
+{
+"name": "Armethrin 25% EC",
+"img": "armethrin-25-ec",
+"technical": "Cypermethrin 25% EC",
+"formulation": "EC",
+"category": "Crop Protection",
+"packStyle": "bottle",
+"packs": [
+"100 ml",
+"250 ml",
+"500 ml",
+"1 L"
+],
+"usage": "Shoot and fruit borers, jassids of bhindi, epilachna grubs of brinjal.",
+"description": "Contact and stomach action, effective even at low doses.",
+"specs": "90–120 ml per hectare."
+},
+{
+"name": "Deltar",
+"img": "deltar",
+"technical": "Deltamethrin 2.8% EC",
+"formulation": "EC",
+"category": "Crop Protection",
+"packStyle": "bottle",
+"packs": [
+"1 L"
+],
+"usage": "Bollworms and sucking insects.",
+"description": "Quick knockdown, good residual and rain-fast; repellent and anti-feeding action.",
+"specs": "400–500 ml per hectare."
+},
+{
+"name": "Armala",
+"img": "armala",
+"technical": "Malathion 50% EC",
+"formulation": "EC",
+"category": "Mosquito Control",
+"packStyle": "bottle",
+"packs": [
+"1 L",
+"5 L",
+"20 L"
+],
+"usage": "Mosquito eradication (public health), bollworms, mites, aphids and other crop pests.",
+"description": "Knockdown effect; contact and ingestion action. IS 2567.",
+"specs": "1–1.5 ml per 1 L water."
+},
+{
+"name": "Run Rat",
+"img": "run-rat",
+"technical": "Bromadiolone 0.005% RB",
+"formulation": "Bait",
+"category": "Rodent Control",
+"packStyle": "sachet",
+"packs": [
+"25 g",
+"100 g"
+],
+"usage": "Rats and mice.",
+"description": "Second-generation anticoagulant; rodents do not get bait-shy; antidote (Vitamin K1) is available.",
+"specs": "Ready-to-use bait."
+},
+{
+"name": "Rodol",
+"img": "rodol",
+"technical": "Herbal rodenticide cake",
+"formulation": "Cake",
+"category": "Rodent Control",
+"packStyle": "sachet",
+"packs": [
+"100 g"
+],
+"usage": "Rats and mice.",
+"description": "Herbal cake that can be cut into 6 pieces; non-toxic, no secondary poisoning.",
+"specs": "Ready-to-use cake."
+},
+{
+"name": "Rat Glue Trap",
+"img": "rat-glue-trap",
+"technical": "Glue trap with peanut butter scent",
+"formulation": "Trap",
+"category": "Rodent Control",
+"packStyle": "box",
+"packs": [
+"Economy",
+"Regular"
+],
+"usage": "Rats and mice.",
+"description": "Peanut-butter scented glue board. Economy: 20 g glue, 33.5 × 10.8 cm. Regular: 40 g glue, 34.7 × 21.7 cm.",
+"specs": "Carton: Economy 100 pcs, Regular 50 pcs. Glue on hands comes off with oil."
+},
+{
+"name": "Multipurpose Glue Trap",
+"img": "multipurpose-glue-trap",
+"technical": "Multipurpose glue trap",
+"formulation": "Trap",
+"category": "Rodent Control",
+"packStyle": "box",
+"packs": [
+"1 pc"
+],
+"usage": "Mice, lizards, small crawling insects, cockroaches and house flies.",
+"description": "Strong glue, 30 sq. in. catching surface, folds into a tunnel, IPM chart on back.",
+"specs": "100 per inner box; 4 inner boxes per carton."
+},
+{
+"name": "Flycatcher Glue Board",
+"img": "flycatcher-glue-board",
+"technical": "Replacement glue board for UV fly catchers",
+"formulation": "Trap",
+"category": "Fly Control",
+"packStyle": "box",
+"packs": [
+"Box of 15"
+],
+"usage": "All types of flies (refill for fly catcher machines).",
+"description": "Black glue board 16.5 × 11 inch with grid lines for counting; fits Arbuda Fly Guard and similar machines.",
+"specs": "15 boards per inner box; 15 inner boxes per carton."
+},
+{
+"name": "Fly Guard",
+"img": "fly-guard",
+"technical": "UV light fly catcher with glue board",
+"formulation": "Machine",
+"category": "Equipment",
+"packStyle": "box",
+"packs": [
+"1 unit"
+],
+"usage": "Flying insects indoors — homes, factories, food shops, hospitals, kitchens.",
+"description": "UV tube attracts flies onto a glue board (no zapping); glue board lasts 4–6 weeks; safe for people and pets.",
+"specs": "30 V, 50 Hz; 20 × 4 × 13 inch."
+},
+{
+"name": "Fly Jack",
+"img": "fly-jack",
+"technical": "UV light insect killer (electric grid)",
+"formulation": "Machine",
+"category": "Equipment",
+"packStyle": "box",
+"packs": [
+"1 unit"
+],
+"usage": "Flies and mosquitoes, best outdoors and at entrances.",
+"description": "No spray, no smell, no poison. Covers about 80 sq. m; hang 1.8–2.2 m high.",
+"specs": "AC 220–240 V; 2 × 10 W; 395 × 68 × 275 mm."
+},
+{
+"name": "Fly-O-Flash",
+"img": "fly-o-flash",
+"technical": "UV light insect killer (electric grid)",
+"formulation": "Machine",
+"category": "Equipment",
+"packStyle": "box",
+"packs": [
+"1 unit"
+],
+"usage": "Flies and mosquitoes in homes, restaurants, hotels and offices.",
+"description": "No spray, no smell, no poison. Covers about 80 sq. m; hang 1.8–2.2 m high.",
+"specs": "AC 220–240 V; 2 × 20 W; 650 × 90 × 282 mm."
+},
+{
+"name": "Mini Gas Fogger",
+"img": "mini-gas-fogger",
+"technical": "LPG thermal fogger",
+"formulation": "Machine",
+"category": "Equipment",
+"packStyle": "box",
+"packs": [
+"1 unit"
+],
+"usage": "Poultry farms, bungalows, small gardens, schools and small industries.",
+"description": "Runs on LPG, low noise, covers small areas well.",
+"specs": "2 L tank; about 220 g LPG per hour; 1.5 kg empty."
+},
+{
+"name": "ULV Cold Fogger U240",
+"img": "ulv-cold-fogger-u240",
+"technical": "Electric ULV cold fogger",
+"formulation": "Machine",
+"category": "Equipment",
+"packStyle": "box",
+"packs": [
+"1 unit"
+],
+"usage": "Hotels, offices, schools, food and pharma units; disinfection and pest control.",
+"description": "Fine 5–40 micron droplets that stay airborne; variable flow.",
+"specs": "220–240 V, 800 W; 5 L tank; 10–170 ml/min; 3.1 kg."
+},
+{
+"name": "Power Fogger",
+"img": "power-fogger",
+"technical": "Pulse-jet thermal fogger",
+"formulation": "Machine",
+"category": "Equipment",
+"packStyle": "box",
+"packs": [
+"1 unit"
+],
+"usage": "Mosquito fogging over large areas.",
+"description": "Quick electronic start, stainless parts, no moving parts, light (8.5 kg).",
+"specs": "Petrol 1.5 L/hr; chemical 25–30 L/hr; 4.6 L chemical tank."
+},
+{
+"name": "Mini ULV",
+"img": "mini-ulv",
+"technical": "Cordless electrostatic ULV sprayer",
+"formulation": "Machine",
+"category": "Equipment",
+"packStyle": "box",
+"packs": [
+"1 unit"
+],
+"usage": "Homes, classrooms, restaurants, gyms, hospitals and supermarkets.",
+"description": "Rechargeable, electrostatic mist; works about 25 minutes per charge.",
+"specs": "1.8 L tank; 70 ml/min; 3 m spray; 0.95 kg."
+},
+{
+"name": "Cordless ULV Sprayer",
+"img": "cordless-ulv-sprayer",
+"technical": "Battery ULV sprayer",
+"formulation": "Machine",
+"category": "Equipment",
+"packStyle": "box",
+"packs": [
+"1 unit"
+],
+"usage": "Pest control in hotels, malls, hospitals, stations and food plants.",
+"description": "10 Ah lithium battery, adjustable 10–150 micron nozzles.",
+"specs": "3 L tank; 7 m spray; 300 ml/min; 3.7 kg."
+},
+{
+"name": "Thermal Fogger AR-09",
+"img": "thermal-fogger-ar-09",
+"technical": "Thermal fogger",
+"formulation": "Machine",
+"category": "Equipment",
+"packStyle": "box",
+"packs": [
+"1 unit"
+],
+"usage": "Mosquito control over large areas (thermal and steam fogging).",
+"description": "Portable and reliable; Teflon and Viton seals.",
+"specs": "6 L solution tank; 1.2 L fuel tank; 7 kg empty."
+},
+{
+"name": "Vehicle Mounted Fogger",
+"img": "vehicle-mounted-fogger",
+"technical": "Vehicle-mounted thermal fogger",
+"formulation": "Machine",
+"category": "Equipment",
+"packStyle": "box",
+"packs": [
+"1 unit"
+],
+"usage": "Large-area fogging, pest control and agricultural fumigation.",
+"description": "Large stainless tank, dual resonator, 200–300 L fog output per hour.",
+"specs": "15 L fuel; 80 L/hr solution output; 120 kg."
+},
+{
+"name": "PCO Sprayer",
+"img": "pco-sprayer",
+"technical": "Stainless steel compression sprayer",
+"formulation": "Machine",
+"category": "Equipment",
+"packStyle": "box",
+"packs": [
+"1 unit"
+],
+"usage": "Professional pest control spraying.",
+"description": "SS304 tank, brass trigger with lock, drip-free 4-way nozzle, pressure gauge.",
+"specs": "4 L working (5 L tank); 6 bar max; 3.5 kg empty."
+},
+{
+"name": "Rodent Bait Station MS",
+"img": "rodent-bait-station-ms",
+"technical": "Metal rodent bait station",
+"formulation": "Station",
+"category": "Equipment",
+"packStyle": "box",
+"packs": [
+"1 pc"
+],
+"usage": "Holding rodent bait or glue pads safely.",
+"description": "Keeps bait dry and away from pets and children; easy to check and refill.",
+"specs": "24 stations per carton."
+},
+{
+"name": "Plastic RBS",
+"img": "plastic-rbs",
+"technical": "Plastic rodent bait station",
+"formulation": "Station",
+"category": "Equipment",
+"packStyle": "box",
+"packs": [
+"1 pc"
+],
+"usage": "Rat and mouse glue traps or poison baits, for audit-compliant sites.",
+"description": "Rust-free, does not dent, recyclable; 30–40% cheaper than metal.",
+"specs": "25 stations per carton."
+},
+{
+"name": "Cockroach Gel Bait Station",
+"img": "cockroach-gel-bait-station",
+"technical": "Gel bait station",
+"formulation": "Station",
+"category": "Equipment",
+"packStyle": "box",
+"packs": [
+"1 pc"
+],
+"usage": "Holding cockroach gel in cupboards, behind stoves and appliances.",
+"description": "Protects gel from drying, sticks in place, low cost.",
+"specs": "225 pcs per carton."
+},
+{
+"name": "Gel Applicator",
+"img": "gel-applicator",
+"technical": "Gel applicator gun (plastic and steel)",
+"formulation": "Tool",
+"category": "Equipment",
+"packStyle": "box",
+"packs": [
+"1 unit"
+],
+"usage": "Applying gel bait dots precisely.",
+"description": "Fits 20, 30 and 35 g reservoirs; drip-free plunger; durable.",
+"specs": "1 unit per carton."
+},
+{
+"name": "Snake Catcher Stick",
+"img": "snake-catcher-stick",
+"technical": "Aluminium snake catcher",
+"formulation": "Tool",
+"category": "Equipment",
+"packStyle": "box",
+"packs": [
+"130 cm",
+"160 cm",
+"180 cm"
+],
+"usage": "Catching live snakes safely.",
+"description": "Soft grips that do not hurt the snake; long pole keeps you at a safe distance; light weight.",
+"specs": "Aluminium and plastic; 10–20 mm thick."
+},
+{
+"name": "Solar Snake Repeller",
+"img": "solar-snake-repeller",
+"technical": "Solar vibration snake repeller",
+"formulation": "Device",
+"category": "Equipment",
+"packStyle": "box",
+"packs": [
+"Pack of 2"
+],
+"usage": "Keeping snakes away from gardens and premises.",
+"description": "Solar powered, sends pulsing vibration; no chemicals; safe for children and pets.",
+"specs": "2 pcs per box; AA rechargeable batteries."
+},
+{
+"name": "iTraker",
+"img": "itraker",
+"technical": "Termite radar detector (by Termatrac)",
+"formulation": "Device",
+"category": "Equipment",
+"packStyle": "box",
+"packs": [
+"1 unit"
+],
+"usage": "Detecting and tracking termite activity without drilling.",
+"description": "Radar sensor finds live termite movement; Bluetooth app for inspection reports.",
+"specs": "Works with the iTraker phone app."
+},
+{
+"name": "Shoulder Bag ASB-06",
+"img": "shoulder-bag",
+"technical": "Spray pump shoulder bag",
+"formulation": "Accessory",
+"category": "Equipment",
+"packStyle": "box",
+"packs": [
+"1 unit"
+],
+"usage": "Carrying a 6 L spray pump.",
+"description": "Pesticide-resistant material, chemical-proof base, pockets for invoices and lunch box.",
+"specs": "Product code ASB-06."
+}
+],
+"also_keep": [
+"Agressa",
+"Barricade",
+"Pyrethra",
+"Rid-O-Pest",
+"Roach Away",
+"Dustx"
+]
+}
