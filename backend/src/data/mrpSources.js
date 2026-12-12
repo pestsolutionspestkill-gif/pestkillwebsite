@@ -9,7 +9,7 @@ export const MRP_SOURCES_VERSION = 1;
 export const MRP_SOURCES = [
   ["Envu","Premise SC","250 ml",1245,"https://pestobazaar.com/products/premise-sc-250-ml"],
   ["Envu","Premise SC","1 L",4630,"https://pestobazaar.com/products/premise-sc-1-ltr"],
-  ["Envu","Agenda 25 EC","100 ml",320,"https://pestobazaar.com/products/agenda-ec-100-ml"],
+  ["Envu","Agenda EC","100 ml",320,"https://pestobazaar.com/products/agenda-ec-100-ml"],
   ["Envu","Temprid SC","50 ml",380,"https://pestobazaar.com/products/temprid-sc-50-ml"],
   ["Envu","Solfac EW","1 L",2920,"https://pestobazaar.com/products/solfac-ew-050-1-ltr"],
   ["Envu","Transport EX","1 L",1930,"https://pestobazaar.com/products/transportex-1-ltr"],
