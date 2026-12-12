@@ -470,7 +470,7 @@ const SCHEMA = `
   CREATE INDEX IF NOT EXISTS idx_reference_prices_product ON reference_prices(product_id);
 
   CREATE INDEX IF NOT EXISTS idx_dose_records_activity ON dose_records(activity, status);
-  -- Product ratings, reviews and customer questions (one review per person per product; all pack sizes share them).
+  -- Product ratings, reviews and customer questions (one review per person per product, shared by all pack sizes).
   CREATE TABLE IF NOT EXISTS product_reviews (
     id SERIAL PRIMARY KEY,
     product_key TEXT NOT NULL,
