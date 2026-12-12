@@ -1036,6 +1036,8 @@ export const initDb = async () => {
   await db.run("UPDATE users SET role = 'owner' WHERE role = 'admin'");
   await db.run("UPDATE users SET role = 'client' WHERE role = 'user' OR role IS NULL");
   await seedProducts();
+  // Removed from the range by the Owner (Dec 2026)
+  await db.run("UPDATE products SET is_active = 0 WHERE brand = 'Kalyani' AND name IN ('Negate+', 'Kalder')");
   await applyArbudaBrochure();
   await applyEnvuCatalogue();
   await applyBrochureDoses();

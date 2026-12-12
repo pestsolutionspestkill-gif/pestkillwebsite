@@ -154,7 +154,6 @@ const LINES = [
   [KAL, 'Rapier', 'Deltamethrin 2.5% SC (flow)', 'SC', 'General Pest Control', 'bottle', 'Mosquitoes, bed bugs and general insects.', null, [['Standard pack']]],
   [KAL, 'Alphier', 'Alphacypermethrin 5% WP', 'WP', 'Mosquito Control', 'sachet', 'Indoor residual spray for mosquitoes and bed bugs.', null, [['Standard pack']]],
   [KAL, 'Falcon Gel', 'Fipronil 0.05% Gel', 'Gel', 'Cockroach Control', 'gel', 'Cockroaches in kitchens and homes.', null, [['Standard pack']]],
-  [KAL, 'Negate+', 'Fipronil 0.05% Gel', 'Gel', 'Cockroach Control', 'gel', 'Cockroaches in kitchens and homes.', null, [['Standard pack']]],
   [KAL, 'Ridoff Dust', 'Cypermethrin 1% DP', 'DP', 'Cockroach Control', 'tub', 'Dusting powder for cockroaches and crawling insects.', null, [['Standard pack']]],
   [KAL, 'Mathier', 'Deltamethrin 2% EW', 'EW', 'Mosquito Control', 'bottle', 'Space spraying for mosquitoes; bed bugs.', null, [['Standard pack']]],
   [KAL, 'Smoker', 'Deltamethrin 1.25% ULV', 'ULV', 'Mosquito Control', 'bottle', 'Thermal or ULV fogging for adult mosquitoes.', null, [['Standard pack']]],
@@ -173,7 +172,6 @@ const LINES = [
   [KAL, 'Zinphos RB', 'Zinc phosphide 2% RB', 'RB', 'Rodent Control', 'box', 'Ready bait for rats and mice.', null, [['Standard pack']]],
   [KAL, 'Kalrat CB', 'Bromadiolone 0.25% CB', 'CB', 'Rodent Control', 'bottle', 'Concentrate for preparing anticoagulant rat bait.', null, [['Standard pack']]],
   [KAL, 'Kalrat RB', 'Bromadiolone 0.005% RB', 'RB', 'Rodent Control', 'box', 'Ready anticoagulant bait for rats and mice.', null, [['Standard pack']]],
-  [KAL, 'Kalder', 'Silicone super-spreader (adjuvant)', 'Adjuvant', 'Adjuvants', 'bottle', 'Improves spreading and coverage of spray solutions.', null, [['Standard pack']]],
 ];
 
 // Labelled MRPs from another distributor listing, used only where we have no MRP yet.

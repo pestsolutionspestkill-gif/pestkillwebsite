@@ -114,7 +114,7 @@ export const REFERENCE_PRICES = [
     ['Alphier', 'alphier'], ['Falcon Gel', 'falcon-gel'], ['Ridoff Dust', 'ridoff-dust'], ['Mathier', 'mathier'], ['Smoker', 'smoker'],
     ['WhiteOff 50', 'whiteoff-50'], ['Ozier', 'ozier'], ['Bithrin 25', 'bithrin-25'], ['Pexter', 'pexter'], ['WhiteOff', 'whiteoff'],
     ['Novakal', 'novakal'], ['Tamier GR', 'tamier-gr'], ['Haxer', 'haxer'], ['Tamier', 'tamier'], ['Zinphos', 'zinphos'], ['Zinphos RB', 'zinphos-rb'],
-    ['Kalrat CB', 'kalrat-cb'], ['Kalrat RB', 'kalrat-rb'], ['WhiteOff RTU', 'whiteoff-rtu'], ['XFOG', 'xfog'], ['Negate+', 'negate'], ['Kalder', 'kalder']]
+    ['Kalrat CB', 'kalrat-cb'], ['Kalrat RB', 'kalrat-rb'], ['WhiteOff RTU', 'whiteoff-rtu'], ['XFOG', 'xfog']]
     .map(([n, s]) => r('Kalyani', n, null, null, null, `kalyani-${s}`, null, NOT_SHOWN)),
 ];
 export const REFERENCE_CHECKED_ON = CHECKED;
