@@ -213,13 +213,13 @@ test('shop: catalogue, photos, PCO approval, offers, stock and orders', async ()
   assert.match(premiseStaff.mrp_source_url, /^https:\/\/pestobazaar\.com\/products\/premise-sc-250-ml$/);
   assert.equal(premiseStaff.mrp_checked_on, '2026-11-26');
   const icon = r.j.products.find((p) => p.slug === 'syngenta-icon-10-cs-100-ml');
-  assert.equal(icon.mrp, null, 'an MRP with no checked source is not public');
+  assert.equal(icon.mrp, 510, 'every MRP on file is public (Owner rule)');
   assert.equal((await call('GET', `/products/${icon.slug}`, null, O)).j.mrp, 510, 'staff see the stored figure');
   // Changing an MRP drops its recorded source until it is checked again.
   const agenda = r.j.products.find((p) => p.slug === 'envu-agenda-ec-100-ml');
   assert.equal(agenda.mrp, 320);
   await call('PATCH', '/products/bulk', { updates: [{ id: agenda.id, mrp: 330 }] }, O);
-  assert.equal((await call('GET', `/products/${agenda.slug}`)).j.mrp, null, 'changed MRP hidden until checked');
+  assert.equal((await call('GET', `/products/${agenda.slug}`)).j.mrp, 330, 'changed MRP shown at once');
   await call('PATCH', '/products/bulk', { updates: [{ id: agenda.id, mrp: 320, mrpVerified: true }] }, O);
   assert.equal((await call('GET', `/products/${agenda.slug}`)).j.mrp, 320);
   const premiseIds = r.j.products.filter((p) => p.brand === 'Envu' && p.name === 'Premise SC').map((p) => p.id);

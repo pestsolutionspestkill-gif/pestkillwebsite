@@ -120,7 +120,6 @@ test('AI chat: product prices are the shop prices', async () => {
   const text = last().body.contents.at(-1).parts[0].text;
   assert.match(text, /Envu Premise SC/);
   assert.match(text, /250 ml: MRP ₹1,245/, 'a checked MRP is shown as in the shop');
-  assert.match(text, /price on request/, 'unchecked packs stay on request');
 });
 
 test('AI chat: conversations continue only with their key; history is sent; feedback works', async () => {

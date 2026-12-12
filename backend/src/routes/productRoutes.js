@@ -24,7 +24,8 @@ const istToday = () => new Date(Date.now() + 5.5 * 3600 * 1000).toISOString().sl
 // An MRP is shown and sold at only after staff have checked it against the printed pack. Until then
 // the product is "price on request" for customers (staff still see the stored figure and its source).
 // Shown when checked against the printed pack, or matched to a public page (URL and date recorded).
-export const mrpIsVerified = (p) => p.mrp != null && (Number(p.mrp_verified) === 1 || Boolean(p.mrp_source_url && p.mrp_checked_on));
+// Owner's rule (Dec 2026): every MRP on file is shown to customers.
+export const mrpIsVerified = (p) => p.mrp != null;
 export const verifiedMrp = (p) => (mrpIsVerified(p) ? p.mrp : null);
 
 // Reference prices (Admin → Reference prices) that staff have matched to a product. The newest
