@@ -1,6 +1,6 @@
 import express from 'express';
 import bcrypt from 'bcryptjs';
-import db, { permissionsFor, audit, NOW } from '../db.js';
+import db, { permissionsFor, audit, NOW, isPrimaryOwner } from '../db.js';
 import { auth, signToken, rateLimit, ah } from '../middleware/rbac.js';
 import { str, email, password, phone } from '../utils/validate.js';
 import { checkPersonName, checkEmailDomain } from '../utils/antiAbuse.js';
@@ -28,6 +28,7 @@ export const publicUser = async (u) => ({
   city: u.city ?? null,
   email_verified: Boolean(u.email_verified),
   permissions: await permissionsFor(u),
+  primary_owner: await isPrimaryOwner(u),
 });
 
 // Shared checks for both sign-up steps: real name, real mobile, deliverable non-temporary email, unused email and mobile.
