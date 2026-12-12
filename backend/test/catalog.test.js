@@ -23,7 +23,6 @@ const call = async (method, p, body, { token, key } = {}) => {
   try { j = await r.json(); } catch { /* empty */ }
   return { s: r.status, j };
 };
-const sync = (method, p, body) => call(method, p, body, { key: KEY });
 
 before(async () => {
   server = spawn(process.execPath, ['src/server.js'], {
