@@ -514,13 +514,22 @@ test('dosage records: only verified label data reaches the calculator', async ()
 });
 
 test('catalogue: rename a brand or category on all products', async () => {
-  const before = (await call('GET', '/products?category=Adjuvants')).j.products.length;
-  assert.ok(before > 0);
-  let r = await call('PATCH', '/products/rename', { field: 'category', from: 'Adjuvants', to: 'Spray Adjuvants' }, O);
+  // The test makes its own products, so it does not depend on which products the Owner keeps in the shop.
+  const ids = [];
+  for (const name of ['Rename Test A', 'Rename Test B']) {
+    const made = await call('POST', '/products', { name, brand: 'Envu', packSize: '1 L', category: 'Rename Test Category', technical: 'Test 1% SC' }, O);
+    assert.equal(made.s, 201, JSON.stringify(made.j));
+    ids.push(made.j.id);
+  }
+  const before = (await call('GET', '/products?category=Rename%20Test%20Category')).j.products.length;
+  assert.equal(before, 2);
+  let r = await call('PATCH', '/products/rename', { field: 'category', from: 'Rename Test Category', to: 'Renamed Test Category' }, O);
   assert.equal(r.j.updated, before);
-  assert.equal((await call('GET', '/products?category=Spray%20Adjuvants')).j.products.length, before);
-  r = await call('PATCH', '/products/rename', { field: 'category', from: 'Spray Adjuvants', to: 'Adjuvants' }, O);
+  assert.equal((await call('GET', '/products?category=Renamed%20Test%20Category')).j.products.length, before);
+  assert.equal((await call('GET', '/products?category=Rename%20Test%20Category')).j.products.length, 0);
+  r = await call('PATCH', '/products/rename', { field: 'category', from: 'Renamed Test Category', to: 'Rename Test Category' }, O);
   assert.equal(r.s, 200);
+  for (const id of ids) assert.equal((await call('DELETE', `/products/${id}`, null, O)).s, 200);
   assert.equal((await call('PATCH', '/products/rename', { field: 'brand', from: 'Nope', to: 'X Brand' }, O)).s, 404);
 });
 
@@ -654,7 +663,7 @@ test('standards register and reference prices', async () => {
   assert.equal((await call('POST', '/standards', { code: 'IS X', title: 'Test', sourceUrl: 'ftp://x' }, O)).s, 400, 'https sources only');
 
   const refs = (await call('GET', '/reference-prices', null, O)).j;
-  assert.equal(refs.length, 88);
+  assert.equal(refs.length, 86, 'Kalyani Negate+ and Kalder were taken out of the range');
   const premise = refs.find((x) => x.ref_name === 'Premise SC');
   assert.equal(premise.match_status, 'matched');
   assert.equal(premise.our_pack, '1 L');
