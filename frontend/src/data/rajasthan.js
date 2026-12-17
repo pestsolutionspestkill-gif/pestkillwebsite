@@ -111,7 +111,8 @@ const c = (slug, name, hi, region, note, extra = {}) => ({ slug, name, hi, regio
 
 export const CITIES = [
   c('jaipur', 'Jaipur', 'जयपुर', 'dhundhar', 'Our head office is in Vidhyadhar Nagar, Jaipur, so Jaipur homes and businesses get the quickest visit dates. Fast-growing colonies on the city edge mean new buildings need pre-construction termite treatment, while older walled-city homes and markets need regular cockroach and rodent control.', {
-    areas: ['Vidhyadhar Nagar', 'Vaishali Nagar', 'Malviya Nagar', 'Mansarovar', 'Jagatpura', 'C-Scheme', 'Raja Park', 'Bani Park', 'Jhotwara', 'Sodala', 'Pratap Nagar', 'Sanganer', 'Tonk Road', 'Ajmer Road', 'Sitapura', 'Walled City'],
+    areas: ['Vidhyadhar Nagar', 'Vaishali Nagar', 'Malviya Nagar', 'Mansarovar', 'Jagatpura', 'C-Scheme', 'Raja Park', 'Bani Park', 'Jhotwara', 'Sodala', 'Pratap Nagar', 'Sanganer', 'Tonk Road', 'Ajmer Road', 'Sitapura', 'Walled City',
+      'Sikar Road', 'Murlipura', 'Shastri Nagar', 'Ambabari', 'Civil Lines', 'Shyam Nagar', 'Nirman Nagar', 'Khatipura', 'Durgapura', 'Gopalpura', 'Tilak Nagar', 'Adarsh Nagar', 'Bapu Nagar', 'Jawahar Nagar', 'Lalkothi', 'Sindhi Camp', 'Amer', 'Delhi Road', 'Agra Road', 'Kalwar Road'],
     nearby: ['dausa', 'tonk', 'sikar', 'ajmer'], hq: true,
   }),
   c('jodhpur', 'Jodhpur', 'जोधपुर', 'marwar', 'The Blue City sits on the edge of the Thar. Sandstone houses with wooden doors and frames, and sandy soil around new colonies, make termite treatment the most common job here, followed by mosquito control around stored water.', {

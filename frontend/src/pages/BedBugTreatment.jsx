@@ -11,7 +11,7 @@ const BedBugTreatment = () => {
       <section className="service-hero">
         <div className="container">
           <span className="service-badge">Professional Service</span>
-          <h1>Professional <span className="text-gradient">Bed Bug Treatment</span> in Rajasthan</h1>
+          <h1>Professional <span className="text-gradient">Bed Bug Treatment</span> in Jaipur, Rajasthan</h1>
           <p className="hero-desc">Say goodbye to bed bugs. Advanced heat & chemical treatment for complete eradication.</p>
           <div className="hero-buttons">
             <Link to="/contact" className="btn btn-primary">Get Free Quote</Link>
@@ -23,7 +23,7 @@ const BedBugTreatment = () => {
       <section className="section">
         <div className="container">
           <div className="service-content">
-            <h2>Best Bed Bug Treatment Services in Rajasthan</h2>
+            <h2>Bed Bug Treatment in Jaipur and across Rajasthan</h2>
             <p>Bed bugs can turn your peaceful sleep into a nightmare. These nocturnal pests hide in mattresses, furniture, and cracks, feeding on your blood. Our <strong>professional bed bug treatment in Rajasthan</strong> provides complete eradication.</p>
             
             <h3>Signs of Bed Bug Infestation</h3>

@@ -298,6 +298,7 @@ const dynamicPage = (path) => {
       description,
       image: pestMedia[region.pests[0].slug]?.src,
       schema: [
+        ...(city.hq ? [business()] : []),
         serviceSchema({ name: `Pest control in ${city.name}`, description, path, area: { '@type': 'City', name: city.name, containedInPlace: { '@type': 'State', name: 'Rajasthan' } } }),
         faqPage(cityFaqs(city, RATES)),
         breadcrumb([{ name: 'Rajasthan', path: '/locations' }, { name: city.name, path }]),

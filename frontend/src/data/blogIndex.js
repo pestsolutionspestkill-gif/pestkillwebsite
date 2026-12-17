@@ -2,6 +2,13 @@
 // Keep in step with the posts in pages/Blog.jsx and pages/BlogDetail.jsx.
 export const BLOG_INDEX = [
   {
+    slug: "winter-pest-control-jaipur",
+    title: "Winter Pest Control in Jaipur: Sardiyon Mein Kya Dhyan Rakhein",
+    excerpt: "Sardi mein chuhe, cockroach aur deemak ghar ke andar kyun aate hain, aur Jaipur ke gharon mein inhe kaise rokein.",
+    category: "Seasonal",
+    date: "2026-12-17"
+  },
+  {
     slug: "anti-termite-piping-treatment",
     title: "Anti-Termite Piping Treatment using Porous Pipes (Pre-Construction)",
     excerpt: "Learn about the most effective pre-construction termite treatment method that provides 10-15 years of protection.",

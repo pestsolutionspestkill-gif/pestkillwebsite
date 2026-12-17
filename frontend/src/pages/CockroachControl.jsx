@@ -11,7 +11,7 @@ const CockroachControl = () => {
       <section className="service-hero">
         <div className="container">
           <span className="service-badge">Professional Service</span>
-          <h1>Professional <span className="text-gradient">Cockroach Control</span> Services in Rajasthan</h1>
+          <h1>Professional <span className="text-gradient">Cockroach Control</span> Services in Jaipur, Rajasthan</h1>
           <p className="hero-desc">Get rid of cockroaches permanently. Professional cockroach extermination for homes & businesses.</p>
           <div className="hero-buttons">
             <Link to="/contact" className="btn btn-primary">Get Free Quote</Link>
@@ -23,7 +23,7 @@ const CockroachControl = () => {
       <section className="section">
         <div className="container">
           <div className="service-content">
-            <h2>Best Cockroach Control Services in Rajasthan</h2>
+            <h2>Cockroach Control in Jaipur and across Rajasthan</h2>
             <p>Cockroaches are not just unsightly - they can spread diseases and trigger allergies. Our <strong>professional cockroach control services in Rajasthan</strong> provide permanent solutions for your home or business.</p>
             
             <h3>Types of Cockroaches We Treat</h3>

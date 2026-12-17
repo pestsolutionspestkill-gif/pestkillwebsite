@@ -13,10 +13,10 @@ export const SLIDES = [
   { key: 'rodent', title: 'Rodent Control', hi: 'चूहा नियंत्रण', text: 'Bait stations, trapping and proofing for homes, shops and godowns.', photo: pestMedia.rodents, to: '/rodent-control' },
   { key: 'bedbug', title: 'Bed Bug Control', hi: 'खटमल नियंत्रण', text: 'Two-visit bed bug treatment for homes, hostels, PGs and hotels.', photo: pestMedia['bed-bugs'], to: '/bed-bug-treatment' },
   { key: 'fly', title: 'Fly Control', hi: 'मक्खी नियंत्रण', text: 'Source control, baits and residual treatment for kitchens and dairies.', photo: pestMedia.flies, to: '/services/fly-control' },
-  { key: 'ant', title: 'Ant Control', hi: 'चींटी नियंत्रण', text: 'Colony-targeted gel baits instead of sprays that scatter ants.', photo: pestMedia.ants, to: '/services/general-pest-control' },
+  { key: 'ant', title: 'Ant Control', hi: 'चींटी नियंत्रण', text: 'Colony-targeted gel baits instead of sprays that scatter ants.', photo: pestMedia.ants, to: '/pests/ants' },
   { key: 'general', title: 'General Pest Control', hi: 'सामान्य कीट नियंत्रण', text: 'Annual protection against crawling and flying pests.', photo: media.technician, to: '/services/general-pest-control' },
   { key: 'netting', title: 'Bird Netting', hi: 'बर्ड नेटिंग', text: 'UV-stabilised nets for balconies, ducts and building shafts.', photo: pestMedia.pigeons, to: '/services/bird-control', icon: Bird },
-  { key: 'spikes', title: 'Bird Spikes', hi: 'बर्ड स्पाइक्स', text: 'Humane spikes that stop pigeons sitting on ledges and parapets.', photo: null, to: '/services/bird-control', icon: Bird },
+  { key: 'spikes', title: 'Bird Spikes', hi: 'बर्ड स्पाइक्स', text: 'Humane spikes that stop pigeons sitting on ledges and parapets.', photo: pestMedia.pigeons, to: '/services/bird-control', icon: Bird },
   { key: 'bees', title: 'Bee Hive Removal', hi: 'मधुमक्खी छत्ता हटाना', text: 'Site visit and safe removal of hives from buildings.', photo: null, to: '/contact?subject=Bee%20hive%20removal', icon: Hexagon },
   { key: 'wildlife', title: 'Wildlife Management', hi: 'वन्यजीव प्रबंधन', text: 'Assessment and advice for wildlife entering homes and premises.', photo: null, to: '/contact?subject=Wildlife%20management', icon: PawPrint },
 ];

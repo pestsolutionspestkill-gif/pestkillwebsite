@@ -11,7 +11,7 @@ const RodentControl = () => {
       <section className="service-hero">
         <div className="container">
           <span className="service-badge">Professional Service</span>
-          <h1>Professional <span className="text-gradient">Rodent Control</span> Services in Rajasthan</h1>
+          <h1>Professional <span className="text-gradient">Rodent Control</span> Services in Jaipur, Rajasthan</h1>
           <p className="hero-desc">Get rid of rats & mice permanently. Safe & professional rodent control.</p>
           <div className="hero-buttons">
             <Link to="/contact" className="btn btn-primary">Get Free Quote</Link>
@@ -23,7 +23,7 @@ const RodentControl = () => {
       <section className="section">
         <div className="container">
           <div className="service-content">
-            <h2>Professional Rodent Control in Rajasthan</h2>
+            <h2>Rodent Control in Jaipur and across Rajasthan</h2>
             <p>Rats and mice can cause serious damage to your property and spread diseases. Our <strong>professional rodent control services in Rajasthan</strong> provide safe and effective solutions.</p>
             
             <h3>Signs of Rodent Infestation</h3>

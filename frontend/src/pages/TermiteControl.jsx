@@ -11,7 +11,7 @@ const TermiteControl = () => {
       <section className="service-hero">
         <div className="container">
           <span className="service-badge">Professional Service</span>
-          <h1>Professional <span className="text-gradient">Termite Control</span> Treatment in Rajasthan</h1>
+          <h1>Professional <span className="text-gradient">Termite Control</span> Treatment in Jaipur, Rajasthan</h1>
           <p className="hero-desc">Protect your home from silent destroyers. Get professional termite treatment with a written treatment report. Warranty terms are written on your quotation.</p>
           <div className="hero-buttons">
             <Link to="/contact" className="btn btn-primary">Get Free Quote</Link>
@@ -23,7 +23,7 @@ const TermiteControl = () => {
       <section className="section">
         <div className="container">
           <div className="service-content">
-            <h2>Best Termite Control Treatment in Rajasthan</h2>
+            <h2>Termite Control in Jaipur and across Rajasthan</h2>
             <p>Termites are silent destroyers that can cause crores worth of damage to your property. At PestKill Pest Solutions, we provide <strong>professional termite control treatment across India</strong>, with teams dispatched from Jaipur and a written report for every job.</p>
             
             <h3>Signs of Termite Infestation</h3>

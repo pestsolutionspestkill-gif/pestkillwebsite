@@ -29,6 +29,60 @@ const categoryIcons = {
 
 const blogPosts = [
   { 
+    _id: '16', 
+    slug: 'winter-pest-control-jaipur', 
+    title: 'Winter Pest Control in Jaipur: Sardiyon Mein Kya Dhyan Rakhein', 
+    excerpt: 'Sardi mein chuhe, cockroach aur deemak ghar ke andar kyun aate hain, aur Jaipur ke gharon mein inhe kaise rokein.',
+    content: `Jaipur mein December aur January ki raatein thandi hoti hain. Bahar thand badhte hi kai pests garam aur sookhi jagah dhoondhte hue ghar ke andar aa jaate hain. Isliye sardi mein pest problem kam nahi hoti, bas jagah badal leti hai.
+
+**Sardi Mein Kaunse Pests Zyada Dikhte Hain?**
+- **Chuhe (rats aur mice):** garmi aur khane ke liye store room, kitchen aur false ceiling mein ghuste hain
+- **Cockroach:** kitchen ke garam kono, fridge ke peeche aur drain ke paas chhupte hain
+- **Deemak (termite):** zameen ke andar kaam chalta rehta hai, aur lakdi ke furniture aur door frame ko andar se khaate hain
+- **Khatmal (bed bugs):** razai, gadde aur woollen kapdon mein chhup jaate hain jo mahino se band rakhe the
+
+**Chuhon Se Bachne Ke Tips**
+- Darwazon ke neeche ka gap aur deewar ke chhed band karein
+- Anaaj aur pet food band dabbe mein rakhein
+- Raat ko kitchen mein jootha khana na chhodein
+- Gutter aur drain ki jaali theek rakhein
+
+**Cockroach Se Bachne Ke Tips**
+- Sink aur slab raat ko sookha rakhein
+- Kachra roz bahar nikalein aur dustbin dhak kar rakhein
+- Gas stove aur fridge ke peeche hafte mein ek baar safai karein
+
+**Deemak Ke Sanket Pehchanein**
+- Deewar par mitti ki patli nali (mud tube)
+- Lakdi thapthapane par khokhli awaaz
+- Darwaze ya khidki ke paas jhade hue pankh
+
+Agar aapko in mein se koi sanket dikhe, toh inspection jaldi karwayein, kyunki deemak ka nuksaan bahar se der se dikhta hai.
+
+**Razai Aur Gadde Nikaalne Se Pehle**
+Purani razai, kambal aur woollen kapde nikaalte hi achhi dhoop dikhayein aur seams dhyan se dekhein. Chhote bhoore keede ya kaale dhabbe khatmal ka sanket ho sakte hain.
+
+**PestKill Ki Rates (Jaipur, ghar ke liye)**
+- General pest control: 1BHK ₹1,200, 2BHK ₹1,500, 3BHK ₹1,800
+- Cockroach control: 1BHK ₹900, 2BHK ₹1,200, 3BHK ₹1,500
+- Rodent control: 1BHK ₹1,200, 2BHK ₹1,600, 3BHK ₹2,000
+- Anti-termite (post-construction): ₹7-9 per sq ft
+
+*Sabhi rates GST ke bina hain. Applicable GST alag se lagta hai. Badi property aur commercial site ka quote inspection ke baad diya jaata hai.*
+
+**Kab Professional Bulayein?**
+- Ek hafte mein baar baar chuhe ya cockroach dikhein
+- Deemak ki mud tube ya khokhli lakdi mile
+- Bistar par khatmal ke kaatne ke nishaan aayein
+
+Free inspection ke liye PestKill ki website par form bharein ya call karein. Inspection Jaipur bhar mein free hai.`,
+    image: '❄️', 
+    category: 'Seasonal', 
+    date: '2026-12-17', 
+    readTime: '4 min read',
+    author: 'PestKill Expert Team'
+  },
+  { 
     _id: '0', 
     slug: 'anti-termite-piping-treatment', 
     title: 'Anti-Termite Piping Treatment using Porous Pipes (Pre-Construction)', 
