@@ -1,10 +1,13 @@
 # Keeps the free Render web service awake, so customers don't wait ~50 seconds for the first page.
 # Free: GitHub runs this every 10 minutes and opens the health check page.
+# Only from about 7:30 AM to 10:30 PM India time: Render's free plan gives 750 instance hours a month
+# for all free services together, so keeping the site awake 24 hours would leave none for the
+# PestKill Super app server. At night the site sleeps and wakes on the first visit.
 # Change the address below if the site moves; delete this file if you upgrade to a paid Render plan.
 name: Keep site awake
 on:
   schedule:
-    - cron: '*/10 * * * *'
+    - cron: '*/10 2-16 * * *'   # 02:00-16:59 UTC = 7:30 AM-10:29 PM IST
   workflow_dispatch:
 permissions: {}
 jobs:
