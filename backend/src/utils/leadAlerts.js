@@ -2,8 +2,8 @@
 // Both are optional and free:
 //   Email:    uses the same Gmail sender as sign-up codes (GMAIL_USER + GMAIL_APP_PASSWORD).
 //             Goes to LEAD_ALERT_EMAIL (comma-separated list allowed), or OWNER_EMAIL if that is empty.
-//   WhatsApp: CallMeBot (free). Save +34 644 71 81 99 in your phone, send it
-//             "I allow callmebot to send me messages" on WhatsApp, and it replies with an API key.
+//   WhatsApp: CallMeBot (free). Follow the WhatsApp steps on callmebot.com: save their bot number,
+//             send it "I allow callmebot to send me messages" on WhatsApp, and it replies with an API key.
 //             Set LEAD_ALERT_WHATSAPP=91XXXXXXXXXX and CALLMEBOT_APIKEY=<that key>.
 // An alert never slows down or breaks the customer's booking: failures are only logged.
 import { mailConfigured, sendMail } from './mailer.js';
