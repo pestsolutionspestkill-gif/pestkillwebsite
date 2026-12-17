@@ -5,6 +5,7 @@ import { auth, optionalAuth, requirePermission, ownerOnly, rateLimit, can, ah } 
 import { str, phone, email, oneOf, intId, ValidationError } from '../utils/validate.js';
 import { checkPersonName, checkCleanText } from '../utils/antiAbuse.js';
 import { warrantyStatus } from '../utils/warranty.js';
+import { notifyNewLead } from '../utils/leadAlerts.js';
 
 // Who lives at the property, for the Safe Home plan: only these yes/no flags are stored.
 const HOUSEHOLD_KEYS = ['kids', 'pets', 'elderly', 'pregnant', 'asthma', 'aquarium'];
@@ -54,6 +55,7 @@ router.post('/', publicLimiter, optionalAuth, ah(async (req, res) => {
   const cols = Object.keys(lead);
   await db.run(`INSERT INTO leads (${cols.join(', ')}) VALUES (${cols.map(() => '?').join(', ')})`, ...cols.map((k) => lead[k]));
   res.status(201).json({ ref: lead.ref });
+  notifyNewLead(lead); // email + WhatsApp to the owner, in the background
 }));
 
 // Client: own bookings. Linked by account only — phone numbers are not verified,
