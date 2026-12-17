@@ -30,6 +30,15 @@ services:
         sync: false
       - key: GEMINI_API_KEY          # Free Google AI Studio key for PestKill AI (aistudio.google.com/apikey); empty = chat offline
         sync: false
+      - key: GA_MEASUREMENT_ID       # Optional: Google Analytics 4 ID (G-XXXXXXX); empty = no analytics
+        sync: false
+      # New enquiry alerts (free). Email uses GMAIL_USER above; WhatsApp uses CallMeBot.
+      - key: LEAD_ALERT_EMAIL        # Where enquiry emails go (comma-separated). Empty = OWNER_EMAIL
+        sync: false
+      - key: LEAD_ALERT_WHATSAPP     # Your WhatsApp number with country code, e.g. 916375338302
+        sync: false
+      - key: CALLMEBOT_APIKEY        # Key that CallMeBot sends you on WhatsApp (see backend/src/utils/leadAlerts.js)
+        sync: false
       - key: OWNER_NAME
         sync: false
       - key: OWNER_EMAIL

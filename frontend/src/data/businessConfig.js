@@ -4,7 +4,7 @@ const businessConfig = {
   phoneNumber: "+91-6375338302",
   whatsappNumber: "+91-6375338302",
   email: "pestsolutionspestkill@gmail.com",
-  officeAddress: "F-52, Balaji Tower 1st, Vidhyadhar Nagar, Jaipur, Rajasthan, India",
+  officeAddress: "F-52, Balaji Tower 1st, Sikar Road, Vidhyadhar Nagar, Jaipur, Rajasthan 302039",
   founder: "Prerit Mudgal",
   founderTitle: "Founder & CEO",
   website: "https://pestkillsolutions.in",
@@ -20,6 +20,9 @@ const businessConfig = {
   googleMapEmbed: "https://www.google.com/maps?q=Pest+kill+Pest+Solutions,+Balaji+Tower,+F-52,+Vidhyadhar+Nagar,+Jaipur&ll=26.9701524,75.7737392&z=16&output=embed",
   // Opens the PestKill listing on Google Maps (directions, reviews).
   googleMapLink: "https://www.google.com/maps/search/?api=1&query=Pest+kill+Pest+Solutions&query_place_id=ChIJGUCK_KCzbTkRVv8XBfRnHFM",
+  // Google reviews: the listing's reviews, and the page where a customer writes one.
+  googleReviewsLink: "https://search.google.com/local/reviews?placeid=ChIJGUCK_KCzbTkRVv8XBfRnHFM",
+  googleWriteReviewLink: "https://search.google.com/local/writereview?placeid=ChIJGUCK_KCzbTkRVv8XBfRnHFM",
   workingHours: "Mon-Sat: 9:00 AM - 7:00 PM",
   // Business licences, exactly as printed on the licences. Shown site-wide; the owner manages
   // visibility, the licence copy and the verified authority/validity in Admin → Licences.

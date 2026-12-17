@@ -42,13 +42,16 @@ export const mountWebsite = async (app, distDir) => {
   // exact scripts in the built page (the intro animation), so injected scripts cannot run.
   const inlineHashes = [...shell.matchAll(/<script(?![^>]*\bsrc=)(?![^>]*\btype="application\/(?:ld\+)?json")[^>]*>([\s\S]*?)<\/script>/g)]
     .map((m) => `'sha256-${crypto.createHash('sha256').update(m[1]).digest('base64')}'`);
+  // Optional Google Analytics 4 (GA_MEASUREMENT_ID=G-XXXXXXX). Off when empty.
+  const gaId = /^G-[A-Z0-9]{4,20}$/.test(String(process.env.GA_MEASUREMENT_ID || '').trim()) ? process.env.GA_MEASUREMENT_ID.trim() : '';
+  const gaHosts = gaId ? ' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com' : '';
   const csp = [
     "default-src 'self'",
-    `script-src 'self' ${inlineHashes.join(' ')}`.trim(),
+    `script-src 'self' ${inlineHashes.join(' ')}${gaId ? ' https://www.googletagmanager.com' : ''}`.trim(),
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
     "font-src 'self' https://fonts.gstatic.com data:",
-    "img-src 'self' data: blob:",
-    "connect-src 'self'",
+    `img-src 'self' data: blob:${gaHosts}`,
+    `connect-src 'self'${gaHosts}`,
     'frame-src https://www.google.com https://maps.google.com',
     "object-src 'none'",
     "base-uri 'self'",
@@ -65,6 +68,8 @@ export const mountWebsite = async (app, distDir) => {
   const verification = () => [
     process.env.GOOGLE_SITE_VERIFICATION && `<meta name="google-site-verification" content="${esc(process.env.GOOGLE_SITE_VERIFICATION)}" />`,
     process.env.BING_SITE_VERIFICATION && `<meta name="msvalidate.01" content="${esc(process.env.BING_SITE_VERIFICATION)}" />`,
+    gaId && `<script async src="https://www.googletagmanager.com/gtag/js?id=${esc(gaId)}"></script>`,
+    gaId && `<script src="/ga.js" data-id="${esc(gaId)}"></script>`,
   ].filter(Boolean).join('\n    ');
   const finish = (html, site) => html
     .split(token).join(site)
@@ -77,6 +82,15 @@ export const mountWebsite = async (app, distDir) => {
     if (!cache.has(key)) cache.set(key, finish(fs.readFileSync(file, 'utf8'), site));
     return cache.get(key);
   };
+
+  // Analytics starter as a file (not inline), so the Content-Security-Policy stays strict.
+  app.get('/ga.js', (req, res) => {
+    if (!gaId) return res.status(404).end();
+    res.type('application/javascript').set('Cache-Control', 'public, max-age=3600').send(
+      'window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}'
+      + `gtag('js',new Date());gtag('config',${JSON.stringify(gaId)});`,
+    );
+  });
 
   /* ---------- robots.txt and sitemap.xml ---------- */
   app.get('/robots.txt', (req, res) => {

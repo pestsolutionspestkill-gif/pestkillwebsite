@@ -331,3 +331,11 @@
   .hero-founder strong { margin-top: 2px; font-size: 0.78rem; }
   .hero-founder small { display: none; }
 }
+
+/* Google reviews band */
+.home-reviews { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px;
+  padding: 32px; border-radius: 24px; background: var(--surface, #f5f5f7); }
+.home-reviews .section-subtitle { margin: 8px 0 0; max-width: 560px; }
+.home-reviews-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.home-reviews-actions .btn { display: inline-flex; align-items: center; gap: 8px; }
+@media (max-width: 640px) { .home-reviews { padding: 22px; } .home-reviews-actions .btn { width: 100%; justify-content: center; } }

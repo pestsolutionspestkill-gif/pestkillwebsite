@@ -17,7 +17,11 @@ const SmoothScroll = () => {
   }, []);
 
   useEffect(() => {
-    if (hash) return;
+    if (hash) {
+      // A link like /#inspect from another page: scroll there once the page has drawn.
+      const t = setTimeout(() => scrollToId(decodeURIComponent(hash.slice(1))), 120);
+      return () => clearTimeout(t);
+    }
     if (lenis) lenis.scrollTo(0, { immediate: true });
     else window.scrollTo(0, 0);
   }, [pathname, hash]);

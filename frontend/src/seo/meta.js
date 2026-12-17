@@ -48,7 +48,7 @@ const business = () => ({
   priceRange: `${homeFrom}+`,
   address: {
     '@type': 'PostalAddress',
-    streetAddress: 'F-52, Balaji Tower 1st, Vidhyadhar Nagar',
+    streetAddress: 'F-52, Balaji Tower 1st, Sikar Road, Vidhyadhar Nagar',
     addressLocality: 'Jaipur',
     addressRegion: 'Rajasthan',
     postalCode: '302039',

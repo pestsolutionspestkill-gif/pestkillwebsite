@@ -4,7 +4,7 @@ import businessConfig from '../data/businessConfig';
 import {
   Phone, MapPin, ArrowRight, ArrowUpRight, CheckCircle,
   Bug, BedDouble, ShieldCheck, Zap, Shield, Users, Wrench, Leaf, Tag,
-  ClipboardList, Search, BadgeCheck, Award, Building2, Layers, Plus, Minus,
+  ClipboardList, Search, BadgeCheck, Award, Star, MessageSquare, Building2, Layers, Plus, Minus,
   Home as HomeIcon, Hotel, Hospital, Warehouse, UtensilsCrossed, HardHat,
 } from 'lucide-react';
 import { pests, RATES, homeFrom } from '../data/catalog';
@@ -18,6 +18,7 @@ import './Home.css';
 import { HOME_FAQS as faqs } from '../data/homeFaqs';
 import { CITIES, cityPath } from '../data/rajasthan';
 import FormError from '../components/FormError';
+import { REDIRECTS } from '../seo/redirects';
 
 const services = [
   { name: 'Anti-Termite Piping System', slug: 'anti-termite-piping', icon: Layers, desc: 'For new construction: a porous pipe network laid under your foundation. It can be recharged from outside later, with no drilling and no broken floors.', tag: 'New · Pre-construction' },
@@ -105,7 +106,7 @@ const Home = () => {
       {/* HERO */}
       <section className="hero">
         <div className="container hero-center">
-          <h1 className="hero-kicker fade-up">PestKill · Pest control across India, from Jaipur</h1>
+          <h1 className="hero-kicker fade-up">PestKill · Pest control in Jaipur, and across India</h1>
           <p className="hero-title fade-up d1">
             Pest-free.<br /><span className="text-gradient">Done properly.</span>
           </p>
@@ -229,7 +230,7 @@ const Home = () => {
           </div>
           <div className="home-services">
             {services.map(({ icon: Icon, ...s }, i) => (
-              <Link key={s.slug} to={`/services/${s.slug}`} className={`home-service ${i === 0 ? 'featured' : ''}`}>
+              <Link key={s.slug} to={REDIRECTS[`/services/${s.slug}`] || `/services/${s.slug}`} className={`home-service ${i === 0 ? 'featured' : ''}`}>
                 <div className="home-service-top">
                   <span className="icon-tile"><Icon size={24} /></span>
                   <ArrowUpRight size={20} className="home-service-arrow" />
@@ -372,6 +373,27 @@ const Home = () => {
           <p>We use only genuine, registered products from</p>
           <div className="brands-row">
             {brands.map(b => <span key={b}>{b}</span>)}
+          </div>
+        </div>
+      </section>
+
+      {/* GOOGLE REVIEWS */}
+      <section className="section-sm" id="reviews">
+        <div className="container">
+          <div className="home-reviews">
+            <div>
+              <span className="eyebrow">Customer reviews</span>
+              <h2 className="section-title">What our customers say <span className="text-gradient">on Google</span></h2>
+              <p className="section-subtitle">Read real reviews from homes and businesses we have treated, or share your own experience after your service.</p>
+            </div>
+            <div className="home-reviews-actions">
+              <a href={businessConfig.googleReviewsLink} target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-lg">
+                <Star size={18} /> Read Google reviews
+              </a>
+              <a href={businessConfig.googleWriteReviewLink} target="_blank" rel="noopener noreferrer" className="btn btn-ghost btn-lg">
+                <MessageSquare size={18} /> Write a review
+              </a>
+            </div>
           </div>
         </div>
       </section>

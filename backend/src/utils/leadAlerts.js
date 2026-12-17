@@ -9,6 +9,7 @@
 import { mailConfigured, sendMail } from './mailer.js';
 
 const TYPE_LABEL = { booking: 'Booking', inspection: 'Free inspection', contact: 'Contact message', quote: 'Quote request' };
+// eslint-disable-next-line no-control-regex -- strips control characters from customer text
 const clean = (v, max = 300) => String(v ?? '').replace(/[\u0000-\u001f\u007f]+/g, ' ').trim().slice(0, max);
 const esc = (v) => clean(v, 2000).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 

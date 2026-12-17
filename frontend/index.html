@@ -21,16 +21,16 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@500;600;700;800&display=swap" rel="stylesheet" />
     
-    <!-- Intro: a cockroach walks in, the PestKill mark drops on it. Shown once per browser session on
-         public pages, skipped for reduced-motion users. Plain HTML/CSS so it appears before the app loads. -->
+    <!-- Intro: a cockroach walks in, the PestKill mark drops on it. Shown only on the home page, once per
+         browser (returning visitors and people landing on other pages go straight in), skipped for reduced-motion users. Plain HTML/CSS so it appears before the app loads. -->
     <script>
       (function () {
         try {
           var p = location.pathname;
-          var skip = /^\/(admin|print|dashboard|cart)/.test(p) || sessionStorage.getItem('pk_intro') === '1'
+          var skip = p !== '/' || localStorage.getItem('pk_intro') === '1'
             || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
             || /bot|crawler|spider|lighthouse/i.test(navigator.userAgent);
-          if (!skip) { document.documentElement.classList.add('pk-intro-on'); sessionStorage.setItem('pk_intro', '1'); }
+          if (!skip) { document.documentElement.classList.add('pk-intro-on'); localStorage.setItem('pk_intro', '1'); }
         } catch (e) { /* storage blocked: no intro */ }
       })();
     </script>

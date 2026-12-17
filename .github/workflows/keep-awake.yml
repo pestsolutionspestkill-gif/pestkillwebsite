@@ -1,0 +1,16 @@
+# Keeps the free Render web service awake, so customers don't wait ~50 seconds for the first page.
+# Free: GitHub runs this every 10 minutes and opens the health check page.
+# Change the address below if the site moves; delete this file if you upgrade to a paid Render plan.
+name: Keep site awake
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+permissions: {}
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Open the health check
+        run: curl -fsS --retry 3 --retry-delay 20 --max-time 90 https://pestkillsolutions.in/api/health -o /dev/null -w "HTTP %{http_code} in %{time_total}s\n"

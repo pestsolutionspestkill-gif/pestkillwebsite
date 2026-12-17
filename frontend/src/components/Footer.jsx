@@ -51,7 +51,7 @@ const Footer = () => {
             <p>Trained technicians, registered products used as the label directs, and a written treatment report.</p>
           </div>
           <div className="footer-cta-actions">
-            <Link to="/services" className="btn btn-primary btn-lg">Get Free Quote <ArrowRight size={18} /></Link>
+            <Link to="/#inspect" className="btn btn-primary btn-lg">Get Free Quote <ArrowRight size={18} /></Link>
             <a href={`tel:${phoneNumber}`} className="btn btn-ghost btn-lg"><Phone size={18} /> {phoneNumber}</a>
           </div>
         </div>
