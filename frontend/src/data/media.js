@@ -35,7 +35,7 @@ export const sectorMedia = {
   builders: { src: '/images/sectors/builders.jpg', alt: 'Residential apartment complex in India', ...unsplash('TSI') },
 };
 
-// Every photo also exists as WebP: 640 px wide for phones and full size, made from the JPG (about half
+// Every photo also exists as WebP: 320 px (small cards and chips), 640 px (phones) and full size, made from the JPG (about half
 // the bytes). The JPG stays as the plain src and for link previews (og:image). Most photos are
 // 1400 px wide; the portrait ones are narrower, and the srcset width must match the file.
 const NARROW = {
@@ -44,7 +44,7 @@ const NARROW = {
 };
 for (const m of [...Object.values(media), ...Object.values(pestMedia), ...Object.values(sectorMedia)]) {
   const base = m.src.replace(/\.jpg$/, '');
-  m.srcSet = `${base}-640.webp 640w, ${base}.webp ${NARROW[m.src] || 1400}w`;
+  m.srcSet = `${base}-320.webp 320w, ${base}-640.webp 640w, ${base}.webp ${NARROW[m.src] || 1400}w`;
 }
 
 /** Image attributes for a photo; `sizes` says how wide it is shown, so phones fetch the small copy. */

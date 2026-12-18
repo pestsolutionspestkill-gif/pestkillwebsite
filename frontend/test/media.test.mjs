@@ -24,7 +24,7 @@ test('every photo has WebP copies whose real widths match the srcset', () => {
   for (const m of all) {
     assert.ok(fs.existsSync(path.join(PUBLIC, m.src)), `${m.src} (JPG fallback) exists`);
     const parts = m.srcSet.split(', ').map((s) => s.split(' '));
-    assert.equal(parts.length, 2, m.src);
+    assert.equal(parts.length, 3, m.src);
     for (const [url, w] of parts) {
       const file = path.join(PUBLIC, url);
       assert.ok(fs.existsSync(file), `${url} exists`);
@@ -37,5 +37,5 @@ test('photoProps gives src, srcset, sizes and alt', () => {
   const p = photoProps(media.technician, '100vw');
   assert.deepEqual(Object.keys(p).sort(), ['alt', 'sizes', 'src', 'srcSet']);
   assert.equal(p.src, '/images/technician.jpg');
-  assert.match(p.srcSet, /technician-640\.webp 640w, \/images\/technician\.webp 1400w/);
+  assert.match(p.srcSet, /technician-320\.webp 320w, \/images\/technician-640\.webp 640w, \/images\/technician\.webp 1400w/);
 });

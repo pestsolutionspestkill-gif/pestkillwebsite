@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom';
 import businessConfig from '../data/businessConfig';
 import {
-  Phone, ArrowRight, ShieldCheck, Clock, IndianRupee, Hammer, Layers, Ruler, Droplets,
-  RefreshCw, FlaskConical, CheckCircle, XCircle, Home, Building2, Landmark, HardHat,
-  Wrench, FileCheck2, BookOpen, Move3d,
+  Phone, ArrowRight, ShieldCheck, Clock, IndianRupee, Hammer, Layers, Droplets,
+  RefreshCw, CheckCircle, XCircle, Home, Building2, Landmark, HardHat,
+  BookOpen, Move3d,
 } from 'lucide-react';
 import PipeDiagram from '../components/PipeDiagram';
 import PipingModel3D from '../components/piping3d/PipingModel3D';
@@ -22,15 +22,6 @@ const facts = [
   { icon: IndianRupee, value: `₹${pipe.min}–${pipe.max}`, label: 'Per sq.ft.' },
   { icon: Hammer, value: 'Zero', label: 'Drilling for re-treatment' },
   { icon: Layers, value: 'Pre-floor', label: 'Installed before flooring' },
-];
-
-const steps = [
-  { icon: Ruler, title: 'Soil preparation', text: 'The foundation soil is compacted and levelled, and large stones and debris are removed so the chemical spreads evenly.' },
-  { icon: Layers, title: 'Pipe layout planning', text: 'Using your building drawings, we plan pipe runs along the foundation borders, under internal walls and around every room boundary.' },
-  { icon: Wrench, title: 'Porous pipe installation', text: 'Porous pipes are laid at a depth of about 6–8 inches and joined into a continuous, leak-tested network.' },
-  { icon: RefreshCw, title: 'External refill points', text: 'Access points are brought outside the building, so the system can be recharged later without breaking the floor.' },
-  { icon: FlaskConical, title: 'Termiticide charging', text: 'A professional Fipronil- or Imidacloprid-based termiticide is pumped through the network, forming a uniform chemical barrier in the soil.' },
-  { icon: FileCheck2, title: 'Certificate & handover', text: 'You receive a layout record and a treatment report for your property file; any warranty is written on your quotation.' },
 ];
 
 const advantages = [
@@ -110,7 +101,7 @@ const AntiTermitePiping = () => {
             </ul>
           </div>
           <figure className="photo-frame atp-photo">
-            <img {...photoProps(media.foundation, '(max-width: 900px) 100vw, 50vw')} />
+            <img {...photoProps(media.foundation, '(max-width: 900px) 100vw, 40vw')} />
             <figcaption className="photo-credit">{creditLine(media.foundation)}</figcaption>
             <span className="atp-photo-tag">Pipes are laid at this stage, before the floor</span>
           </figure>
@@ -122,7 +113,7 @@ const AntiTermitePiping = () => {
           <div className="section-head">
             <span className="eyebrow">3D में समझें · Explore it in 3D</span>
             <h2 className="section-title">The complete porous pipe method, <span className="text-gradient">step by step</span></h2>
-            <p className="section-subtitle">From levelled soil to a refill years later. Press play, or tap any step; drag the model to look around.</p>
+            <p className="section-subtitle">From levelled soil to a refill years later. We fit each stage into your builder's schedule, and you get a layout record and a treatment report at handover. Press play, tap any step, or drag the model to look around.</p>
           </div>
           <PipingModel3D />
         </div>
@@ -137,28 +128,6 @@ const AntiTermitePiping = () => {
           </div>
           <PipeDiagram />
           <p className="atp-note">Illustration only. The actual pipe layout is designed from your building drawings.</p>
-        </div>
-      </section>
-
-      <section className="section bg-surface">
-        <div className="container">
-          <div className="section-head">
-            <span className="eyebrow">Step-by-Step Procedure</span>
-            <h2 className="section-title">How we install it <span className="text-gradient">on site</span></h2>
-            <p className="section-subtitle">We coordinate with your builder or contractor so each stage fits the construction schedule.</p>
-          </div>
-          <div className="atp-steps">
-            {steps.map(({ icon: Icon, title, text }, i) => (
-              <div key={title} className="atp-step">
-                <div className="atp-step-head">
-                  <span className="atp-step-num">{String(i + 1).padStart(2, '0')}</span>
-                  <span className="icon-tile"><Icon size={20} /></span>
-                </div>
-                <h3>{title}</h3>
-                <p>{text}</p>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 

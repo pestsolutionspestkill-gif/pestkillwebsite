@@ -25,13 +25,6 @@
 .atp-page .pipe-diagram { width: 100%; height: auto; display: block; border-radius: var(--radius-md); background: #F7F9FB; }
 .atp-page .atp-diagram-card p { margin-top: 14px; font-size: 0.82rem; color: var(--muted); text-align: center; }
 
-.atp-page .atp-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-.atp-page .atp-step { padding: 30px; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-lg); transition: var(--transition); }
-.atp-page .atp-step:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
-.atp-page .atp-step-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; }
-.atp-page .atp-step-num { font-family: var(--font-display); font-size: 2.2rem; font-weight: 800; letter-spacing: -0.04em; color: var(--line); }
-.atp-page .atp-step h3 { font-size: 1.15rem; margin-bottom: 8px; }
-.atp-page .atp-step p { font-size: 0.93rem; color: var(--muted); line-height: 1.7; }
 
 .atp-page .atp-adv-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px 36px; }
 .atp-page .atp-adv { display: flex; gap: 16px; }
@@ -81,7 +74,7 @@
 
 @media (max-width: 1024px) {
   .atp-page .atp-split, .atp-page .atp-pricing { grid-template-columns: 1fr; }
-  .atp-page .atp-steps, .atp-page .atp-adv-grid { grid-template-columns: repeat(2, 1fr); }
+  .atp-page .atp-adv-grid { grid-template-columns: repeat(2, 1fr); }
   .atp-page .atp-aud-grid { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 760px) {
@@ -94,7 +87,7 @@
   .atp-page .atp-compare-row { border-bottom: 1px solid var(--line); padding: 8px 0; }
 }
 @media (max-width: 600px) {
-  .atp-page .atp-steps, .atp-page .atp-adv-grid, .atp-page .atp-aud-grid { grid-template-columns: 1fr; }
+  .atp-page .atp-adv-grid, .atp-page .atp-aud-grid { grid-template-columns: 1fr; }
   .atp-page .atp-price-card, .atp-page .atp-safety { padding: 28px 22px; }
 }
 

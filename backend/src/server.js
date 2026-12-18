@@ -7,7 +7,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import bcrypt from 'bcryptjs';
 
-import db, { initDb, resolveJwtSecret, audit } from './db.js';
+import db, { initDb, resolveJwtSecret, audit, PHONE_KEY } from './db.js';
 import userRoutes from './routes/userRoutes.js';
 import adminRoutes from './routes/adminRoutes.js';
 import leadRoutes from './routes/leadRoutes.js';
@@ -53,7 +53,7 @@ const syncOwnerFromEnv = async () => {
   const user = await db.get('SELECT id, password, role, is_active FROM users WHERE email = ?', email);
   if (!user) {
     let phoneDigits = String(process.env.OWNER_PHONE || '').replace(/\D/g, '').slice(-10) || null;
-    if (phoneDigits && await db.get('SELECT 1 FROM users WHERE phone = ?', phoneDigits)) {
+    if (phoneDigits && await db.get(`SELECT 1 FROM users WHERE ${PHONE_KEY} = ?`, phoneDigits)) {
       console.warn('OWNER_PHONE is already on another account, so the owner login is created without a mobile number.');
       phoneDigits = null;
     }

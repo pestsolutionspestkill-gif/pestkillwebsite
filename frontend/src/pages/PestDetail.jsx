@@ -32,7 +32,7 @@ const PestDetail = () => {
             <p>{pest.intro}</p>
           </div>
           <figure className="photo-frame hub-hero-photo">
-            <img {...photoProps(photo, '(max-width: 900px) 100vw, 50vw')} />
+            <img {...photoProps(photo, '(max-width: 900px) 100vw, 40vw')} />
             <figcaption className="photo-credit">{creditLine(photo)}</figcaption>
           </figure>
         </div>

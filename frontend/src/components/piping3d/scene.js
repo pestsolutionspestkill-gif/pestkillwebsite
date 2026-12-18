@@ -149,7 +149,7 @@ const disposeTree = (root) => {
  * Builds the model inside `host` (a sized element) with HTML labels in `labelHost`.
  * Throws when WebGL is not available. Returns { setStage, setActive, dispose }.
  */
-export const createPipingScene = (host, labelHost, { reducedMotion = false, onInteract } = {}) => {
+export const createPipingScene = (host, labelHost, { reducedMotion = false, onInteract, onLost, startActive = true } = {}) => {
   const small = Math.min(host.clientWidth, window.innerWidth) < 700;
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, small ? 1.6 : 2));
@@ -384,7 +384,7 @@ export const createPipingScene = (host, labelHost, { reducedMotion = false, onIn
     leg: new THREE.CylinderGeometry(0.06, 0.06, 1.1, 5),
   };
   const stopRingGeo = new THREE.RingGeometry(0.22, 0.32, 28);
-  const termites = Array.from({ length: small ? 10 : 16 }, (_, i) => {
+  const termites = Array.from({ length: small ? 8 : 16 }, (_, i) => {
     const body = new THREE.MeshStandardMaterial({ color: 0xE3C083, roughness: 0.5, emissive: 0xFF2D2D, emissiveIntensity: 0 });
     const headMat = new THREE.MeshStandardMaterial({ color: 0xA8641A, roughness: 0.45, emissive: 0xFF2D2D, emissiveIntensity: 0 });
     const g = new THREE.Group();
@@ -401,7 +401,7 @@ export const createPipingScene = (host, labelHost, { reducedMotion = false, onIn
       }
     }
     g.scale.setScalar(0.17);
-    const angle = (i / (small ? 10 : 16)) * Math.PI * 2 + rand() * 0.3;
+    const angle = (i / (small ? 8 : 16)) * Math.PI * 2 + rand() * 0.3;
     const start = new THREE.Vector3(Math.cos(angle) * 8.4, 0.06, Math.sin(angle) * 6.9);
     g.position.copy(start);
     g.visible = false;
@@ -432,11 +432,12 @@ export const createPipingScene = (host, labelHost, { reducedMotion = false, onIn
 
   // ---------- Camera control: drag to turn, gently swaying otherwise ----------
   const view = { pos: v3(VIEWS[0][0]), target: v3(VIEWS[0][1]) };
-  const orbit = { az: 0, el: 0, dragging: false, x: 0, y: 0 };
+  const orbit = { az: 0, el: 0, dragging: false, x: 0, y: 0, sx: 0, told: false };
   const el = renderer.domElement;
-  const onDown = (e) => { orbit.dragging = true; orbit.x = e.clientX; orbit.y = e.clientY; el.setPointerCapture?.(e.pointerId); onInteract?.(); };
+  const onDown = (e) => { orbit.dragging = true; orbit.x = e.clientX; orbit.y = e.clientY; orbit.sx = e.clientX; orbit.told = false; };
   const onMove = (e) => {
     if (!orbit.dragging) return;
+    if (!orbit.told && Math.abs(e.clientX - orbit.sx) > 12) { orbit.told = true; el.setPointerCapture?.(e.pointerId); onInteract?.(); }
     orbit.az -= (e.clientX - orbit.x) * 0.008;
     orbit.el = Math.max(-0.5, Math.min(0.55, orbit.el + (e.clientY - orbit.y) * 0.005));
     orbit.x = e.clientX; orbit.y = e.clientY;
@@ -471,11 +472,26 @@ export const createPipingScene = (host, labelHost, { reducedMotion = false, onIn
   const tmp = new THREE.Vector3();
   const m4 = new THREE.Matrix4();
 
+  const perf = { sum: 0, n: 0, lowered: false };
   const tick = (now) => {
     frame = 0;
     if (!active) return;
-    const dt = Math.min(0.05, (now - last) / 1000);
+    const raw = (now - last) / 1000;
+    const dt = Math.min(0.05, raw);
     last = now;
+    if (!perf.lowered && raw < 0.5) {
+      perf.sum += raw; perf.n += 1;
+      if (perf.n >= 90) {
+        if (perf.sum / perf.n > 1 / 32) {
+          perf.lowered = true;
+          renderer.setPixelRatio(1);
+          renderer.shadowMap.enabled = false;
+          sun.castShadow = false;
+          resize();
+        }
+        perf.sum = 0; perf.n = 0;
+      }
+    }
     const st = reducedMotion ? 100 : (now - stageStart) / 1000;
     const time = now / 1000;
     const k = 1 - Math.exp(-dt * 5);
@@ -574,7 +590,10 @@ export const createPipingScene = (host, labelHost, { reducedMotion = false, onIn
       tmp.copy(l.pos).project(camera);
       const visible = tmp.z < 1 && Math.abs(tmp.x) < 1.05 && Math.abs(tmp.y) < 1.05;
       l.el.classList.toggle('on', visible);
-      l.el.style.transform = `translate(${((tmp.x + 1) / 2) * w}px, ${((1 - tmp.y) / 2) * h}px) translate(-50%, -100%)`;
+      const half = (l.el.offsetWidth || 120) / 2 + 8;
+      const lx = Math.min(w - half, Math.max(half, ((tmp.x + 1) / 2) * w));
+      const ly = Math.max((l.el.offsetHeight || 26) + 8, ((1 - tmp.y) / 2) * h);
+      l.el.style.transform = `translate(${lx}px, ${ly}px) translate(-50%, -100%)`;
     }
 
     // Camera
@@ -594,6 +613,10 @@ export const createPipingScene = (host, labelHost, { reducedMotion = false, onIn
     renderer.render(scene, camera);
     frame = requestAnimationFrame(tick);
   };
+
+  const onContextLost = (e) => { e.preventDefault(); active = false; cancelAnimationFrame(frame); frame = 0; onLost?.(); };
+  el.addEventListener('webglcontextlost', onContextLost);
+  active = startActive;
 
   const start = () => { if (!frame && active && !document.hidden) { last = performance.now(); frame = requestAnimationFrame(tick); } };
   const onVis = () => { if (document.hidden) { cancelAnimationFrame(frame); frame = 0; } else start(); };
@@ -619,6 +642,7 @@ export const createPipingScene = (host, labelHost, { reducedMotion = false, onIn
       el.removeEventListener('pointermove', onMove);
       el.removeEventListener('pointerup', onUp);
       el.removeEventListener('pointercancel', onUp);
+      el.removeEventListener('webglcontextlost', onContextLost);
       for (const l of labels) l.el.remove();
       disposeTree(scene);
       porousMap.dispose();

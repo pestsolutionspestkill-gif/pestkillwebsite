@@ -22,6 +22,18 @@ You confirmed that the registration details (licence, GST and UDYAM numbers) sho
 
 Still open, and only you can close them: the PMAR membership number (decision 5), the map pin (6), the hosting plan (8) and the four Render settings.
 
+## Fixes after the tester review, 18 December 2026
+
+- A new claim I had added ("only CIB&RC-registered products") is replaced with what the site already says: products from ENVU and Heranba, at the label dose, by trained technicians. Warranty wording is now the same everywhere: "warranty terms in writing / on your invoice".
+- 3D model: it no longer draws when it is off screen, and the walkthrough waits while it is off screen. A tap or a scroll on the model no longer stops it; only a real sideways drag does. Labels stay inside the frame. If the phone takes the 3D view away, a message appears instead of a black box. On a slow phone the picture lowers its quality once, instead of stuttering. Step 3 says that the model shows the pipes above the soil so you can see them.
+- The old 6-step list on the piping page is removed; the 3D walkthrough covers the same method. Its two extra points (we fit your builder's schedule; layout record and treatment report at handover) are in the 3D section's introduction.
+- Service-proof photos are no longer kept in the browser cache.
+- One account per mobile now compares the last 10 digits, so "+91 98290 12345" and "9829012345" count as the same number.
+- Photos: 320 px copies were added and each photo's display width was measured on 12 pages at four screen types against the real server. Small cards now download small files. The only remaining extra download is on the home slider, where the slides have different widths.
+- New automated check: every page in the sitemap loads, has one main heading, a title of 65 characters or fewer, a description and its own canonical address.
+
+Still not done: testing on a real iPhone and a cheap Android phone; a technician's check of the 3D model; browsers older than Safari 14 still cannot show the WebP photos.
+
 ## In one line
 
 The website is ready to go live **once you approve it and complete four settings on Render.** No serious security problem is open, and every automated test passes. A few marketing sentences need your decision.

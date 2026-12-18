@@ -41,7 +41,7 @@ export const KnowledgeIndex = () => {
                 const photo = pestMedia[x.image];
                 return (
                   <Link key={x.slug} to={`/knowledge/${x.slug}${q(lang)}`} className="kc-card">
-                    {photo && <img {...photoProps(photo, '(max-width: 640px) 100vw, 480px')} loading="lazy" width="480" height="300" />}
+                    {photo && <img {...photoProps(photo, '(max-width: 640px) 92vw, 300px')} loading="lazy" width="480" height="300" />}
                     <div>
                       <h3>{x[lang].name}</h3>
                       <em>{x.scientific}</em>

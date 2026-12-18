@@ -254,7 +254,7 @@ const ServiceDetail = () => {
           </div>
           {service.photo ? (
             <figure className="sd-hero-media">
-              <img {...photoProps(service.photo, '(max-width: 900px) 100vw, 50vw')} />
+              <img {...photoProps(service.photo, '(max-width: 900px) 100vw, 40vw')} />
               <figcaption>{creditLine(service.photo)}</figcaption>
             </figure>
           ) : (

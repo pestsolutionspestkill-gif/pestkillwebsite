@@ -13,6 +13,10 @@ Same machine and setup, after the second-pass fixes: frontend lint clean; fronte
 
 After the 3D piping model was added: browser end-to-end **40 passed, 0 failed** (new: the model loads only near the screen, follows the steps on desktop and phone, has no console errors or sideways scrolling, and three.js is not downloaded on other pages); unit 17 and backend 50 unchanged. The model was checked by screenshots in Microsoft Edge on Windows only, not on real phones. three.js adds a 143 KB (gzip) file that only the piping page downloads.
 
+## Update after the tester review, 18 December 2026
+
+Backend **50 passed, 0 failed, 1 skipped** (the search-engine test now crawls every sitemap URL: status, one H1, title of 65 characters or fewer, description, canonical; proof photos must be sent with `no-store`). Unit **17 passed**. Browser **40 passed, 0 failed** (the 3D test now also checks that a tap keeps the walkthrough playing, a drag pauses it, and no WebGL drawing happens while the model is off screen). Photo sizing was measured on 12 pages at 4 screen types against the real server (286 photo views); see the final status for the result. Lint clean.
+
 ## Final results (this branch, 8 December build)
 
 | Suite | Command | Result |

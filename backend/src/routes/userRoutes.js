@@ -1,6 +1,6 @@
 import express from 'express';
 import bcrypt from 'bcryptjs';
-import db, { permissionsFor, audit, NOW } from '../db.js';
+import db, { permissionsFor, audit, NOW, PHONE_KEY } from '../db.js';
 import { auth, signToken, rateLimit, ah } from '../middleware/rbac.js';
 import { str, email, password, phone } from '../utils/validate.js';
 import { checkPersonName, checkEmailDomain } from '../utils/antiAbuse.js';
@@ -38,7 +38,7 @@ const readSignup = async (body) => {
   const pass = password(body.password);
   await checkEmailDomain(mail, { checkMx: mxCheck() });
   if (await db.get('SELECT 1 FROM users WHERE email = ?', mail)) throw Object.assign(new Error('An account with this email already exists. Please log in.'), { status: 409 });
-  if (await db.get('SELECT 1 FROM users WHERE phone = ?', mobile)) throw Object.assign(new Error('An account with this mobile number already exists. Please log in.'), { status: 409 });
+  if (await db.get(`SELECT 1 FROM users WHERE ${PHONE_KEY} = ?`, mobile)) throw Object.assign(new Error('An account with this mobile number already exists. Please log in.'), { status: 409 });
   return { name, mail, mobile, pass };
 };
 
@@ -102,7 +102,7 @@ router.put('/profile', auth, ah(async (req, res) => {
   const mobile = phone(req.body.phone);
   const address = str(req.body.address, { field: 'Address', max: 300 });
   const city = str(req.body.city, { field: 'City', max: 60 });
-  if (await db.get('SELECT 1 FROM users WHERE phone = ? AND id <> ?', mobile, req.user.id)) {
+  if (await db.get(`SELECT 1 FROM users WHERE ${PHONE_KEY} = ? AND id <> ?`, mobile, req.user.id)) {
     return res.status(409).json({ error: 'This mobile number is already used by another account.' });
   }
   const user = await db.get('UPDATE users SET name = ?, phone = ?, address = ?, city = ? WHERE id = ? RETURNING *', name, mobile, address, city, req.user.id);

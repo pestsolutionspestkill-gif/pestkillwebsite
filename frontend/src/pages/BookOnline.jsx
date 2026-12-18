@@ -408,7 +408,7 @@ const BookOnline = () => {
           <ul className="book-assure">
             <li><BadgeCheck size={16} /> Free inspection, no obligation</li>
             <li><BadgeCheck size={16} /> No advance payment</li>
-            <li><BadgeCheck size={16} /> Written warranty on treatment</li>
+            <li><BadgeCheck size={16} /> Warranty terms written on your invoice</li>
           </ul>
         </aside>
       </div>

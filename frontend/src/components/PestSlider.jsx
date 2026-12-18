@@ -7,7 +7,7 @@ import './PestSlider.css';
 // Categories shown in the home slider. `to` is a real page: a service page, or the contact form
 // pre-filled with the subject for services handled on enquiry.
 export const SLIDES = [
-  { key: 'termite', title: 'Termite Control', hi: 'दीमक नियंत्रण', text: 'Pre- and post-construction anti-termite treatment with a written warranty.', photo: pestMedia.termites, to: '/termite-control' },
+  { key: 'termite', title: 'Termite Control', hi: 'दीमक नियंत्रण', text: 'Pre- and post-construction anti-termite treatment, with warranty terms in writing.', photo: pestMedia.termites, to: '/termite-control' },
   { key: 'cockroach', title: 'Cockroach Control', hi: 'कॉकरोच नियंत्रण', text: 'Odourless gel treatment for kitchens, homes, hotels and restaurants.', photo: pestMedia.cockroaches, to: '/cockroach-control' },
   { key: 'mosquito', title: 'Mosquito Control', hi: 'मच्छर नियंत्रण', text: 'Larviciding, residual spray and fogging for homes, societies and campuses.', photo: pestMedia.mosquitoes, to: '/services/mosquito-control' },
   { key: 'rodent', title: 'Rodent Control', hi: 'चूहा नियंत्रण', text: 'Bait stations, trapping and proofing for homes, shops and godowns.', photo: pestMedia.rodents, to: '/rodent-control' },
@@ -41,7 +41,7 @@ const Slide = ({ s, d, onSelect }) => {
     >
       <div className="ps-media">
         {s.photo && !broken
-          ? <img {...photoProps(s.photo, '(max-width: 900px) 100vw, 50vw')} alt={d === 0 ? s.photo.alt : ''} loading="lazy" onError={() => setBroken(true)} draggable="false" />
+          ? <img {...photoProps(s.photo, '(max-width: 640px) 72vw, 50vw')} alt={d === 0 ? s.photo.alt : ''} loading="lazy" onError={() => setBroken(true)} draggable="false" />
           : <div className="ps-fallback" aria-hidden="true"><Icon size={64} strokeWidth={1.4} /></div>}
         <div className="ps-shade" />
       </div>

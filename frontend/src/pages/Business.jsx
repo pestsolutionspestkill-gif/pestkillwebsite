@@ -40,7 +40,7 @@ const Business = () => {
             {sectors.map(({ icon: Icon, ...s }) => (
               <Link key={s.slug} to={`/business/${s.slug}`} className="sector-card has-photo">
                 <figure className="photo-frame sector-photo">
-                  <img {...photoProps(sectorMedia[s.slug], '(max-width: 640px) 100vw, 33vw')} loading="lazy" />
+                  <img {...photoProps(sectorMedia[s.slug], '(max-width: 640px) 92vw, 300px')} loading="lazy" />
                   <span className="pest-card-badge"><Icon size={18} /></span>
                 </figure>
                 <h3>{s.name}</h3>

@@ -677,7 +677,7 @@ Yes, we have specialized commercial services.
 
 **14. Which chemicals do you use?**
 
-Only CIB&RC-registered products, used at the label dose. Where it works, we prefer targeted gel and bait treatments, which need less spraying in living areas. Your technician explains the precautions for children, pets and food areas before starting.
+Professional products from manufacturers such as ENVU and Heranba, used at the dose on the label and only by trained technicians. Where it works, we prefer targeted gel and bait treatments, which need less spraying in living areas. Your technician explains the precautions for children, pets and food areas before starting.
 
 **15. How do I schedule service?**
 

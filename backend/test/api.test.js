@@ -373,6 +373,7 @@ test('warranty wallet, service proof photos, one-tap claims and QR verification'
   const img = await fetch(photoUrl, { headers: { Authorization: `Bearer ${C}` } });
   assert.equal(img.status, 200);
   assert.equal(img.headers.get('content-type'), 'image/png');
+  assert.match(img.headers.get('cache-control'), /no-store/, 'proof photos are never kept in the browser cache');
   assert.equal(Buffer.from(await img.arrayBuffer()).subarray(1, 4).toString(), 'PNG');
   assert.equal((await fetch(photoUrl, { headers: { Authorization: `Bearer ${O}` } })).status, 200, 'staff see the photo');
   assert.equal((await call('GET', `/jobs/${lead.id}/photos`, null, O)).j[0].url, r.j.photos[0].url, 'staff list uses the same link');
@@ -452,6 +453,28 @@ test('search engines: pre-rendered pages, 404s, redirects, sitemap and robots', 
   assert.ok(!sitemap.includes('/login') && !sitemap.includes('/admin'));
   const robots = await (await fetch(`${SITE}/robots.txt`)).text();
   assert.match(robots, new RegExp(`Sitemap: ${SITE}/sitemap.xml`));
+
+  // Every page in the sitemap: loads, one H1, a title Google shows in full, a description and its own canonical.
+  const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  assert.ok(urls.length > 300, `${urls.length} sitemap URLs`);
+  const bad = [];
+  for (let i = 0; i < urls.length; i += 12) {
+    await Promise.all(urls.slice(i, i + 12).map(async (u) => {
+      const r = await fetch(u);
+      const h = await r.text();
+      const t = (title(h) || '').replace(/&amp;/g, '&');
+      const problems = [
+        r.status !== 200 && `status ${r.status}`,
+        (!t || t.length > 65) && `title (${t.length}) "${t}"`,
+        (h.match(/<h1[\s>]/g) || []).length !== 1 && `${(h.match(/<h1[\s>]/g) || []).length} h1`,
+        !/<meta name="description" content="[^"]{50,}"/.test(h) && 'description',
+        !h.includes(`<link rel="canonical" href="${u}"`) && 'canonical',
+        /noindex/.test(h) && 'noindex',
+      ].filter(Boolean);
+      if (problems.length) bad.push(`${u.replace(SITE, '')}: ${problems.join(', ')}`);
+    }));
+  }
+  assert.deepEqual(bad, []);
 
   const products = await (await fetch(`${B}/products`)).json();
   const list = Array.isArray(products) ? products : products.products;

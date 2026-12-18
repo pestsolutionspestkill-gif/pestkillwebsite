@@ -116,8 +116,8 @@ router.get('/:ref/photos/:photoId', auth, ah(async (req, res) => {
     || can(req.user, 'services.assign') || can(req.user, 'services.manage') || lead.assigned_to === req.user.id || lead.technician_id === req.user.id);
   const p = allowed && await db.get('SELECT mime, data FROM job_photos WHERE id = ? AND lead_id = ?', intId(req.params.photoId), lead.id);
   if (!p) return res.status(404).json({ error: 'Photo not found.' });
-  // A photo never changes under its id, so the browser may keep it for this user.
-  res.set({ 'Content-Type': p.mime, 'Cache-Control': 'private, max-age=86400', 'X-Content-Type-Options': 'nosniff' });
+  // Never kept in the browser cache: on a shared computer the next person must not see it.
+  res.set({ 'Content-Type': p.mime, 'Cache-Control': 'private, no-store', 'X-Content-Type-Options': 'nosniff' });
   res.send(Buffer.from(p.data));
 }));
 

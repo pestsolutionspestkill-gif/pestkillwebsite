@@ -29,7 +29,7 @@ const About = () => {
       <section className="section">
         <div className="container about-grid">
           <div className="about-image">
-            <img {...photoProps(media.technician, '(max-width: 900px) 100vw, 50vw')} className="about-hero-img" />
+            <img {...photoProps(media.technician, '(max-width: 900px) 100vw, 40vw')} className="about-hero-img" />
             <div className="about-image-card">
               <span>Years of service</span>
               <strong>8+</strong>

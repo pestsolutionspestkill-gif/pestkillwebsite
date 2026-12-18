@@ -67,7 +67,7 @@ const CityPage = () => {
               const photo = pestMedia[pestSlug];
               return (
                 <article key={pestSlug} className="city-pest">
-                  {photo && <img {...photoProps(photo, '(max-width: 640px) 100vw, 480px')} loading="lazy" width="480" height="300" />}
+                  {photo && <img {...photoProps(photo, '(max-width: 640px) 92vw, 200px')} loading="lazy" width="480" height="300" />}
                   <div>
                     <h3>{pest.name} in {city.name}</h3>
                     <p>{why}</p>

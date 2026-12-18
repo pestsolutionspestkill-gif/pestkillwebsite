@@ -97,7 +97,7 @@ export const GUIDES = [
       risks: ['Structural damage to woodwork, doors and frames', 'Damage to furniture, documents and stored goods', 'Costly repairs'],
       prevention: ['Pre-construction soil treatment for new buildings', 'Fix leaks and damp walls', 'Keep wood and cardboard off the floor', 'Leave a gap between furniture and walls'],
       physical: ['Remove wood and debris touching soil', 'Break mud tubes to check for activity', 'Replace badly damaged wood'],
-      professional: ['Pre-construction chemical soil barrier or refillable pipe system', 'Post-construction drill-and-fill treatment', 'Wood treatment', 'Inspection with a written warranty'],
+      professional: ['Pre-construction chemical soil barrier or refillable pipe system', 'Post-construction drill-and-fill treatment', 'Wood treatment', 'Inspection, with warranty terms in writing'],
     },
     hi: {
       name: 'ज़मीनी (सबटेरेनियन) दीमक',

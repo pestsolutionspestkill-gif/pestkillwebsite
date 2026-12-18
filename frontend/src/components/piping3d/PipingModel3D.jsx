@@ -10,7 +10,7 @@ export const STEPS = [
   { title: 'Pipe layout', hi: 'पाइप का नक्शा', ms: 6500,
     text: 'From your building drawings we mark the pipe runs: a loop inside every room along the beams, a ring around the outside of the plinth, and sleeves through the internal beams.' },
   { title: 'Laying the porous pipes', hi: 'पोरस पाइप बिछाना', ms: 7500,
-    text: 'Porous pipes are laid about 6–8 inches deep in the soil and joined into one continuous, leak-tested network. The pipe wall has tiny pores along its whole length.' },
+    text: 'Porous pipes are laid about 6–8 inches deep in the soil and joined into one continuous, leak-tested network. The pipe wall has tiny pores along its whole length. (The model shows them on top of the soil so you can see them.)' },
   { title: 'Refill points outside', hi: 'बाहर रिफिल पॉइंट', ms: 6500,
     text: 'Lead pipes are brought out under the plinth to refill points outside the building, with a cap and a small chamber. These are the only parts that stay reachable.' },
   { title: 'Charging the termiticide', hi: 'दवा भरना', ms: 9000,
@@ -39,6 +39,8 @@ const PipingModel3D = () => {
   const [playing, setPlaying] = useState(false);
   const [status, setStatus] = useState('idle'); // idle | loading | ready | failed
   const [reduced, setReduced] = useState(false);
+  const [inView, setInView] = useState(false);
+  const inViewRef = useRef(false);
 
   // Load three.js and build the model only when the section comes near the screen.
   useEffect(() => {
@@ -53,7 +55,12 @@ const PipingModel3D = () => {
       import('./scene.js').then(({ createPipingScene }) => {
         if (cancelled || !hostRef.current) return;
         try {
-          sceneRef.current = createPipingScene(hostRef.current, labelRef.current, { reducedMotion: prefersReduced, onInteract: () => setPlaying(false) });
+          sceneRef.current = createPipingScene(hostRef.current, labelRef.current, {
+            reducedMotion: prefersReduced,
+            startActive: inViewRef.current, // drawn only while on screen, from the first frame
+            onInteract: () => setPlaying(false),
+            onLost: () => { sceneRef.current?.dispose(); sceneRef.current = null; setPlaying(false); setStatus('failed'); },
+          });
           setStatus('ready');
           if (!prefersReduced) setPlaying(true);
         } catch (e) {
@@ -68,7 +75,10 @@ const PipingModel3D = () => {
     near.observe(wrap);
     // Draw only while the model is on screen.
     const onScreen = new IntersectionObserver((entries) => {
-      sceneRef.current?.setActive(entries.some((e) => e.isIntersecting));
+      const on = entries[entries.length - 1].isIntersecting;
+      inViewRef.current = on;
+      setInView(on);
+      sceneRef.current?.setActive(on);
     });
     onScreen.observe(wrap);
     return () => {
@@ -84,10 +94,10 @@ const PipingModel3D = () => {
 
   // Autoplay: move to the next step after each step's time.
   useEffect(() => {
-    if (!playing || status !== 'ready') return undefined;
+    if (!playing || status !== 'ready' || !inView) return undefined;
     const t = setTimeout(() => setStep((s) => (s + 1) % STEPS.length), STEPS[step].ms);
     return () => clearTimeout(t);
-  }, [playing, step, status]);
+  }, [playing, step, status, inView]);
 
   const go = (i) => { setPlaying(false); setStep((i + STEPS.length) % STEPS.length); };
   const current = STEPS[step];
@@ -109,7 +119,7 @@ const PipingModel3D = () => {
           )}
         </div>
         {status === 'loading' && <div className="p3d-msg"><span className="p3d-spinner" aria-hidden="true" /> Loading the 3D model…</div>}
-        {status === 'failed' && <div className="p3d-msg">The 3D model cannot run on this device. The steps below and the illustrated guide further down show the same method.</div>}
+        {status === 'failed' && <div className="p3d-msg">The 3D model cannot run on this device right now. The steps below and the illustrated guide further down show the same method.</div>}
         <div className="p3d-card">
           <span className="p3d-num">Step {step + 1} of {STEPS.length}</span>
           <h3>{current.title} <span lang="hi">· {current.hi}</span></h3>
@@ -117,7 +127,7 @@ const PipingModel3D = () => {
           <div className="p3d-nav">
             <button type="button" onClick={() => go(step - 1)} aria-label="Previous step"><ChevronLeft size={18} /></button>
             <div className="p3d-progress" aria-hidden="true">
-              <span key={`${step}-${playing}`} className={playing && status === 'ready' ? 'run' : ''} style={{ animationDuration: `${current.ms}ms` }} />
+              <span key={`${step}-${playing}-${inView}`} className={playing && status === 'ready' && inView ? 'run' : ''} style={{ animationDuration: `${current.ms}ms` }} />
             </div>
             <button type="button" onClick={() => go(step + 1)} aria-label="Next step"><ChevronRight size={18} /></button>
           </div>

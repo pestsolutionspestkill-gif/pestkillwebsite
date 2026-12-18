@@ -1340,6 +1340,15 @@ test('service proof photos: listed as links, each loaded privately, shown to the
 test('piping page: the 3D model loads near the screen, follows the steps and works on phones; other pages never load it', async () => {
   for (const mobile of [false, true]) {
     const page = await openPage({ mobile });
+    // Test-only counter of WebGL draw calls, to prove the model stops drawing when off screen.
+    await page.context().addInitScript(() => {
+      window.__draws = 0;
+      for (const C of [window.WebGLRenderingContext, window.WebGL2RenderingContext]) {
+        if (!C) continue;
+        const orig = C.prototype.drawElements;
+        C.prototype.drawElements = function (...a) { window.__draws += 1; return orig.apply(this, a); };
+      }
+    });
     const sceneRequests = [];
     page.on('request', (r) => { if (/\/assets\/scene-[\w-]+\.js$/.test(r.url())) sceneRequests.push(r.url()); });
     await page.goto(`${BASE}/services/anti-termite-piping`, { waitUntil: 'load' });
@@ -1349,6 +1358,10 @@ test('piping page: the 3D model loads near the screen, follows the steps and wor
     await page.evaluate(() => document.getElementById('model-3d').scrollIntoView({ block: 'start' }));
     await page.waitForSelector('.p3d-stage.is-ready canvas', { timeout: 30000 });
     assert.equal(sceneRequests.length, 1);
+    // A tap on the model (no sideways drag) keeps the walkthrough playing.
+    const box0 = await page.locator('.p3d-canvas').boundingBox();
+    await page.mouse.click(box0.x + box0.width / 2, box0.y + box0.height / 3);
+    assert.ok(await page.$('.p3d-controls button[aria-label="Pause the walkthrough"]'), 'still playing after a tap');
     await page.click('.p3d-controls button[aria-label="Pause the walkthrough"]');
     await page.click('.p3d-steps li:nth-child(5) button');
     assert.match(await page.textContent('.p3d-card'), /Step 5 of 8[\s\S]*Charging the termiticide/);
@@ -1358,11 +1371,19 @@ test('piping page: the 3D model loads near the screen, follows the steps and wor
     // Labels follow the model: the floor label is shown on this step.
     await page.waitForSelector('.p3d-label.on:has-text("PCC / floor")');
     // A drag turns the model and stops the walkthrough instead of scrolling sideways.
+    await page.click('.p3d-controls button[aria-label="Play the walkthrough"]');
     const box = await page.locator('.p3d-canvas').boundingBox();
     await page.mouse.move(box.x + box.width / 2, box.y + box.height / 3);
     await page.mouse.down();
     await page.mouse.move(box.x + box.width / 2 + 120, box.y + box.height / 3, { steps: 6 });
     await page.mouse.up();
+    assert.ok(await page.$('.p3d-controls button[aria-label="Play the walkthrough"]'), 'a real drag pauses the walkthrough');
+    // Off screen: no drawing at all.
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    await page.waitForTimeout(600);
+    const d1 = await page.evaluate(() => window.__draws);
+    await page.waitForTimeout(1200);
+    assert.equal(await page.evaluate(() => window.__draws), d1, 'the model does not draw while off screen');
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true, 'no sideways scrolling');
     assert.deepEqual(await page.problems(), []);
     await page.context().close();
