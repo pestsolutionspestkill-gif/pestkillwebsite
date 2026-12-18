@@ -21,6 +21,7 @@ import { readDataUrl } from '../utils/files.js';
 import { aiConfig, complete, AiUnavailableError, keyHint } from '../ai/provider.js';
 import { search, coreSources, invalidateKnowledge } from '../ai/knowledge.js';
 import { SYSTEM_PROMPT, formatSources } from '../ai/prompt.js';
+import { syncKey } from './syncRoutes.js';
 
 const router = express.Router();
 const chatLimiter = rateLimit({ windowMs: 10 * 60 * 1000, max: 30 });
@@ -57,7 +58,19 @@ const citedIn = (text, cited) => {
   return cited.filter((c) => refs.has(c.ref));
 };
 const hash = (s) => crypto.createHash('sha256').update(String(s)).digest('hex').slice(0, 32);
-const clientKey = (req) => (req.user ? `u:${req.user.id}` : `ip:${hash(req.ip)}`);
+const clientKey = (req) => (req.appServer ? APP_CLIENT_KEY : req.user ? `u:${req.user.id}` : `ip:${hash(req.ip)}`);
+
+// The PestKill Super app server asks on behalf of all its signed-in users (photo checks and general questions), so
+// it proves itself with the sync key and is not held to one visitor's limits: every app user comes from that one
+// server address. The app applies its own per-user limits.
+const APP_CLIENT_KEY = 'pestkill-super-app';
+const markAppServer = (req, _res, next) => {
+  const key = syncKey();
+  const given = String(req.get('x-sync-key') || '');
+  req.appServer = Boolean(key && given.length === key.length && crypto.timingSafeEqual(Buffer.from(given), Buffer.from(key)));
+  next();
+};
+const chatLimit = (req, res, next) => (req.appServer ? next() : chatLimiter(req, res, next));
 // Phone numbers and email addresses typed into the chat are not sent to the AI service.
 const redact = (s) => String(s || '')
   .replace(/[\w.+-]+@[\w-]+\.[\w.-]+/g, '[email]')
@@ -80,7 +93,7 @@ const loadConversation = async (req, id) => {
 
 /* Chat ---------------------------------------------------------------------------------------- */
 
-router.post('/chat', chatLimiter, optionalAuth, ah(async (req, res) => {
+router.post('/chat', markAppServer, chatLimit, optionalAuth, ah(async (req, res) => {
   const b = req.body || {};
   const message = str(b.message, { field: 'Message', max: 2000 }) || '';
   const image = b.image ? readDataUrl(b.image, { types: ['image/jpeg', 'image/png', 'image/webp'], maxBytes: 4 * 1024 * 1024, label: 'photo' }) : null;
@@ -94,7 +107,7 @@ router.post('/chat', chatLimiter, optionalAuth, ah(async (req, res) => {
   const key = clientKey(req);
   const tier = !req.user ? 'visitor' : req.user.role === 'client' ? 'user' : 'staff';
   const used = (await db.get("SELECT COUNT(*)::int n FROM ai_usage WHERE client_key = ? AND created_at >= NOW() - interval '1 day'", key)).n;
-  if (used >= settings.limits[tier]) return res.status(429).json({ error: 'Daily PestKill AI limit reached. Please try again tomorrow, or call us on +91 6375338302.', code: 'AI_DAILY_LIMIT' });
+  if (!req.appServer && used >= settings.limits[tier]) return res.status(429).json({ error: 'Daily PestKill AI limit reached. Please try again tomorrow, or call us on +91 6375338302.', code: 'AI_DAILY_LIMIT' });
 
   // Conversation: continue an existing one, or start a new one.
   let convo = null;

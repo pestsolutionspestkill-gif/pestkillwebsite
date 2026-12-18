@@ -78,7 +78,7 @@ before(async () => {
   server = spawn(process.execPath, ['src/server.js'], {
     cwd: ROOT,
     env: { ...process.env, PORT: String(PORT), PGLITE_DIR: 'memory://', DATABASE_URL: '', RENDER: '', SITE_URL: '', NODE_ENV: 'test', JWT_SECRET: 'g'.repeat(40),
-      OWNER_NAME: 'AI Owner', OWNER_EMAIL: 'owner@ai.test', OWNER_PASSWORD: 'OwnerPass123', GMAIL_USER: '', GMAIL_APP_PASSWORD: '', SMTP_USER: '', SMTP_PASS: '', EMAIL_OTP: 'on', RATE_LIMITS: 'off',
+      OWNER_NAME: 'AI Owner', OWNER_EMAIL: 'owner@ai.test', OWNER_PASSWORD: 'OwnerPass123', GMAIL_USER: '', GMAIL_APP_PASSWORD: '', SMTP_USER: '', SMTP_PASS: '', EMAIL_OTP: 'on', RATE_LIMITS: 'off', APP_SYNC_KEY: 'a'.repeat(40),
       GEMINI_API_KEY: 'test-google-key', GOOGLE_AI_BASE_URL: `http://127.0.0.1:${fake.address().port}`, GOOGLE_AI_MODEL: '', GOOGLE_AI_FALLBACK_MODEL: '', GOOGLE_AI_THINKING: '' },
   });
   server.stdout.on('data', (d) => { log += d; });
@@ -340,4 +340,24 @@ test('AI admin: on/off switch, daily limits, knowledge notes and conversation re
   assert.equal(ov.config.enabled, true);
   const log = (await call('GET', '/admin/audit', null, O)).j;
   assert.ok(['ai.settings', 'ai.note.create', 'ai.note.delete', 'ai.conversation.delete'].every((x) => log.some((l) => l.action === x)), 'owner changes are audited');
+});
+
+test('AI chat from the PestKill Super app server is not held to one visitor\'s daily limit', async () => {
+  const O = await owner();
+  scenario = 'ok';
+  await call('PUT', '/ai/admin/settings', { limits: { visitor: 0 } }, O);
+  try {
+    let r = await call('POST', '/ai/chat', { message: 'what pest is this?', image: PNG });
+    assert.deepEqual([r.s, r.j.code], [429, 'AI_DAILY_LIMIT'], 'a visitor over the limit is refused');
+    r = await call('POST', '/ai/chat', { message: 'what pest is this?', image: PNG }, null, { 'X-Sync-Key': 'b'.repeat(40) });
+    assert.deepEqual([r.s, r.j.code], [429, 'AI_DAILY_LIMIT'], 'a wrong key counts as a visitor');
+    r = await call('POST', '/ai/chat', { message: 'what pest is this?', image: PNG, page: 'pestkill-super/customer/identify' }, null, { 'X-Sync-Key': 'a'.repeat(40) });
+    assert.equal(r.s, 200, JSON.stringify(r.j));
+    assert.ok(JSON.stringify(last().body.contents).includes('inline_data'), 'the photo is sent to the AI');
+    assert.ok(r.j.conversationId && r.j.conversationKey, 'the app can continue the chat');
+    const again = await call('POST', '/ai/chat', { message: 'and how to treat it?', conversationId: r.j.conversationId }, null, { 'X-Sync-Key': 'a'.repeat(40), 'X-AI-Key': r.j.conversationKey });
+    assert.equal(again.s, 200, JSON.stringify(again.j));
+  } finally {
+    await call('PUT', '/ai/admin/settings', { limits: { visitor: 40 } }, O);
+  }
 });
