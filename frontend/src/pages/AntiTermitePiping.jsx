@@ -3,15 +3,16 @@ import businessConfig from '../data/businessConfig';
 import {
   Phone, ArrowRight, ShieldCheck, Clock, IndianRupee, Hammer, Layers, Ruler, Droplets,
   RefreshCw, FlaskConical, CheckCircle, XCircle, Home, Building2, Landmark, HardHat,
-  Wrench, FileCheck2, BookOpen,
+  Wrench, FileCheck2, BookOpen, Move3d,
 } from 'lucide-react';
 import PipeDiagram from '../components/PipeDiagram';
+import PipingModel3D from '../components/piping3d/PipingModel3D';
 import { RATES, GST_NOTE } from '../data/catalog';
 
 const pipe = RATES.porousPipe;
 const pre = RATES.termitePre;
 const post = RATES.termitePost;
-import { media, creditLine } from '../data/media';
+import { media, creditLine, photoProps } from '../data/media';
 import './ServiceDetail.css';
 import './AntiTermitePiping.css';
 import Credentials from '../components/Credentials';
@@ -74,11 +75,12 @@ const AntiTermitePiping = () => {
         <div className="container">
           <span className="service-badge"><ShieldCheck size={14} /> Pre-Construction Treatment</span>
           <h1>Anti-Termite Treatment using <span className="text-gradient">Porous Pipe System</span></h1>
-          <p className="hero-desc">A permanent, refillable chemical barrier laid beneath your foundation. It protects your new home for 10–15 years, with no drilling and no floor breaking.</p>
+          <p className="hero-desc">A long-lasting, refillable chemical barrier laid beneath your foundation. Designed to protect your new home for 10–15 years with periodic refills, with no drilling and no floor breaking.</p>
           <div className="hero-buttons">
             <Link to="/contact" className="btn btn-primary btn-lg">Get Free Site Consultation <ArrowRight size={18} /></Link>
             <a href={`tel:${phoneNumber}`} className="btn btn-outline btn-lg"><Phone size={18} /> Call {phoneNumber}</a>
           </div>
+          <a href="#model-3d" className="atp-3d-link"><Move3d size={16} /> See the whole method in 3D</a>
         </div>
       </section>
 
@@ -108,10 +110,21 @@ const AntiTermitePiping = () => {
             </ul>
           </div>
           <figure className="photo-frame atp-photo">
-            <img src={media.foundation.src} alt={media.foundation.alt} />
+            <img {...photoProps(media.foundation, '(max-width: 900px) 100vw, 50vw')} />
             <figcaption className="photo-credit">{creditLine(media.foundation)}</figcaption>
             <span className="atp-photo-tag">Pipes are laid at this stage, before the floor</span>
           </figure>
+        </div>
+      </section>
+
+      <section className="section atp-3d" id="model-3d">
+        <div className="container">
+          <div className="section-head">
+            <span className="eyebrow">3D में समझें · Explore it in 3D</span>
+            <h2 className="section-title">The complete porous pipe method, <span className="text-gradient">step by step</span></h2>
+            <p className="section-subtitle">From levelled soil to a refill years later. Press play, or tap any step; drag the model to look around.</p>
+          </div>
+          <PipingModel3D />
         </div>
       </section>
 

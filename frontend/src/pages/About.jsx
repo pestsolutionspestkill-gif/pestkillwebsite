@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import businessConfig from '../data/businessConfig';
 import { Phone, Mail, MapPin, ShieldCheck, Leaf, Award, Users, ArrowRight } from 'lucide-react';
-import { media } from '../data/media';
+import { media, photoProps } from '../data/media';
 import { FounderSection } from '../components/Founder';
 import './About.css';
 import Credentials from '../components/Credentials';
@@ -29,7 +29,7 @@ const About = () => {
       <section className="section">
         <div className="container about-grid">
           <div className="about-image">
-            <img src={media.technician.src} alt={media.technician.alt} className="about-hero-img" />
+            <img {...photoProps(media.technician, '(max-width: 900px) 100vw, 50vw')} className="about-hero-img" />
             <div className="about-image-card">
               <span>Years of service</span>
               <strong>8+</strong>

@@ -338,7 +338,10 @@ const dynamicPage = (path) => {
     const g = getGuide(m[1]);
     if (!g) return null;
     return {
-      title: `${g.en.name} (${g.scientific.split(/[,(]/)[0].trim()}): Identification & Control | PestKill`,
+      // With the scientific name when it fits; otherwise the common name alone.
+      title: [`${g.en.name} (${g.scientific.split(/[,(]/)[0].trim()}): Identification & Control | PestKill`,
+        `${g.en.name} (${g.scientific.split(/[,(]/)[0].trim()}): Identification & Control`,
+        `${g.en.name}: Identification & Control | PestKill`].find((t) => t.length <= TITLE_MAX) || `${g.en.name}: Identification & Control`,
       description: clip(`${g.en.summary} Signs, life cycle, risks, prevention and treatment, in English and Hindi.`),
       image: pestMedia[g.image]?.src,
       type: 'article',
@@ -360,7 +363,10 @@ const dynamicPage = (path) => {
     ];
     if (kind === 'pest' && info.faqs.length) schema.push(faqPage(info.faqs));
     return {
-      title: kind === 'pest' ? `${info.name} Price List | Buy Online | PestKill` : `${info.name} Products Price List | PCO Shop | PestKill`,
+      title: (kind === 'pest'
+        ? [`${info.name} Price List | Buy Online | PestKill`, `${info.name} Price List | PestKill`, `${info.name} Price List`]
+        : [`${info.name} Products Price List | PCO Shop | PestKill`, `${info.name} Products Price List | PestKill`, `${info.name} Products Price List`])
+        .find((t) => t.length <= TITLE_MAX) || `${info.name} Price List`,
       description: kind === 'pest'
         ? `${info.short} for licensed PCOs: ${info.ingredients.slice(0, 3).join(', ')} and more. MRP, pack sizes, TDS/MSDS and bulk price. Dispatched from Jaipur.`
         : `${info.name} professional pest control products with MRP and pack sizes. Genuine sealed packs for licensed PCOs, dispatched from Jaipur.`,
@@ -372,6 +378,19 @@ const dynamicPage = (path) => {
     return { title: 'Product | PestKill PCO Shop', description: STATIC['/shop'].description, dynamic: 'product', apiPath: `/products/${m[1]}` };
   }
   return null;
+};
+
+/**
+ * Keeps a title short enough for Google to show in full (about 65 characters). Drops, in order:
+ * the brand suffix, then trailing " | " parts, then whole words from the end.
+ */
+export const TITLE_MAX = 65;
+export const fitTitle = (title, max = TITLE_MAX) => {
+  if (title.length <= max) return title;
+  let t = title.replace(/ \| PestKill( Blog| PCO Shop| Shop)?$/, '');
+  while (t.length > max && t.includes(' | ')) t = t.slice(0, t.lastIndexOf(' | '));
+  if (t.length <= max) return t;
+  return t.slice(0, max + 1).replace(/\s+\S*$/, '').replace(/[\s,:;|&–-]+$/, '');
 };
 
 const normalise = (pathname) => {
@@ -397,8 +416,7 @@ export const seoFor = (pathname) => {
   if (page.crumbs && !schema.some((s) => s['@type'] === 'BreadcrumbList')) schema.push(breadcrumb(page.crumbs));
   return {
     path,
-    // Keep titles short enough to show in full on Google; the brand suffix goes first.
-    title: page.title.length > 65 ? page.title.replace(/ \| PestKill( Blog)?$/, '') : page.title,
+    title: fitTitle(page.title),
     description: clip(page.description, 160),
     image: page.image || DEFAULT_IMAGE,
     type: page.type || 'website',

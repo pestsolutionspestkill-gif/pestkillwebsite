@@ -1,6 +1,26 @@
 # PestKill Website: Final Status (Summary for the Owner)
 
-**Date:** 8 December 2026
+**Date:** 8 December 2026, updated 18 December 2026
+
+## Update, 18 December 2026
+
+You asked to fix everything except the Render settings. This was done:
+
+| What | Now |
+|---|---|
+| Marketing claims (decisions 1 to 4 below) | "Lifetime" and "permanent" are gone; piping now says "designed for 10–15 years with periodic refills" everywhere. "Guaranteed results" now reads "Service warranty, as written on your invoice". The "eco-friendly" FAQ now says what is true: CIB&RC-registered products at the label dose, with targeted gel and bait where it works. The founder message no longer promises a warranty on *every* job. |
+| Job photos | Each photo now loads on its own when shown, instead of up to about 15 MB in one answer. Only the customer, the assigned staff and authorised staff can open a photo. |
+| One account per mobile number | The staff console now refuses a mobile number that is already in use. On start-up the database adds a "one account per mobile" rule, **but only if no two accounts already share a number**; otherwise the server starts as before and the log names the numbers to fix. Nothing is deleted or changed in your data. |
+| Photos on the site | WebP copies at phone and full size: about half the bytes. The founder photo in the strip on most pages fell from 105 KB to 16 KB. |
+| Page titles | All 121 pre-rendered pages now have titles Google shows in full (65 characters or fewer). Shop and product titles are shortened the same way. |
+| Phone number | The four service pages now read the number from the business details, like the rest of the site. |
+| Android phones | A Roboto-based stand-in font is added, so text moves less while the web font loads. Its sizes are calculated, not yet measured on a real Android phone. |
+| Careers form | Now has an automated test. |
+| 3D model on the piping page | New: an interactive 3D walkthrough of the whole porous pipe method in 8 steps (soil preparation, layout, laying the pipes, outside refill points, charging the termiticide, floor and walls, termites stopped, refill years later). It plays by itself, every step can be tapped, and the model can be turned by dragging. It loads only on that page, when the visitor scrolls near it; on a device without 3D support the steps still show as text. |
+
+You confirmed that the registration details (licence, GST and UDYAM numbers) shown on the site are up to date (decision 7).
+
+Still open, and only you can close them: the PMAR membership number (decision 5), the map pin (6), the hosting plan (8) and the four Render settings.
 
 ## In one line
 

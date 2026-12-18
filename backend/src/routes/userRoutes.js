@@ -71,8 +71,13 @@ router.post('/register', authLimiter, ah(async (req, res) => {
   const { name, mail, mobile, pass } = await readSignup(req.body || {});
   if (otpRequired()) await verifyOtp(mail, 'register', req.body.otp);
   const hash = await bcrypt.hash(pass, 12);
+  // Two sign-ups at the same moment can both pass the checks above; the database's unique email and
+  // mobile rules then refuse the second one, which gets the same message as a normal duplicate.
   const user = await db.get("INSERT INTO users (name, email, phone, password, role, email_verified) VALUES (?, ?, ?, ?, 'client', ?) RETURNING *",
-    name, mail, mobile, hash, otpRequired() ? 1 : 0);
+    name, mail, mobile, hash, otpRequired() ? 1 : 0).catch((e) => {
+    if (e.code === '23505') throw Object.assign(new Error('An account with this email or mobile number already exists. Please log in.'), { status: 409 });
+    throw e;
+  });
   audit({ ip: req.ip, user }, 'auth.register', 'user', user.id, { emailVerified: otpRequired() });
   res.status(201).json({ user: await publicUser(user), token: signToken(user) });
 }));

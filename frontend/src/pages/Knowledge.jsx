@@ -1,7 +1,7 @@
 import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom';
 import { BookOpen, ArrowLeft, ArrowRight, Microscope, Search as SearchIcon, RefreshCcw, Activity, Home as HomeIcon, Eye, AlertTriangle, ShieldCheck, Hand, Stethoscope, ShoppingBag, CalendarCheck } from 'lucide-react';
 import { GUIDES, UI, getGuide, GROUP_ORDER } from '../data/knowledge';
-import { pestMedia } from '../data/media';
+import { pestMedia, photoProps } from '../data/media';
 import './Knowledge.css';
 
 /** EN / हिन्दी switch. The language lives in the URL (?lang=hi), so it can be shared and bookmarked. */
@@ -41,7 +41,7 @@ export const KnowledgeIndex = () => {
                 const photo = pestMedia[x.image];
                 return (
                   <Link key={x.slug} to={`/knowledge/${x.slug}${q(lang)}`} className="kc-card">
-                    {photo && <img src={photo.src} alt={photo.alt} loading="lazy" width="480" height="300" />}
+                    {photo && <img {...photoProps(photo, '(max-width: 640px) 100vw, 480px')} loading="lazy" width="480" height="300" />}
                     <div>
                       <h3>{x[lang].name}</h3>
                       <em>{x.scientific}</em>
@@ -87,7 +87,7 @@ export const KnowledgeGuide = () => {
             <p>{c.summary}</p>
             <LangSwitch lang={lang} />
           </div>
-          {photo && <figure className="kc-photo"><img src={photo.src} alt={photo.alt} width="640" height="420" /></figure>}
+          {photo && <figure className="kc-photo"><img {...photoProps(photo, '(max-width: 700px) 100vw, 640px')} width="640" height="420" /></figure>}
         </div>
       </section>
 

@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, ClipboardCheck, FileText, UserCheck, CalendarClock, Building, LineChart } from 'lucide-react';
 import { sectors, services } from '../data/catalog';
-import { sectorMedia } from '../data/media';
+import { sectorMedia, photoProps } from '../data/media';
 import './Hub.css';
 
 const pillars = [
@@ -40,7 +40,7 @@ const Business = () => {
             {sectors.map(({ icon: Icon, ...s }) => (
               <Link key={s.slug} to={`/business/${s.slug}`} className="sector-card has-photo">
                 <figure className="photo-frame sector-photo">
-                  <img src={sectorMedia[s.slug].src} alt={sectorMedia[s.slug].alt} loading="lazy" />
+                  <img {...photoProps(sectorMedia[s.slug], '(max-width: 640px) 100vw, 33vw')} loading="lazy" />
                   <span className="pest-card-badge"><Icon size={18} /></span>
                 </figure>
                 <h3>{s.name}</h3>

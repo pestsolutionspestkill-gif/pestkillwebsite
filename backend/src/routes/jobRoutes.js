@@ -2,7 +2,7 @@ import express from 'express';
 import db, { audit, NOW } from '../db.js';
 import { requireRole, can, ah } from '../middleware/rbac.js';
 import { str, oneOf, intId } from '../utils/validate.js';
-import { readDataUrl } from '../utils/files.js';
+import { readDataUrl, jobPhotoPath } from '../utils/files.js';
 import { readLocation, readChemicals, chemicalsSummary, autoCheckIn } from '../utils/fieldwork.js';
 
 const router = express.Router();
@@ -88,8 +88,10 @@ const jobFor = async (req, id) => {
 router.get('/:id/photos', fieldStaff, ah(async (req, res) => {
   const job = await jobFor(req, intId(req.params.id));
   if (!job) return res.status(404).json({ error: 'Job not found.' });
-  const rows = await db.all('SELECT id, kind, mime, data, created_at FROM job_photos WHERE lead_id = ? ORDER BY id', job.id);
-  res.json(rows.map((p) => ({ id: p.id, kind: p.kind, created_at: p.created_at, url: `data:${p.mime};base64,${Buffer.from(p.data).toString('base64')}` })));
+  // Links only: each photo is fetched separately (GET /api/leads/:ref/photos/:id), so a job with
+  // many photos no longer sends megabytes of base64 in one answer.
+  const rows = await db.all('SELECT id, kind, created_at FROM job_photos WHERE lead_id = ? ORDER BY id', job.id);
+  res.json(rows.map((p) => ({ ...p, url: jobPhotoPath(job.ref, p.id) })));
 }));
 
 router.post('/:id/photos', fieldStaff, ah(async (req, res) => {
@@ -104,7 +106,7 @@ router.post('/:id/photos', fieldStaff, ah(async (req, res) => {
   }
   const row = await db.get('INSERT INTO job_photos (lead_id, kind, mime, data, created_by) VALUES (?, ?, ?, ?, ?) RETURNING id, kind, created_at', job.id, kind, mime, data, req.user.id);
   audit(req, 'job.photo', 'lead', job.ref, { kind });
-  res.status(201).json({ ...row, url: `data:${mime};base64,${data.toString('base64')}` });
+  res.status(201).json({ ...row, url: jobPhotoPath(job.ref, row.id) });
 }));
 
 router.delete('/:id/photos/:photoId', fieldStaff, ah(async (req, res) => {

@@ -5,7 +5,7 @@ import {
   Moon, Sun, Eye, AlertTriangle, ArrowLeft, ArrowRight, RotateCcw, MessageCircle, CalendarCheck, ScanSearch, Home, Building2,
 } from 'lucide-react';
 import { pests, getService } from '../data/catalog';
-import { pestMedia } from '../data/media';
+import { pestMedia, photoProps } from '../data/media';
 import businessConfig from '../data/businessConfig';
 import { estimateFor } from './BookOnline';
 import './PestIdentifier.css';
@@ -140,7 +140,7 @@ const PestIdentifier = () => {
         {result && (
           <div className="pid-result">
             <div className="pid-result-head">
-              {pestMedia[result.pest.slug] && <img src={pestMedia[result.pest.slug].src} alt={pestMedia[result.pest.slug].alt} />}
+              {pestMedia[result.pest.slug] && <img {...photoProps(pestMedia[result.pest.slug], '(max-width: 640px) 100vw, 480px')} />}
               <div>
                 <span className="pid-step">{result.strong ? 'Most likely' : 'Likely'}</span>
                 <h2>{result.pest.name}</h2>

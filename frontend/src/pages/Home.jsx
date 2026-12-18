@@ -13,7 +13,7 @@ import PestSlider from '../components/PestSlider';
 import Credentials from '../components/Credentials';
 import OnlyAtPestKill from '../components/OnlyAtPestKill';
 import { submitLead } from '../lib/api';
-import { media, pestMedia, sectorMedia } from '../data/media';
+import { media, pestMedia, sectorMedia, photoProps } from '../data/media';
 import './Home.css';
 import { HOME_FAQS as faqs } from '../data/homeFaqs';
 import { CITIES, cityPath } from '../data/rajasthan';
@@ -118,7 +118,7 @@ const Home = () => {
             {/* Largest element of the first screen: fetched first, never lazily. React 18 passes the
                 lowercase HTML attribute through as is (camelCase fetchPriority needs React 19). */}
             {/* eslint-disable-next-line react/no-unknown-property */}
-            <img src={media.technician.src} alt={media.technician.alt} width="1400" height="933" fetchpriority="high" decoding="async" />
+            <img {...photoProps(media.technician, '(max-width: 900px) 100vw, 50vw')} width="1400" height="933" fetchpriority="high" decoding="async" />
             <figcaption className="hero-media-caption">
               <strong>From {pricesFrom} + GST</strong>
               <span>Inspection · Treatment · Written report · + GST</span>
@@ -249,7 +249,7 @@ const Home = () => {
       <section className="section bg-surface">
         <div className="container why-layout">
           <div className="why-visual">
-            <img src={sectorMedia['food-processing'].src} alt={sectorMedia['food-processing'].alt} loading="lazy" />
+            <img {...photoProps(sectorMedia['food-processing'], '(max-width: 900px) 100vw, 50vw')} loading="lazy" />
             <div className="why-badge">
               <Award size={28} />
               <div>
@@ -306,7 +306,7 @@ const Home = () => {
             <div className="piping-band-copy">
               <span className="eyebrow light">Building a new home?</span>
               <h2>Anti-termite treatment using <span className="text-gradient">porous pipe system</span></h2>
-              <p>A refillable chemical barrier installed under the foundation before flooring. It gives 10–15 years of protection, and future re-treatment never needs drilling.</p>
+              <p>A refillable chemical barrier installed under the foundation before flooring. It is designed for 10–15 years of protection with periodic refills, and future re-treatment never needs drilling.</p>
               <span className="btn btn-primary">Explore the system <ArrowRight size={16} /></span>
             </div>
             <ul className="piping-band-points">
@@ -348,7 +348,7 @@ const Home = () => {
           <div className="pest-strip">
             {pests.map((p) => (
               <Link key={p.slug} to={`/pests/${p.slug}`} className="pest-chip">
-                <img className="pest-chip-photo" src={pestMedia[p.slug].src} alt={pestMedia[p.slug].alt} loading="lazy" />
+                <img className="pest-chip-photo" {...photoProps(pestMedia[p.slug], '(max-width: 640px) 50vw, 240px')} loading="lazy" />
                 <strong>{p.name}</strong>
                 <small>{p.tag}</small>
               </Link>

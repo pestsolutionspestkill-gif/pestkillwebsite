@@ -83,6 +83,24 @@ Severity: **P0** = site down or data/security breach. **P1** = wrong business in
 | U-07 | P3 | The Noto Sans Devanagari web font can still cause a small shift on Hindi text. | Not measured separately. |
 | U-08 | Not tested | Real email delivery, real Neon Postgres under load, real Gemini with the new prompt, real Android and iOS devices, Google Search Console. | These need production credentials, devices or accounts. |
 
+## Second pass, 18 December 2026 (everything except Render)
+
+| ID | What was done | Status |
+|---|---|---|
+| O-01 | "Lifetime" and "permanent" removed from the blog and the piping page. Piping reads "designed for 10–15 years with periodic refills" everywhere. | Fixed (wording). Owner may still add manufacturer or IS 6313 backing for the 10–15 years (O-03). |
+| O-02 | "Guaranteed results" → "Service warranty, as written on your invoice". "Permanent solutions" on the cockroach page and "permanent proofing" on Services also softened. | Fixed (wording) |
+| O-04 | The "eco-friendly / green options" FAQ is now "Which chemicals do you use?": CIB&RC-registered products at the label dose, targeted gel and bait where it works. | Fixed (wording) |
+| — | The founder message promised "a written warranty on every job". Now: a written visit report on every job, warranty terms in writing wherever a warranty applies. | Fixed (wording) |
+| U-02 | Staff console create and edit refuse a mobile already in use. At start-up the server adds a partial unique index on `users.phone` **only if no duplicates exist**; otherwise it logs the last four digits of each shared number and starts as before. A sign-up that loses the race gets a 409 with the normal message. `OWNER_PHONE` already on another account no longer blocks the owner login. No data is changed or deleted. | Fixed and tested (staff console, parallel sign-ups). Live Neon data not inspected. |
+| U-03 | Job and proof answers list photo links (`/api/leads/:ref/photos/:id`); each photo is fetched with the login token and shown from a temporary blob link (`PrivateImage`). Access: the customer who booked, the assigned manager or technician, or staff with services.assign or services.manage. Cached privately for a day. | Fixed and tested (API test and browser test, including strangers and no login) |
+| U-04 | One `fitTitle` rule (brand suffix first, then trailing parts, then whole words) and shorter variants for knowledge, shop landing and product titles. | Fixed and tested: 0 of 121 pre-rendered titles over 65 characters. Shop landing and product titles use the same limit but were not crawled. |
+| U-05 | The four service pages read the phone number from `businessConfig`. | Fixed |
+| U-06 | All 21 site photos have WebP copies (640 px and full size; 3.4 MB → 1.85 MB at full size), used through `srcset`/`sizes`; the JPG stays as `src` and for link previews. Founder cut-outs as WebP with transparency (182 → 42 KB, 105 → 16 KB). A unit test checks every WebP exists and its real width matches the srcset. `pestkill-logo.png` is still kept: no visitor downloads it, and it may be linked from outside the site. | Fixed and tested. Browsers older than Safari 14 (2020) cannot show WebP. |
+| A-07 | Added a Roboto-based fallback font for Android with calculated Inter metrics. | Implemented, not measured on a real Android device |
+| — | Careers applications now have an API test (checks, honeypot, staff-only list and status). | Tested |
+
+Still open: U-01 (Render plan), U-07 (Hindi web font shift, not measured), U-08 (live services and devices), O-03 (technical backing for 10–15 years), O-05 to O-08, and R-02/R-05 in the security report (in-memory rate limits, no alerting). The in-memory login limit resetting on restart is low risk: a site under attack is busy, so it does not sleep and restart.
+
 ## Files changed in this pass
 
 - **Business data:** `frontend/src/data/pricing.js`, `frontend/src/data/businessConfig.js`, `shared/businessConfig.js` (deleted).

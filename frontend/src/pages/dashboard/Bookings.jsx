@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ShieldCheck, Award, Camera, HomeIcon, X, CheckCircle2, Clock, RotateCcw, FileText, FlaskConical, Hourglass } from 'lucide-react';
 import { api } from '../../lib/api';
+import PrivateImage from '../../components/PrivateImage';
 import { safeHomePlan, kindLabel, HOUSEHOLD_OPTIONS } from '../../data/safeHome';
 import './Bookings.css';
 
@@ -98,13 +99,13 @@ const ProofView = ({ b, onClose }) => {
           {['before', 'after'].map((kind) => group(kind).length > 0 && (
             <div key={kind}>
               <h4>{kind === 'before' ? 'Before treatment' : 'After treatment'}</h4>
-              <div className="bk-photos">{group(kind).map((p) => <button type="button" key={p.id} onClick={() => setZoom(p.url)}><img src={p.url} alt={`${kind} treatment`} /></button>)}</div>
+              <div className="bk-photos">{group(kind).map((p) => <button type="button" key={p.id} onClick={() => setZoom(p.url)}><PrivateImage path={p.url} alt={`${kind} treatment`} /></button>)}</div>
             </div>
           ))}
           {!proof.photos.length && !proof.completion_notes && <p className="bk-muted">The technician adds photos and a visit report during the visit.</p>}
         </div>
       )}
-      {zoom && <button type="button" className="bk-zoom" onClick={() => setZoom(null)} aria-label="Close photo"><img src={zoom} alt="" /></button>}
+      {zoom && <button type="button" className="bk-zoom" onClick={() => setZoom(null)} aria-label="Close photo"><PrivateImage path={zoom} alt="Service photo, enlarged" /></button>}
     </Modal>
   );
 };

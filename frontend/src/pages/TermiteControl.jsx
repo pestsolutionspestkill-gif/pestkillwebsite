@@ -1,9 +1,13 @@
 import { Link } from 'react-router-dom';
+import businessConfig from '../data/businessConfig';
 import { Phone, Layers, TreeDeciduous, Bug, AlertTriangle } from 'lucide-react';
 import { RATES, GST_NOTE } from '../data/catalog';
 import './ServiceDetail.css';
 import CityLinks from '../components/CityLinks';
 import Credentials from '../components/Credentials';
+
+// The phone number comes from the business details, so a change there reaches this page too.
+const TEL = `tel:${businessConfig.phoneNumber.replace(/[^+\d]/g, '')}`;
 
 const TermiteControl = () => {
   return (
@@ -15,7 +19,7 @@ const TermiteControl = () => {
           <p className="hero-desc">Protect your home from silent destroyers. Get professional termite treatment with a written treatment report. Warranty terms are written on your quotation.</p>
           <div className="hero-buttons">
             <Link to="/contact" className="btn btn-primary">Get Free Quote</Link>
-            <a href="tel:+916375338302" className="btn btn-outline"><Phone size={16} style={{marginRight:'6px',verticalAlign:'middle'}} />Call Now</a>
+            <a href={TEL} className="btn btn-outline"><Phone size={16} style={{marginRight:'6px',verticalAlign:'middle'}} />Call Now</a>
           </div>
         </div>
       </section>
@@ -194,7 +198,7 @@ const TermiteControl = () => {
           <p>Professional termite treatment by trained technicians, with a written report.</p>
           <div className="cta-buttons">
             <Link to="/contact" className="btn btn-primary">Get Free Quote</Link>
-            <a href="tel:+916375338302" className="btn btn-outline"><Phone size={16} style={{marginRight:'6px',verticalAlign:'middle'}} />Call: +91-63753-38302</a>
+            <a href={TEL} className="btn btn-outline"><Phone size={16} style={{marginRight:'6px',verticalAlign:'middle'}} />Call: {businessConfig.phoneNumber}</a>
           </div>
         </div>
       </section>

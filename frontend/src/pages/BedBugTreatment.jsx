@@ -1,9 +1,13 @@
 import { Link } from 'react-router-dom';
+import businessConfig from '../data/businessConfig';
 import { Phone, AlertCircle, Droplets, BedDouble, Search, Trash2, Luggage, Bug } from 'lucide-react';
 import RateCards from '../components/RateCards';
 import './ServiceDetail.css';
 import CityLinks from '../components/CityLinks';
 import Credentials from '../components/Credentials';
+
+// The phone number comes from the business details, so a change there reaches this page too.
+const TEL = `tel:${businessConfig.phoneNumber.replace(/[^+\d]/g, '')}`;
 
 const BedBugTreatment = () => {
   return (
@@ -15,7 +19,7 @@ const BedBugTreatment = () => {
           <p className="hero-desc">Say goodbye to bed bugs. Advanced heat & chemical treatment for complete eradication.</p>
           <div className="hero-buttons">
             <Link to="/contact" className="btn btn-primary">Get Free Quote</Link>
-            <a href="tel:+916375338302" className="btn btn-outline"><Phone size={16} style={{marginRight:'6px',verticalAlign:'middle'}} />Call Now</a>
+            <a href={TEL} className="btn btn-outline"><Phone size={16} style={{marginRight:'6px',verticalAlign:'middle'}} />Call Now</a>
           </div>
         </div>
       </section>
@@ -194,7 +198,7 @@ const BedBugTreatment = () => {
           <p>Professional bed bug treatment with heat & chemical solutions. Book today!</p>
           <div className="cta-buttons">
             <Link to="/contact" className="btn btn-primary">Get Free Quote</Link>
-            <a href="tel:+916375338302" className="btn btn-outline"><Phone size={16} style={{marginRight:'6px',verticalAlign:'middle'}} />Call: +91-63753-38302</a>
+            <a href={TEL} className="btn btn-outline"><Phone size={16} style={{marginRight:'6px',verticalAlign:'middle'}} />Call: {businessConfig.phoneNumber}</a>
           </div>
         </div>
       </section>

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, Search } from 'lucide-react';
 import { pests } from '../data/catalog';
-import { pestMedia } from '../data/media';
+import { pestMedia, photoProps } from '../data/media';
 import './Hub.css';
 
 const PestLibrary = () => {
@@ -33,7 +33,7 @@ const PestLibrary = () => {
               {list.map(({ icon: Icon, ...p }) => (
                 <Link key={p.slug} to={`/pests/${p.slug}`} className="pest-card has-photo">
                   <figure className="photo-frame pest-card-photo">
-                    <img src={pestMedia[p.slug].src} alt={pestMedia[p.slug].alt} loading="lazy" />
+                    <img {...photoProps(pestMedia[p.slug], '(max-width: 640px) 100vw, 33vw')} loading="lazy" />
                     <span className="pest-card-badge"><Icon size={18} /></span>
                     <ArrowUpRight size={18} className="pest-card-arrow" />
                   </figure>

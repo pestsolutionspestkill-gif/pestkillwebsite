@@ -2,7 +2,7 @@ import { Link, useParams, Navigate } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, AlertTriangle, CheckCircle, FileCheck2, Phone } from 'lucide-react';
 import { sectors, getSector, getPest } from '../data/catalog';
 import businessConfig from '../data/businessConfig';
-import { sectorMedia, creditLine } from '../data/media';
+import { sectorMedia, creditLine, photoProps } from '../data/media';
 import './Hub.css';
 
 const SectorPage = () => {
@@ -30,7 +30,7 @@ const SectorPage = () => {
             <p>{sector.intro}</p>
           </div>
           <figure className="photo-frame hub-hero-photo">
-            <img src={photo.src} alt={photo.alt} />
+            <img {...photoProps(photo, '(max-width: 900px) 100vw, 50vw')} />
             <figcaption className="photo-credit">{creditLine(photo)}</figcaption>
           </figure>
         </div>

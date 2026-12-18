@@ -35,6 +35,21 @@ export const sectorMedia = {
   builders: { src: '/images/sectors/builders.jpg', alt: 'Residential apartment complex in India', ...unsplash('TSI') },
 };
 
+// Every photo also exists as WebP: 640 px wide for phones and full size, made from the JPG (about half
+// the bytes). The JPG stays as the plain src and for link previews (og:image). Most photos are
+// 1400 px wide; the portrait ones are narrower, and the srcset width must match the file.
+const NARROW = {
+  '/images/foundation.jpg': 933, '/images/pests/termites.jpg': 933, '/images/sectors/offices.jpg': 933,
+  '/images/sectors/pharmaceuticals.jpg': 933, '/images/sectors/builders.jpg': 1050,
+};
+for (const m of [...Object.values(media), ...Object.values(pestMedia), ...Object.values(sectorMedia)]) {
+  const base = m.src.replace(/\.jpg$/, '');
+  m.srcSet = `${base}-640.webp 640w, ${base}.webp ${NARROW[m.src] || 1400}w`;
+}
+
+/** Image attributes for a photo; `sizes` says how wide it is shown, so phones fetch the small copy. */
+export const photoProps = (m, sizes) => ({ src: m.src, srcSet: m.srcSet, sizes, alt: m.alt });
+
 // Service slug → photo
 export const serviceMedia = {
   'termite-control': pestMedia.termites,

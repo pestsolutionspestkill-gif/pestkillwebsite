@@ -1,9 +1,13 @@
 import { Link } from 'react-router-dom';
+import businessConfig from '../data/businessConfig';
 import { Phone, AlertCircle, Check } from 'lucide-react';
 import RateCards from '../components/RateCards';
 import './ServiceDetail.css';
 import CityLinks from '../components/CityLinks';
 import Credentials from '../components/Credentials';
+
+// The phone number comes from the business details, so a change there reaches this page too.
+const TEL = `tel:${businessConfig.phoneNumber.replace(/[^+\d]/g, '')}`;
 
 const CockroachControl = () => {
   return (
@@ -15,7 +19,7 @@ const CockroachControl = () => {
           <p className="hero-desc">Get rid of cockroaches permanently. Professional cockroach extermination for homes & businesses.</p>
           <div className="hero-buttons">
             <Link to="/contact" className="btn btn-primary">Get Free Quote</Link>
-            <a href="tel:+916375338302" className="btn btn-outline"><Phone size={16} style={{marginRight:'6px',verticalAlign:'middle'}} />Call Now</a>
+            <a href={TEL} className="btn btn-outline"><Phone size={16} style={{marginRight:'6px',verticalAlign:'middle'}} />Call Now</a>
           </div>
         </div>
       </section>
@@ -24,7 +28,7 @@ const CockroachControl = () => {
         <div className="container">
           <div className="service-content">
             <h2>Best Cockroach Control Services in Rajasthan</h2>
-            <p>Cockroaches are not just unsightly - they can spread diseases and trigger allergies. Our <strong>professional cockroach control services in Rajasthan</strong> provide permanent solutions for your home or business.</p>
+            <p>Cockroaches are not just unsightly - they can spread diseases and trigger allergies. Our <strong>professional cockroach control services in Rajasthan</strong> get rid of an infestation and help keep it from coming back, in your home or business.</p>
             
             <h3>Types of Cockroaches We Treat</h3>
             <div className="symptoms-grid">
@@ -88,7 +92,7 @@ const CockroachControl = () => {
                   <li>Entry point sealing</li>
                   <li>Prevention tips</li>
                   <li>Maintenance plan</li>
-                  <li>Guaranteed results</li>
+                  <li>Service warranty, as written on your invoice</li>
                 </ul>
               </div>
             </div>
@@ -192,7 +196,7 @@ const CockroachControl = () => {
           <p>Professional cockroach control with a follow-up visit. Book today!</p>
           <div className="cta-buttons">
             <Link to="/contact" className="btn btn-primary">Get Free Quote</Link>
-            <a href="tel:+916375338302" className="btn btn-outline"><Phone size={16} style={{marginRight:'6px',verticalAlign:'middle'}} />Call: +91-63753-38302</a>
+            <a href={TEL} className="btn btn-outline"><Phone size={16} style={{marginRight:'6px',verticalAlign:'middle'}} />Call: {businessConfig.phoneNumber}</a>
           </div>
         </div>
       </section>

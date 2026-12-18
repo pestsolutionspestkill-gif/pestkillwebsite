@@ -52,7 +52,11 @@ const syncOwnerFromEnv = async () => {
 
   const user = await db.get('SELECT id, password, role, is_active FROM users WHERE email = ?', email);
   if (!user) {
-    const phoneDigits = String(process.env.OWNER_PHONE || '').replace(/\D/g, '').slice(-10) || null;
+    let phoneDigits = String(process.env.OWNER_PHONE || '').replace(/\D/g, '').slice(-10) || null;
+    if (phoneDigits && await db.get('SELECT 1 FROM users WHERE phone = ?', phoneDigits)) {
+      console.warn('OWNER_PHONE is already on another account, so the owner login is created without a mobile number.');
+      phoneDigits = null;
+    }
     await db.run("INSERT INTO users (name, email, phone, password, role) VALUES (?, ?, ?, ?, 'owner')",
       String(process.env.OWNER_NAME || '').trim() || 'Owner', email, phoneDigits, await bcrypt.hash(pass, 12));
     console.log(`Owner login created: ${email}`);

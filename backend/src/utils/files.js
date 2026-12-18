@@ -23,3 +23,6 @@ export const readDataUrl = (dataUrl, { types, maxBytes, label = 'file' }) => {
   if (ok === false) throw new ValidationError(`The ${label} file looks damaged or is not really a ${m[1].split('/')[1].toUpperCase()}.`);
   return { mime: m[1], data };
 };
+
+// Where one service-proof photo is served (relative to /api), for customers and staff alike.
+export const jobPhotoPath = (ref, photoId) => `/leads/${encodeURIComponent(ref)}/photos/${photoId}`;

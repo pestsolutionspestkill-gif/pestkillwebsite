@@ -7,7 +7,13 @@
 
 Status labels are the same as in [PESTKILL_COMPLETE_AUDIT.md](PESTKILL_COMPLETE_AUDIT.md). No test was deleted, skipped or weakened to get a pass. The only skipped test is the rate-limit test, which is skipped by design in the normal run and was run on its own (see below).
 
-## Final results (this branch, final build)
+## Update, 18 December 2026 (second pass)
+
+Same machine and setup, after the second-pass fixes: frontend lint clean; frontend unit **17 passed** (new: WebP photo copies and srcset widths); build OK, 121 pages pre-rendered, 0 titles over 65 characters; backend **50 passed, 0 failed, 1 skipped** (new: one account per mobile, careers; the service-proof test now checks photo links, private access and no-login refusal); browser end-to-end **39 passed, 0 failed** (new: service-proof photos load privately for the customer and staff). The security probe and SEO crawl scripts were not re-run.
+
+After the 3D piping model was added: browser end-to-end **40 passed, 0 failed** (new: the model loads only near the screen, follows the steps on desktop and phone, has no console errors or sideways scrolling, and three.js is not downloaded on other pages); unit 17 and backend 50 unchanged. The model was checked by screenshots in Microsoft Edge on Windows only, not on real phones. three.js adds a 143 KB (gzip) file that only the piping page downloads.
+
+## Final results (this branch, 8 December build)
 
 | Suite | Command | Result |
 |---|---|---|

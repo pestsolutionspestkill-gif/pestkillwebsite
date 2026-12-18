@@ -1296,3 +1296,83 @@ test('contact and about: the map shows the office address', async () => {
     assert.match(src, /output=embed/, p);
   }
 });
+
+test('service proof photos: listed as links, each loaded privately, shown to the customer and to staff', async () => {
+  const O = await ownerToken();
+  const C = await signUp('Meena Agarwal', 'meena.proof.e2e@gmail.com', '9829044451', 'Meena#2026');
+  const ref = (await api('POST', '/leads', { type: 'booking', service: 'Cockroach Control', preferredDate: '2026-12-14', name: 'Meena Agarwal', phone: '9829044451', city: 'Jaipur' }, C)).j.ref;
+  const lead = (await api('GET', `/leads?q=${ref}`, null, O)).j[0];
+  const png = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==';
+  for (const kind of ['before', 'after']) assert.equal((await api('POST', `/jobs/${lead.id}/photos`, { kind, dataUrl: png }, O)).s, 201);
+  await api('PATCH', `/leads/${lead.id}`, { status: 'completed', completionNotes: 'Kitchen and bathrooms gelled.' }, O);
+
+  // The proof answer carries links only, not the photo bytes.
+  const raw = await (await fetch(`${BASE}/api/leads/${ref}/proof`, { headers: { Authorization: `Bearer ${C}` } })).text();
+  assert.ok(!raw.includes('base64'), 'no base64 in the proof answer');
+
+  const page = await openPage({ mobile: true });
+  await loginUi(page, 'meena.proof.e2e@gmail.com', 'Meena#2026');
+  await page.goto(`${BASE}/dashboard`, { waitUntil: 'load' });
+  await page.locator('.bk-card', { hasText: 'Cockroach Control' }).locator('button:has-text("Service proof")').click();
+  await page.waitForFunction(() => document.querySelectorAll('.bk-photos img').length === 2
+    && [...document.querySelectorAll('.bk-photos img')].every((i) => i.src.startsWith('blob:') && i.complete && i.naturalWidth > 0));
+  await page.click('.bk-photos button');
+  await page.waitForSelector('.bk-zoom img[src^="blob:"]');
+  assert.deepEqual(await page.problems(), []);
+  await page.context().close();
+
+  // Staff: the proof photo panel on the booking uses the same private links.
+  const office = await openPage();
+  await loginUi(office, OWNER.email, OWNER.password);
+  await office.waitForURL('**/admin**');
+  const staffList = (await api('GET', `/jobs/${lead.id}/photos`, null, O)).j;
+  assert.equal(staffList.length, 2);
+  assert.ok(staffList.every((p) => p.url.startsWith(`/leads/${ref}/photos/`)));
+  const res = await office.evaluate(async (u) => {
+    const r = await fetch(`/api${u}`, { headers: { Authorization: `Bearer ${localStorage.getItem('pk_token')}` } });
+    return [r.status, r.headers.get('content-type')];
+  }, staffList[0].url);
+  assert.deepEqual(res, [200, 'image/png']);
+  assert.deepEqual(await office.problems(), []);
+  await office.context().close();
+});
+
+test('piping page: the 3D model loads near the screen, follows the steps and works on phones; other pages never load it', async () => {
+  for (const mobile of [false, true]) {
+    const page = await openPage({ mobile });
+    const sceneRequests = [];
+    page.on('request', (r) => { if (/\/assets\/scene-[\w-]+\.js$/.test(r.url())) sceneRequests.push(r.url()); });
+    await page.goto(`${BASE}/services/anti-termite-piping`, { waitUntil: 'load' });
+    // The steps are in the page HTML itself (also without JavaScript, for search engines).
+    assert.equal(await page.locator('.p3d-steps li').count(), 8);
+    assert.equal(sceneRequests.length, 0, '3D code waits until the model is near the screen');
+    await page.evaluate(() => document.getElementById('model-3d').scrollIntoView({ block: 'start' }));
+    await page.waitForSelector('.p3d-stage.is-ready canvas', { timeout: 30000 });
+    assert.equal(sceneRequests.length, 1);
+    await page.click('.p3d-controls button[aria-label="Pause the walkthrough"]');
+    await page.click('.p3d-steps li:nth-child(5) button');
+    assert.match(await page.textContent('.p3d-card'), /Step 5 of 8[\s\S]*Charging the termiticide/);
+    await page.click('.p3d-nav button[aria-label="Next step"]');
+    assert.match(await page.textContent('.p3d-card'), /Step 6 of 8[\s\S]*Floor and walls/);
+    assert.equal(await page.getAttribute('.p3d-steps li:nth-child(6) button', 'aria-current'), 'step');
+    // Labels follow the model: the floor label is shown on this step.
+    await page.waitForSelector('.p3d-label.on:has-text("PCC / floor")');
+    // A drag turns the model and stops the walkthrough instead of scrolling sideways.
+    const box = await page.locator('.p3d-canvas').boundingBox();
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 3);
+    await page.mouse.down();
+    await page.mouse.move(box.x + box.width / 2 + 120, box.y + box.height / 3, { steps: 6 });
+    await page.mouse.up();
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true, 'no sideways scrolling');
+    assert.deepEqual(await page.problems(), []);
+    await page.context().close();
+  }
+  const home = await openPage();
+  const homeScene = [];
+  home.on('request', (r) => { if (/\/assets\/scene-[\w-]+\.js$/.test(r.url())) homeScene.push(r.url()); });
+  await home.goto(`${BASE}/`, { waitUntil: 'networkidle' });
+  await home.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  await home.waitForTimeout(800);
+  assert.deepEqual(homeScene, [], 'three.js is not downloaded on other pages');
+  await home.context().close();
+});

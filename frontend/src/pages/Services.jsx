@@ -48,7 +48,7 @@ const Services = () => {
     { 
       slug: 'rodent-control', name: 'Rodent Control', icon: <Shield size={32} />,
       price: fromRate('rodent'), duration: '1-3 hours',
-      description: 'Complete rat and mouse control with permanent proofing solutions. We use both chemical and non-chemical methods.',
+      description: 'Complete rat and mouse control with long-lasting rodent proofing. We use both chemical and non-chemical methods.',
       features: ['Rat control', 'Mouse control', 'Proofing', 'Monitoring stations'],
       signs: ['Droppings', 'Gnaw marks', 'Urine stains', 'Scratching sounds'],
       process: ['Inspection → Rodent identification → Baiting → Proofing → Monitoring']

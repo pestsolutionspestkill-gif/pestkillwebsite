@@ -4,7 +4,7 @@ export const BLOG_INDEX = [
   {
     slug: "anti-termite-piping-treatment",
     title: "Anti-Termite Piping Treatment using Porous Pipes (Pre-Construction)",
-    excerpt: "Learn about the most effective pre-construction termite treatment method that provides 10-15 years of protection.",
+    excerpt: "Learn about the most effective pre-construction termite treatment method, designed to protect for 10–15 years with periodic refills.",
     category: "Termite Control",
     date: "2026-04-20"
   },

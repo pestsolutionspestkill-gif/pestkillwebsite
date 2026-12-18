@@ -163,6 +163,49 @@ test('roles: managers get default permissions; clients cannot reach admin', asyn
   assert.equal(r.s, 403);
 });
 
+test('one account per mobile number: staff console and parallel sign-ups', async () => {
+  let r = await call('POST', '/admin/users', { name: 'Ravi Kumar', email: 'ravi.dup@example.com', phone: '9829044444', password: 'Passw0rd!x', role: 'technician' }, O);
+  assert.equal(r.s, 409, 'mobile already on the manager account');
+  assert.match(r.j.error, /mobile/);
+  r = await call('POST', '/admin/users', { name: 'Ravi Kumar', email: 'ravi.dup@example.com', phone: '9829077123', password: 'Passw0rd!x', role: 'technician' }, O);
+  assert.equal(r.s, 201, JSON.stringify(r.j));
+  const ravi = r.j.id;
+  r = await call('PATCH', `/admin/users/${ravi}`, { phone: '9829044444' }, O);
+  assert.equal(r.s, 409, 'cannot move a used mobile to another account');
+  r = await call('PATCH', `/admin/users/${ravi}`, { phone: '9829077124' }, O);
+  assert.equal(r.s, 200, JSON.stringify(r.j));
+
+  // Two sign-ups with the same mobile at the same moment: the database lets only one through.
+  const phone = '9829077555';
+  const starts = await Promise.all(['dup.a@example.com', 'dup.b@example.com'].map((email) => call('POST', '/users/register/start', { name: 'Kiran Joshi', email, phone, password: 'Passw0rd!x' })));
+  const done = await Promise.all(starts.map((s, i) => call('POST', '/users/register', { name: 'Kiran Joshi', email: `dup.${'ab'[i]}@example.com`, phone, password: 'Passw0rd!x', otp: s.j.devCode })));
+  assert.deepEqual(done.map((d) => d.s).sort(), [201, 409], JSON.stringify(done.map((d) => d.j)));
+});
+
+test('careers: apply with checks; only staff with careers access see and update applications', async () => {
+  let r = await call('POST', '/careers/apply', { role: 'Field Technician', name: 'Sunil Meena', phone: '9829033221', experience: '2 years', city: 'Jaipur', message: 'I have done termite work for two years.' });
+  assert.equal(r.s, 201, JSON.stringify(r.j));
+  r = await call('POST', '/careers/apply', { role: 'Field Technician', name: 'Sunil Meena', phone: '12345' });
+  assert.equal(r.s, 400, 'fake mobile refused');
+  r = await call('POST', '/careers/apply', { name: 'Sunil Meena', phone: '9829033221' });
+  assert.equal(r.s, 400, 'role is required');
+  r = await call('POST', '/careers/apply', { role: 'Field Technician', name: 'Bot', phone: '9829033221', company: 'spam' });
+  assert.equal(r.s, 201, 'honeypot answers quietly');
+
+  r = await call('GET', '/careers/applications');
+  assert.equal(r.s, 401);
+  const C = await register('Priya Rathore', 'priya.careers@example.com');
+  assert.equal((await call('GET', '/careers/applications', null, C)).s, 403, 'customers cannot see applications');
+  r = await call('GET', '/careers/applications', null, O);
+  assert.equal(r.s, 200);
+  const apps = r.j.filter((a) => a.name === 'Sunil Meena');
+  assert.equal(apps.length, 1, 'honeypot submission was not saved');
+  r = await call('PATCH', `/careers/applications/${apps[0].id}`, { status: 'shortlisted' }, O);
+  assert.equal(r.j.status, 'shortlisted');
+  assert.equal((await call('PATCH', `/careers/applications/${apps[0].id}`, { status: 'boss' }, O)).s, 400);
+  assert.equal((await call('PATCH', '/careers/applications/999999', { status: 'hired' }, O)).s, 404);
+});
+
 test('bookings: public form filters names; clients see only their own', async () => {
   let r = await call('POST', '/leads', { type: 'booking', service: 'Cockroach Control', preferredDate: '2026-12-01', name: 'Bhosdike', phone: '9829077777' });
   assert.equal(r.s, 400);
@@ -325,10 +368,19 @@ test('warranty wallet, service proof photos, one-tap claims and QR verification'
 
   r = await call('GET', `/leads/${ref}/proof`, null, C);
   assert.equal(r.j.photos.length, 1);
-  assert.match(r.j.photos[0].url, /^data:image\/png;base64,/);
+  assert.equal(r.j.photos[0].url, `/leads/${ref}/photos/${r.j.photos[0].id}`, 'photos are links, not base64');
+  const photoUrl = `${B}${r.j.photos[0].url}`;
+  const img = await fetch(photoUrl, { headers: { Authorization: `Bearer ${C}` } });
+  assert.equal(img.status, 200);
+  assert.equal(img.headers.get('content-type'), 'image/png');
+  assert.equal(Buffer.from(await img.arrayBuffer()).subarray(1, 4).toString(), 'PNG');
+  assert.equal((await fetch(photoUrl, { headers: { Authorization: `Bearer ${O}` } })).status, 200, 'staff see the photo');
+  assert.equal((await call('GET', `/jobs/${lead.id}/photos`, null, O)).j[0].url, r.j.photos[0].url, 'staff list uses the same link');
   const other = await register('Other Customer', 'other@example.com');
   r = await call('GET', `/leads/${ref}/proof`, null, other);
   assert.equal(r.s, 404, 'strangers cannot see proof');
+  assert.equal((await fetch(photoUrl, { headers: { Authorization: `Bearer ${other}` } })).status, 404, 'strangers cannot open a proof photo');
+  assert.equal((await fetch(photoUrl)).status, 401, 'photos need a login');
 
   r = await call('POST', '/claims', { ref, issue: 'bhenchod still here' }, C);
   assert.equal(r.s, 400, 'abusive claim text');

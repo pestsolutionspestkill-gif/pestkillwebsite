@@ -13,6 +13,17 @@
   line-gap-override: 0%;
   size-adjust: 107.12%;
 }
+/* The same for Android phones, which have Roboto but usually no Arial. Roboto's average character
+   width is about 0.3% wider than Arial's, so the size is scaled a little less. Not yet measured on a
+   real Android device. */
+@font-face {
+  font-family: 'Inter Fallback Android';
+  src: local('Roboto'), local('Roboto-Regular');
+  ascent-override: 90.71%;
+  descent-override: 22.59%;
+  line-gap-override: 0%;
+  size-adjust: 106.8%;
+}
 
 :root {
   /* Logo colours */
@@ -80,8 +91,8 @@
   --radius-xl: 28px;
   --radius-full: 9999px;
 
-  --font-body: 'Inter', 'Inter Fallback', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', 'Noto Sans Devanagari', sans-serif;
-  --font-display: 'Inter', 'Inter Fallback', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Noto Sans Devanagari', sans-serif;
+  --font-body: 'Inter', 'Inter Fallback', 'Inter Fallback Android', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', 'Noto Sans Devanagari', sans-serif;
+  --font-display: 'Inter', 'Inter Fallback', 'Inter Fallback Android', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Noto Sans Devanagari', sans-serif;
   --font-serif: var(--font-display);
   --ease: cubic-bezier(0.28, 0.11, 0.32, 1);
   --transition: all 0.4s var(--ease);
@@ -441,3 +452,9 @@ a.card:hover, .pricing-card:hover, .amc-card:not(.popular):hover {
   .btn, .card, .pricing-card, .amc-card { transition: none; }
   .btn-primary:hover, a.card:hover, .pricing-card:hover, .amc-card:hover { transform: none; }
 }
+
+/* Private photos (service proof) while they load, or when one cannot be opened */
+.private-img-loading, .private-img-missing { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; min-width: 48px; min-height: 48px; color: var(--muted); font-weight: 700; background: var(--surface); }
+.private-img-loading { animation: private-img-pulse 1.2s ease-in-out infinite; }
+@keyframes private-img-pulse { 50% { opacity: 0.55; } }
+@media (prefers-reduced-motion: reduce) { .private-img-loading { animation: none; } }

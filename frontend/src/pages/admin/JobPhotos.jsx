@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Camera, Trash2, Images } from 'lucide-react';
 import { api } from '../../lib/api';
 import { resizeImage } from './Shop';
+import PrivateImage from '../../components/PrivateImage';
 
 // Before/after proof photos for a job. The customer sees them in "Service proof" on their dashboard.
 const JobPhotos = ({ jobId, notify }) => {
@@ -40,7 +41,7 @@ const JobPhotos = ({ jobId, notify }) => {
           <strong>{kind === 'before' ? 'Before' : 'After'}</strong>
           <div className="job-photo-list">
             {(photos || []).filter((p) => p.kind === kind).map((p) => (
-              <span key={p.id} className="job-photo"><img src={p.url} alt={`${kind} treatment`} /><button type="button" onClick={() => remove(p)} aria-label="Remove photo"><Trash2 size={12} /></button></span>
+              <span key={p.id} className="job-photo"><PrivateImage path={p.url} alt={`${kind} treatment`} /><button type="button" onClick={() => remove(p)} aria-label="Remove photo"><Trash2 size={12} /></button></span>
             ))}
             <label className={`job-photo-add ${busy === kind ? 'busy' : ''}`}>
               <Camera size={18} /><span>{busy === kind ? 'Saving…' : 'Add'}</span>

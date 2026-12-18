@@ -5,6 +5,7 @@ import { auth, optionalAuth, requirePermission, ownerOnly, rateLimit, can, ah } 
 import { str, phone, email, oneOf, intId, ValidationError } from '../utils/validate.js';
 import { checkPersonName, checkCleanText } from '../utils/antiAbuse.js';
 import { warrantyStatus } from '../utils/warranty.js';
+import { jobPhotoPath } from '../utils/files.js';
 
 // Who lives at the property, for the Safe Home plan: only these yes/no flags are stored.
 const HOUSEHOLD_KEYS = ['kids', 'pets', 'elderly', 'pregnant', 'asthma', 'aquarium'];
@@ -97,14 +98,27 @@ router.get('/:ref/proof', auth, ah(async (req, res) => {
   const allowed = lead && ((req.user.role === 'client' && lead.user_id === req.user.id)
     || can(req.user, 'services.assign') || lead.assigned_to === req.user.id || lead.technician_id === req.user.id);
   if (!allowed) return res.status(404).json({ error: 'Booking not found.' });
-  const photos = await db.all('SELECT id, kind, mime, data, created_at FROM job_photos WHERE lead_id = ? ORDER BY id', lead.id);
+  // Photos are listed as links (fetched one by one with the login token), so the answer stays small.
+  const photos = await db.all('SELECT id, kind, created_at FROM job_photos WHERE lead_id = ? ORDER BY id', lead.id);
   const { id, user_id: u, assigned_to: a, technician_id: t, ...rest } = lead;
   res.json({
     ...rest,
     technician_name: lead.technician_name ? lead.technician_name.split(' ')[0] : null,
     warranty_status: lead.status === 'completed' ? warrantyStatus(lead) : null,
-    photos: photos.map((p) => ({ id: p.id, kind: p.kind, created_at: p.created_at, url: `data:${p.mime};base64,${Buffer.from(p.data).toString('base64')}` })),
+    photos: photos.map((p) => ({ ...p, url: jobPhotoPath(lead.ref, p.id) })),
   });
+}));
+
+// One proof photo: the customer who booked, the assigned staff, or staff allowed to assign or manage services.
+router.get('/:ref/photos/:photoId', auth, ah(async (req, res) => {
+  const lead = await db.get('SELECT id, user_id, assigned_to, technician_id FROM leads WHERE ref = ?', String(req.params.ref).slice(0, 40));
+  const allowed = lead && ((req.user.role === 'client' && lead.user_id === req.user.id)
+    || can(req.user, 'services.assign') || can(req.user, 'services.manage') || lead.assigned_to === req.user.id || lead.technician_id === req.user.id);
+  const p = allowed && await db.get('SELECT mime, data FROM job_photos WHERE id = ? AND lead_id = ?', intId(req.params.photoId), lead.id);
+  if (!p) return res.status(404).json({ error: 'Photo not found.' });
+  // A photo never changes under its id, so the browser may keep it for this user.
+  res.set({ 'Content-Type': p.mime, 'Cache-Control': 'private, max-age=86400', 'X-Content-Type-Options': 'nosniff' });
+  res.send(Buffer.from(p.data));
 }));
 
 // Staff: owners and managers with services.assign see everything; other managers see only their assignments.

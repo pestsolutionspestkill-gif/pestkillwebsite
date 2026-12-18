@@ -107,3 +107,11 @@
 /* ===== Apple overrides ===== */
 .atp-page .atp-visual { background: var(--surface); }
 .atp-page .atp-price-card { background: #000; }
+/* Link from the hero to the 3D walkthrough */
+.atp-page .atp-3d-link {
+  display: inline-flex; align-items: center; gap: 8px; margin-top: 22px;
+  font-weight: 600; color: var(--emerald-500);
+  border-bottom: 1px solid currentColor;
+}
+.atp-page .atp-3d-link:hover { color: var(--emerald-600); }
+.atp-page #model-3d { scroll-margin-top: calc(var(--nav-h) + 8px); }

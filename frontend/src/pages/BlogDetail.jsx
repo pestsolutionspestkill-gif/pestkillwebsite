@@ -39,7 +39,7 @@ Introduction
 
 Termites ek aisi problem hai jo aapke ghar ki deewaron ke ander quietly kaam karti hai. Jab aapko pata chalta hai ki termites aapke ghar mein enter ho gaye hain, tab bohot damage ho chuka hota hai. Isliye expert log kehta hai ki pre-construction termite treatment sabse best option hai.
 
-Jab aap naya ghar bana rahe hain, tab anti-termite piping treatment ek brilliant investment hai jo aapke ghar ko lifetime ke liye termites se bacha sakta hai. Porous pipe system ek aisa technique hai jo soil mein chemical uniformly distribute karta hai aur long-term protection deta hai.
+Jab aap naya ghar bana rahe hain, tab anti-termite piping treatment ek smart investment hai jo aapke ghar ko lambe samay tak (aam taur par 10–15 saal, periodic refill ke saath) termites se bachata hai. Porous pipe system ek aisa technique hai jo soil mein chemical uniformly distribute karta hai aur long-term protection deta hai.
 
 What is Porous Pipe System?
 
@@ -48,7 +48,7 @@ Porous pipe system ek special piping network hai jo foundation ke niche install 
 Concept samjhein:
 - Pipes ki wall mein micro-holes hoti hain
 - Chemical in holes se nikal kar soil mein soak karti hai
-- Yeh ek permanent chemical barrier banati hai
+- Yeh ek long-lasting, refillable chemical barrier banati hai
 - Termites jab bhi is zone mein enter karne ki koshish karein, unhe chemical se contact hota hai aur vo wapis chal di jate hain
 
 Step-by-Step Procedure
@@ -92,14 +92,14 @@ Why Porous Pipe is Best for Pre-Construction
 
 - Cost-effective: Initially thoda investment zyada lag sakta hai, but long-term mein paise bachte hain.
 - No structural damage: Building banne ke baad koi hacking nahi.
-- Permanent solution: Lifetime protection.
+- Long-term solution: aam taur par 10–15 saal ki protection, periodic refill ke saath.
 
 Comparison: Porous Pipe vs Traditional Treatment
 
 | Feature | Porous Pipe System | Traditional Drilling |
 |---------|------------------|-------------------|
 | Cost | ₹${RATES.porousPipe.min}-${RATES.porousPipe.max}/sq.ft. (ek baar) | ₹${RATES.termitePost.min}-${RATES.termitePost.max}/sq.ft. (har treatment) |
-| Longevity | 10-15 years | 5-7 years |
+| Longevity | 10-15 years (with refills) | 5-7 years |
 | Re-treatment | Easy | Difficult |
 
 Safety and Chemical Information
@@ -675,9 +675,9 @@ All common household and commercial pests.
 
 Yes, we have specialized commercial services.
 
-**14. Are your treatments eco-friendly?**
+**14. Which chemicals do you use?**
 
-We offer both traditional and green options.
+Only CIB&RC-registered products, used at the label dose. Where it works, we prefer targeted gel and bait treatments, which need less spraying in living areas. Your technician explains the precautions for children, pets and food areas before starting.
 
 **15. How do I schedule service?**
 
@@ -738,7 +738,7 @@ Call us or book online for inspection.`,
 **Professional Services:**
 
 - Daily/weekly visits
-- Eco-friendly options
+- Targeted gel and bait treatments
 - Staff training
 - Documentation
 - Health audit preparation`,

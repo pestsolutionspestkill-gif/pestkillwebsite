@@ -2,7 +2,7 @@ import { Link, useParams, Navigate } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Search, AlertTriangle, ShieldCheck, Eye, Phone } from 'lucide-react';
 import { pests, getPest, getService } from '../data/catalog';
 import businessConfig from '../data/businessConfig';
-import { pestMedia, creditLine } from '../data/media';
+import { pestMedia, creditLine, photoProps } from '../data/media';
 import './Hub.css';
 
 const PestDetail = () => {
@@ -32,7 +32,7 @@ const PestDetail = () => {
             <p>{pest.intro}</p>
           </div>
           <figure className="photo-frame hub-hero-photo">
-            <img src={photo.src} alt={photo.alt} />
+            <img {...photoProps(photo, '(max-width: 900px) 100vw, 50vw')} />
             <figcaption className="photo-credit">{creditLine(photo)}</figcaption>
           </figure>
         </div>
@@ -87,7 +87,7 @@ const PestDetail = () => {
             {others.map(({ icon: OIcon, ...p }) => (
               <Link key={p.slug} to={`/pests/${p.slug}`} className="pest-card has-photo">
                 <figure className="photo-frame pest-card-photo">
-                  <img src={pestMedia[p.slug].src} alt={pestMedia[p.slug].alt} loading="lazy" />
+                  <img {...photoProps(pestMedia[p.slug], '(max-width: 640px) 100vw, 33vw')} loading="lazy" />
                   <span className="pest-card-badge"><OIcon size={18} /></span>
                 </figure>
                 <span className="pest-tag">{p.tag}</span>

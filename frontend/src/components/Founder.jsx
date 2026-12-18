@@ -7,13 +7,15 @@ export const founder = {
   name: 'Prerit Mudgal',
   title: 'Founder & CEO',
   company: 'PestKill Pest Solutions',
-  full: '/images/founder/prerit-mudgal-full.png',
-  portrait: '/images/founder/prerit-mudgal-portrait.png',
+  // WebP copies of the PNG cut-outs (transparency kept): 42 KB instead of 182 KB, and 16 KB instead
+  // of 105 KB for the portrait in the strip shown on most pages.
+  full: '/images/founder/prerit-mudgal-full.webp',
+  portrait: '/images/founder/prerit-mudgal-portrait-300.webp',
   // 128 px square crop of the portrait for small round badges (4 KB instead of 106 KB).
   portraitThumb: '/images/founder/prerit-mudgal-portrait-128.webp',
   promise: 'Every home we treat, I treat like my own.',
   message: [
-    'I started PestKill with a simple belief: families and businesses deserve pest control they can trust completely. That means an honest inspection, genuine products from manufacturers like ENVU, Syngenta and Heranba, and a written warranty on every job.',
+    'I started PestKill with a simple belief: families and businesses deserve pest control they can trust completely. That means an honest inspection, genuine products from manufacturers like ENVU, Syngenta and Heranba, a written visit report on every job, and warranty terms in writing wherever a warranty applies.',
     'Our technicians are trained to explain what they find, use the least chemical that works, and come back if the problem does. If you are ever not satisfied, I want to hear about it personally.',
   ],
 };
@@ -23,7 +25,7 @@ export const FounderSection = () => (
   <section className="founder-section">
     <div className="container founder-grid">
       <figure className="founder-figure">
-        <img src={founder.full} alt={`${founder.name}, ${founder.title} of ${founder.company}`} loading="lazy" />
+        <img src={founder.full} alt={`${founder.name}, ${founder.title} of ${founder.company}`} loading="lazy" width="440" height="1181" />
       </figure>
       <div className="founder-copy">
         <span className="eyebrow">A message from our {founder.title}</span>
@@ -46,10 +48,10 @@ export const FounderSection = () => (
 export const FounderStrip = () => (
   <section className="founder-strip">
     <div className="container founder-strip-inner">
-      <img className="founder-strip-photo" src={founder.portrait} alt={`${founder.name}, ${founder.title}`} loading="lazy" />
+      <img className="founder-strip-photo" src={founder.portrait} alt={`${founder.name}, ${founder.title}`} loading="lazy" width="300" height="382" />
       <div className="founder-strip-copy">
         <Quote size={22} className="founder-strip-quote" />
-        <p className="founder-strip-promise">{founder.promise} Honest inspections, genuine products and a written warranty — that is my personal promise to you.</p>
+        <p className="founder-strip-promise">{founder.promise} Honest inspections, genuine products and everything in writing — that is my personal promise to you.</p>
         <div className="founder-sign">
           <strong>{founder.name}</strong>
           <span>{founder.title}, {founder.company}</span>

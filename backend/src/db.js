@@ -745,12 +745,30 @@ export const resolveJwtSecret = async () => {
   return (await db.get("SELECT value FROM app_settings WHERE key = 'jwt_secret'")).value;
 };
 
+// One account per mobile number, enforced by the database so two sign-ups at the same moment cannot
+// share a number. A live database that already has duplicates is never changed here: the server
+// starts as before (the app still checks on sign-up) and the log says which numbers to sort out.
+const ensureUniquePhone = async () => {
+  try {
+    const dupes = await db.all("SELECT phone FROM users WHERE phone IS NOT NULL AND phone <> '' GROUP BY phone HAVING COUNT(*) > 1");
+    if (dupes.length) {
+      console.warn(`One mobile number per account is not enforced yet: ${dupes.length} number(s) are on more than one account `
+        + `(ending ${dupes.map((d) => String(d.phone).slice(-4)).join(', ')}). Change the extra accounts' numbers in the staff console, then restart.`);
+      return;
+    }
+    await driver.exec("CREATE UNIQUE INDEX IF NOT EXISTS uq_users_phone ON users(phone) WHERE phone IS NOT NULL AND phone <> ''", []);
+  } catch (e) {
+    console.warn(`Could not add the one-account-per-mobile rule: ${e.message}`);
+  }
+};
+
 export const initDb = async () => {
   if (driver) return db;
   driver = await connect();
   for (const stmt of SCHEMA.split(';').map((s) => s.trim()).filter(Boolean)) {
     await driver.exec(stmt, []);
   }
+  await ensureUniquePhone();
   await db.run("UPDATE users SET role = 'owner' WHERE role = 'admin'");
   await db.run("UPDATE users SET role = 'client' WHERE role = 'user' OR role IS NULL");
   await seedProducts();

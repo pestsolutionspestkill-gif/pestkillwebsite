@@ -3,7 +3,7 @@ import { Phone, MapPin, ArrowRight, CalendarCheck, MessageCircle, ShieldCheck, C
 import { PEST_LANDING } from '../data/shopLanding';
 import { CITIES, REGIONS, getCity, cityPath, cityFaqs } from '../data/rajasthan';
 import { RATES, getPest, getService, sqftLabel, GST_NOTE } from '../data/catalog';
-import { pestMedia } from '../data/media';
+import { pestMedia, photoProps } from '../data/media';
 import businessConfig from '../data/businessConfig';
 import './CityPage.css';
 import Credentials from '../components/Credentials';
@@ -67,7 +67,7 @@ const CityPage = () => {
               const photo = pestMedia[pestSlug];
               return (
                 <article key={pestSlug} className="city-pest">
-                  {photo && <img src={photo.src} alt={photo.alt} loading="lazy" width="480" height="300" />}
+                  {photo && <img {...photoProps(photo, '(max-width: 640px) 100vw, 480px')} loading="lazy" width="480" height="300" />}
                   <div>
                     <h3>{pest.name} in {city.name}</h3>
                     <p>{why}</p>

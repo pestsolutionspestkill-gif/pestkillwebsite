@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronLeft, ChevronRight, Pause, Play, ArrowRight, Bug, Bird, Hexagon, PawPrint } from 'lucide-react';
-import { pestMedia, media } from '../data/media';
+import { pestMedia, media, photoProps } from '../data/media';
 import './PestSlider.css';
 
 // Categories shown in the home slider. `to` is a real page: a service page, or the contact form
@@ -41,7 +41,7 @@ const Slide = ({ s, d, onSelect }) => {
     >
       <div className="ps-media">
         {s.photo && !broken
-          ? <img src={s.photo.src} alt={d === 0 ? s.photo.alt : ''} loading="lazy" onError={() => setBroken(true)} draggable="false" />
+          ? <img {...photoProps(s.photo, '(max-width: 900px) 100vw, 50vw')} alt={d === 0 ? s.photo.alt : ''} loading="lazy" onError={() => setBroken(true)} draggable="false" />
           : <div className="ps-fallback" aria-hidden="true"><Icon size={64} strokeWidth={1.4} /></div>}
         <div className="ps-shade" />
       </div>

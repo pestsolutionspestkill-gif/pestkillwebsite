@@ -4,7 +4,7 @@ import businessConfig from '../data/businessConfig';
 import { AlertTriangle, CheckCircle, Phone, MessageCircle, ArrowRight, ArrowLeft } from 'lucide-react';
 import { extraServices } from '../data/extraServices';
 import { getService } from '../data/catalog';
-import { serviceMedia, creditLine } from '../data/media';
+import { serviceMedia, creditLine, photoProps } from '../data/media';
 import { submitLead } from '../lib/api';
 import './ServiceDetail.css';
 import Credentials, { LicenceLine } from '../components/Credentials';
@@ -254,7 +254,7 @@ const ServiceDetail = () => {
           </div>
           {service.photo ? (
             <figure className="sd-hero-media">
-              <img src={service.photo.src} alt={service.photo.alt} />
+              <img {...photoProps(service.photo, '(max-width: 900px) 100vw, 50vw')} />
               <figcaption>{creditLine(service.photo)}</figcaption>
             </figure>
           ) : (

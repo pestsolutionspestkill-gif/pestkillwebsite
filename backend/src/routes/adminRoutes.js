@@ -49,6 +49,7 @@ router.post('/users', requirePermission('users.create', 'users.assign_roles'), a
   const mobile = phone(req.body.phone);
   const pass = password(req.body.password);
   if (await db.get('SELECT 1 FROM users WHERE email = ?', mail)) return res.status(409).json({ error: 'An account with this email already exists.' });
+  if (mobile && await db.get('SELECT 1 FROM users WHERE phone = ?', mobile)) return res.status(409).json({ error: 'An account with this mobile number already exists.' });
 
   const hash = await bcrypt.hash(pass, 12);
   const id = await db.tx(async (t) => {
@@ -72,7 +73,12 @@ router.patch('/users/:id', requirePermission('users.edit', 'users.assign_roles')
 
   const changes = {};
   if (req.body.name !== undefined) changes.name = checkPersonName(req.body.name, 'Name');
-  if (req.body.phone !== undefined) changes.phone = phone(req.body.phone);
+  if (req.body.phone !== undefined) {
+    changes.phone = phone(req.body.phone);
+    if (changes.phone && await db.get('SELECT 1 FROM users WHERE phone = ? AND id <> ?', changes.phone, id)) {
+      return res.status(409).json({ error: 'Another account already uses this mobile number.' });
+    }
+  }
   if (req.body.isActive !== undefined) {
     if (id === req.user.id) throw new ValidationError('You cannot suspend your own account.');
     changes.is_active = req.body.isActive ? 1 : 0;

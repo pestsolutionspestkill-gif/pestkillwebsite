@@ -181,8 +181,11 @@ export const mountWebsite = async (app, distDir) => {
       itemListElement: [['Home', '/'], ['PCO shop', '/shop'], [data.brand, `/shop/brand/${String(data.brand).toLowerCase()}`], [name, `/shop/${data.slug}`]]
         .map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: `${site}${u}` })),
     };
-    const title = `${name} Price & Uses | PestKill`;
-    return { ...meta, title: title.length > 65 ? `${name} Price | PestKill` : title, description, image, schema: [product, crumbs] };
+    // The longest title that Google shows in full (about 65 characters); the pack size goes last.
+    const short = [data.brand, data.name].filter(Boolean).join(' ');
+    const title = [`${name} Price & Uses | PestKill`, `${name} Price | PestKill`, `${name} Price`, `${short} Price | PestKill`, `${short} Price`, short]
+      .find((t) => t.length <= 65) || short.slice(0, 66).replace(/\s+\S*$/, '');
+    return { ...meta, title, description, image, schema: [product, crumbs] };
   };
 
   // Server-rendered shop pages, cached briefly so repeated visits are fast.
