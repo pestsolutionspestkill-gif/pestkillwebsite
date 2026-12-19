@@ -859,6 +859,51 @@ const applyArbudaBrochure = async () => {
   return summary;
 };
 
+// Heranba Public Health brochure (2025): every brochure product and pack is added or refreshed with its brochure
+// photo and full details (features, dose, mode of action, antidote). Prices and MRPs are never changed here, and no
+// other Heranba product is hidden. Runs once per version.
+export const applyHeranbaBrochure = async () => {
+  const cat = JSON.parse(fs.readFileSync(path.join(__dirname, 'data/heranbaBrochure.json'), 'utf8'));
+  const key = `catalog:${cat.version}`;
+  if (await db.get('SELECT 1 FROM app_settings WHERE key = ?', key)) return null;
+  const brand = cat.brand;
+  let sort = Number((await db.get('SELECT COALESCE(MAX(sort), 0) AS m FROM products'))?.m || 0);
+  let added = 0; let updated = 0;
+  await db.tx(async (t) => {
+    for (const p of cat.products) {
+      const file = path.join(__dirname, 'data/heranba-brochure', `heranba-${p.img}.webp`);
+      const photo = fs.existsSync(file) ? fs.readFileSync(file) : null;
+      for (const pack of p.packs) {
+        const text = [p.technical, p.formulation, p.category, p.packStyle, p.usage, p.description, p.specs];
+        const row = await t.get('SELECT id FROM products WHERE brand = ? AND name = ? AND pack_size = ?', brand, p.name, pack);
+        let id = row?.id;
+        if (row) {
+          await t.run(`UPDATE products SET technical = ?, formulation = ?, category = ?, pack_style = ?, usage_info = ?, description = ?,
+            how_to_use = ?, is_active = 1 WHERE id = ?`, ...text, id);
+          updated += 1;
+        } else {
+          sort += 10;
+          let slug = slugify(`${brand} ${p.name} ${pack}`);
+          if (await t.get('SELECT id FROM products WHERE slug = ?', slug)) slug = `${slug}-${sort}`;
+          id = (await t.get(`INSERT INTO products (name, brand, technical, formulation, category, pack_style, usage_info, description,
+            how_to_use, pack_size, sort, slug, stock, mrp, price) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NULL, NULL, NULL) RETURNING id`,
+          p.name, brand, ...text, pack, sort, slug)).id;
+          added += 1;
+        }
+        if (photo) {
+          await t.run('DELETE FROM product_images WHERE product_id = ?', id);
+          await t.run(`INSERT INTO product_images (product_id, mime, data, updated_at, credit) VALUES (?, 'image/webp', ?, ${NOW}, ?)`,
+            id, photo, 'Heranba Public Health brochure (authorised seller)');
+        }
+      }
+    }
+  });
+  const summary = { added, updated };
+  await db.run('INSERT INTO app_settings (key, value) VALUES (?, ?) ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value', key, JSON.stringify(summary));
+  console.log(`Heranba brochure catalogue applied: ${JSON.stringify(summary)}`);
+  return summary;
+};
+
 // Envu catalogue 2024: names, active ingredients, pack sizes and details for every product in it; missing packs are
 // added (with the photo of another pack of the same product). Prices, MRPs and photos stay. Runs once per version.
 const applyEnvuCatalogue = async () => {
@@ -1040,6 +1085,7 @@ export const initDb = async () => {
   await db.run("UPDATE products SET is_active = 0 WHERE brand = 'Kalyani' AND name IN ('Negate+', 'Kalder')");
   await applyArbudaBrochure();
   await applyEnvuCatalogue();
+  await applyHeranbaBrochure();
   await applyBrochureDoses();
   await applyOwnerDoseRule();
   await seedRegistry();

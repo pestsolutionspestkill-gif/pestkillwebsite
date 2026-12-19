@@ -1,0 +1,439 @@
+{
+ "source": "Heranba Public Health brochure (26-03-2025)",
+ "version": "heranba-brochure-1",
+ "brand": "Heranba",
+ "also_keep": [
+  "Heranil Gel"
+ ],
+ "products": [
+  {
+   "name": "Deltaflow",
+   "img": "deltaflow",
+   "technical": "Deltamethrin 2.5% SC",
+   "formulation": "SC",
+   "category": "General Pest Control",
+   "packStyle": "bottle",
+   "packs": [
+    "100 ml",
+    "250 ml",
+    "1 L"
+   ],
+   "usage": "Mosquitoes, cockroaches, houseflies and spiders; bed-net treatment.",
+   "description": "Residual spray for control of mosquitoes, cockroaches, houseflies, spiders and all other crawling and flying insects at very low dose. Also used for bednet impregnation. BIS ISI mark, WHO approved, HACCP certified. Features: Certified with BIS (ISI) Mark; HACCP Certified; WHO Approved; Safe to non-target animals and human beings; Broad spectrum activity against household pests resistant to other conventional insecticides; Odourless, non-staining, non-greasy and non-irritant; Long lasting residual effect; Cost effective due to low dosage.",
+   "specs": "Dose: Surface treatment: 10 ml per litre of water. Synthetic net: 10 ml in 500 ml water (single net), 15 ml in 750 ml water (double net). Cotton net: 10 ml in 2 litre water (single net), 15 ml in 3 litre water (double net). Mode of action: Non-systemic insecticide with fast contact action. Antidote: No specific antidote known. Treat symptomatically. Antihistamines may be given to control allergies."
+  },
+  {
+   "name": "Spectra",
+   "img": "spectra",
+   "technical": "Alphacypermethrin 10% SC",
+   "formulation": "SC",
+   "category": "General Pest Control",
+   "packStyle": "bottle",
+   "packs": [
+    "100 ml",
+    "1 L"
+   ],
+   "usage": "Mosquitoes, houseflies and cockroaches.",
+   "description": "Long-period control of mosquitoes, houseflies and cockroaches. Widely used in institutional premises, residential buildings and homes, and also in hospitals, kitchens, restaurants, food processing and food storage areas. WHO approved, HACCP certified. Features: WHO Approved; HACCP Certified; Long residual action; Odourless, non-staining, non-greasy and non-irritant; Cost effective insecticide.",
+   "specs": "Dose: 10–20 ml per litre of water to cover 50 sq. m area. Mode of action: Non-systemic insecticide with contact and stomach action. Works at very low dose. Antidote: No specific antidote. Treat symptomatically."
+  },
+  {
+   "name": "Baxstorm",
+   "img": "baxstorm",
+   "technical": "Beta Cyfluthrin 2.45% SC",
+   "formulation": "SC",
+   "category": "General Pest Control",
+   "packStyle": "bottle",
+   "packs": [
+    "100 ml",
+    "1 L"
+   ],
+   "usage": "Houseflies, cockroaches and mosquitoes.",
+   "description": "Controls houseflies, cockroaches and mosquitoes in houses. Broad spectrum activity for insect pests in household and commercial premises. HACCP certified. Features: HACCP Certified; Safe to non-target animals and human beings; Long lasting residual effect; Highly effective; Odourless, non-staining, non-greasy, non-irritant; Cost effective due to low dosage.",
+   "specs": "Dose: 20 ml in 1 litre water; spray evenly over 20 sq. m of porous surface or 40 sq. m of non-porous surface. Mode of action: Non-systemic insecticide with contact and stomach action. Antidote: No specific antidote. Treat symptomatically."
+  },
+  {
+   "name": "Control X",
+   "img": "control-x",
+   "technical": "Lambdacyhalothrin 2.43% CS",
+   "formulation": "CS",
+   "category": "General Pest Control",
+   "packStyle": "bottle",
+   "packs": [
+    "100 ml",
+    "1 L"
+   ],
+   "usage": "Cockroaches, mosquitoes and flies.",
+   "description": "Advanced CS (micro-encapsulated) formulation of a 4th-generation synthetic pyrethroid. For indoor and outdoor use in and around commercial and residential buildings against cockroaches, mosquitoes and flies. HACCP certified. Features: HACCP Certified; Micro-encapsulation; Broad spectrum with long lasting residual effect; Odourless, non-staining, non-greasy; Knockdown action; Water based, safe and convenient to use.",
+   "specs": "Dose: 20 ml per litre of water. Mode of action: Non-systemic insecticide with contact and stomach action. Antidote: No specific antidote. Treat symptomatically."
+  },
+  {
+   "name": "Stormguard",
+   "img": "stormguard",
+   "technical": "Imidacloprid 21% + Beta Cyfluthrin 10.5% SC",
+   "formulation": "SC",
+   "category": "General Pest Control",
+   "packStyle": "bottle",
+   "packs": [
+    "50 ml",
+    "500 ml",
+    "1 L"
+   ],
+   "usage": "Bed bugs, cockroaches and houseflies.",
+   "description": "Dual active formula with synergistic effect and superior performance. For indoor and outdoor use in and around commercial and residential buildings against bedbugs, cockroaches and houseflies. HACCP certified. Features: HACCP Certified; Powerful impact; Imidacloprid gives long lasting residual effect; Beta Cyfluthrin gives rapid knockdown; Odourless, non-staining, non-greasy; Restores effectiveness against resistant pests.",
+   "specs": "Dose: 4 ml per litre of water to cover 20 sq. m area. Mode of action: Non-systemic insecticide with contact and stomach action. Imidacloprid blocks acetylcholine (a nerve signal chemical) in insects; Beta Cyfluthrin disrupts nerve impulses — both lead to insect death. Antidote: No specific antidote. Treat symptomatically."
+  },
+  {
+   "name": "Flumetrix",
+   "img": "flumetrix",
+   "technical": "Cyfluthrin 5% EW",
+   "formulation": "EW",
+   "category": "General Pest Control",
+   "packStyle": "bottle",
+   "packs": [
+    "100 ml",
+    "1 L"
+   ],
+   "usage": "Cockroaches, houseflies and mosquitoes; bed-net treatment.",
+   "description": "Controls cockroaches, houseflies and mosquitoes in residential and institutional premises, restaurants, hotels and food processing areas. Also used as indoor residual spray and for bed net impregnation against adult mosquitoes. HACCP certified. Features: HACCP Certified; Long residual action; Safe to non-target animals and human beings; Broad spectrum activity; Odourless, non-staining; Cost effective due to low dosage.",
+   "specs": "Dose: Residual spray: 8 ml in 1 litre water; spray 50 ml solution per sq. m (1 litre covers 20 sq. m). Bed net: 1 ml per sq. m of net area (e.g. 10 sq. m net = 10 ml) in required water; dip net and dry in shade. Mode of action: Non-systemic insecticide with contact action. Antidote: No specific antidote. Treat symptomatically."
+  },
+  {
+   "name": "Fligon Plus",
+   "img": "fligon-plus",
+   "technical": "Diflubenzuron 20% + Deltamethrin 2% SC",
+   "formulation": "SC",
+   "category": "Fly Control",
+   "packStyle": "bottle",
+   "packs": [
+    "500 ml",
+    "1 L"
+   ],
+   "usage": "Housefly maggots and adult flies.",
+   "description": "Combination insecticide for housefly control. Houseflies breed on decaying organic matter and spread over 100 disease germs (typhoid, cholera, dysentery etc.). Effective in poultry manure, kitchen garbage, dumping areas, sewage, filth dumps and farmyard manure pits. HACCP certified. Features: HACCP Certified; Safe to user and environment; Very low toxicity to birds and mammals; Fast quick-knockdown action; Controls both maggots (larvae) and adult flies; Stops egg hatching.",
+   "specs": "Dose: 1.5–2 ml per litre of water to cover 2 sq. m area. Mode of action: Insect growth regulator with contact and stomach action. Diflubenzuron stops chitin formation in eggs/larvae; Deltamethrin gives fast knockdown of adult flies and crawling insects. Antidote: No specific antidote. Treat symptomatically."
+  },
+  {
+   "name": "Bloom",
+   "img": "bloom",
+   "technical": "Clothianidin 50% WG",
+   "formulation": "WG",
+   "category": "General Pest Control",
+   "packStyle": "sachet",
+   "packs": [
+    "6 g pouch"
+   ],
+   "usage": "Cockroaches, flies and bed bugs.",
+   "description": "Recommended for cockroaches, flies and bedbugs — gives excellent results on bedbugs. A neonicotinoid with strong systemic action and high activity against sucking pests. HACCP certified. Features: HACCP Certified; Broad spectrum systemic insecticide; Odourless; Colourless; Highly effective against pest resistance; Effective in low doses.",
+   "specs": "Dose: 1.6 g per litre of water. Mode of action: Acts on nicotinic acetylcholine receptors in the insect's central nervous system. Antidote: No known specific antidote. Treat symptomatically."
+  },
+  {
+   "name": "Protex",
+   "img": "protex",
+   "technical": "Propoxur 20% EC",
+   "formulation": "EC",
+   "category": "General Pest Control",
+   "packStyle": "bottle",
+   "packs": [
+    "100 ml",
+    "1 L",
+    "5 L",
+    "20 L"
+   ],
+   "usage": "Bed bugs, cockroaches, fleas, ticks, ants, mosquitoes and flies.",
+   "description": "Broad spectrum public health product for crawling insects — bedbugs, cockroaches, fleas, ticks, crickets, woodlice, mites, silverfish, spiders, ants — and flying insects like mosquitoes and flies. BIS ISI mark, HACCP certified. Features: Certified with BIS (ISI) Mark; HACCP Certified; Safe to non-target animals and human beings; Long lasting residual effect; Highly effective; Very strong flushing action; Excellent tank-mix partner; Rapid knockdown action.",
+   "specs": "Dose: 25–40 ml per litre of water; spray at 50 ml solution per sq. m. Mode of action: Non-systemic insecticide with contact and stomach action. Antidote: Atropinize the patient immediately: 2–4 mg atropine sulphate IV every 5–10 minutes as needed (guided by symptoms). Do NOT use oximes such as 2-PAM. Give artificial respiration if needed. (For doctors.)"
+  },
+  {
+   "name": "Roachgone",
+   "img": "roachgone",
+   "technical": "Fipronil 0.05% Gel",
+   "formulation": "Gel",
+   "category": "Cockroach Control",
+   "packStyle": "gel",
+   "packs": [
+    "35 g"
+   ],
+   "usage": "German and American cockroaches.",
+   "description": "Household insecticide gel for American and German cockroaches. Safe for sensitive areas and around non-target animals. For hotels, hospitals, warehouses, factories, food handling areas, textile units, kitchens and offices. HACCP certified. Features: HACCP Certified; Gel bait attractive to most cockroach species; Safe and easy to use; Ready-to-use (RTU); Highly effective on cockroaches.",
+   "specs": "Dose: German cockroaches: 0.25–0.50 g per sq. m. American cockroaches: 0.50–1.00 g per sq. m. Mode of action: Stomach poison. Antidote: No specific antidote. Treat symptomatically."
+  },
+  {
+   "name": "Mantra Gel",
+   "img": "mantra-gel",
+   "technical": "Imidacloprid 2.15% Gel",
+   "formulation": "Gel",
+   "category": "Cockroach Control",
+   "packStyle": "gel",
+   "packs": [
+    "35 g"
+   ],
+   "usage": "German and American cockroaches.",
+   "description": "New-technology cockroach gel with food-bait matrix and attractant that lures cockroaches. Applied with applicator gun and needle — suitable even for vending machines. Recommended for German and American cockroaches in homes. HACCP certified. Features: HACCP Certified; Food bait + attractant ensures consumption; Convenient gun-and-needle application; Kills cockroaches after feeding.",
+   "specs": "Dose: 3–4 gel spots per sq. area, each spot 3–5 mm diameter; reapply if cockroaches seen. Do not apply in areas that are washed frequently. Mode of action: Stomach poison. Antidote: No known specific antidote. Treat symptomatically."
+  },
+  {
+   "name": "Aquaflow",
+   "img": "aquaflow",
+   "technical": "Deltamethrin 2% EW",
+   "formulation": "EW",
+   "category": "Mosquito Control",
+   "packStyle": "bottle",
+   "packs": [
+    "1 L"
+   ],
+   "usage": "Space spray concentrate for adult mosquitoes.",
+   "description": "Water-based space spray concentrate for adult mosquito control in public health — indoor and outdoor — against mosquitoes causing malaria, filaria and dengue. HACCP certified. Features: HACCP Certified; Non-flammable, no flashpoint concerns; Easy to handle, reduced environmental impact; Water-based space spray technology; Knockdown and long residual activity; High efficacy; No diesel needed — cost effective.",
+   "specs": "Dose: Thermal fogger: 25 ml in 5–10 litre water per hectare. ULV: 50 ml in 1 litre water per hectare. Mode of action: Non-systemic insecticide with contact and stomach action. Works at very low dose. Antidote: Treat symptomatically."
+  },
+  {
+   "name": "Delfog",
+   "img": "delfog",
+   "technical": "Deltamethrin 1.25% ULV",
+   "formulation": "ULV",
+   "category": "Mosquito Control",
+   "packStyle": "bottle",
+   "packs": [
+    "15 ml",
+    "50 ml",
+    "1 L"
+   ],
+   "usage": "Thermal fogging / ULV space spray for adult mosquitoes.",
+   "description": "Controls adult mosquitoes and cuts the disease transmission cycle. Low toxicity to humans and animals. Applied by ULV or thermal fogging; specially formulated for diesel and kerosene. BIS ISI mark, WHO approved, HACCP certified. Features: WHO Approved; Certified with BIS (ISI) Mark; HACCP Certified; Effective against Anopheles, Culex and Aedes; Indoor and outdoor vector control; Extremely low dosage; Knockdown effect.",
+   "specs": "Dose: Thermal fogging: 50 ml in 10 litre diesel/kerosene per hectare. ULV fogging: 50 ml in 5 litre diesel/kerosene per hectare. Mode of action: Works by cuticle penetration or oral uptake. Antidote: No specific antidote known. Treat symptomatically. Antihistamines may be given for allergies."
+  },
+  {
+   "name": "Strikon 10 CS",
+   "img": "strikon-10-cs",
+   "technical": "Lambdacyhalothrin 9.7% CS",
+   "formulation": "CS",
+   "category": "Mosquito Control",
+   "packStyle": "bottle",
+   "packs": [
+    "500 ml",
+    "1 L"
+   ],
+   "usage": "Indoor residual spray for mosquitoes and household pests.",
+   "description": "Advanced micro-encapsulated (CS) pyrethroid. Protects the active ingredient from heat and UV breakdown, reducing re-treatments. Contact, stomach and repellent action with knockdown and long residual effect. For buildings, homes, hotels, poultry farms and warehouses. HACCP certified. Features: HACCP Certified; Micro-encapsulation technology; Water based — safe and convenient; Highly efficacious; Slow/controlled release; Reduced degradation; Uniform suspension on dilution; Used in IRS and malaria vector control; Low odour, non-staining; Safe to handle; Knockdown + long residual activity.",
+   "specs": "Dose: 12.5 ml in 1 litre of water to cover 500 sq. m area. Mode of action: Non-systemic, contact and stomach action with repellent properties; acts on insect nerve sodium channels. Antidote: No specific antidote known. Treat symptomatically."
+  },
+  {
+   "name": "Proton",
+   "img": "proton",
+   "technical": "Lambdacyhalothrin 10% WP",
+   "formulation": "WP",
+   "category": "Mosquito Control",
+   "packStyle": "jerrycan",
+   "packs": [
+    "62.5 g × 160 sachets"
+   ],
+   "usage": "Indoor residual spray for mosquitoes; cockroaches and houseflies.",
+   "description": "High-performance synthetic pyrethroid approved under the WHO Pesticide Evaluation Scheme for mosquitoes. Also controls cockroaches, houseflies and other crawling insects. BIS ISI mark, HACCP certified. Features: Certified with BIS (ISI) Mark; HACCP Certified; Strong contact and stomach action with repellent properties; Rapid knockdown on treated surfaces; Causes paralysis and death of insects.",
+   "specs": "Dose: Adult mosquitoes: 125 g in 10 litre water to cover 500 sq. m. Cockroach & houseflies: 100 g in 10 litre water to cover 500 sq. m. Mode of action: Contact and stomach action; disrupts the insect nervous system. Antidote: No specific antidote."
+  },
+  {
+   "name": "Delthrin",
+   "img": "delthrin",
+   "technical": "Deltamethrin 2.5% WP",
+   "formulation": "WP",
+   "category": "Mosquito Control",
+   "packStyle": "box",
+   "packs": [
+    "1 kg",
+    "25 kg"
+   ],
+   "usage": "Indoor residual spray for mosquitoes, flies, cockroaches; stored grain pests.",
+   "description": "High-performance synthetic pyrethroid for indoor residual spray against mosquitoes, flies and cockroaches. Also effective against stored grain pests like weevils, beetles and moths. BIS ISI mark, WHO approved, HACCP certified. Features: HACCP Certified; Certified with BIS (ISI) Mark; WHO Approved; Good chemical stability.",
+   "specs": "Dose: IRS: 25–50 g in 1.5–2.5 litre water. Stored grain pests: 120 g in 3 litre water to cover 100 sq. m. Mode of action: Non-systemic insecticide with contact and stomach action. Fast acting. Antidote: No specific antidote known. Treat symptomatically. Antihistamines may be given for allergies."
+  },
+  {
+   "name": "Alpha Shakti",
+   "img": "alpha-shakti",
+   "technical": "Alphacypermethrin 5% WP",
+   "formulation": "WP",
+   "category": "Mosquito Control",
+   "packStyle": "sachet",
+   "packs": [
+    "1 kg",
+    "25 kg"
+   ],
+   "usage": "Indoor residual spray for adult mosquitoes.",
+   "description": "Broad spectrum public health insecticide with 5% Alpha Cypermethrin for control of adult mosquitoes. BIS ISI mark, WHO approved, HACCP certified. Features: WHO Approved; HACCP Certified; Controls wide range of sucking pests with long residual action; Certified with BIS (ISI) Mark.",
+   "specs": "Dose: Double cycle (repeat after 3 months): 250 g in 10 litre water per 500 sq. m. Single cycle: 400 g in 10 litre water per 500 sq. m. Mode of action: Non-systemic, contact and stomach action; acts on central and peripheral nervous system at very low doses. Antidote: No specific antidote. Treat symptomatically."
+  },
+  {
+   "name": "Reprove",
+   "img": "reprove",
+   "technical": "Fipronil 2.92% EC",
+   "formulation": "EC",
+   "category": "Termite Control",
+   "packStyle": "bottle",
+   "packs": [
+    "100 ml",
+    "250 ml",
+    "500 ml",
+    "1 L",
+    "5 L"
+   ],
+   "usage": "Termites and soil-dwelling insects.",
+   "description": "Broad-spectrum termiticide for pre- and post-construction termite treatment of buildings. HACCP certified. Features: HACCP Certified; Controls termites and soil-dwelling insects; Non-repellent and odourless; Long lasting protection; Broad spectrum; Strong domino (transfer) effect within termite colony; Usable in public areas.",
+   "specs": "Dose: Post-construction: 15 ml per litre of water. Pre-construction: 25 ml per litre of water. Treat as per BIS 6313:2001. Mode of action: Blocks GABA receptors in the insect nervous system causing over-excitation, paralysis and death. Antidote: Treat symptomatically."
+  },
+  {
+   "name": "Mantra TC",
+   "img": "mantra-tc",
+   "technical": "Imidacloprid 30.5% SC",
+   "formulation": "SC",
+   "category": "Termite Control",
+   "packStyle": "bottle",
+   "packs": [
+    "250 ml",
+    "1 L",
+    "5 L"
+   ],
+   "usage": "Pre- and post-construction termiticide.",
+   "description": "New-generation systemic and contact insecticide, very effective for pre- and post-construction termite treatment. BIS ISI mark, HACCP certified. Features: Certified with BIS (ISI) Mark; HACCP Certified; Odourless, low toxicity to people; For both pre and post construction; Spreads in all directions in soil for thorough coverage.",
+   "specs": "Dose: 2.1 ml per litre of water (pre & post construction). As per IS 6313 (Part 2 & Part 3): 2001. Mode of action: Systemic insecticide with contact and stomach action. Antidote: No known specific antidote. Treat symptomatically."
+  },
+  {
+   "name": "Termifinn-TC",
+   "img": "termifinn-tc",
+   "technical": "Bifenthrin 2.5% EC",
+   "formulation": "EC",
+   "category": "Termite Control",
+   "packStyle": "bottle",
+   "packs": [
+    "1 L",
+    "5 L",
+    "20 L",
+    "200 L"
+   ],
+   "usage": "Termites and wood borers.",
+   "description": "Termite control insecticide for pre- and post-construction anti-termite treatment. Also recommended for wood borer (powder post beetle) control in plywood, veneer and wood. HACCP certified. Features: HACCP Certified; Kills by contact with knockdown effect; Safe and environment friendly; Double protection — repellent barrier + kills live termites; Works in acidic and alkaline soil.",
+   "specs": "Dose: Termite (pre & post construction): 20 ml per litre of water (0.05% a.i.), as per IS 6313 Part 2 & 3: 2001. Wood borer: 1 litre in 99 litre water (0.025% solution) — glue-line poisoning/dipping for plywood, dipping for veneer, dipping/brushing for wood. Mode of action: Contact and stomach action. Antidote: Treat symptomatically and supportively."
+  },
+  {
+   "name": "Heraban-TC",
+   "img": "heraban-tc",
+   "technical": "Chlorpyriphos 20% EC",
+   "formulation": "EC",
+   "category": "Termite Control",
+   "packStyle": "bottle",
+   "packs": [
+    "100 ml",
+    "250 ml",
+    "500 ml",
+    "1 L",
+    "5 L",
+    "20 L",
+    "200 L"
+   ],
+   "usage": "Pre- and post-construction termiticide.",
+   "description": "Termite control insecticide that creates a repellent barrier in the soil, preventing termites from entering the building. BIS ISI mark, HACCP certified. Features: Certified with BIS (ISI) Mark; HACCP Certified; Widely used in pre and post construction anti-termite treatment; Quick knockdown with residual control; Cost effective broad spectrum control.",
+   "specs": "Dose: 50 ml per litre of water. Mode of action: Non-systemic insecticide with contact, stomach and respiratory action. Antidote: Atropinize immediately: 2–4 mg atropine sulphate IV every 5–10 minutes as needed. Give 1–2 g 2-PAM in 10 ml distilled water slowly IV over 10–15 minutes. (For doctors.)"
+  },
+  {
+   "name": "Fluron",
+   "img": "fluron",
+   "technical": "Diflubenzuron 25% WP",
+   "formulation": "WP",
+   "category": "Mosquito Control",
+   "packStyle": "box",
+   "packs": [
+    "500 g"
+   ],
+   "usage": "Mosquito larvae and housefly maggots.",
+   "description": "Insect Growth Regulator that stops chitin (skin) formation during moulting of insect larvae. For mosquito larvae (Aedes, Anopheles, Culex) and housefly maggots in poultry manure, garbage and dumping areas. Also shows egg-killing effect. BIS ISI mark, HACCP certified. Features: Certified with BIS (ISI) Mark; HACCP Certified; Safe to non-target organisms; Acts at moulting or egg hatching.",
+   "specs": "Dose: Clear water: 100–200 g per hectare (10 g per 10 litre water). Polluted water: 200–400 g per hectare (20 g per 10 litre water). Sewage/soak pits, latrines, septic tanks: 4 g per 1000 litre water. Fly maggots: 5 g in 5 litre water per 10 sq. m. Mode of action: Non-systemic insect growth regulator with contact and stomach action. Antidote: No specific antidote."
+  },
+  {
+   "name": "Fluron GR",
+   "img": "fluron-gr",
+   "technical": "Diflubenzuron 2% GR",
+   "formulation": "GR",
+   "category": "Mosquito Control",
+   "packStyle": "tub",
+   "packs": [
+    "1 kg"
+   ],
+   "usage": "Mosquito larvae in drains, wells and pools.",
+   "description": "Granular Insect Growth Regulator for mosquito larvae in drains, disused wells, cesspits and pools. HACCP certified. Features: HACCP Certified; Safe to non-target organisms; Ready to use — or mix with water and apply by hand.",
+   "specs": "Dose: 1.5–3 kg per hectare. Mode of action: Non-systemic insect growth regulator with contact and stomach action; acts at moulting or egg hatching. Antidote: No antidote known. Treat symptomatically."
+  },
+  {
+   "name": "Larvox",
+   "img": "larvox",
+   "technical": "Pyriproxyfen 0.5% GR",
+   "formulation": "GR",
+   "category": "Mosquito Control",
+   "packStyle": "sachet",
+   "packs": [
+    "500 g"
+   ],
+   "usage": "Mosquito larvae (insect growth regulator).",
+   "description": "Insect growth regulator with unique mode of action, used against mosquito larvae. Affects insect development, reproduction and embryo growth. HACCP certified. Features: HACCP Certified; Broad spectrum against all mosquito larvae; Unique mode of action; Highly effective; Long residual action; Cost effective due to low dosage.",
+   "specs": "Dose: Clean water / domestic containers: 2000 g per hectare. Polluted / peri-domestic breeding: 4000 g per hectare. Mode of action: Mimics juvenile hormone and stops immature insects from developing, so they die before adulthood. Antidote: If swallowed, see the nearest doctor immediately. Treat symptomatically."
+  },
+  {
+   "name": "Newron",
+   "img": "newron",
+   "technical": "Novaluron 10% EC",
+   "formulation": "EC",
+   "category": "Mosquito Control",
+   "packStyle": "bottle",
+   "packs": [
+    "1 L"
+   ],
+   "usage": "Mosquito larvae (Aedes, Anopheles, Culex).",
+   "description": "Chitin synthesis inhibitor (benzoyl urea IGR) acting by ingestion and contact. High activity against Culex and long-term activity against Aedes aegypti in water-storage containers. HACCP certified. Features: HACCP Certified; Mosquito larvicide of the benzoyl urea (IGR) family; Effective on Aedes, Anopheles and Culex larvae; Works on larvae resistant to older larvicides; Low mammalian toxicity, low environmental risk; Safe to non-target organisms; New, safe EC chemistry for vector management programmes.",
+   "specs": "Dose: Clean water: 300 ml per hectare (1.5 ml per litre water), once every 12 weeks. Polluted water: 600 ml per hectare (3 ml per litre water), once every 6 weeks. Mode of action: Stops chitin formation in all larval stages, causing failed moulting and deformed pupae. Antidote: No specific antidote. Treat symptomatically."
+  },
+  {
+   "name": "Temper EC",
+   "img": "temper-ec",
+   "technical": "Temephos 50% EC",
+   "formulation": "EC",
+   "category": "Mosquito Control",
+   "packStyle": "bottle",
+   "packs": [
+    "1 L",
+    "5 L",
+    "20 L"
+   ],
+   "usage": "Mosquito larvae.",
+   "description": "Organophosphate larvicide, very effective against mosquito larvae. Widely used in public health programmes. BIS ISI mark, HACCP certified. Features: HACCP Certified; Certified with BIS (ISI) Mark; Low toxicity to aquatic life and mammals; Controls Anopheles, Culex and Aedes larvae and sharply reduces mosquito population; Environment friendly larvicide; Quick action.",
+   "specs": "Dose: Clear water: 2.5–5 ml per 10 litre water. Moderately polluted water: 7.5–10 ml per 10 litre water. Highly polluted water: 12.5–20 ml per 10 litre water. Mode of action: Inhibits cholinesterase in the nervous system; larvae die before becoming adults. Antidote: Atropinize immediately: 2–4 mg atropine sulphate IV every 5–10 minutes as needed. Give 1–2 g 2-PAM in 10 ml distilled water slowly IV over 10–15 minutes. (For doctors.)"
+  },
+  {
+   "name": "Temper SG",
+   "img": "temper-sg",
+   "technical": "Temephos 1% SG",
+   "formulation": "SG",
+   "category": "Mosquito Control",
+   "packStyle": "sachet",
+   "packs": [
+    "1 kg",
+    "25 kg",
+    "40 kg"
+   ],
+   "usage": "Mosquito larvae in clean to polluted water.",
+   "description": "Safe mosquito larvicide effective against larvae of all mosquito species — from clean drinking-water sources to highly polluted water. Safe to humans and non-target animals. HACCP certified. Features: HACCP Certified; Works in clean to highly polluted water; Spreads well in water body; Stays effective for one week.",
+   "specs": "Dose: Clear water: 5–10 kg per hectare. Moderately polluted water: 10–20 kg per hectare. Highly polluted water: 20–50 kg per hectare. Mode of action: Contact poison (organophosphate); spreads through the breeding site after application. Antidote: Atropinize immediately: 2–4 mg atropine sulphate IV every 5–10 minutes as needed. Give 1–2 g 2-PAM in 10 ml distilled water slowly IV over 10–15 minutes. (For doctors.)"
+  },
+  {
+   "name": "Rat Kill",
+   "img": "rat-kill",
+   "technical": "Bromadiolone 0.005% Cake",
+   "formulation": "Cake",
+   "category": "Rodent Control",
+   "packStyle": "box",
+   "packs": [
+    "25 g",
+    "100 g"
+   ],
+   "usage": "Single-dose anticoagulant for field and house rats.",
+   "description": "Single-dose anticoagulant rodenticide cake for field and house rats. Place cake in burrows and rat movement areas — one application gives good control, no pre-baiting needed. Features: Single dose; No pre-baiting needed; Slow action — rats don't get bait-shy, whole colony is eliminated.",
+   "specs": "Dose: Recommended in paddy, wheat, gram, groundnut, sugarcane, coconut fields, residential premises and poultry farms. Mode of action: Not an instant poison: rat dies on 4th–5th day after feeding due to internal bleeding (blocks vitamin K). Antidote: Vitamin K. If swallowed, induce vomiting. Repeat if necessary."
+  }
+ ]
+}

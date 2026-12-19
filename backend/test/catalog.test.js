@@ -61,6 +61,24 @@ test('shop shows every Arbuda brochure product and pack with a photo; others hid
   assert.ok(ben.mrp == null, 'no MRP invented');
 });
 
+test('shop shows every Heranba brochure product and pack with photo and brochure details; prices not invented', async () => {
+  const HC = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/heranbaBrochure.json'), 'utf8'));
+  assert.equal(HC.products.length, 28);
+  const rows = (await call('GET', '/products?brand=Heranba')).j.products;
+  const got = new Set(rows.map((p) => `${p.name}|${p.pack_size}`));
+  for (const p of HC.products) {
+    assert.ok(fs.existsSync(path.join(ROOT, 'src/data/heranba-brochure', `heranba-${p.img}.webp`)), `${p.name} photo file`);
+    for (const k of p.packs) assert.ok(got.has(`${p.name}|${k}`), `${p.name} ${k} listed`);
+  }
+  const names = new Set(HC.products.map((p) => p.name));
+  assert.ok(rows.filter((p) => names.has(p.name)).every((p) => p.image_url), 'every brochure product has a photo');
+  assert.ok(rows.some((p) => p.name === 'Heranil Gel'), 'Heranil Gel kept');
+  const rk = rows.find((p) => p.name === 'Rat Kill' && p.pack_size === '25 g');
+  assert.match(rk.description || '', /anticoagulant/i);
+  const protex20 = rows.find((p) => p.name === 'Protex' && p.pack_size === '20 L');
+  assert.ok(protex20.mrp == null, 'no MRP invented for new packs');
+});
+
 test('co-owner: full owner access, but only the main owner makes or removes owners', async () => {
   const me = await call('GET', '/users/profile', null, { token: O });
   assert.equal(me.j.primary_owner ?? me.j.user?.primary_owner, true);
