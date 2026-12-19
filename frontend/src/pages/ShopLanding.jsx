@@ -4,7 +4,7 @@ import { ChevronRight, ChevronDown, MessageCircle, Calculator, FileText, BadgeCh
 import { api } from '../lib/api';
 import { priceInfo } from '../lib/shop';
 import { usePreloaded } from '../lib/preload';
-import { PEST_LANDING, BRAND_LANDING, landingApiPath } from '../data/shopLanding';
+import { PEST_LANDING, BRAND_LANDING, CATEGORY_LANDING, landingApiPath, landingInfo } from '../data/shopLanding';
 import { CITIES, cityPath } from '../data/rajasthan';
 import businessConfig from '../data/businessConfig';
 import { ProductCard, BuyerBanner } from './Shop';
@@ -13,10 +13,10 @@ import './ShopLanding.css';
 
 const wa = (text) => `https://wa.me/${businessConfig.whatsappNumber.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(text)}`;
 
-/** /shop/pest/:key and /shop/brand/:key: keyword landing pages with the live product list. */
+/** /shop/pest/:key, /shop/brand/:key and /shop/category/:key: keyword landing pages with the live product list. */
 const ShopLanding = ({ kind }) => {
   const { key } = useParams();
-  const info = kind === 'pest' ? PEST_LANDING[key] : BRAND_LANDING[key];
+  const info = landingInfo(kind, key);
   const path = info ? landingApiPath(kind, key) : null;
   const preloaded = usePreloaded(path);
   // Keep the list together with the path it belongs to, so switching pages never shows the old list.
@@ -33,7 +33,7 @@ const ShopLanding = ({ kind }) => {
   }, [path]);
 
   if (!info) return <Navigate to="/shop" replace />;
-  const title = kind === 'pest' ? info.name : `${info.name} Pest Control Products`;
+  const title = kind === 'brand' ? `${info.name} Pest Control Products` : info.name;
   const products = data?.products || [];
   const brands = [...new Set(products.map((p) => p.brand))];
   const priced = products.map(priceInfo).filter((i) => !i.onRequest);
@@ -47,14 +47,14 @@ const ShopLanding = ({ kind }) => {
         <div className="container">
           <nav className="crumbs" aria-label="Breadcrumb">
             <Link to="/shop">PCO Shop</Link><ChevronRight size={14} />
-            <span>{kind === 'pest' ? 'By pest' : 'By brand'}</span><ChevronRight size={14} />
-            <span aria-current="page">{kind === 'pest' ? info.short : info.name}</span>
+            <span>{{ pest: 'By pest', brand: 'By brand', category: 'By category' }[kind]}</span><ChevronRight size={14} />
+            <span aria-current="page">{kind === 'brand' ? info.name : info.short}</span>
           </nav>
-          <h1>{title}{kind === 'pest' && <span className="sl-hi" lang="hi">{info.hi}</span>}</h1>
-          <p className="sl-lead">{kind === 'pest' ? info.intro : info.blurb}</p>
+          <h1>{title}{kind !== 'brand' && <span className="sl-hi" lang="hi">{info.hi}</span>}</h1>
+          <p className="sl-lead">{kind === 'brand' ? info.blurb : info.intro}</p>
           <div className="sl-facts">
             <span><strong>{data ? products.length : '…'}</strong> products</span>
-            {kind === 'pest' && <span><strong>{data ? brands.length : '…'}</strong> brands</span>}
+            {kind !== 'brand' && <span><strong>{data ? brands.length : '…'}</strong> brands</span>}
             {low != null && <span>From <strong>₹{low.toLocaleString('en-IN')}</strong></span>}
             <span><BadgeCheck size={15} /> Genuine sealed packs · Invoice with every order</span>
           </div>
@@ -79,6 +79,12 @@ const ShopLanding = ({ kind }) => {
           {!data && !error && Array.from({ length: 6 }, (_, i) => <div key={i} className="pcard skeleton" />)}
           {products.map((p) => <ProductCard key={p.id} p={p} />)}
         </div>
+        {data && products.length === 0 && (
+          <div className="sl-empty">
+            <p>No products are listed here yet. Tell us what you need and we will share the price and availability.</p>
+            <a className="btn btn-primary" href={wa(`Hi PestKill, I am looking for ${info.short.toLowerCase()}. Please share what you have.`)} target="_blank" rel="noopener noreferrer"><MessageCircle size={17} /> Ask on WhatsApp</a>
+          </div>
+        )}
 
         {kind === 'pest' && (
           <section className="sl-section" lang="hi-Latn">
@@ -102,7 +108,11 @@ const ShopLanding = ({ kind }) => {
         <section className="sl-section sl-links">
           <div>
             <h3>Shop by pest</h3>
-            <div>{otherPests.map(([k, v]) => <Link key={k} to={`/shop/pest/${k}`}>{v.short}</Link>)}</div>
+            <div>
+              {otherPests.map(([k, v]) => <Link key={k} to={`/shop/pest/${k}`}>{v.short}</Link>)}
+              {Object.entries(CATEGORY_LANDING).filter(([k]) => !(kind === 'category' && k === key)).map(([k, v]) => <Link key={k} to={`/shop/category/${k}`}>{v.short}</Link>)}
+              <Link to="/wood-borer-treatment">Wood borer &amp; plywood</Link>
+            </div>
           </div>
           <div>
             <h3>Shop by brand</h3>

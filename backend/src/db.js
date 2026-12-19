@@ -328,6 +328,14 @@ const SCHEMA = `
     value TEXT NOT NULL
   );
 
+  -- Owner-uploaded pictures for the store information (the office/showroom photo).
+  CREATE TABLE IF NOT EXISTS store_media (
+    key TEXT PRIMARY KEY,
+    mime TEXT NOT NULL,
+    data BYTEA NOT NULL,
+    updated_at TIMESTAMP DEFAULT ${NOW}
+  );
+
   ALTER TABLE products ALTER COLUMN price DROP NOT NULL;
   ALTER TABLE products ALTER COLUMN stock DROP DEFAULT;
   ALTER TABLE products ADD COLUMN IF NOT EXISTS slug TEXT;

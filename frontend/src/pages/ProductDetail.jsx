@@ -14,6 +14,7 @@ import './Shop.css';
 import { LicenceLine } from '../components/Credentials';
 import { RecentlyViewed, ShareProduct, rememberProduct } from '../components/RecentlyViewed';
 import ProductReviews, { RatingPill } from '../components/ProductReviews';
+import DeliveryCheck from '../components/DeliveryCheck';
 
 const ProductDetail = () => {
   const { slug } = useParams();
@@ -112,6 +113,7 @@ const ProductDetail = () => {
             </a>
             <ShareProduct title={`${p.brand} ${p.name} (${p.pack_size}) at PestKill`} />
             {p.stock != null && p.stock > 0 && p.stock <= 10 && <p className="pd-stock">Only {p.stock} left in stock</p>}
+            <div className="pd-delivery"><DeliveryCheck compact title="Delivery to your PIN code" /></div>
 
             <ul className="pd-assure">
               <li><BadgeCheck size={17} /> Genuine product, sealed manufacturer pack</li>

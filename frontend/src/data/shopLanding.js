@@ -89,11 +89,24 @@ export const BRAND_LANDING = {
   kalyani: { name: 'Kalyani', blurb: 'Kalyani\'s public health range covers termiticides, mosquito larvicides and adulticides, cockroach gels and rodenticides.' },
 };
 
-export const landingApiPath = (kind, key) => (kind === 'pest'
-  ? `/products?pest=${key}`
-  : `/products?brand=${encodeURIComponent(BRAND_LANDING[key]?.name || key)}`);
+// Product categories with their own page (/shop/category/<key>). `category` is the shop category name.
+export const CATEGORY_LANDING = {
+  equipment: {
+    name: 'Sprayers & Equipment', short: 'Sprayers & equipment', hi: 'स्प्रेयर और उपकरण', category: 'Equipment',
+    intro: 'Sprayers, foggers, insect light traps and other equipment for pest control work. Need a machine that is not listed yet? Ask us on WhatsApp.',
+  },
+};
+
+export const landingApiPath = (kind, key) => {
+  if (kind === 'pest') return `/products?pest=${key}`;
+  if (kind === 'category') return `/products?category=${encodeURIComponent(CATEGORY_LANDING[key]?.category || key)}`;
+  return `/products?brand=${encodeURIComponent(BRAND_LANDING[key]?.name || key)}`;
+};
+
+export const landingInfo = (kind, key) => ({ pest: PEST_LANDING, brand: BRAND_LANDING, category: CATEGORY_LANDING }[kind]?.[key] || null);
 
 export const SHOP_LANDING_PATHS = [
   ...Object.keys(PEST_LANDING).map((k) => `/shop/pest/${k}`),
   ...Object.keys(BRAND_LANDING).map((k) => `/shop/brand/${k}`),
+  ...Object.keys(CATEGORY_LANDING).map((k) => `/shop/category/${k}`),
 ];

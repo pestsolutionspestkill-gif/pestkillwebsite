@@ -16,6 +16,8 @@ const quickLinks = [
   { label: 'Knowledge Centre', path: '/knowledge' },
   { label: 'Technical standards', path: '/technical-standards' },
   { label: 'Dosage calculator', path: '/shop/dose-calculator' },
+  { label: 'Wood borer & plywood', path: '/wood-borer-treatment' },
+  { label: 'Sprayers & equipment', path: '/shop/category/equipment' },
   { label: 'Integrated Pest Management', path: '/integrated-pest-management' },
   { label: 'About Us', path: '/about' },
   { label: 'Locations', path: '/locations' },

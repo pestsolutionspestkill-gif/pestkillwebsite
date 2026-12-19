@@ -7,6 +7,8 @@ import crypto from 'node:crypto';
 import db, { audit } from '../db.js';
 import { ah } from '../middleware/rbac.js';
 import { complete, AiUnavailableError } from '../ai/provider.js';
+import { readStoreInfo, saveStoreInfo, publicStoreInfo } from './storeRoutes.js';
+import { validateStoreInfo } from '../utils/storeInfo.js';
 
 const router = express.Router();
 const ENTITIES = ['invoices', 'leads', 'complaints', 'customers'];
@@ -254,6 +256,18 @@ router.post('/ai', ah(async (req, res) => {
     if (e instanceof AiUnavailableError) return res.status(e.status || 503).json({ error: e.message, code: e.code });
     throw e;
   }
+}));
+
+// Store information (delivery zones and the visit-us section), edited by the Owner in the app.
+router.get('/store-info', ah(async (_req, res) => {
+  res.json(await publicStoreInfo(await readStoreInfo()));
+}));
+
+router.put('/store-info', ah(async (req, res) => {
+  const info = validateStoreInfo(req.body, await readStoreInfo());
+  await saveStoreInfo(info);
+  audit(req, 'store_info.updated', 'settings', null, { from: 'app', parts: Object.keys(req.body || {}) });
+  res.json(await publicStoreInfo(info));
 }));
 
 router.get('/status', ah(async (_req, res) => {

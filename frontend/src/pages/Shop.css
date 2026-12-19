@@ -395,3 +395,6 @@
 .shop-layout .pcard { animation: pcard-in 0.4s ease both; }
 @keyframes pcard-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .shop-layout .pcard, .rv-card, .pd-sticky { animation: none; } .pcard-media > img { transition: none; } }
+
+.pd-delivery { margin: 14px 0 4px; }
+.cart-delivery { margin: 12px 0 16px; }

@@ -47,3 +47,6 @@
   .sl-section { margin-top: 36px; }
   .sl-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
 }
+
+.sl-empty { margin: 8px 0 32px; padding: 24px; border-radius: var(--radius-lg); background: var(--surface); border: 1px dashed var(--line); display: grid; gap: 14px; justify-items: start; }
+.sl-empty p { margin: 0; color: var(--ink-soft); }

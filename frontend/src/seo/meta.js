@@ -16,8 +16,9 @@ import { CITIES, REGIONS, getCity, cityPath, cityFaqs } from '../data/rajasthan'
 import { BLOG_INDEX, getBlogMeta } from '../data/blogIndex';
 import { HOME_FAQS } from '../data/homeFaqs';
 import { GUIDES, getGuide } from '../data/knowledge';
-import { PEST_LANDING, BRAND_LANDING, landingApiPath, SHOP_LANDING_PATHS } from '../data/shopLanding';
+import { PEST_LANDING, BRAND_LANDING, CATEGORY_LANDING, landingApiPath, SHOP_LANDING_PATHS } from '../data/shopLanding';
 import { pestMedia, serviceMedia, sectorMedia, media } from '../data/media';
+import { WOOD_FAQS, WOOD_RATE } from '../data/woodBorer';
 
 export const SITE_URL_TOKEN = '__PK_SITE_URL__';
 export const SITE_NAME = 'PestKill Pest Solutions';
@@ -209,6 +210,12 @@ const STATIC = {
     description: 'Audit-ready pest control for food plants, hotels, hospitals, pharma, warehouses, offices, schools and builders. Annual contracts, service reports and certificates.',
     crumbs: [{ name: 'For business', path: '/business' }],
   },
+  '/wood-borer-treatment': {
+    title: 'Wood Borer Treatment & Plywood Chemicals, Jaipur | PestKill',
+    description: `Wood borer (घुन) treatment for doors, furniture and havelis from ₹${WOOD_RATE.min}–${WOOD_RATE.max}/sq.ft., and wood treatment chemicals for plywood, veneer and handicraft units, with a dose calculator.`,
+    crumbs: [{ name: 'Services', path: '/services' }, { name: 'Wood borer & plywood', path: '/wood-borer-treatment' }],
+    schema: [faqPage(WOOD_FAQS)],
+  },
   '/integrated-pest-management': {
     title: 'Integrated Pest Management (IPM) Programmes | PestKill',
     description: 'Integrated pest management for commercial sites: inspection, monitoring, proofing, targeted treatment and reporting that stands up to audits.',
@@ -365,6 +372,20 @@ const dynamicPage = (path) => {
           inLanguage: ['en-IN', 'hi-IN'], author: { '@type': 'Organization', name: 'PestKill Pest Solutions' }, publisher: { '@id': BUSINESS_ID }, mainEntityOfPage: abs(path) },
         breadcrumb([{ name: 'Knowledge Centre', path: '/knowledge' }, { name: g.en.name, path }]),
       ],
+    };
+  }
+  if ((m = /^\/shop\/category\/([a-z]+)$/.exec(path))) {
+    const key = m[1];
+    const info = CATEGORY_LANDING[key];
+    if (!info) return null;
+    return {
+      title: `${info.name} for Pest Control | PCO Shop | PestKill`,
+      description: `${info.short} for pest control professionals and businesses: prices, specifications and bulk orders. Genuine products with a GST invoice, dispatched from Jaipur.`,
+      schema: [
+        { '@context': 'https://schema.org', '@type': 'CollectionPage', name: info.name, url: abs(path), isPartOf: { '@id': abs('/#website') }, about: info.short, provider: { '@id': BUSINESS_ID } },
+        breadcrumb([{ name: 'PCO shop', path: '/shop' }, { name: info.short, path }]),
+      ],
+      dynamic: 'shop-list', apiPath: landingApiPath('category', key),
     };
   }
   if ((m = /^\/shop\/(pest|brand)\/([a-z]+)$/.exec(path))) {

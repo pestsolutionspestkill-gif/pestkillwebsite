@@ -1,0 +1,21 @@
+.dcheck { background: var(--white); border: 1px solid var(--line-soft); border-radius: var(--radius-lg); padding: 18px 20px; box-shadow: var(--shadow-sm); }
+.dcheck.compact { padding: 14px 16px; box-shadow: none; background: var(--surface); }
+.dcheck-head { display: flex; align-items: center; gap: 8px; color: var(--ink); margin-bottom: 12px; }
+.dcheck-head svg { color: var(--emerald-600); flex: none; }
+.dcheck.compact .dcheck-head { margin-bottom: 10px; font-size: .95rem; }
+.dcheck-form { display: flex; gap: 8px; }
+.dcheck-form input {
+  flex: 1; min-width: 0; height: 44px; padding: 0 14px; border-radius: var(--radius-full); border: 1px solid var(--line);
+  font-size: 1rem; letter-spacing: .08em; background: var(--white); color: var(--ink);
+}
+.dcheck-form input:focus { outline: 2px solid var(--emerald-500); outline-offset: 1px; }
+.dcheck-error { margin: 10px 0 0; color: var(--danger); font-size: .9rem; }
+.dcheck-result { margin-top: 12px; padding: 12px 14px; border-radius: 12px; font-size: .92rem; color: var(--ink-soft); }
+.dcheck-result p { margin: 0; }
+.dcheck-result p + p { margin-top: 6px; }
+.dcheck-result.yes { background: var(--emerald-50); border: 1px solid var(--emerald-100); }
+.dcheck-result.no { background: #FDECEA; border: 1px solid #F5C2BE; }
+.dcheck-where { display: flex; align-items: center; gap: 6px; font-weight: 600; color: var(--ink); }
+.dcheck-note { color: var(--muted); }
+.dcheck-wa { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; font-weight: 600; color: var(--emerald-600); text-decoration: none; }
+.dcheck-wa:hover { text-decoration: underline; }

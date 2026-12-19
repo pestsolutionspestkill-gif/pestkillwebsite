@@ -29,7 +29,7 @@ const companyLinks = [
 
 const MENUS = [
   { id: 'services', label: 'Services', match: ['/services', '/pricing', '/termite-control', '/cockroach-control', '/bed-bug-treatment', '/rodent-control'] },
-  { id: 'business', label: 'For Business', match: ['/business', '/integrated-pest-management'] },
+  { id: 'business', label: 'For Business', match: ['/business', '/integrated-pest-management', '/wood-borer-treatment'] },
   { id: 'pests', label: 'Pest Library', match: ['/pests', '/pest-identifier', '/knowledge'] },
   { id: 'company', label: 'Company', match: ['/about', '/locations', '/careers', '/blog', '/contact'] },
 ];
@@ -76,6 +76,7 @@ const BusinessPanel = () => (
       <Link to="/integrated-pest-management" className="mega-link plain"><span><strong>Integrated Pest Management</strong><small>Prevention-first programmes</small></span></Link>
       <Link to="/business" className="mega-link plain"><span><strong>Commercial solutions</strong><small>Audit-ready service plans</small></span></Link>
       <Link to="/services/fumigation" className="mega-link plain"><span><strong>Fumigation</strong><small>Warehouses & commodities</small></span></Link>
+      <Link to="/wood-borer-treatment" className="mega-link plain"><span><strong>Plywood & handicraft</strong><small>Wood borer treatment & chemicals</small></span></Link>
     </div>
     <div className="mega-feature">
       <span className="eyebrow light">Free site survey</span>
@@ -242,8 +243,8 @@ const Navbar = () => {
         <Link to="/shop" className="mobile-shop"><Store size={20} /><span><strong>PCO Shop</strong><small>Envu, Syngenta, Heranba, Arbuda, Kalyani</small></span><ArrowRight size={18} /></Link>
         <button type="button" className="mobile-search" onClick={() => { setMobileOpen(false); setSearchOpen(true); }}><Search size={18} /> Search services, pests, cities</button>
         {[
-          { id: 'services', label: 'Services', items: [{ name: 'Rate list 2026–27 (all prices)', path: '/pricing' }, ...services.map((s) => ({ name: s.name, path: s.path }))] },
-          { id: 'business', label: 'For Business', items: [{ name: 'Commercial solutions', path: '/business' }, { name: 'Integrated Pest Management', path: '/integrated-pest-management' }, ...sectors.map((s) => ({ name: s.name, path: `/business/${s.slug}` }))] },
+          { id: 'services', label: 'Services', items: [{ name: 'Rate list 2026–27 (all prices)', path: '/pricing' }, ...services.map((s) => ({ name: s.name, path: s.path })), { name: 'Wood Borer Treatment', path: '/wood-borer-treatment' }] },
+          { id: 'business', label: 'For Business', items: [{ name: 'Commercial solutions', path: '/business' }, { name: 'Integrated Pest Management', path: '/integrated-pest-management' }, { name: 'Plywood & handicraft (wood borer)', path: '/wood-borer-treatment' }, ...sectors.map((s) => ({ name: s.name, path: `/business/${s.slug}` }))] },
           { id: 'pests', label: 'Pest Library', items: [{ name: 'Pest Identifier — what is it?', path: '/pest-identifier' }, { name: 'Knowledge Centre (English / हिन्दी)', path: '/knowledge' }, { name: 'All pests', path: '/pests' }, ...pests.map((p) => ({ name: p.name, path: `/pests/${p.slug}` }))] },
           { id: 'company', label: 'Company', items: companyLinks },
         ].map((sec) => (

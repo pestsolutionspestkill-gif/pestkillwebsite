@@ -1,3 +1,4 @@
+import DeliveryCheck from '../components/DeliveryCheck';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Minus, Plus, Trash2, ShoppingBag, CheckCircle2, ArrowRight, Lock, MessageCircle } from 'lucide-react';
@@ -126,6 +127,7 @@ const Cart = () => {
                 <div className="grand"><dt>Total</dt><dd>{rupees(total)}</dd></div>
               </dl>
               <p className="cart-tax">MRP is inclusive of all taxes.</p>
+              {!(user && approved) && <div className="cart-delivery"><DeliveryCheck compact title="Check delivery to your PIN code" /></div>}
 
               {!user && (
                 <Link to="/login" state={{ from: location.pathname }} className="btn btn-primary btn-block"><Lock size={15} /> Login to checkout</Link>
@@ -139,6 +141,7 @@ const Cart = () => {
                     <label>City<input value={form.city} onChange={(e) => setForm({ ...form, city: e.target.value })} required /></label>
                     <label>PIN code<input value={form.pincode} onChange={(e) => setForm({ ...form, pincode: e.target.value })} inputMode="numeric" maxLength={6} /></label>
                   </div>
+                  <DeliveryCheck compact pincode={form.pincode} title="Delivery to this PIN code" />
                   <label>Mobile<input value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} inputMode="tel" required /></label>
                   <fieldset>
                     <legend>Payment</legend>

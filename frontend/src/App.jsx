@@ -16,6 +16,7 @@ const PestDetail = lazy(() => import('./pages/PestDetail'));
 const Business = lazy(() => import('./pages/Business'));
 const SectorPage = lazy(() => import('./pages/SectorPage'));
 const IPM = lazy(() => import('./pages/IPM'));
+const WoodBorer = lazy(() => import('./pages/WoodBorer'));
 const Locations = lazy(() => import('./pages/Locations'));
 const Careers = lazy(() => import('./pages/Careers'));
 import Footer from './components/Footer';
@@ -93,6 +94,7 @@ function App() {
           <Route path="/business" element={<Business />} />
           <Route path="/business/:slug" element={<SectorPage />} />
           <Route path="/integrated-pest-management" element={<IPM />} />
+          <Route path="/wood-borer-treatment" element={<WoodBorer />} />
           <Route path="/locations" element={<Locations />} />
           <Route path="/careers" element={<Careers />} />
           <Route path="/about" element={<About />} />
@@ -113,6 +115,7 @@ function App() {
           <Route path="/shop" element={<Shop />} />
           <Route path="/shop/pest/:key" element={<ShopLanding kind="pest" />} />
           <Route path="/shop/brand/:key" element={<ShopLanding kind="brand" />} />
+          <Route path="/shop/category/:key" element={<ShopLanding kind="category" />} />
           <Route path="/shop/dose-calculator" element={<DoseCalculator />} />
           <Route path="/shop/library" element={<DocumentLibrary />} />
           <Route path="/shop/:slug" element={<ProductDetail />} />

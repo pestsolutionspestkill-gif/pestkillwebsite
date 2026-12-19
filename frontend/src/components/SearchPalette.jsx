@@ -16,6 +16,8 @@ const INDEX = [
     ['For Business', 'Commercial pest management', '/business'],
     ['Pest Library', 'Identify your pest', '/pests'],
     ['Integrated Pest Management', 'Our IPM approach', '/integrated-pest-management'],
+    ['Wood borer & plywood treatment', 'Treatment, chemicals and dose calculator', '/wood-borer-treatment'],
+    ['Sprayers & equipment', 'PCO shop category', '/shop/category/equipment'],
     ['All Locations', 'Cities we serve', '/locations'],
     ['Careers', 'Open positions', '/careers'],
     ['Blog', 'Guides and tips', '/blog'],

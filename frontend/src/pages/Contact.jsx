@@ -1,3 +1,4 @@
+import StoreVisit from '../components/StoreVisit';
 import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import businessConfig from '../data/businessConfig';
@@ -152,6 +153,7 @@ const Contact = () => {
           </div>
         </div>
       </section>
+      <StoreVisit />
     </div>
   );
 };

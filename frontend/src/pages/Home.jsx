@@ -19,6 +19,8 @@ import { HOME_FAQS as faqs } from '../data/homeFaqs';
 import { CITIES, cityPath } from '../data/rajasthan';
 import FormError from '../components/FormError';
 import { REDIRECTS } from '../seo/redirects';
+import HomeShop from '../components/HomeShop';
+import StoreVisit from '../components/StoreVisit';
 
 const services = [
   { name: 'Anti-Termite Piping System', slug: 'anti-termite-piping', icon: Layers, desc: 'For new construction: a porous pipe network laid under your foundation. It can be recharged from outside later, with no drilling and no broken floors.', tag: 'New · Pre-construction' },
@@ -250,6 +252,9 @@ const Home = () => {
         </div>
       </section>
 
+      {/* SHOP: popular products, termite chemicals, product finder, delivery check */}
+      <HomeShop />
+
       {/* WHY */}
       <section className="section bg-surface">
         <div className="container why-layout">
@@ -397,6 +402,9 @@ const Home = () => {
           </div>
         </div>
       </section>
+
+      {/* VISIT US */}
+      <StoreVisit />
 
       {/* FAQ */}
       <section className="section">

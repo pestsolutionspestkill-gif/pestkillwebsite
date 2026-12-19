@@ -150,6 +150,14 @@ export const listProducts = async (query, v = { staff: false, pco: false }) => {
   }
   const pest = PESTS[req.query.pest] ? req.query.pest : null;
   if (pest) rows = rows.filter((p) => pestsFor(p).includes(pest));
+  // Home page "popular products": only packs with a price the visitor can see, in stock, one pack per product.
+  if (req.query.priced === '1') {
+    const seen = new Set();
+    rows = rows.filter((p) => bestPrice(p, { pco: false }) != null && p.stock !== 0)
+      .filter((p) => { const k = `${p.brand}|${p.name}`.toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; });
+  }
+  const limit = Number(req.query.limit);
+  if (Number.isInteger(limit) && limit > 0 && limit < rows.length) rows = rows.slice(0, limit);
   const all = await db.all('SELECT name, usage_info, description, target_pests FROM products WHERE is_active = 1');
   const pests = Object.entries(PESTS).map(([key, x]) => ({ key, label: x.label, n: all.filter((p) => pestsFor(p).includes(key)).length })).filter((x) => x.n);
   const facets = await db.all('SELECT brand, category, formulation, COUNT(*)::int n FROM products WHERE is_active = 1 GROUP BY brand, category, formulation');

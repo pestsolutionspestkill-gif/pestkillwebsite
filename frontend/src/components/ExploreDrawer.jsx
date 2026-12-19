@@ -24,13 +24,13 @@ const wa = (text) => `https://wa.me/${businessConfig.whatsappNumber.replace(/[^0
 
 const ROLES = [
   { key: 'pco', title: 'Pest Control Operator', icon: Wrench, intro: 'Buy professional products, calculate doses from verified label data and download SDS.',
-    links: [['PCO shop: all products', '/shop'], ['Open or check your PCO account', '/pco-account'], ['Dosage calculator', '/shop/dose-calculator'], ['SDS, labels and datasheets', '/shop/library'], ['Pest knowledge centre', '/knowledge'], ['Technical standards (IS 6313)', '/technical-standards']] },
+    links: [['PCO shop: all products', '/shop'], ['Open or check your PCO account', '/pco-account'], ['Dosage calculator', '/shop/dose-calculator'], ['Sprayers & equipment', '/shop/category/equipment'], ['SDS, labels and datasheets', '/shop/library'], ['Pest knowledge centre', '/knowledge'], ['Technical standards (IS 6313)', '/technical-standards']] },
   { key: 'architect', title: 'Architect', icon: Ruler, intro: 'Specify anti-termite protection at design stage and get technical documents for your drawings.',
     links: [['Porous pipe anti-termite system', '/services/anti-termite-piping'], ['Pre-construction termite treatment', '/termite-control'], ['Technical documents', '/shop/library'], ['Send a project enquiry', '/contact?subject=Architect%20project%20enquiry']] },
   { key: 'builder', title: 'Builder / Developer', icon: Building2, intro: 'Pre-construction treatment with certificates your buyers can verify, for every project size.',
     links: [['Pre-construction termite treatment', '/termite-control'], ['Porous pipe system (refillable)', '/services/anti-termite-piping'], ['Pest control for builders', '/business/builders'], ['Verify a treatment certificate', '/verify'], ['Send a project enquiry', '/contact?subject=Builder%20project%20enquiry']] },
   { key: 'contractor', title: 'Contractor', icon: HardHat, intro: 'Materials and technical support for treatment work on site.',
-    links: [['Termiticides price list', '/shop/pest/termite'], ['Dosage calculator', '/shop/dose-calculator'], ['SDS, labels and datasheets', '/shop/library'], ['Bulk order on WhatsApp', wa('Hi PestKill, I am a contractor and need a bulk quote for: '), true]] },
+    links: [['Termiticides price list', '/shop/pest/termite'], ['Wood borer & plywood chemicals', '/wood-borer-treatment'], ['Dosage calculator', '/shop/dose-calculator'], ['SDS, labels and datasheets', '/shop/library'], ['Bulk order on WhatsApp', wa('Hi PestKill, I am a contractor and need a bulk quote for: '), true]] },
 ];
 
 const brandPath = (name) => {
