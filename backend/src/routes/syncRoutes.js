@@ -158,9 +158,16 @@ router.post('/push', ah(async (req, res) => {
 
 
 // ---------------------------------------------------------------- products from the app (MRP and photo)
-// The app sends a product's MRP and/or main photo when they change there. Matched by website id, or by brand + name
+// The app sends a product's MRP, main photo and/or safety data sheet when they change there. Matched by website id, or by brand + name
 // + pack size. The MRP is shown at once (Owner's rule) and the photo replaces the website photo.
 const IMG_TYPES = { 'image/jpeg': [0xff, 0xd8], 'image/png': [0x89, 0x50], 'image/webp': [0x52, 0x49] };
+// Safety data sheets added in the app (PDF, JPG or PNG), checked by their first bytes.
+const DOC_TYPES = {
+  'application/pdf': (b) => b.subarray(0, 5).toString('latin1') === '%PDF-',
+  'image/jpeg': (b) => b[0] === 0xff && b[1] === 0xd8,
+  'image/png': (b) => b.subarray(1, 4).toString('latin1') === 'PNG',
+};
+export const APP_MSDS_NOTE = 'Added from the PestKill Super app.';
 router.post('/products', ah(async (req, res) => {
   const rows = Array.isArray(req.body?.rows) ? req.body.rows.slice(0, 50) : [];
   const results = [];
@@ -185,6 +192,15 @@ router.post('/products', ah(async (req, res) => {
           VALUES (?, ?, ?, (now() AT TIME ZONE 'utc'), ?, 'PestKill Super app', NULL)
           ON CONFLICT (product_id) DO UPDATE SET mime = EXCLUDED.mime, data = EXCLUDED.data, updated_at = EXCLUDED.updated_at,
             source_url = EXCLUDED.source_url, credit = EXCLUDED.credit`, p.id, r.image_mime, data, text(r.image_source, 500));
+      }
+      if (r.msds_b64 && DOC_TYPES[r.msds_mime]) {
+        const data = Buffer.from(String(r.msds_b64), 'base64');
+        if (data.length < 200 || data.length > 5 * 1024 * 1024 || !DOC_TYPES[r.msds_mime](data)) throw new Error('bad msds file');
+        // One app-added SDS per pack: a newer one from the app replaces the older app copy (website uploads stay).
+        await db.run("DELETE FROM product_documents WHERE product_id = ? AND kind = 'msds' AND description = ?", p.id, APP_MSDS_NOTE);
+        await db.run(`INSERT INTO product_documents (product_id, kind, title, description, visibility, mime, data, size, uploaded_at, updated_at)
+          VALUES (?, 'msds', ?, ?, 'public', ?, ?, ?, (now() AT TIME ZONE 'utc'), (now() AT TIME ZONE 'utc'))`,
+        p.id, text(r.msds_title, 150) || 'Safety data sheet (SDS / MSDS)', APP_MSDS_NOTE, r.msds_mime, data, data.length);
       }
       results.push({ app_id: r.app_id, id: p.id, ok: true });
     } catch (e) {

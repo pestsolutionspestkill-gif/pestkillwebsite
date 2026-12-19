@@ -7,6 +7,8 @@ import { optionalAuth, requirePermission, can, ah } from '../middleware/rbac.js'
 import { str, intId, oneOf, ValidationError } from '../utils/validate.js';
 import { readDataUrl } from '../utils/files.js';
 import { isApprovedBuyer } from './productRoutes.js';
+import { fetchDocument } from '../utils/remoteDoc.js';
+import { msdsStatus, startOfficialMsds, officialRunning } from '../msdsSources.js';
 
 const router = express.Router();
 
@@ -114,16 +116,52 @@ router.get('/:id/file', optionalAuth, ah(async (req, res) => {
 
 /* ---------- Staff ---------- */
 
+// Upload a file (dataUrl) or give a web link to it (url, e.g. the brand's official SDS); the server downloads the link once
+// and stores the file. allPacks: also add the same document to every other pack size of the same brand + product.
+const readFileOrLink = async (b) => {
+  if (b?.dataUrl) return readDataUrl(b.dataUrl, { types: FILE_TYPES, maxBytes: MAX_BYTES, label: 'document' });
+  if (b?.url) return fetchDocument(b.url);
+  throw new ValidationError('Choose a file or paste the link to the document.');
+};
+
 router.post('/', requirePermission('products.edit'), ah(async (req, res) => {
   const productId = intId(req.body?.productId);
-  if (!await db.get('SELECT 1 FROM products WHERE id = ?', productId)) return res.status(404).json({ error: 'Product not found.' });
+  const prod = await db.get('SELECT id, brand, name FROM products WHERE id = ?', productId);
+  if (!prod) return res.status(404).json({ error: 'Product not found.' });
   const meta = readMeta(req.body || {}, { partial: false });
-  const { mime, data } = readDataUrl(req.body?.dataUrl, { types: FILE_TYPES, maxBytes: MAX_BYTES, label: 'document' });
+  const { mime, data, finalUrl } = await readFileOrLink(req.body);
+  if (finalUrl && !meta.description) meta.description = `Source: ${finalUrl}`.slice(0, 1000);
+  const ids = [productId];
+  if (req.body?.allPacks === true && prod.brand && prod.name) {
+    for (const r of await db.all('SELECT id FROM products WHERE LOWER(brand) = LOWER(?) AND LOWER(name) = LOWER(?) AND id <> ?', prod.brand, prod.name, productId)) ids.push(r.id);
+  }
   const keys = Object.keys(meta);
-  const row = await db.get(`INSERT INTO product_documents (product_id, ${keys.join(', ')}, mime, data, size, uploaded_by, uploaded_at, updated_at)
-    VALUES (?, ${keys.map(() => '?').join(', ')}, ?, ?, ?, ?, ${NOW}, ${NOW}) RETURNING id`, productId, ...keys.map((k) => meta[k]), mime, data, data.length, req.user.id);
-  audit(req, 'document.create', 'product', productId, { id: row.id, kind: meta.kind, bytes: data.length });
-  res.status(201).json(shapeDoc(await db.get(`SELECT ${META_COLS} FROM product_documents d WHERE d.id = ?`, row.id)));
+  let first = null;
+  for (const id of ids) {
+    const row = await db.get(`INSERT INTO product_documents (product_id, ${keys.join(', ')}, mime, data, size, uploaded_by, uploaded_at, updated_at)
+      VALUES (?, ${keys.map(() => '?').join(', ')}, ?, ?, ?, ?, ${NOW}, ${NOW}) RETURNING id`, id, ...keys.map((k) => meta[k]), mime, data, data.length, req.user.id);
+    first ??= row.id;
+  }
+  audit(req, 'document.create', 'product', productId, { id: first, kind: meta.kind, bytes: data.length, packs: ids.length, link: finalUrl || null });
+  res.status(201).json({ ...shapeDoc(await db.get(`SELECT ${META_COLS} FROM product_documents d WHERE d.id = ?`, first)), packs: ids.length });
+}));
+
+// Owner panel: which products have a safety data sheet and which still need one.
+router.get('/msds-status', requirePermission('products.edit'), ah(async (req, res) => {
+  const rows = await msdsStatus();
+  const need = rows.filter((r) => r.status !== 'not_needed');
+  const last = await db.get("SELECT value FROM app_settings WHERE key LIKE 'msds:%' ORDER BY key DESC LIMIT 1");
+  res.json({ running: officialRunning(), last_official: last ? JSON.parse(last.value) : null, summary: { products: need.length, complete: need.filter((r) => r.status === 'complete').length,
+    partial: need.filter((r) => r.status === 'partial').length, missing: need.filter((r) => r.status === 'missing').length }, rows });
+}));
+
+// Owner panel: download the brands' official safety data sheets again now (only products that still have none).
+router.post('/msds-status/fetch-official', requirePermission('products.edit'), ah(async (req, res) => {
+  if (officialRunning()) return res.status(202).json({ started: false, running: true });
+  await db.run("DELETE FROM app_settings WHERE key LIKE 'msds:%'");
+  startOfficialMsds();
+  audit(req, 'document.msds_official', 'product', null, null);
+  res.status(202).json({ started: true, running: true });
 }));
 
 // Edit details and/or replace the file (e.g. a newer SDS revision).
@@ -131,14 +169,14 @@ router.patch('/:id', requirePermission('products.edit'), ah(async (req, res) => 
   const id = intId(req.params.id);
   if (!await db.get('SELECT 1 FROM product_documents WHERE id = ?', id)) return res.status(404).json({ error: 'Document not found.' });
   const changes = readMeta(req.body || {}, { partial: true });
-  if (req.body?.dataUrl) {
-    const { mime, data } = readDataUrl(req.body.dataUrl, { types: FILE_TYPES, maxBytes: MAX_BYTES, label: 'document' });
+  if (req.body?.dataUrl || req.body?.url) {
+    const { mime, data } = await readFileOrLink(req.body);
     Object.assign(changes, { mime, data, size: data.length });
   }
   const keys = Object.keys(changes);
   if (!keys.length) throw new ValidationError('Nothing to update.');
   await db.run(`UPDATE product_documents SET ${keys.map((k) => `${k} = ?`).join(', ')}, updated_at = ${NOW} WHERE id = ?`, ...keys.map((k) => changes[k]), id);
-  audit(req, 'document.update', 'document', id, { fields: keys.filter((k) => k !== 'data'), replacedFile: Boolean(req.body?.dataUrl) });
+  audit(req, 'document.update', 'document', id, { fields: keys.filter((k) => k !== 'data'), replacedFile: Boolean(req.body?.dataUrl || req.body?.url) });
   res.json(shapeDoc(await db.get(`SELECT ${META_COLS} FROM product_documents d WHERE d.id = ?`, id)));
 }));
 

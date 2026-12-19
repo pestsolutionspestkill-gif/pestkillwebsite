@@ -25,6 +25,7 @@ import claimRoutes from './routes/claimRoutes.js';
 import verifyRoutes from './routes/verifyRoutes.js';
 import aiRoutes, { startAiHousekeeping } from './routes/aiRoutes.js';
 import documentRoutes from './routes/documentRoutes.js';
+import { startOfficialMsds } from './msdsSources.js';
 import doseRoutes from './routes/doseRoutes.js';
 import syncRoutes from './routes/syncRoutes.js';
 import reviewRoutes from './routes/reviewRoutes.js';
@@ -158,6 +159,8 @@ try {
 
 // Old AI chats are removed after the owner's retention period (not in automated tests).
 if (process.env.NODE_ENV !== 'test') startAiHousekeeping();
+// Brands' official safety data sheets are downloaded in the background, once (not in automated tests).
+if (process.env.NODE_ENV !== 'test') setTimeout(() => startOfficialMsds(), 20000);
 
 // Log anything that escapes the route handlers. An uncaught exception leaves the process in an
 // unknown state, so it exits and the host (Render) starts a fresh one.

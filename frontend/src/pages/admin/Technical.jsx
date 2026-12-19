@@ -15,9 +15,11 @@ const nullify = (f) => Object.fromEntries(Object.entries(f).map(([k, v]) => [k, 
 const DocForm = ({ initial, onSubmit, onCancel, busy, isNew }) => {
   const [f, setF] = useState(initial);
   const [file, setFile] = useState(null);
+  const [link, setLink] = useState('');
+  const [allPacks, setAllPacks] = useState(true);
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
   return (
-    <form className="doc-form" onSubmit={(e) => { e.preventDefault(); onSubmit(f, file); }}>
+    <form className="doc-form" onSubmit={(e) => { e.preventDefault(); onSubmit(f, file, { url: link.trim() || null, allPacks: isNew && allPacks }); }}>
       <div className="inv-grid">
         <label>Type<select value={f.kind} onChange={set('kind')}>{Object.entries(DOC_TYPES).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>
         <label>Title<input value={f.title} onChange={set('title')} required minLength={3} maxLength={150} placeholder="e.g. Safety data sheet" /></label>
@@ -27,9 +29,13 @@ const DocForm = ({ initial, onSubmit, onCancel, busy, isNew }) => {
         <label>Revision date<input type="date" value={f.revisionDate} onChange={set('revisionDate')} /></label>
         <label>Visible to<select value={f.visibility} onChange={set('visibility')}>{Object.entries(VISIBILITY).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>
         <label>{isNew ? 'File (PDF, JPG or PNG, max 5 MB)' : 'Replace file (optional)'}
-          <input type="file" accept="application/pdf,image/jpeg,image/png" onChange={(e) => setFile(e.target.files[0] || null)} required={isNew} />
+          <input type="file" accept="application/pdf,image/jpeg,image/png" onChange={(e) => setFile(e.target.files[0] || null)} required={isNew && !link.trim()} />
+        </label>
+        <label>…or paste the brand's link to the file
+          <input type="url" value={link} onChange={(e) => setLink(e.target.value)} placeholder="https://brand-website/…/msds.pdf" disabled={Boolean(file)} />
         </label>
       </div>
+      {isNew && <label className="check"><input type="checkbox" checked={allPacks} onChange={(e) => setAllPacks(e.target.checked)} /> Add to every pack size of this product</label>}
       <label>Description<textarea rows="2" value={f.description} onChange={set('description')} maxLength={1000} /></label>
       <div className="drawer-foot">
         {onCancel && <button type="button" className="btn btn-outline btn-sm" onClick={onCancel}>Cancel</button>}
@@ -61,13 +67,14 @@ export const DocumentManager = ({ product, notify, onChange }) => {
   const load = () => api(`/documents?productId=${product.id}`).then((d) => { setDocs(d); onChange?.(d); }).catch((e) => notify(e.message, 'error'));
   useEffect(() => { load(); }, [product.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const save = async (f, file, id) => {
+  const save = async (f, file, extra = {}, id = null) => {
     setBusy(true);
     try {
-      const body = { ...nullify(f), ...(file ? { dataUrl: await fileToDataUrl(file) } : {}) };
+      const body = { ...nullify(f), ...(file ? { dataUrl: await fileToDataUrl(file) } : extra.url ? { url: extra.url } : {}) };
+      let packs = 1;
       if (id) await api(`/documents/${id}`, { method: 'PATCH', body });
-      else await api('/documents', { method: 'POST', body: { ...body, productId: product.id } });
-      notify(id ? 'Document updated' : 'Document uploaded');
+      else packs = (await api('/documents', { method: 'POST', body: { ...body, productId: product.id, allPacks: Boolean(extra.allPacks) } })).packs || 1;
+      notify(id ? 'Document updated' : packs > 1 ? `Document added to ${packs} pack sizes` : 'Document uploaded');
       setMode(null);
       await load();
     } catch (err) { notify(err.message, 'error'); }
@@ -82,10 +89,10 @@ export const DocumentManager = ({ product, notify, onChange }) => {
     <div className="doc-manager">
       {docs?.length === 0 && mode !== 'new' && <p className="adm-muted">No documents yet. Upload the manufacturer's SDS and label so customers can download them.</p>}
       {docs?.map((d) => (mode === d.id
-        ? <DocForm key={d.id} initial={toForm(d)} busy={busy} onSubmit={(f, file) => save(f, file, d.id)} onCancel={() => setMode(null)} />
+        ? <DocForm key={d.id} initial={toForm(d)} busy={busy} onSubmit={(f, file, extra) => save(f, file, extra, d.id)} onCancel={() => setMode(null)} />
         : <DocRow key={d.id} d={d} canDelete={can('products.delete')} onEdit={() => setMode(d.id)} onDelete={() => remove(d)} />))}
       {mode === 'new'
-        ? <DocForm initial={EMPTY_DOC} isNew busy={busy} onSubmit={(f, file) => save(f, file)} onCancel={() => setMode(null)} />
+        ? <DocForm initial={EMPTY_DOC} isNew busy={busy} onSubmit={(f, file, extra) => save(f, file, extra)} onCancel={() => setMode(null)} />
         : <button type="button" className="btn btn-outline btn-sm" onClick={() => setMode('new')}><Upload size={14} /> Upload document</button>}
     </div>
   );
@@ -213,6 +220,75 @@ export const DoseManager = ({ product, docs, notify }) => {
   );
 };
 
+/* ---------------- Safety data sheet (MSDS) status ---------------- */
+const MSDS_STATUS = { missing: 'No MSDS', partial: 'Some packs', complete: 'MSDS added' };
+const MsdsAdd = ({ row, notify, onDone }) => {
+  const [busy, setBusy] = useState(false);
+  const [link, setLink] = useState('');
+  const [file, setFile] = useState(null);
+  const submit = async (e) => {
+    e.preventDefault();
+    setBusy(true);
+    try {
+      const r = await api('/documents', { method: 'POST', body: { productId: row.first_id, kind: 'msds', title: 'Safety data sheet (SDS / MSDS)', manufacturer: row.brand,
+        visibility: 'public', allPacks: true, ...(file ? { dataUrl: await fileToDataUrl(file) } : { url: link.trim() }) } });
+      notify(`MSDS added to ${r.packs || 1} pack sizes of ${row.name}`);
+      onDone();
+    } catch (err) { notify(err.message, 'error'); }
+    setBusy(false);
+  };
+  return (
+    <form className="msds-add" onSubmit={submit}>
+      <input type="url" value={link} onChange={(e) => setLink(e.target.value)} placeholder="Paste the brand's MSDS link (https://…)" disabled={Boolean(file)} aria-label={`MSDS link for ${row.name}`} />
+      <input type="file" accept="application/pdf,image/jpeg,image/png" onChange={(e) => setFile(e.target.files[0] || null)} aria-label={`MSDS file for ${row.name}`} />
+      <button type="submit" className="btn btn-primary btn-sm" disabled={busy || (!file && !link.trim())}>{busy ? 'Adding…' : 'Add MSDS'}</button>
+    </form>
+  );
+};
+
+export const MsdsStatus = ({ notify, onChange }) => {
+  const { data, error, loading, reload } = useLoad('/documents/msds-status');
+  const [show, setShow] = useState('missing');
+  const [open, setOpen] = useState(null);
+  const rows = (data?.rows || []).filter((r) => r.status !== 'not_needed' && (show === 'all' || r.status === show || (show === 'missing' && r.status === 'partial')));
+  const fetchOfficial = async () => {
+    try { await api('/documents/msds-status/fetch-official', { method: 'POST' }); notify('Downloading the brands\' official MSDS files. This takes a few minutes; refresh to see them.'); } catch (err) { notify(err.message, 'error'); }
+  };
+  const done = () => { setOpen(null); reload(); onChange?.(); };
+  return (
+    <section className="panel msds-status">
+      <h3><ShieldAlert size={16} /> Safety data sheets (MSDS)</h3>
+      <State loading={loading && !data} error={error}>
+        {data && (
+          <>
+            <p className="adm-muted">
+              {data.summary.complete} of {data.summary.products} chemical products have an MSDS on every pack · {data.summary.missing} have none · {data.summary.partial} on some packs.
+              {data.running ? ' Downloading official files now…' : ''}
+            </p>
+            <div className="toolbar">
+              <select value={show} onChange={(e) => setShow(e.target.value)} aria-label="Show"><option value="missing">Still need an MSDS</option><option value="complete">Have an MSDS</option><option value="all">All chemical products</option></select>
+              <button type="button" className="btn btn-outline btn-sm" onClick={fetchOfficial} disabled={data.running}>Download official MSDS files again</button>
+              <button type="button" className="btn btn-outline btn-sm" onClick={reload}>Refresh</button>
+            </div>
+            <ul className="msds-list">
+              {rows.map((r) => (
+                <li key={`${r.brand}|${r.name}`}>
+                  <span><strong>{r.brand} {r.name}</strong> <small>{r.technical} · {r.with_msds}/{r.packs} packs · {MSDS_STATUS[r.status]}</small>
+                    {r.why_missing && <small className="adm-muted"> · Brand site: {r.why_missing}</small>}</span>
+                  {r.status !== 'complete' && (open === r.name + r.brand
+                    ? <MsdsAdd row={r} notify={notify} onDone={done} />
+                    : <button type="button" className="text-btn" onClick={() => setOpen(r.name + r.brand)}><Upload size={14} /> Add MSDS</button>)}
+                </li>
+              ))}
+              {!rows.length && <li className="adm-muted">Nothing here.</li>}
+            </ul>
+          </>
+        )}
+      </State>
+    </section>
+  );
+};
+
 /* ---------------- All documents (admin section) ---------------- */
 export const DocumentsAdmin = ({ notify }) => {
   const { can } = useAuth();
@@ -223,10 +299,10 @@ export const DocumentsAdmin = ({ notify }) => {
   const [busy, setBusy] = useState(false);
   const rows = useMemo(() => (data || []).filter((d) => (!kind || d.kind === kind)
     && (!q.trim() || [d.title, d.product?.brand, d.product?.name].join(' ').toLowerCase().includes(q.trim().toLowerCase()))), [data, q, kind]);
-  const save = async (d, f, file) => {
+  const save = async (d, f, file, extra = {}) => {
     setBusy(true);
     try {
-      await api(`/documents/${d.id}`, { method: 'PATCH', body: { ...nullify(f), ...(file ? { dataUrl: await fileToDataUrl(file) } : {}) } });
+      await api(`/documents/${d.id}`, { method: 'PATCH', body: { ...nullify(f), ...(file ? { dataUrl: await fileToDataUrl(file) } : extra.url ? { url: extra.url } : {}) } });
       notify('Document updated'); setEditing(null); reload();
     } catch (err) { notify(err.message, 'error'); }
     setBusy(false);
@@ -237,6 +313,7 @@ export const DocumentsAdmin = ({ notify }) => {
   };
   return (
     <>
+      <MsdsStatus notify={notify} onChange={reload} />
       <div className="toolbar">
         <label className="search-field"><Search size={16} /><input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search by title, brand or product" aria-label="Search documents" /></label>
         <select value={kind} onChange={(e) => setKind(e.target.value)} aria-label="Document type"><option value="">All types</option>{Object.entries(DOC_TYPES).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
@@ -245,7 +322,7 @@ export const DocumentsAdmin = ({ notify }) => {
       <State loading={loading && !data} error={error} empty={data?.length === 0 && 'No documents uploaded yet.'}>
         <div className="panel doc-admin-list">
           {rows.map((d) => (editing === d.id
-            ? <div key={d.id}><p className="adm-muted">{d.product?.brand} {d.product?.name}</p><DocForm initial={toForm(d)} busy={busy} onSubmit={(f, file) => save(d, f, file)} onCancel={() => setEditing(null)} /></div>
+            ? <div key={d.id}><p className="adm-muted">{d.product?.brand} {d.product?.name}</p><DocForm initial={toForm(d)} busy={busy} onSubmit={(f, file, extra) => save(d, f, file, extra)} onCancel={() => setEditing(null)} /></div>
             : <div key={d.id}><p className="adm-muted doc-product">{d.product?.brand} {d.product?.name} · {d.product?.pack_size}</p><DocRow d={d} canDelete={can('products.delete')} onEdit={() => setEditing(d.id)} onDelete={() => remove(d)} /></div>))}
         </div>
       </State>

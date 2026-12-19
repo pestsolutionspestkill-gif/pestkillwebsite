@@ -1,0 +1,988 @@
+{
+ "version": 1,
+ "checked_on": "2026-12-19",
+ "note": "Official safety data sheets as published by each brand on its own website. The server downloads each file once and stores it with the product; nothing here is edited.",
+ "sources": [
+  {
+   "brand": "Envu",
+   "name": "Agenda 25 EC",
+   "url": "https://www.assets.envu.com/-/media/prfindia/product-msds---envu/agenda-msds.ashx",
+   "manufacturer": "2022 ES Discovery India Pvt Ltd (Envu)",
+   "version": "1.0",
+   "revision_date": "2024-09-18",
+   "note": "Fipronil 2.92% EC (25 g/l). The sheet names the active ingredient, not the brand."
+  },
+  {
+   "brand": "Envu",
+   "name": "Agenda EC",
+   "url": "https://www.assets.envu.com/-/media/prfindia/product-msds---envu/agenda-msds.ashx",
+   "manufacturer": "2022 ES Discovery India Pvt Ltd (Envu)",
+   "version": "1.0",
+   "revision_date": "2024-09-18",
+   "note": "Fipronil 2.92% EC (25 g/l). The sheet names the active ingredient, not the brand."
+  },
+  {
+   "brand": "Envu",
+   "name": "Aqua K-Othrine",
+   "url": "https://www.assets.envu.com/-/media/prfindia/product-sds-and-labels/aqua-k-othrine.ashx",
+   "manufacturer": "Bayer CropScience Ltd (now Envu)",
+   "version": "1",
+   "revision_date": "2023-01-09",
+   "note": null
+  },
+  {
+   "brand": "Envu",
+   "name": "Baraki",
+   "url": "https://www.assets.envu.com/-/media/prfindia/product-msds/baraki-msds.ashx",
+   "manufacturer": "Bayer CropScience Ltd (now Envu)",
+   "version": "1",
+   "revision_date": "2023-01-20",
+   "note": null
+  },
+  {
+   "brand": "Envu",
+   "name": "Bi-Larv 25 WP",
+   "url": "https://www.assets.envu.com/-/media/prfindia/product-sds-and-labels/bi-larv-msds.ashx",
+   "manufacturer": "Bayer CropScience Ltd (now Envu)",
+   "version": "3",
+   "revision_date": "2023-01-09",
+   "note": null
+  },
+  {
+   "brand": "Envu",
+   "name": "Brigata RTU",
+   "url": "https://www.assets.envu.com/-/media/prfindia/product-msds---envu/msds-brigata-rtu.ashx",
+   "manufacturer": "FMC India Pvt Ltd (published by Envu)",
+   "version": null,
+   "revision_date": null,
+   "note": "Linked from Envu India's Brigata RTU page; the sheet names FMC India as supplier."
+  },
+  {
+   "brand": "Envu",
+   "name": "Coveze",
+   "url": "https://www.assets.envu.com/-/media/prfindia/product-msds---envu/coveze---msds.ashx",
+   "manufacturer": "2022 ES Discovery India Pvt Ltd (Envu)",
+   "version": "1.0",
+   "revision_date": "2026-02-12",
+   "note": null
+  },
+  {
+   "brand": "Envu",
+   "name": "K-Obiol",
+   "url": "https://www.assets.envu.com/-/media/prfindia/product-sds-and-labels/k-obiol-msds.ashx",
+   "manufacturer": "Bayer CropScience Ltd (now Envu)",
+   "version": "4",
+   "revision_date": "2023-01-09",
+   "note": null
+  },
+  {
+   "brand": "Envu",
+   "name": "K-Othrine Flow",
+   "url": "https://www.assets.envu.com/-/media/prfindia/product-sds-and-labels/k-othrine-flow-msds.ashx",
+   "manufacturer": "Bayer CropScience Ltd (now Envu)",
+   "version": "1",
+   "revision_date": "2023-01-12",
+   "note": null
+  },
+  {
+   "brand": "Envu",
+   "name": "K-Othrine WG",
+   "url": "https://www.assets.envu.com/-/media/prfindia/product-msds/k-othrine-wg-25-msds.ashx",
+   "manufacturer": "Bayer CropScience Ltd (now Envu)",
+   "version": "1",
+   "revision_date": "2023-01-11",
+   "note": null
+  },
+  {
+   "brand": "Envu",
+   "name": "Kingfog ULV",
+   "url": "https://www.assets.envu.com/-/media/prfindia/product-sds-and-labels/kingfog-ulv-msds.ashx",
+   "manufacturer": "Bayer CropScience Ltd (now Envu)",
+   "version": "2",
+   "revision_date": "2023-01-09",
+   "note": null
+  },
+  {
+   "brand": "Envu",
+   "name": "Maxforce Forte",
+   "url": "https://www.assets.envu.com/-/media/prfindia/product-msds---envu/maxforce-forte-msds.ashx",
+   "manufacturer": "2022 ES Discovery India Pvt Ltd (Envu)",
+   "version": "2",
+   "revision_date": "2024-09-16",
+   "note": null
+  },
+  {
+   "brand": "Envu",
+   "name": "Maxforce Fusion",
+   "url": "https://www.assets.envu.com/-/media/prfindia/product-msds/maxforce-fusion-msds.ashx",
+   "manufacturer": "Bayer CropScience Ltd (now Envu)",
+   "version": "2",
+   "revision_date": "2023-01-11",
+   "note": null
+  },
+  {
+   "brand": "Envu",
+   "name": "Maxforce Quantum",
+   "url": "https://www.assets.envu.com/-/media/prfindia/product-sds-and-labels/maxforce-quantum-msds.ashx",
+   "manufacturer": "Bayer CropScience Ltd (now Envu)",
+   "version": "6",
+   "revision_date": "2023-01-11",
+   "note": null
+  },
+  {
+   "brand": "Envu",
+   "name": "Premise SC",
+   "url": "https://www.assets.envu.com/-/media/prfindia/product-msds---envu/premise-msds.ashx",
+   "manufacturer": "2022 ES Discovery India Pvt Ltd (Envu)",
+   "version": "2.0",
+   "revision_date": "2024-01-31",
+   "note": "Imidacloprid 30.5% SC. The sheet names the active ingredient, not the brand."
+  },
+  {
+   "brand": "Envu",
+   "name": "Quick Bayt",
+   "url": "https://www.assets.envu.com/-/media/prfindia/product-sds-and-labels/quick-bayt-msds.ashx",
+   "manufacturer": "Bayer CropScience Ltd (now Envu)",
+   "version": "1",
+   "revision_date": "2023-01-11",
+   "note": null
+  },
+  {
+   "brand": "Envu",
+   "name": "Racumin Sure",
+   "url": "https://www.assets.envu.com/-/media/prfindia/product-sds-and-labels/racumin-sure-msds.ashx",
+   "manufacturer": "Bayer CropScience Ltd (now Envu)",
+   "version": "1",
+   "revision_date": "2023-01-11",
+   "note": null
+  },
+  {
+   "brand": "Envu",
+   "name": "Responsar SC",
+   "url": "https://www.assets.envu.com/-/media/prfindia/product-sds-and-labels/responsar-msds.ashx",
+   "manufacturer": "Bayer CropScience Ltd (now Envu)",
+   "version": "1",
+   "revision_date": "2023-01-11",
+   "note": null
+  },
+  {
+   "brand": "Envu",
+   "name": "Solfac EW",
+   "url": "https://www.assets.envu.com/-/media/prfindia/product-msds---envu/solfac-ew-msds.ashx",
+   "manufacturer": "2022 ES Discovery India Pvt Ltd (Envu)",
+   "version": "1.0",
+   "revision_date": "2023-09-15",
+   "note": "Cyfluthrin 5% EW (50 g/l). The sheet names the active ingredient, not the brand."
+  },
+  {
+   "brand": "Envu",
+   "name": "Solfac WP",
+   "url": "https://www.assets.envu.com/-/media/prfindia/product-msds---envu/solfac-wp-msds.ashx",
+   "manufacturer": "2022 ES Discovery India Pvt Ltd (Envu)",
+   "version": "1.0",
+   "revision_date": "2023-12-06",
+   "note": null
+  },
+  {
+   "brand": "Envu",
+   "name": "Temprid SC",
+   "url": "https://www.assets.envu.com/-/media/prfindia/product-msds---envu/temprid-msds.ashx",
+   "manufacturer": "2022 ES Discovery India Pvt Ltd (Envu)",
+   "version": "1.0",
+   "revision_date": "2023-08-31",
+   "note": "Imidacloprid 21% + Beta-cyfluthrin 10.5% SC. The sheet names the active ingredients, not the brand."
+  },
+  {
+   "brand": "Heranba",
+   "name": "Alpha Shakti",
+   "url": "https://www.heranba.com/blob-images/documents/info-sheets/ALPHA%205%20WP.pdf",
+   "manufacturer": "Heranba Industries Ltd",
+   "version": null,
+   "revision_date": null,
+   "note": null
+  },
+  {
+   "brand": "Heranba",
+   "name": "Baxstorm",
+   "url": "https://www.heranba.com/blob-images/documents/info-sheets/MSDS_Beta-Cyfluthrin_2.45__SC%20(1).pdf",
+   "manufacturer": "Heranba Industries Ltd",
+   "version": null,
+   "revision_date": null,
+   "note": null
+  },
+  {
+   "brand": "Heranba",
+   "name": "Bloom",
+   "url": "https://www.heranba.com/blob-images/documents/info-sheets/BLOOM%20MSDS%20NE.pdf",
+   "manufacturer": "Heranba Industries Ltd",
+   "version": null,
+   "revision_date": "2024-12-06",
+   "note": null
+  },
+  {
+   "brand": "Heranba",
+   "name": "Control X",
+   "url": "https://www.heranba.com/blob-images/documents/info-sheets/MSDS_Lambdacyhalothrin%202.43%20CS.pdf",
+   "manufacturer": "Heranba Industries Ltd",
+   "version": null,
+   "revision_date": null,
+   "note": null
+  },
+  {
+   "brand": "Heranba",
+   "name": "Delfog",
+   "url": "https://www.heranba.com/blob-images/documents/info-sheets/DELTA%201.25%20ULV.pdf",
+   "manufacturer": "Heranba Industries Ltd",
+   "version": null,
+   "revision_date": null,
+   "note": null
+  },
+  {
+   "brand": "Heranba",
+   "name": "Deltaflow",
+   "url": "https://www.heranba.com/blob-images/documents/info-sheets/DELTA%202.5%20SC.pdf",
+   "manufacturer": "Heranba Industries Ltd",
+   "version": null,
+   "revision_date": null,
+   "note": null
+  },
+  {
+   "brand": "Heranba",
+   "name": "Delthrin",
+   "url": "https://www.heranba.com/blob-images/documents/info-sheets/DELTA%202.5%20WP.pdf",
+   "manufacturer": "Heranba Industries Ltd",
+   "version": null,
+   "revision_date": null,
+   "note": null
+  },
+  {
+   "brand": "Heranba",
+   "name": "Fligon Plus",
+   "url": "https://www.heranba.com/blob-images/documents/info-sheets/Diflubenzuron%2020%20%2B%20Deltamethirn%202%20SC_MSDS.pdf",
+   "manufacturer": "Heranba Industries Ltd",
+   "version": null,
+   "revision_date": null,
+   "note": null
+  },
+  {
+   "brand": "Heranba",
+   "name": "Flumetrix",
+   "url": "https://www.heranba.com/blob-images/documents/info-sheets/MSDS_Cyfluthrin%205%20EW.pdf",
+   "manufacturer": "Heranba Industries Ltd",
+   "version": null,
+   "revision_date": "2025-12-13",
+   "note": null
+  },
+  {
+   "brand": "Heranba",
+   "name": "Fluron",
+   "url": "https://www.heranba.com/blob-images/documents/info-sheets/MSDS_DIFLUBENZURON%2025%20WP.pdf",
+   "manufacturer": "Heranba Industries Ltd",
+   "version": null,
+   "revision_date": null,
+   "note": null
+  },
+  {
+   "brand": "Heranba",
+   "name": "Heraban-TC",
+   "url": "https://www.heranba.com/blob-images/documents/info-sheets/CPP%2020%20EC.pdf",
+   "manufacturer": "Heranba Industries Ltd",
+   "version": null,
+   "revision_date": null,
+   "note": null
+  },
+  {
+   "brand": "Heranba",
+   "name": "Heranil Gel",
+   "url": "https://www.heranba.com/blob-images/documents/info-sheets/FIPRONIL%200.05%20gel.pdf",
+   "manufacturer": "Heranba Industries Ltd",
+   "version": null,
+   "revision_date": null,
+   "note": null
+  },
+  {
+   "brand": "Heranba",
+   "name": "Larvox",
+   "url": "https://www.heranba.com/blob-images/documents/info-sheets/LARVOX%20MSDS%20(1)%20(1).pdf",
+   "manufacturer": "Heranba Industries Ltd",
+   "version": null,
+   "revision_date": null,
+   "note": null
+  },
+  {
+   "brand": "Heranba",
+   "name": "Mantra Gel",
+   "url": "https://www.heranba.com/blob-images/documents/info-sheets/IMIDA%20GEL.pdf",
+   "manufacturer": "Heranba Industries Ltd",
+   "version": null,
+   "revision_date": null,
+   "note": null
+  },
+  {
+   "brand": "Heranba",
+   "name": "Mantra TC",
+   "url": "https://www.heranba.com/blob-images/documents/info-sheets/IMIDA%2030.5%20SC.pdf",
+   "manufacturer": "Heranba Industries Ltd",
+   "version": null,
+   "revision_date": null,
+   "note": null
+  },
+  {
+   "brand": "Heranba",
+   "name": "Protex",
+   "url": "https://www.heranba.com/blob-images/documents/info-sheets/PROPOXUR%2020EC.pdf",
+   "manufacturer": "Heranba Industries Ltd",
+   "version": null,
+   "revision_date": null,
+   "note": null
+  },
+  {
+   "brand": "Heranba",
+   "name": "Proton",
+   "url": "https://www.heranba.com/blob-images/documents/info-sheets/LAMBDA%2010%20WP.pdf",
+   "manufacturer": "Heranba Industries Ltd",
+   "version": null,
+   "revision_date": null,
+   "note": null
+  },
+  {
+   "brand": "Heranba",
+   "name": "Rat Kill",
+   "url": "https://www.heranba.com/blob-images/documents/info-sheets/BROMODIALONE%200.005%20RB.pdf",
+   "manufacturer": "Heranba Industries Ltd",
+   "version": null,
+   "revision_date": null,
+   "note": null
+  },
+  {
+   "brand": "Heranba",
+   "name": "Spectra",
+   "url": "https://www.heranba.com/blob-images/documents/info-sheets/ALPHA%2010%20SC.pdf",
+   "manufacturer": "Heranba Industries Ltd",
+   "version": null,
+   "revision_date": null,
+   "note": null
+  },
+  {
+   "brand": "Heranba",
+   "name": "Stormguard",
+   "url": "https://www.heranba.com/blob-images/documents/info-sheets/MSDS_Imidacloprid_21____Beta_cyfluthrin_10.5__SC%20(1).pdf",
+   "manufacturer": "Heranba Industries Ltd",
+   "version": null,
+   "revision_date": "2025-01-13",
+   "note": null
+  },
+  {
+   "brand": "Heranba",
+   "name": "Strikon 10 CS",
+   "url": "https://www.heranba.com/blob-images/documents/info-sheets/Lambda_Cyhalothrin_9.7__CS_MSDS.pdf",
+   "manufacturer": "Heranba Industries Ltd",
+   "version": null,
+   "revision_date": null,
+   "note": null
+  },
+  {
+   "brand": "Heranba",
+   "name": "Temper EC",
+   "url": "https://www.heranba.com/blob-images/documents/info-sheets/Teme%2050%20EC.pdf",
+   "manufacturer": "Heranba Industries Ltd",
+   "version": null,
+   "revision_date": null,
+   "note": null
+  },
+  {
+   "brand": "Heranba",
+   "name": "Temper SG",
+   "url": "https://www.heranba.com/blob-images/documents/info-sheets/TEME%201%20SG.pdf",
+   "manufacturer": "Heranba Industries Ltd",
+   "version": null,
+   "revision_date": null,
+   "note": null
+  },
+  {
+   "brand": "Heranba",
+   "name": "Termifinn-TC",
+   "url": "https://www.heranba.com/blob-images/documents/info-sheets/BIFENTHRIN%202.5EC.pdf",
+   "manufacturer": "Heranba Industries Ltd",
+   "version": null,
+   "revision_date": null,
+   "note": null
+  },
+  {
+   "brand": "Syngenta",
+   "name": "Acrenzel WDG",
+   "url": "https://www.syngenta.co.in/sites/g/files/kgtney376/files/media/document/2025/08/19/Acrenzel%20msds.pdf",
+   "manufacturer": "Syngenta India Ltd",
+   "version": "1.0",
+   "revision_date": "2025-08-14",
+   "note": null
+  },
+  {
+   "brand": "Syngenta",
+   "name": "Acugard 10 EC",
+   "url": "https://www.syngenta.co.in/sites/g/files/kgtney376/files/media/document/2024/05/31/Acugard.pdf",
+   "manufacturer": "Syngenta India Ltd",
+   "version": "1.0",
+   "revision_date": "2024-05-27",
+   "note": null
+  },
+  {
+   "brand": "Syngenta",
+   "name": "Demand 2.5 CS",
+   "url": "https://www.syngenta.co.in/sites/g/files/kgtney376/files/media/document/2025/03/03/Demand%202.5%20CS%20MSDS..pdf",
+   "manufacturer": "Syngenta India Ltd",
+   "version": "1.0",
+   "revision_date": "2025-02-24",
+   "note": null
+  },
+  {
+   "brand": "Syngenta",
+   "name": "Exsectra 3 EC",
+   "url": "https://www.syngenta.co.in/sites/g/files/kgtney376/files/media/document/2024/06/11/fipronil%202.92%20Msds.pdf",
+   "manufacturer": "Saraswati Agro Chemicals (India) Pvt Ltd (published by Syngenta India)",
+   "version": "Rev. 00",
+   "revision_date": "2022-01-01",
+   "note": "Syngenta India links this sheet as the Exsectra 3 EC MSDS. It is a Fipronil 2.92% EC sheet issued by Saraswati Agro Chemicals and does not print the Exsectra name."
+  },
+  {
+   "brand": "Syngenta",
+   "name": "Icon 10 CS",
+   "url": "https://www.syngenta.co.in/sites/g/files/kgtney376/files/media/document/2025/03/03/ICON%2010%20CS%20MSDS_0.pdf",
+   "manufacturer": "Syngenta India Ltd",
+   "version": "1.0",
+   "revision_date": "2025-03-03",
+   "note": null
+  },
+  {
+   "brand": "Syngenta",
+   "name": "Icon 10 WP",
+   "url": "https://www.syngenta.co.in/sites/g/files/kgtney376/files/media/document/2024/11/14/icon_10_wp_msds_2024.pdf",
+   "manufacturer": "Syngenta India Ltd",
+   "version": "1.1",
+   "revision_date": "2024-11-11",
+   "note": null
+  },
+  {
+   "brand": "Syngenta",
+   "name": "Klerat Waxblock",
+   "url": "https://www.syngenta.co.in/sites/g/files/kgtney376/files/media/document/2025/03/07/Klerat%20Waxblocks%20%282%29.pdf",
+   "manufacturer": "Syngenta India Ltd",
+   "version": "0.0",
+   "revision_date": "2025-03-07",
+   "note": null
+  },
+  {
+   "brand": "Syngenta",
+   "name": "Zevictra TC",
+   "url": "https://www.syngenta.co.in/sites/g/files/kgtney376/files/media/document/2024/06/11/Zevictra%20%282%29%20MSDS.pdf",
+   "manufacturer": "Syngenta India Ltd",
+   "version": "1.0",
+   "revision_date": "2024-05-04",
+   "note": null
+  },
+  {
+   "brand": "Arbuda",
+   "name": "Agressa",
+   "url": "https://arbudaagrochemicals.com/wp-content/uploads/2025/12/MSDS-AGRRESA-updated.pdf",
+   "manufacturer": "Arbuda Agrochemicals Pvt Ltd",
+   "version": null,
+   "revision_date": null,
+   "note": null
+  },
+  {
+   "brand": "Arbuda",
+   "name": "Arban TC",
+   "url": "https://arbudaagrochemicals.com/wp-content/uploads/2024/08/Arban-TC-Updated-MSDS.pdf",
+   "manufacturer": "Arbuda Agrochemicals Pvt Ltd",
+   "version": null,
+   "revision_date": null,
+   "note": null
+  },
+  {
+   "brand": "Arbuda",
+   "name": "Argent",
+   "url": "https://arbudaagrochemicals.com/wp-content/uploads/2024/08/Argent-MSDS.pdf",
+   "manufacturer": "Arbuda Agrochemicals Pvt Ltd",
+   "version": null,
+   "revision_date": null,
+   "note": null
+  },
+  {
+   "brand": "Arbuda",
+   "name": "Armala",
+   "url": "https://arbudaagrochemicals.com/wp-content/uploads/2024/08/Armala-Malathion-50-EC-MSDS-updated.pdf",
+   "manufacturer": "Arbuda Agrochemicals Pvt Ltd",
+   "version": null,
+   "revision_date": null,
+   "note": null
+  },
+  {
+   "brand": "Arbuda",
+   "name": "Armethrin 10% EC",
+   "url": "https://arbudaagrochemicals.com/wp-content/uploads/2024/08/ARMETHRIN-10EC-MSDS-Updated.pdf",
+   "manufacturer": "Arbuda Agrochemicals Pvt Ltd",
+   "version": null,
+   "revision_date": null,
+   "note": null
+  },
+  {
+   "brand": "Arbuda",
+   "name": "Armethrin 25% EC",
+   "url": "https://arbudaagrochemicals.com/wp-content/uploads/2024/08/ARMETHRIN-25-EC-MSDS-Updated.pdf",
+   "manufacturer": "Arbuda Agrochemicals Pvt Ltd",
+   "version": null,
+   "revision_date": null,
+   "note": null
+  },
+  {
+   "brand": "Arbuda",
+   "name": "Armiphos",
+   "url": "https://arbudaagrochemicals.com/wp-content/uploads/2024/08/ARMIPHOS-MSDS.pdf",
+   "manufacturer": "Arbuda Agrochemicals Pvt Ltd",
+   "version": null,
+   "revision_date": null,
+   "note": null
+  },
+  {
+   "brand": "Arbuda",
+   "name": "Attack",
+   "url": "https://arbudaagrochemicals.com/wp-content/uploads/2024/08/Attack-Bifenthrin-10-EC-Updated-MSDS.pdf",
+   "manufacturer": "Arbuda Agrochemicals Pvt Ltd",
+   "version": null,
+   "revision_date": null,
+   "note": null
+  },
+  {
+   "brand": "Arbuda",
+   "name": "Bait-O-Roach Gel",
+   "url": "https://arbudaagrochemicals.com/wp-content/uploads/2024/08/BAIT-O-ROACH-Imidacloprid-2.15-Gel-Updated-MSDS.pdf",
+   "manufacturer": "Arbuda Agrochemicals Pvt Ltd",
+   "version": null,
+   "revision_date": null,
+   "note": null
+  },
+  {
+   "brand": "Arbuda",
+   "name": "Barricade",
+   "url": "https://arbudaagrochemicals.com/wp-content/uploads/2026/07/BARRICADE-Lambdacyhalothrin2-43-CS-MSDS.pdf",
+   "manufacturer": "Arbuda Agrochemicals Pvt Ltd",
+   "version": null,
+   "revision_date": null,
+   "note": null
+  },
+  {
+   "brand": "Arbuda",
+   "name": "Benzema",
+   "url": "https://arbudaagrochemicals.com/wp-content/uploads/2024/08/MATERIAL-SAFETY-DATA-SHEET-Benzema.pdf",
+   "manufacturer": "Arbuda Agrochemicals Pvt Ltd",
+   "version": null,
+   "revision_date": null,
+   "note": null
+  },
+  {
+   "brand": "Arbuda",
+   "name": "Deltafog",
+   "url": "https://arbudaagrochemicals.com/wp-content/uploads/2024/08/DeltaFog-Updated-MSDS.pdf",
+   "manufacturer": "Arbuda Agrochemicals Pvt Ltd",
+   "version": null,
+   "revision_date": null,
+   "note": null
+  },
+  {
+   "brand": "Arbuda",
+   "name": "Deltar",
+   "url": "https://arbudaagrochemicals.com/wp-content/uploads/2024/08/Deltar-Updated-MSDS.pdf",
+   "manufacturer": "Arbuda Agrochemicals Pvt Ltd",
+   "version": null,
+   "revision_date": null,
+   "note": null
+  },
+  {
+   "brand": "Arbuda",
+   "name": "Dustx",
+   "url": "https://arbudaagrochemicals.com/wp-content/uploads/2026/08/Dustx-MSDS.pdf",
+   "manufacturer": "Arbuda Agrochemicals Pvt Ltd",
+   "version": null,
+   "revision_date": null,
+   "note": null
+  },
+  {
+   "brand": "Arbuda",
+   "name": "Fly Bait",
+   "url": "https://arbudaagrochemicals.com/wp-content/uploads/2024/08/FLY-BAIT-Updated-MSDS-2.pdf",
+   "manufacturer": "Arbuda Agrochemicals Pvt Ltd",
+   "version": null,
+   "revision_date": null,
+   "note": null
+  },
+  {
+   "brand": "Arbuda",
+   "name": "Flyquit",
+   "url": "https://arbudaagrochemicals.com/wp-content/uploads/2021/04/MSDS-FLYQUIT.pdf",
+   "manufacturer": "Arbuda Agrochemicals Pvt Ltd",
+   "version": null,
+   "revision_date": null,
+   "note": null
+  },
+  {
+   "brand": "Arbuda",
+   "name": "Fytox",
+   "url": "https://arbudaagrochemicals.com/wp-content/uploads/2024/08/Fytox-Cypermethrin-0.25-DP-Updated-MSDS.pdf",
+   "manufacturer": "Arbuda Agrochemicals Pvt Ltd",
+   "version": null,
+   "revision_date": null,
+   "note": null
+  },
+  {
+   "brand": "Arbuda",
+   "name": "Invader",
+   "url": "https://arbudaagrochemicals.com/wp-content/uploads/2024/08/MSDS-INVADER.pdf",
+   "manufacturer": "Arbuda Agrochemicals Pvt Ltd",
+   "version": null,
+   "revision_date": null,
+   "note": null
+  },
+  {
+   "brand": "Arbuda",
+   "name": "Lambdar-10 WP",
+   "url": "https://arbudaagrochemicals.com/wp-content/uploads/2024/08/LAMBDAR-10WP-Updated-MSDS.pdf",
+   "manufacturer": "Arbuda Agrochemicals Pvt Ltd",
+   "version": null,
+   "revision_date": null,
+   "note": null
+  },
+  {
+   "brand": "Arbuda",
+   "name": "Lambdar-5",
+   "url": "https://arbudaagrochemicals.com/wp-content/uploads/2024/08/LAMBDAR-5-MSDS.pdf",
+   "manufacturer": "Arbuda Agrochemicals Pvt Ltd",
+   "version": null,
+   "revision_date": null,
+   "note": null
+  },
+  {
+   "brand": "Arbuda",
+   "name": "Mosquil",
+   "url": "https://arbudaagrochemicals.com/wp-content/uploads/2024/08/MOSQUIL-MSDS-.pdf",
+   "manufacturer": "Arbuda Agrochemicals Pvt Ltd",
+   "version": null,
+   "revision_date": null,
+   "note": null
+  },
+  {
+   "brand": "Arbuda",
+   "name": "Propunch-404",
+   "url": "https://arbudaagrochemicals.com/wp-content/uploads/2024/08/PROPUNCH-404-MSDS.pdf",
+   "manufacturer": "Arbuda Agrochemicals Pvt Ltd",
+   "version": null,
+   "revision_date": null,
+   "note": null
+  },
+  {
+   "brand": "Arbuda",
+   "name": "Pyrethra",
+   "url": "https://arbudaagrochemicals.com/wp-content/uploads/2026/01/MSDS-PYRETHRA-updated.pdf",
+   "manufacturer": "Arbuda Agrochemicals Pvt Ltd",
+   "version": null,
+   "revision_date": null,
+   "note": null
+  },
+  {
+   "brand": "Arbuda",
+   "name": "Rat Bait",
+   "url": "https://arbudaagrochemicals.com/wp-content/uploads/2024/08/RAT-BAIT-Zinc-Phosphide-2-RB-Updated-MSDS.pdf",
+   "manufacturer": "Arbuda Agrochemicals Pvt Ltd",
+   "version": null,
+   "revision_date": null,
+   "note": null
+  },
+  {
+   "brand": "Arbuda",
+   "name": "Rid-O-Pest",
+   "url": "https://arbudaagrochemicals.com/wp-content/uploads/2024/09/RID-O-PEST-Updated-MSDS.pdf",
+   "manufacturer": "Arbuda Agrochemicals Pvt Ltd",
+   "version": null,
+   "revision_date": null,
+   "note": null
+  },
+  {
+   "brand": "Arbuda",
+   "name": "Roach Away",
+   "url": "https://arbudaagrochemicals.com/wp-content/uploads/2024/09/Roach-Away-MSDS-Updated.pdf",
+   "manufacturer": "Arbuda Agrochemicals Pvt Ltd",
+   "version": null,
+   "revision_date": null,
+   "note": null
+  },
+  {
+   "brand": "Arbuda",
+   "name": "Roachbait Gel",
+   "url": "https://arbudaagrochemicals.com/wp-content/uploads/2024/08/Roachbait-MSDS.pdf",
+   "manufacturer": "Arbuda Agrochemicals Pvt Ltd",
+   "version": null,
+   "revision_date": null,
+   "note": null
+  },
+  {
+   "brand": "Arbuda",
+   "name": "Roachnil",
+   "url": "https://arbudaagrochemicals.com/wp-content/uploads/2021/04/MSDS-Roachnil-1.pdf",
+   "manufacturer": "Arbuda Agrochemicals Pvt Ltd",
+   "version": null,
+   "revision_date": null,
+   "note": null
+  },
+  {
+   "brand": "Arbuda",
+   "name": "Rodol",
+   "url": "https://arbudaagrochemicals.com/wp-content/uploads/2024/08/Rodol-MSDS.pdf",
+   "manufacturer": "Arbuda Agrochemicals Pvt Ltd",
+   "version": null,
+   "revision_date": null,
+   "note": null
+  },
+  {
+   "brand": "Arbuda",
+   "name": "Run Rat",
+   "url": "https://arbudaagrochemicals.com/wp-content/uploads/2024/08/RUN-RAT-MSDS.pdf",
+   "manufacturer": "Arbuda Agrochemicals Pvt Ltd",
+   "version": null,
+   "revision_date": null,
+   "note": null
+  },
+  {
+   "brand": "Arbuda",
+   "name": "Strike-505",
+   "url": "https://arbudaagrochemicals.com/wp-content/uploads/2024/08/STRIKE-505-Updated-MSDS.pdf",
+   "manufacturer": "Arbuda Agrochemicals Pvt Ltd",
+   "version": null,
+   "revision_date": null,
+   "note": null
+  },
+  {
+   "brand": "Arbuda",
+   "name": "Termaout",
+   "url": "https://arbudaagrochemicals.com/wp-content/uploads/2024/08/TERMAOUT-Update-MSDS.pdf",
+   "manufacturer": "Arbuda Agrochemicals Pvt Ltd",
+   "version": null,
+   "revision_date": null,
+   "note": null
+  },
+  {
+   "brand": "Arbuda",
+   "name": "Termi-Secure",
+   "url": "https://arbudaagrochemicals.com/wp-content/uploads/2024/08/TERMISECURE-MSDS.pdf",
+   "manufacturer": "Arbuda Agrochemicals Pvt Ltd",
+   "version": null,
+   "revision_date": null,
+   "note": null
+  },
+  {
+   "brand": "Arbuda",
+   "name": "Termiquit",
+   "url": "https://arbudaagrochemicals.com/wp-content/uploads/2021/04/Termiquit-MSDS.pdf",
+   "manufacturer": "Arbuda Agrochemicals Pvt Ltd",
+   "version": null,
+   "revision_date": null,
+   "note": null
+  }
+ ],
+ "missing": {
+  "Envu": [
+   [
+    "Biflex TC",
+    "Not on Envu India's site"
+   ],
+   [
+    "Bistar WP",
+    "Envu's page links no MSDS"
+   ],
+   [
+    "Brigata SC",
+    "Envu's page links no MSDS"
+   ],
+   [
+    "Durmet TC",
+    "Not on Envu India's site"
+   ],
+   [
+    "Transport EX",
+    "Envu's page links no MSDS"
+   ]
+  ],
+  "Heranba": [
+   [
+    "Aquaflow",
+    "MSDS button on heranba.com has no file"
+   ],
+   [
+    "Cypra",
+    "No product page on heranba.com"
+   ],
+   [
+    "Cypra Plus",
+    "No product page on heranba.com"
+   ],
+   [
+    "Fluron GR",
+    "MSDS button has no file"
+   ],
+   [
+    "Jayam",
+    "Product page has no MSDS link"
+   ],
+   [
+    "Jayam Plus",
+    "No product page on heranba.com"
+   ],
+   [
+    "Newron",
+    "MSDS button has no file"
+   ],
+   [
+    "Reprove",
+    "MSDS button has no file"
+   ],
+   [
+    "Roachgone",
+    "MSDS button has no file"
+   ]
+  ],
+  "Syngenta": [
+   [
+    "Actellic 50 EC",
+    "Not on syngenta.co.in"
+   ],
+   [
+    "Evactri 2.5 EC",
+    "Not on syngenta.co.in"
+   ]
+  ],
+  "Kalyani": [
+   [
+    "Armoss",
+    "Kalyani publishes no MSDS on its website; ask Kalyani for it"
+   ],
+   [
+    "Delphier",
+    "Kalyani publishes no MSDS on its website; ask Kalyani for it"
+   ],
+   [
+    "Aesther+",
+    "Kalyani publishes no MSDS on its website; ask Kalyani for it"
+   ],
+   [
+    "Aesther",
+    "Kalyani publishes no MSDS on its website; ask Kalyani for it"
+   ],
+   [
+    "Lamier 10",
+    "Kalyani publishes no MSDS on its website; ask Kalyani for it"
+   ],
+   [
+    "Remover",
+    "Kalyani publishes no MSDS on its website; ask Kalyani for it"
+   ],
+   [
+    "Riddle",
+    "Kalyani publishes no MSDS on its website; ask Kalyani for it"
+   ],
+   [
+    "Bithrin 100",
+    "Kalyani publishes no MSDS on its website; ask Kalyani for it"
+   ],
+   [
+    "Saphaer",
+    "Kalyani publishes no MSDS on its website; ask Kalyani for it"
+   ],
+   [
+    "Saphaer Bait",
+    "Kalyani publishes no MSDS on its website; ask Kalyani for it"
+   ],
+   [
+    "Rapier",
+    "Kalyani publishes no MSDS on its website; ask Kalyani for it"
+   ],
+   [
+    "Alphier",
+    "Kalyani publishes no MSDS on its website; ask Kalyani for it"
+   ],
+   [
+    "Falcon Gel",
+    "Kalyani publishes no MSDS on its website; ask Kalyani for it"
+   ],
+   [
+    "Ridoff Dust",
+    "Kalyani publishes no MSDS on its website; ask Kalyani for it"
+   ],
+   [
+    "Mathier",
+    "Kalyani publishes no MSDS on its website; ask Kalyani for it"
+   ],
+   [
+    "Smoker",
+    "Kalyani publishes no MSDS on its website; ask Kalyani for it"
+   ],
+   [
+    "XFOG",
+    "Kalyani publishes no MSDS on its website; ask Kalyani for it"
+   ],
+   [
+    "WhiteOff 50",
+    "Kalyani publishes no MSDS on its website; ask Kalyani for it"
+   ],
+   [
+    "WhiteOff",
+    "Kalyani publishes no MSDS on its website; ask Kalyani for it"
+   ],
+   [
+    "WhiteOff RTU",
+    "Kalyani publishes no MSDS on its website; ask Kalyani for it"
+   ],
+   [
+    "Ozier",
+    "Kalyani publishes no MSDS on its website; ask Kalyani for it"
+   ],
+   [
+    "Bithrin 25",
+    "Kalyani publishes no MSDS on its website; ask Kalyani for it"
+   ],
+   [
+    "Pexter",
+    "Kalyani publishes no MSDS on its website; ask Kalyani for it"
+   ],
+   [
+    "Novakal",
+    "Kalyani publishes no MSDS on its website; ask Kalyani for it"
+   ],
+   [
+    "Tamier",
+    "Kalyani publishes no MSDS on its website; ask Kalyani for it"
+   ],
+   [
+    "Tamier GR",
+    "Kalyani publishes no MSDS on its website; ask Kalyani for it"
+   ],
+   [
+    "Haxer",
+    "Kalyani publishes no MSDS on its website; ask Kalyani for it"
+   ],
+   [
+    "Zinphos",
+    "Kalyani publishes no MSDS on its website; ask Kalyani for it"
+   ],
+   [
+    "Zinphos RB",
+    "Kalyani publishes no MSDS on its website; ask Kalyani for it"
+   ],
+   [
+    "Kalrat CB",
+    "Kalyani publishes no MSDS on its website; ask Kalyani for it"
+   ],
+   [
+    "Kalrat RB",
+    "Kalyani publishes no MSDS on its website; ask Kalyani for it"
+   ]
+  ]
+ }
+}

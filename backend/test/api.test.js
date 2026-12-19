@@ -1025,3 +1025,57 @@ test('MRP import: preview, exact matches, placeholder packs, new packs, conflict
   r = await call('POST', '/products/mrp-import', { rows: [{ brand: 'Heranba', name: 'Reprove', pack: '100 ml', mrp: 180 }] }, O);
   assert.equal(r.j.plan[0].action, 'conflict');
 });
+
+test('MSDS: add by link to every pack, status list for the Owner, and the official list is well formed', async () => {
+  const http = await import('node:http');
+  const body = Buffer.from(`%PDF-1.4\n% official sds\n${'x'.repeat(400)}\n`);
+  const host = http.createServer((req, res) => {
+    if (req.url === '/sds.pdf') { res.writeHead(200, { 'Content-Type': 'application/pdf' }); res.end(body); return; }
+    if (req.url === '/page') { res.writeHead(200, { 'Content-Type': 'text/html' }); res.end(`<html>${'y'.repeat(400)}</html>`); return; }
+    res.writeHead(404); res.end();
+  });
+  await new Promise((r) => host.listen(0, '127.0.0.1', r));
+  const base = `http://127.0.0.1:${host.address().port}`;
+  try {
+    const all = (await call('GET', '/products?brand=Heranba&limit=500')).j.products;
+    const name = Object.entries(all.reduce((m, p) => ({ ...m, [p.name]: (m[p.name] || 0) + 1 }), {})).find(([, n]) => n >= 2)[0];
+    const packs = all.filter((p) => p.name === name);
+    const meta = { productId: packs[0].id, kind: 'msds', title: 'Safety data sheet (SDS / MSDS)', manufacturer: 'Heranba Industries Ltd' };
+    assert.equal((await call('POST', '/documents', { ...meta, url: `${base}/page` }, O)).s, 400, 'a web page is not a document');
+    assert.equal((await call('POST', '/documents', { ...meta, url: 'https://localhost/x.pdf' }, O)).s, 400, 'local addresses refused');
+    assert.equal((await call('POST', '/documents', { ...meta, url: 'ftp://example.com/x.pdf' }, O)).s, 400);
+    const C = await register('Link Client', 'linkclient@example.com');
+    assert.equal((await call('POST', '/documents', { ...meta, url: `${base}/sds.pdf` }, C)).s, 403, 'clients cannot add');
+    const r = await call('POST', '/documents', { ...meta, url: `${base}/sds.pdf`, allPacks: true }, O);
+    assert.equal(r.s, 201, JSON.stringify(r.j));
+    assert.equal(r.j.packs, packs.length, 'added to every pack size');
+    assert.match(r.j.description, /^Source: http:\/\/127\.0\.0\.1/);
+    for (const p of packs) {
+      const docs = (await call('GET', `/documents?productId=${p.id}`)).j;
+      const sds = docs.find((d) => d.kind === 'msds');
+      assert.ok(sds, `pack ${p.pack_size} has the MSDS`);
+      assert.match(await (await fetch(`${SITE}${sds.url}`)).text(), /official sds/);
+    }
+    const st = await call('GET', '/documents/msds-status', null, O);
+    assert.equal(st.s, 200);
+    const row = st.j.rows.find((x) => x.brand === 'Heranba' && x.name === name);
+    assert.equal(row.status, 'complete');
+    assert.ok(st.j.summary.products > 50 && st.j.summary.missing > 0);
+    assert.ok(st.j.rows.some((x) => x.status === 'not_needed'), 'machines need no MSDS');
+    assert.equal((await call('GET', '/documents/msds-status', null, C)).s, 403);
+  } finally { host.close(); }
+
+  // Every listed official sheet is on the brand's own website, over https, once per product.
+  const list = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/msdsSources.json'), 'utf8'));
+  const own = { Envu: 'www.assets.envu.com', Heranba: 'www.heranba.com', Syngenta: 'www.syngenta.co.in', Arbuda: 'arbudaagrochemicals.com' };
+  const seen = new Set();
+  for (const s of list.sources) {
+    const u = new URL(s.url);
+    assert.equal(u.protocol, 'https:');
+    assert.equal(u.hostname, own[s.brand], `${s.brand} ${s.name} comes from the brand's own site`);
+    assert.ok(!seen.has(`${s.brand}|${s.name}`), `${s.name} listed once`);
+    seen.add(`${s.brand}|${s.name}`);
+    assert.ok(s.manufacturer);
+  }
+  assert.ok(list.sources.length >= 80);
+});
