@@ -54,7 +54,7 @@ const ShopLanding = ({ kind }) => {
           <p className="sl-lead">{kind === 'brand' ? info.blurb : info.intro}</p>
           <div className="sl-facts">
             <span><strong>{data ? products.length : '…'}</strong> products</span>
-            {kind !== 'brand' && <span><strong>{data ? brands.length : '…'}</strong> brands</span>}
+            {kind !== 'brand' && <span><strong>{data ? brands.length : '…'}</strong> {data && brands.length === 1 ? 'brand' : 'brands'}</span>}
             {low != null && <span>From <strong>₹{low.toLocaleString('en-IN')}</strong></span>}
             <span><BadgeCheck size={15} /> Genuine sealed packs · Invoice with every order</span>
           </div>
