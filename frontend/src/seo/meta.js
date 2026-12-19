@@ -59,7 +59,7 @@ const business = () => ({
   openingHoursSpecification: [{
     '@type': 'OpeningHoursSpecification',
     dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
-    opens: '09:00', closes: '19:00',
+    opens: '09:30', closes: '18:00',
   }],
   areaServed: [{ '@type': 'Country', name: 'India' }, { '@type': 'State', name: 'Rajasthan' }, ...CITIES.map((c) => ({ '@type': 'City', name: c.name }))],
   taxID: businessConfig.gstin || undefined,

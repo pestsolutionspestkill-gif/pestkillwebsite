@@ -219,7 +219,7 @@ const Services = () => {
                 <textarea name="message" placeholder="Tell us about your pest problem..." className="form-input" rows="3" value={formData.message} onChange={handleChange} />
                 <FormError error={formError} />
                 <button type="submit" className="btn btn-primary" disabled={sending}>{sending ? 'Sending…' : 'Get Free Quote'}</button>
-                <p style={{fontSize: '0.85rem', color: '#666', marginTop: '12px', textAlign: 'center'}}>Mon–Sat, 9 AM – 7 PM</p>
+                <p style={{fontSize: '0.85rem', color: '#666', marginTop: '12px', textAlign: 'center'}}>Mon–Sat, 9:30 AM – 6 PM</p>
                 <LicenceLine kind="pco" />
               </form>
             )}

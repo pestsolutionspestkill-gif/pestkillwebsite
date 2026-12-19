@@ -23,7 +23,7 @@ const businessConfig = {
   // Google reviews: the listing's reviews, and the page where a customer writes one.
   googleReviewsLink: "https://search.google.com/local/reviews?placeid=ChIJGUCK_KCzbTkRVv8XBfRnHFM",
   googleWriteReviewLink: "https://search.google.com/local/writereview?placeid=ChIJGUCK_KCzbTkRVv8XBfRnHFM",
-  workingHours: "Mon-Sat: 9:00 AM - 7:00 PM",
+  workingHours: "Mon-Sat: 9:30 AM - 6:00 PM",
   // Business licences, exactly as printed on the licences. Shown site-wide; the owner manages
   // visibility, the licence copy and the verified authority/validity in Admin → Licences.
   licenceNumber: "PCO/Jaipur/DD/2025-26/68",
