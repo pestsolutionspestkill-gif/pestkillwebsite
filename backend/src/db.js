@@ -904,6 +904,25 @@ export const applyHeranbaBrochure = async () => {
   return summary;
 };
 
+// Heranba's official price list (April 2026): MRP of every listed pack. Only the MRP is changed. Runs once per version.
+export const applyHeranbaMrps = async () => {
+  const list = JSON.parse(fs.readFileSync(path.join(__dirname, 'data/heranbaMrp.json'), 'utf8'));
+  const key = `mrp:${list.version}`;
+  if (await db.get('SELECT 1 FROM app_settings WHERE key = ?', key)) return null;
+  let updated = 0;
+  await db.tx(async (t) => {
+    for (const p of list.products) {
+      const r = await t.run(`UPDATE products SET mrp = ?, mrp_note = ?, mrp_verified = 1, mrp_verified_at = ?, mrp_source_url = NULL,
+        mrp_checked_on = '2026-04-01' WHERE brand = 'Heranba' AND name = ? AND pack_size = ?`,
+      p.mrp, list.source, new Date().toISOString(), p.name, p.pack);
+      updated += r?.changes ?? r?.rowCount ?? 0;
+    }
+  });
+  await db.run('INSERT INTO app_settings (key, value) VALUES (?, ?) ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value', key, JSON.stringify({ updated }));
+  console.log(`Heranba MRPs applied: ${updated}`);
+  return updated;
+};
+
 // Envu catalogue 2024: names, active ingredients, pack sizes and details for every product in it; missing packs are
 // added (with the photo of another pack of the same product). Prices, MRPs and photos stay. Runs once per version.
 const applyEnvuCatalogue = async () => {
@@ -1086,6 +1105,7 @@ export const initDb = async () => {
   await applyArbudaBrochure();
   await applyEnvuCatalogue();
   await applyHeranbaBrochure();
+  await applyHeranbaMrps();
   await applyBrochureDoses();
   await applyOwnerDoseRule();
   await seedRegistry();

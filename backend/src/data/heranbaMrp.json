@@ -1,0 +1,246 @@
+{
+ "version": "heranba-mrp-2026-04",
+ "source": "Heranba Industries Ltd \u2014 Public Health price list, April 2026 (MRP per litre/kg \u00d7 pack size)",
+ "products": [
+  {
+   "name": "Deltaflow",
+   "pack": "1 L",
+   "mrp": 1950.0
+  },
+  {
+   "name": "Deltaflow",
+   "pack": "100 ml",
+   "mrp": 265.0
+  },
+  {
+   "name": "Deltaflow",
+   "pack": "250 ml",
+   "mrp": 587.5
+  },
+  {
+   "name": "Stormguard",
+   "pack": "500 ml",
+   "mrp": 2550.0
+  },
+  {
+   "name": "Stormguard",
+   "pack": "50 ml",
+   "mrp": 380.0
+  },
+  {
+   "name": "Baxstorm",
+   "pack": "1 L",
+   "mrp": 1350.0
+  },
+  {
+   "name": "Baxstorm",
+   "pack": "100 ml",
+   "mrp": 215.0
+  },
+  {
+   "name": "Spectra",
+   "pack": "1 L",
+   "mrp": 1100.0
+  },
+  {
+   "name": "Spectra",
+   "pack": "100 ml",
+   "mrp": 200.0
+  },
+  {
+   "name": "Strikon 10 CS",
+   "pack": "1 L",
+   "mrp": 3850.0
+  },
+  {
+   "name": "Strikon 10 CS",
+   "pack": "500 ml",
+   "mrp": 1950.0
+  },
+  {
+   "name": "Fligon Plus",
+   "pack": "1 L",
+   "mrp": 3800.0
+  },
+  {
+   "name": "Fligon Plus",
+   "pack": "500 ml",
+   "mrp": 1925.0
+  },
+  {
+   "name": "Bloom",
+   "pack": "6 g pouch",
+   "mrp": 200
+  },
+  {
+   "name": "Protex",
+   "pack": "1 L",
+   "mrp": 2100.0
+  },
+  {
+   "name": "Protex",
+   "pack": "5 L",
+   "mrp": 10400.0
+  },
+  {
+   "name": "Protex",
+   "pack": "100 ml",
+   "mrp": 410.0
+  },
+  {
+   "name": "Control X",
+   "pack": "1 L",
+   "mrp": 1800.0
+  },
+  {
+   "name": "Flumetrix",
+   "pack": "1 L",
+   "mrp": 3000.0
+  },
+  {
+   "name": "Flumetrix",
+   "pack": "100 ml",
+   "mrp": 360.0
+  },
+  {
+   "name": "Delfog",
+   "pack": "1 L",
+   "mrp": 2350.0
+  },
+  {
+   "name": "Aquaflow",
+   "pack": "1 L",
+   "mrp": 5400.0
+  },
+  {
+   "name": "Mantra TC",
+   "pack": "1 L",
+   "mrp": 3300.0
+  },
+  {
+   "name": "Mantra TC",
+   "pack": "5 L",
+   "mrp": 16300.0
+  },
+  {
+   "name": "Mantra TC",
+   "pack": "250 ml",
+   "mrp": 975.0
+  },
+  {
+   "name": "Termifinn-TC",
+   "pack": "1 L",
+   "mrp": 900.0
+  },
+  {
+   "name": "Termifinn-TC",
+   "pack": "5 L",
+   "mrp": 4450.0
+  },
+  {
+   "name": "Termifinn-TC",
+   "pack": "20 L",
+   "mrp": 17400.0
+  },
+  {
+   "name": "Reprove",
+   "pack": "1 L",
+   "mrp": 1800.0
+  },
+  {
+   "name": "Reprove",
+   "pack": "5 L",
+   "mrp": 8750.0
+  },
+  {
+   "name": "Reprove",
+   "pack": "500 ml",
+   "mrp": 925.0
+  },
+  {
+   "name": "Heraban-TC",
+   "pack": "1 L",
+   "mrp": 800.0
+  },
+  {
+   "name": "Heraban-TC",
+   "pack": "5 L",
+   "mrp": 3900.0
+  },
+  {
+   "name": "Heraban-TC",
+   "pack": "20 L",
+   "mrp": 15000.0
+  },
+  {
+   "name": "Temper SG",
+   "pack": "1 kg",
+   "mrp": 300.0
+  },
+  {
+   "name": "Temper SG",
+   "pack": "25 kg",
+   "mrp": 7000.0
+  },
+  {
+   "name": "Temper EC",
+   "pack": "1 L",
+   "mrp": 2500.0
+  },
+  {
+   "name": "Temper EC",
+   "pack": "5 L",
+   "mrp": 12250.0
+  },
+  {
+   "name": "Larvox",
+   "pack": "500 g",
+   "mrp": 3600.0
+  },
+  {
+   "name": "Newron",
+   "pack": "1 L",
+   "mrp": 6500.0
+  },
+  {
+   "name": "Fluron",
+   "pack": "500 g",
+   "mrp": 2450.0
+  },
+  {
+   "name": "Fluron GR",
+   "pack": "1 kg",
+   "mrp": 5900.0
+  },
+  {
+   "name": "Delthrin",
+   "pack": "1 kg",
+   "mrp": 1000.0
+  },
+  {
+   "name": "Alpha Shakti",
+   "pack": "1 kg",
+   "mrp": 900.0
+  },
+  {
+   "name": "Heranil Gel",
+   "pack": "35 g",
+   "mrp": 420
+  },
+  {
+   "name": "Roachgone",
+   "pack": "35 g",
+   "mrp": 420
+  },
+  {
+   "name": "Mantra Gel",
+   "pack": "35 g",
+   "mrp": 430
+  },
+  {
+   "name": "Rat Kill",
+   "pack": "100 g",
+   "mrp": 45
+  }
+ ]
+}

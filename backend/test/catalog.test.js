@@ -79,6 +79,17 @@ test('shop shows every Heranba brochure product and pack with photo and brochure
   assert.ok(protex20.mrp == null, 'no MRP invented for new packs');
 });
 
+test('Heranba official price list sets the MRP of every listed pack', async () => {
+  const L = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/heranbaMrp.json'), 'utf8'));
+  const rows = (await call('GET', '/products?brand=Heranba')).j.products;
+  for (const p of L.products) {
+    const r = rows.find((x) => x.name === p.name && x.pack_size === p.pack);
+    if (r) assert.equal(r.mrp, p.mrp, `${p.name} ${p.pack}`);
+  }
+  assert.equal(rows.find((x) => x.name === 'Deltaflow' && x.pack_size === '100 ml').mrp, 265);
+  assert.equal(rows.find((x) => x.name === 'Protex' && x.pack_size === '5 L').mrp, 10400);
+});
+
 test('co-owner: full owner access, but only the main owner makes or removes owners', async () => {
   const me = await call('GET', '/users/profile', null, { token: O });
   assert.equal(me.j.primary_owner ?? me.j.user?.primary_owner, true);
