@@ -372,7 +372,7 @@ test('journey 4: admin uploads an SDS from the console and customers can see it'
   await page.waitForURL('**/admin**');
   await page.click('button:has-text("Products") >> nth=0');
   await page.fill('.toolbar input', 'Agenda');
-  await page.click('tr:has-text("Agenda 25 EC"):has-text("100 ml")');
+  await page.click('tr:has-text("Agenda EC"):has-text("100 ml")');
   await page.click('button:has-text("Upload document")');
   await page.selectOption('.doc-form select >> nth=0', 'msds');
   await page.fill('.doc-form input[placeholder="e.g. Safety data sheet"]', 'Agenda safety data sheet');

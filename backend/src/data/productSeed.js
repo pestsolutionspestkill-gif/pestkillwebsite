@@ -7,6 +7,8 @@
 // MRPs: only figures found on public listings are filled in, each marked unverified so the owner
 // checks it against the printed pack in Admin → Products. null = "Price on request".
 // `img` names a pack photo in ./product-images/<img>.webp (official brand images).
+// Envu lines match the Envu catalogue 2024 (names and active ingredients corrected Dec 2026),
+// so a later version bump cannot bring back the old names or ingredients.
 export const CATALOG_VERSION = 6;
 
 // Seeded products that were replaced by corrected entries; hidden if never edited.
@@ -23,30 +25,30 @@ const LINES = [
   // ---------------- Envu ----------------
   [ENVU, 'Premise SC', 'Imidacloprid 30.5% SC', 'SC', 'Termite Control', 'bottle', 'Pre- and post-construction anti-termite treatment.', 'envu-premise-sc',
     [['250 ml', 1245, 'PestoBazaar product page (labelled MRP)'], ['1 L', 4630, 'PestoBazaar product page (labelled MRP)'], ['5 L']]],
-  [ENVU, 'Agenda 25 EC', 'Fipronil 2.5% EC', 'EC', 'Termite Control', 'bottle', 'Pre- and post-construction treatment against subterranean termites.', 'envu-agenda-25-ec',
+  [ENVU, 'Agenda EC', 'Fipronil 2.92% EC', 'EC', 'Termite Control', 'bottle', 'Pre- and post-construction treatment against subterranean termites.', 'envu-agenda-25-ec',
     [['100 ml', 320, 'PestoBazaar product page (labelled MRP)'], ['500 ml'], ['5 L']]],
   [ENVU, 'Maxforce Forte', 'Fipronil 0.05% Gel', 'Gel', 'Cockroach Control', 'gel', 'German, American and brown-banded cockroaches.', 'envu-maxforce-forte', [['30 g']]],
-  [ENVU, 'Maxforce Fusion', 'Cockroach gel bait', 'Gel', 'Cockroach Control', 'gel', 'American and German cockroaches.', 'envu-maxforce-fusion', [['30 g']]],
+  [ENVU, 'Maxforce Fusion', 'Imidacloprid 2.15% Gel', 'Gel', 'Cockroach Control', 'gel', 'American and German cockroaches.', 'envu-maxforce-fusion', [['30 g']]],
   [ENVU, 'Maxforce Quantum', 'Imidacloprid 0.03% Gel', 'Gel', 'Ant Control', 'gel', 'Ant bait for black, house, meat and white-footed ants.', 'envu-maxforce-quantum', [['30 g']]],
-  [ENVU, 'Temprid SC', 'Dual-action residual SC', 'SC', 'General Pest Control', 'bottle', 'Bed bugs, cockroaches and houseflies.', 'envu-temprid-sc',
+  [ENVU, 'Temprid SC', 'Imidacloprid 21% + Beta-cyfluthrin 10.5% SC', 'SC', 'General Pest Control', 'bottle', 'Bed bugs, cockroaches and houseflies.', 'envu-temprid-sc',
     [['50 ml', 380, 'PestoBazaar product page (labelled MRP)'], ['500 ml']]],
   [ENVU, 'Responsar SC', 'Beta-cyfluthrin 2.45% SC', 'SC', 'General Pest Control', 'bottle', 'Houseflies, cockroaches and mosquitoes.', 'envu-responsar-sc', [['1 L']]],
   [ENVU, 'Solfac EW', 'Cyfluthrin 5% EW', 'EW', 'General Pest Control', 'bottle', 'Cockroaches, houseflies and Aedes, Culex, Anopheles mosquitoes.', 'envu-solfac-ew', [['100 ml'], ['1 L', 2920, 'PestoBazaar product page (labelled MRP; size per SKU)']]],
   [ENVU, 'Solfac WP', 'Cyfluthrin 10% WP', 'WP', 'Mosquito Control', 'sachet', 'Indoor residual spray for mosquitoes, houseflies and cockroaches.', 'envu-solfac-wp', [['20 g'], ['5 kg']]],
   [ENVU, 'K-Othrine Flow', 'Deltamethrin 2.5% SC', 'SC', 'General Pest Control', 'bottle', 'Cockroaches, houseflies and mosquitoes; bed-net treatment.', 'envu-k-othrine-flow', [['1 L']]],
-  [ENVU, 'K-Othrine WG', 'Deltamethrin WG', 'WG', 'General Pest Control', 'sachet', 'Mosquitoes and cockroaches.', 'envu-k-othrine-wg', [['2 g sachet']]],
+  [ENVU, 'K-Othrine WG', 'Deltamethrin 25% WG', 'WG', 'General Pest Control', 'sachet', 'Mosquitoes and cockroaches.', 'envu-k-othrine-wg', [['2 g sachet']]],
   [ENVU, 'Brigata SC', 'Residual SC', 'SC', 'General Pest Control', 'bottle', 'Cockroaches, houseflies and mosquitoes.', null, [['1 L']]],
   [ENVU, 'Brigata RTU', 'Deltamethrin 0.05% + Allethrin 0.04% RTU', 'RTU', 'General Pest Control', 'jerrycan', 'Ready-to-use spray for mosquitoes, houseflies and cockroaches.', null, [['5 L']]],
   [ENVU, 'Transport EX', 'Propoxur 20% EC', 'EC', 'General Pest Control', 'bottle', 'Bed bugs, cockroaches and houseflies.', null, [['100 ml'], ['1 L', 1930, 'PestoBazaar product page (labelled MRP)'], ['5 L']]],
   [ENVU, 'Coveze', 'Clothianidin 50% WG', 'WG', 'General Pest Control', 'sachet', 'Cockroaches, bed bugs and houseflies.', null, [['6 g sachet', 210, 'bharatpest.in product page (reference MRP)']]],
-  [ENVU, 'Aqua K-Othrine', 'Water-based fogging concentrate', 'EW', 'Mosquito Control', 'bottle', 'Space spray (thermal, ULV, cold fogging) for adult mosquitoes.', null, [['1 L']]],
+  [ENVU, 'Aqua K-Othrine', 'Deltamethrin 2% EW', 'EW', 'Mosquito Control', 'bottle', 'Space spray (thermal, ULV, cold fogging) for adult mosquitoes.', null, [['1 L']]],
   [ENVU, 'Kingfog ULV', 'Deltamethrin 1.25% ULV', 'ULV', 'Mosquito Control', 'bottle', 'Thermal and ULV fogging for Anopheles, Culex and Aedes mosquitoes.', 'envu-kingfog-ulv', [['Pack']]],
   [ENVU, 'Bistar WP', 'Wettable powder for IRS', 'WP', 'Mosquito Control', 'sachet', 'Indoor residual spray against adult Aedes, Anopheles and Culex.', null, [['63 g']]],
-  [ENVU, 'Baraki', 'Pyriproxyfen granules (IGR)', 'GR', 'Mosquito Control', 'tub', 'Mosquito larvae.', 'envu-baraki', [['500 g']]],
+  [ENVU, 'Baraki', 'Pyriproxyfen 0.5% GR', 'GR', 'Mosquito Control', 'tub', 'Mosquito larvae.', 'envu-baraki', [['500 g']]],
   [ENVU, 'Bi-Larv 25 WP', 'Diflubenzuron 25% WP', 'WP', 'Mosquito Control', 'sachet', 'Mosquito larvae and housefly maggots.', 'envu-bi-larv-25-wp', [['Pack']]],
-  [ENVU, 'Quick Bayt', 'Fly bait 0.5%', 'Bait', 'Fly Control', 'tub', 'Paint-on bait for houseflies.', 'envu-quick-bayt', [['Pack']]],
+  [ENVU, 'Quick Bayt', 'Imidacloprid 0.5% RB', 'Bait', 'Fly Control', 'tub', 'Paint-on bait for houseflies.', 'envu-quick-bayt', [['50 g']]],
   [ENVU, 'Racumin Sure', 'Bromadiolone 0.005% wax block', 'Block', 'Rodent Control', 'box', 'Ready-to-use wax blocks for rats and mice.', 'envu-racumin-sure', [['Pack']]],
-  [ENVU, 'K-Obiol', 'Wettable powder for stored grain', 'WP', 'Stored Product Pests', 'box', 'Beetles, weevils and moths in stored grain.', 'envu-k-obiol', [['1 kg']]],
+  [ENVU, 'K-Obiol', 'Deltamethrin 2.5% WP', 'WP', 'Stored Product Pests', 'box', 'Beetles, weevils and moths in stored grain.', 'envu-k-obiol', [['1 kg']]],
 
   // ---------------- Syngenta ----------------
   [SYN, 'Icon 10 CS', 'Lambda-cyhalothrin 10% CS', 'CS', 'General Pest Control', 'bottle', 'Indoor residual spray for mosquitoes, flies and crawling insects.', null,

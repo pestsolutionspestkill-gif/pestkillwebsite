@@ -108,3 +108,15 @@ test('co-owner: full owner access, but only the main owner makes or removes owne
   assert.equal((await call('PATCH', `/admin/users/${mainId}`, { isActive: false }, { token: C })).s, 403, 'co-owner cannot touch the main owner');
   assert.equal((await call('PATCH', `/admin/users/${mk.j.id}`, { role: 'manager' }, { token: O })).s, 200, 'main owner removes co-owner');
 });
+
+test('base catalogue agrees with the Envu catalogue on names and active ingredients', async () => {
+  const { PRODUCT_SEED } = await import('../src/data/productSeed.js');
+  const envu = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/envuCatalogue.json'), 'utf8'));
+  const seeded = new Map(PRODUCT_SEED.filter((p) => p.brand === 'Envu').map((p) => [p.name, p]));
+  for (const p of envu.products) {
+    if (p.rename_from) assert.ok(!seeded.has(p.rename_from), `${p.rename_from} is now ${p.name}`);
+    if (seeded.has(p.name)) assert.equal(seeded.get(p.name).technical, p.technical, `${p.name} active ingredient`);
+  }
+  assert.equal(seeded.get('Maxforce Fusion').technical, 'Imidacloprid 2.15% Gel');
+  assert.ok(PRODUCT_SEED.every((p) => p.brand !== 'Envu' || p.name !== 'Quick Bayt' || p.packSize !== 'Pack'));
+});
