@@ -1,3 +1,4 @@
+import { notifyOwner } from '../utils/leadAlerts.js';
 import express from 'express';
 import db, { audit, NOW } from '../db.js';
 import { auth, requirePermission, ownerOnly, can, ah } from '../middleware/rbac.js';
@@ -75,7 +76,13 @@ router.post('/', auth, ah(async (req, res) => {
     return row;
   });
   audit(req, 'order.create', 'order', order.id, { total: order.total });
-  res.status(201).json((await withItems([order]))[0]);
+  const full = (await withItems([order]))[0];
+  res.status(201).json(full);
+  notifyOwner({
+    type: 'order', ref: `Order #${order.id}`, name: order.firm_name || req.user.name, phone: order.phone, email: req.user.email,
+    estimate: `Rs ${order.total} (${order.item_count} items, ${order.payment_method})`, address: [order.address, order.pincode].filter(Boolean).join(' '), city: order.city,
+    message: [(full.items || []).map((i) => `${i.quantity} x ${i.product_name}${i.pack_size ? ` ${i.pack_size}` : ''}`).join('; '), order.notes].filter(Boolean).join(' | '),
+  });
 }));
 
 router.get('/my-orders', auth, ah(async (req, res) => {

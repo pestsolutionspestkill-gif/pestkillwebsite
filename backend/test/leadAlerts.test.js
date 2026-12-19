@@ -71,3 +71,10 @@ test('message text stays clean', () => {
   assert.doesNotMatch(e.subject, /\n/);
   assert.ok(leadWhatsappText(lead).length <= 1200);
 });
+
+test('shop orders, complaints and applications get their own alert label', () => {
+  const order = leadEmail({ type: 'order', ref: 'Order #12', name: 'Shree Pest Care', phone: '9876543210', estimate: 'Rs 4500 (3 items, cod)' });
+  assert.match(order.subject, /New Shop order: Shree Pest Care/);
+  assert.match(leadWhatsappText({ type: 'complaint', ref: 'Complaint #4', name: 'Asha', phone: '9876543210', message: 'Cockroaches came back' }), /new Complaint/);
+  assert.match(leadEmail({ type: 'job', name: 'Ravi', phone: '9876543210' }).subject, /New Job application/);
+});

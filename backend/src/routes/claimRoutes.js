@@ -1,6 +1,7 @@
 // Warranty claims: customers ask for a free re-treatment in one tap while their warranty is active;
 // staff schedule, resolve or (with a reason) reject them.
 import express from 'express';
+import { notifyOwner } from '../utils/leadAlerts.js';
 import db, { audit, NOW } from '../db.js';
 import { auth, requirePermission, can, rateLimit, ah } from '../middleware/rbac.js';
 import { str, oneOf, intId, ValidationError } from '../utils/validate.js';
@@ -28,6 +29,7 @@ router.post('/', auth, claimLimiter, ah(async (req, res) => {
   const claim = await db.get('INSERT INTO warranty_claims (lead_id, user_id, issue, preferred_date) VALUES (?, ?, ?, ?) RETURNING *', lead.id, req.user.id, issue, preferred);
   audit(req, 'claim.create', 'lead', lead.ref, { claim: claim.id });
   res.status(201).json({ ...claim, ref: lead.ref, service: lead.service });
+  notifyOwner({ type: 'warranty', ref: lead.ref, name: req.user.name, phone: req.user.phone, email: req.user.email, service: lead.service, preferred_date: preferred, message: issue });
 }));
 
 router.get('/mine', auth, ah(async (req, res) => {

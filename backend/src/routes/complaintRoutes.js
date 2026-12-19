@@ -1,4 +1,5 @@
 import express from 'express';
+import { notifyOwner } from '../utils/leadAlerts.js';
 import db, { audit, NOW } from '../db.js';
 import { auth, requirePermission, ah, rateLimit } from '../middleware/rbac.js';
 import { str, oneOf, intId } from '../utils/validate.js';
@@ -12,7 +13,9 @@ const complaintLimiter = rateLimit({ windowMs: 60 * 60 * 1000, max: 10 });
 router.post('/', auth, complaintLimiter, ah(async (req, res) => {
   const subject = checkCleanText(str(req.body.subject, { field: 'Subject', min: 3, max: 150, required: true }), 'Subject');
   const description = checkCleanText(str(req.body.description, { field: 'Description', min: 10, max: 3000, required: true }), 'Description');
-  res.status(201).json(await db.get("INSERT INTO complaints (user_id, subject, description, status) VALUES (?, ?, ?, 'pending') RETURNING *", req.user.id, subject, description));
+  const row = await db.get("INSERT INTO complaints (user_id, subject, description, status) VALUES (?, ?, ?, 'pending') RETURNING *", req.user.id, subject, description);
+  res.status(201).json(row);
+  notifyOwner({ type: 'complaint', ref: `Complaint #${row.id}`, name: req.user.name, phone: req.user.phone, email: req.user.email, service: subject, message: description });
 }));
 
 router.get('/my-complaints', auth, ah(async (req, res) => {

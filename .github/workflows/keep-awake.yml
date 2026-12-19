@@ -3,6 +3,8 @@
 # Only from about 7:30 AM to 10:30 PM India time: Render's free plan gives 750 instance hours a month
 # for all free services together, so keeping the site awake 24 hours would leave none for the
 # PestKill Super app server. At night the site sleeps and wakes on the first visit.
+# A sleeping site can answer 502 for a minute or two while it starts, so the ping keeps trying for
+# about 2 minutes before it counts as a failure.
 # Change the address below if the site moves; delete this file if you upgrade to a paid Render plan.
 name: Keep site awake
 on:
@@ -13,7 +15,7 @@ permissions: {}
 jobs:
   ping:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 5
     steps:
       - name: Open the health check
-        run: curl -fsS --retry 3 --retry-delay 20 --max-time 90 https://pestkillsolutions.in/api/health -o /dev/null -w "HTTP %{http_code} in %{time_total}s\n"
+        run: curl -fsS --retry 8 --retry-delay 15 --retry-all-errors --max-time 90 https://pestkillsolutions.in/api/health -o /dev/null -w "HTTP %{http_code} in %{time_total}s\n"

@@ -354,7 +354,9 @@ const dynamicPage = (path) => {
     const g = getGuide(m[1]);
     if (!g) return null;
     return {
-      title: `${g.en.name} (${g.scientific.split(/[,(]/)[0].trim()}): Identification & Control | PestKill`,
+      // Google shows about 60-70 characters; drop the scientific name when the title would run longer.
+      title: [`${g.en.name} (${g.scientific.split(/[,(]/)[0].trim()}): Identification & Control | PestKill`, `${g.en.name}: Identification & Control | PestKill`]
+        .find((t) => t.length <= 70) || `${g.en.name}: Identification & Control`,
       description: clip(`${g.en.summary} Signs, life cycle, risks, prevention and treatment, in English and Hindi.`),
       image: pestMedia[g.image]?.src,
       type: 'article',

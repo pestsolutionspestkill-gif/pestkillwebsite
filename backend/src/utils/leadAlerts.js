@@ -8,7 +8,11 @@
 // An alert never slows down or breaks the customer's booking: failures are only logged.
 import { mailConfigured, sendMail } from './mailer.js';
 
-const TYPE_LABEL = { booking: 'Booking', inspection: 'Free inspection', contact: 'Contact message', quote: 'Quote request' };
+const TYPE_LABEL = {
+  booking: 'Booking', inspection: 'Free inspection', contact: 'Contact message', quote: 'Quote request',
+  order: 'Shop order', complaint: 'Complaint', warranty: 'Warranty claim', replacement: 'Replacement request',
+  pco: 'PCO buyer application', job: 'Job application',
+};
 // eslint-disable-next-line no-control-regex -- strips control characters from customer text
 const clean = (v, max = 300) => String(v ?? '').replace(/[\u0000-\u001f\u007f]+/g, ' ').trim().slice(0, max);
 const esc = (v) => clean(v, 2000).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -78,6 +82,10 @@ const sendWhatsapp = async (text) => {
     clearTimeout(timer);
   }
 };
+
+// Other customer requests (shop orders, complaints, claims, applications) use the same alert.
+// Takes the same fields as a lead; `type` is one of the TYPE_LABEL keys.
+export const notifyOwner = (request, deps) => notifyNewLead(request, deps);
 
 // Fire-and-forget. Returns a promise (for tests) that never rejects.
 export const notifyNewLead = (lead, { mail = sendMail, whatsapp = sendWhatsapp } = {}) => {

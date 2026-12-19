@@ -1,4 +1,5 @@
 import express from 'express';
+import { notifyOwner } from '../utils/leadAlerts.js';
 import db, { audit } from '../db.js';
 import { requirePermission, rateLimit, ah } from '../middleware/rbac.js';
 import { str, phone, oneOf, intId } from '../utils/validate.js';
@@ -10,14 +11,19 @@ const STATUSES = ['new', 'shortlisted', 'interview', 'hired', 'rejected'];
 router.post('/apply', rateLimit({ windowMs: 60 * 60 * 1000, max: 5 }), ah(async (req, res) => {
   const b = req.body || {};
   if (b.company) return res.status(201).json({ message: 'Application received.' });
+  const app = {
+    role: str(b.role, { field: 'Role', max: 80, required: true }),
+    name: checkPersonName(b.name, 'Name'),
+    phone: phone(b.phone),
+    experience: str(b.experience, { field: 'Experience', max: 40 }),
+    city: str(b.city, { field: 'City', max: 60 }),
+    message: checkCleanText(str(b.message, { field: 'Message', max: 2000 }), 'Message'),
+  };
   await db.run('INSERT INTO job_applications (role, name, phone, experience, city, message) VALUES (?, ?, ?, ?, ?, ?)',
-    str(b.role, { field: 'Role', max: 80, required: true }),
-    checkPersonName(b.name, 'Name'),
-    phone(b.phone),
-    str(b.experience, { field: 'Experience', max: 40 }),
-    str(b.city, { field: 'City', max: 60 }),
-    checkCleanText(str(b.message, { field: 'Message', max: 2000 }), 'Message'));
+    app.role, app.name, app.phone, app.experience, app.city, app.message);
   res.status(201).json({ message: 'Application received.' });
+  notifyOwner({ type: 'job', name: app.name, phone: app.phone, city: app.city, service: app.role,
+    message: [app.experience && `Experience: ${app.experience}`, app.message].filter(Boolean).join(' | ') });
 }));
 
 router.get('/applications', requirePermission('careers.manage'), ah(async (_req, res) => {

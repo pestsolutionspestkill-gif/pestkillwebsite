@@ -7,6 +7,7 @@
 //   GET   /api/replacements/:id/photos/:photoId   buyer who raised it, or staff
 //   PATCH /api/replacements/:id          staff (orders.manage): approve / reject / mark replaced
 import express from 'express';
+import { notifyOwner } from '../utils/leadAlerts.js';
 import db, { audit, NOW } from '../db.js';
 import { auth, requirePermission, can, ah } from '../middleware/rbac.js';
 import { str, oneOf, intId, ValidationError } from '../utils/validate.js';
@@ -52,6 +53,8 @@ router.post('/', auth, ah(async (req, res) => {
   });
   audit(req, 'replacement.create', 'order', orderId, { request: row.id, productId, batch });
   res.status(201).json((await shape([row]))[0]);
+  notifyOwner({ type: 'replacement', ref: `Order #${orderId}`, name: req.user.name, phone: req.user.phone, email: req.user.email,
+    service: `${qty} x ${row.product_name}`, message: [batch && `Batch ${batch}`, expiry && `Expiry ${expiry}`, details].filter(Boolean).join(' | ') });
 }));
 
 router.get('/mine', auth, ah(async (req, res) => {

@@ -2,6 +2,7 @@
 // customer account must apply with licence details and a copy of the licence, and be approved
 // before it can place orders. An approved account stops ordering when its licence expires.
 import express from 'express';
+import { notifyOwner } from '../utils/leadAlerts.js';
 import db, { audit, NOW } from '../db.js';
 import { auth, requirePermission, ah } from '../middleware/rbac.js';
 import { str, oneOf, intId, ValidationError } from '../utils/validate.js';
@@ -100,6 +101,7 @@ router.post('/apply', auth, ah(async (req, res) => {
   req.user.id, ...keys.map((k) => a[k]));
   audit(req, 'buyer.apply', 'user', req.user.id, { firm: a.firm_name });
   res.status(201).json(await profile(req.user.id));
+  notifyOwner({ type: 'pco', ref: a.firm_name, name: req.user.name, phone: req.user.phone, email: req.user.email, city: a.city, message: 'Check the licence and approve or reject in the admin panel.' });
 }));
 
 router.get('/', requirePermission('buyers.manage'), ah(async (req, res) => {
