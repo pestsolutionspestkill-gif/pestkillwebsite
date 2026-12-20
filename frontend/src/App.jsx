@@ -35,6 +35,7 @@ const CockroachControl = lazy(() => import('./pages/CockroachControl'));
 const BedBugTreatment = lazy(() => import('./pages/BedBugTreatment'));
 const RodentControl = lazy(() => import('./pages/RodentControl'));
 const CityPage = lazy(() => import('./pages/CityPage'));
+const AreaPage = lazy(() => import('./pages/AreaPage'));
 const Shop = lazy(() => import('./pages/Shop'));
 const DoseCalculator = lazy(() => import('./pages/DosageCalculator'));
 const DocumentLibrary = lazy(() => import('./pages/ShopTools').then((m) => ({ default: m.DocumentLibrary })));
@@ -111,6 +112,7 @@ function App() {
           <Route path="/bed-bug-treatment" element={<BedBugTreatment />} />
           <Route path="/rodent-control" element={<RodentControl />} />
           <Route path="/pest-control/:city" element={<CityPage />} />
+          <Route path="/pest-control/jaipur/:area" element={<AreaPage />} />
           {Object.entries(REDIRECTS).map(([from, to]) => <Route key={from} path={from} element={<Navigate to={to} replace />} />)}
           <Route path="/shop" element={<Shop />} />
           <Route path="/shop/pest/:key" element={<ShopLanding kind="pest" />} />

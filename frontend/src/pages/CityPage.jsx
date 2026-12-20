@@ -7,6 +7,7 @@ import { pestMedia } from '../data/media';
 import businessConfig from '../data/businessConfig';
 import './CityPage.css';
 import Credentials from '../components/Credentials';
+import { jaipurAreaByName } from '../data/jaipurAreas';
 
 const inr = (n) => `₹${n.toLocaleString('en-IN')}`;
 const HINDI_PESTS = 'दीमक, कॉकरोच, खटमल, चूहे और मच्छर';
@@ -127,7 +128,7 @@ const CityPage = () => {
           {city.areas.length > 0 && (
             <div className="city-block">
               <h2>Areas we cover in {city.name}</h2>
-              <ul className="city-areas">{city.areas.map((a) => <li key={a}>{a}</li>)}</ul>
+              <ul className="city-areas">{city.areas.map((a) => <li key={a}>{city.hq && jaipurAreaByName[a] ? <Link to={jaipurAreaByName[a]}>{a}</Link> : a}</li>)}</ul>
             </div>
           )}
           {(nearby.length > 0 || sameRegion.length > 0) && (

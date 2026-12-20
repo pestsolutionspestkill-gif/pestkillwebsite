@@ -2,6 +2,34 @@
 // Keep in step with the posts in pages/Blog.jsx and pages/BlogDetail.jsx.
 export const BLOG_INDEX = [
   {
+    slug: "termite-treatment-jaipur-guide",
+    title: "Deemak Ka Ilaaj Jaipur Mein: Pehchaan, Treatment Aur Kharcha",
+    excerpt: "Ghar mein deemak ke sanket, pre-construction aur post-construction treatment ka fark, aur Jaipur mein ₹7-9 per sq.ft. se shuru kharcha.",
+    category: "Termite Control",
+    date: "2026-12-20"
+  },
+  {
+    slug: "cockroach-control-gel-vs-spray",
+    title: "Cockroach Se Chhutkara: Gel, Spray Ya Dono? Jaipur Guide",
+    excerpt: "Kitchen ke cockroach baar-baar kyun lautte hain, gel aur spray treatment ka fark, aur Jaipur mein 1BHK ₹900 se cockroach control.",
+    category: "Cockroach Control",
+    date: "2026-12-20"
+  },
+  {
+    slug: "bed-bug-treatment-hostel-pg-home",
+    title: "Khatmal (Bed Bugs) Ka Pakka Ilaaj: Ghar, Hostel Aur PG",
+    excerpt: "Khatmal kaise pehchanein, ek spray se kyun nahi jaate, aur ghar, hostel ya PG mein bed bug treatment ki taiyari kaise karein.",
+    category: "Bed Bugs",
+    date: "2026-12-20"
+  },
+  {
+    slug: "jaipur-pest-calendar",
+    title: "Jaipur Ka Pest Calendar: Kis Mausam Mein Kaunsa Keeda",
+    excerpt: "Garmi, monsoon aur sardi mein Jaipur ke gharon mein kaunse pests badhte hain, aur treatment kab karwana sabse sahi rehta hai.",
+    category: "Seasonal",
+    date: "2026-12-20"
+  },
+  {
     slug: "winter-pest-control-jaipur",
     title: "Winter Pest Control in Jaipur: Sardiyon Mein Kya Dhyan Rakhein",
     excerpt: "Sardi mein chuhe, cockroach aur deemak ghar ke andar kyun aate hain, aur Jaipur ke gharon mein inhe kaise rokein.",

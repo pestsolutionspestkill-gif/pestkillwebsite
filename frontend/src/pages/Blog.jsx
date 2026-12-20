@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { useState } from 'react';
 import { Bug, Zap, Shield, BedDouble, CloudRain, Leaf, HelpCircle, Building2, Sparkles } from 'lucide-react';
 import './Blog.css';
+import { EXTRA_POSTS } from '../data/blogPostsExtra';
 
 const categoryColors = {
   'Termite Control': '#1a7a4a',
@@ -28,6 +29,7 @@ const categoryIcons = {
 };
 
 const blogPosts = [
+  ...EXTRA_POSTS,
   { 
     _id: '16', 
     slug: 'winter-pest-control-jaipur', 

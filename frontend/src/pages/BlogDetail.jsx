@@ -1,6 +1,7 @@
 import { useParams, Link, Navigate } from 'react-router-dom';
 import { Bug, Zap, Shield, BedDouble, CloudRain, Leaf, Building2, HelpCircle, Sparkles, User } from 'lucide-react';
 import './Blog.css';
+import { EXTRA_POSTS_BY_SLUG } from '../data/blogPostsExtra';
 
 const catColors = {
   'Termite Control': '#1a7a4a',
@@ -950,7 +951,7 @@ Call us or book online for inspection.`,
 
 const BlogDetail = () => {
   const { slug } = useParams();
-  const post = blogPosts[slug];
+  const post = EXTRA_POSTS_BY_SLUG[slug] || blogPosts[slug];
   if (!post) return <Navigate to="/blog" replace />;
 
   const paragraphs = post.content.split('\n\n').filter(p => p.trim());

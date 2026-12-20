@@ -10,9 +10,10 @@
 ------------------------------------------------------------------- */
 import businessConfig from '../data/businessConfig';
 import { services, pests, sectors, getService, getPest, getSector, RATES } from '../data/catalog';
-import { RESIDENTIAL, RATE_LIST_YEAR } from '../data/pricing';
+import { RESIDENTIAL, RATE_LIST_YEAR, residentialRate } from '../data/pricing';
 import { extraServices } from '../data/extraServices';
 import { CITIES, REGIONS, getCity, cityPath, cityFaqs } from '../data/rajasthan';
+import { JAIPUR_AREAS, getJaipurArea, jaipurAreaPath, areaFaqs } from '../data/jaipurAreas';
 import { BLOG_INDEX, getBlogMeta } from '../data/blogIndex';
 import { HOME_FAQS } from '../data/homeFaqs';
 import { GUIDES, getGuide } from '../data/knowledge';
@@ -294,6 +295,24 @@ const SERVICE_HI = {
 
 const dynamicPage = (path) => {
   let m;
+  if ((m = /^\/pest-control\/jaipur\/([a-z-]+)$/.exec(path))) {
+    const area = getJaipurArea(m[1]);
+    if (!area) return null;
+    const top = area.pests.slice(0, 2).map((p) => getPest(p.slug)?.name.toLowerCase()).filter(Boolean);
+    const description = `${area.hi} में पेस्ट कंट्रोल: pest control in ${area.name}, Jaipur for ${top.join(' and ')}. Homes from ${homeFrom}, termites from ${termiteFrom}. Call ${businessConfig.phoneNumber.replace('+91-', '')}.`;
+    const hours = businessConfig.workingHours.replace(/^Mon-Sat:\s*/, 'Monday to Saturday, ');
+    return {
+      title: `Pest Control in ${area.name}, Jaipur | ${area.hi} | PestKill`,
+      description,
+      image: pestMedia[area.pests[0].slug]?.src,
+      schema: [
+        serviceSchema({ name: `Pest control in ${area.name}, Jaipur`, description, path,
+          area: { '@type': 'Place', name: `${area.name}, Jaipur`, containedInPlace: { '@type': 'City', name: 'Jaipur' } } }),
+        faqPage(areaFaqs(area, RATES, residentialRate, hours)),
+        breadcrumb([{ name: 'Rajasthan', path: '/locations' }, { name: 'Jaipur', path: cityPath('jaipur') }, { name: area.name, path }]),
+      ],
+    };
+  }
   if ((m = /^\/pest-control\/([a-z-]+)$/.exec(path))) {
     const city = getCity(m[1]);
     if (!city) return null;
@@ -453,6 +472,7 @@ export const seoFor = (pathname) => {
 export const PRERENDER_PATHS = [
   ...Object.keys(STATIC),
   ...CITIES.map((c) => cityPath(c.slug)),
+  ...JAIPUR_AREAS.map((x) => jaipurAreaPath(x.slug)),
   ...services.filter((s) => s.path === `/services/${s.slug}` && !STATIC[s.path]).map((s) => s.path),
   ...pests.map((p) => `/pests/${p.slug}`),
   ...sectors.map((s) => `/business/${s.slug}`),
