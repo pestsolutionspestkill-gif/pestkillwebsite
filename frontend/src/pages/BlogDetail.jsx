@@ -977,7 +977,9 @@ const BlogDetail = () => {
             </div>
             {paragraphs.map((para, index) => (
               <div key={index} className="blog-paragraph">
-                {para.includes('**') ? (
+                {/^\*[^*][\s\S]*[^*]\*$/.test(para.trim()) ? (
+                  <p><em>{para.trim().slice(1, -1)}</em></p>
+                ) : para.includes('**') ? (
                   <div dangerouslySetInnerHTML={{__html: para.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>')}} />
                 ) : (
                   <p>{para}</p>
