@@ -28,13 +28,11 @@ test('no dilution is invented for chemicals or forms the standard does not list'
   assert.equal(isDilution('cockroach', durmet), null, 'only termite work');
 });
 
-test("owner's standard dilution fills the calculator: chlorpyriphos 20 ml/L, other concentrates 2.5 ml/L", () => {
-  assert.deepEqual(referenceDose('cockroach', durmet), {
-    fields: { product_per_litre: 20 },
-    sources: { product_per_litre: { source: 'PestKill standard dose', note: '20 ml per litre of water' } },
-  });
-  assert.equal(referenceDose('termite_pre', durmet).fields.product_per_litre, 20);
-  assert.equal(referenceDose('termite_pre', premise).fields.product_per_litre, 2.5);
+test('label doses: the calculator suggests a dilution only where IS 6313 gives one', () => {
+  assert.equal(referenceDose('termite_pre', durmet).fields.product_per_litre, 50, 'Chlorpyrifos 20% EC: 1% a.i.');
+  assert.match(referenceDose('termite_pre', durmet).sources.product_per_litre.source, /IS 6313/);
+  assert.equal(referenceDose('cockroach', durmet).fields.product_per_litre, undefined, 'other work: from the label');
+  assert.equal(referenceDose('termite_pre', premise).fields.product_per_litre, undefined, 'imidacloprid: from the label');
   assert.equal(referenceDose('termite_pre', rtu).fields.product_per_litre, undefined, 'ready-to-use products are not diluted');
 });
 
@@ -43,14 +41,14 @@ test('units follow the formulation', () => {
   assert.equal(unitFor({ formulation: 'EC' }), 'ml');
 });
 
-test('pre-construction job with Chlorpyrifos 20 EC at IS volumes and the standard dose', () => {
+test('pre-construction job with Chlorpyrifos 20 EC at IS volumes and the IS dose', () => {
   const ref = referenceDose('termite_pre', durmet).fields;
   const r = calculate({ activity: 'termite_pre', record: { status: 'manual', amount_unit: 'ml', ...ref },
     measures: { plinthSqm: 100, foundationBottomSqm: 20, foundationSidesSqm: 30, perimeterM: 40 } });
   // 100×5 + 20×5 + 30×7.5 + 40×2.25 = 500 + 100 + 225 + 90 = 915 L
   assert.equal(r.solutionL, 915);
-  assert.equal(r.product.amount, 915 * 20);
-  assert.equal(Math.round(r.waterL * 100) / 100, 896.7);
+  assert.equal(r.product.amount, 915 * 50);
+  assert.equal(Math.round(r.waterL * 100) / 100, 869.25);
 });
 
 test('post-construction drill holes use up to 1 L per hole', () => {

@@ -61,11 +61,16 @@ test('dose calculator has brochure records, chemical-wise copies and new activit
   for (const k of ['spot_bait', 'fogging']) assert.ok(acts.includes(k), k);
   const pre = (await call('GET', '/doses/calculator?activity=termite_pre')).j.records;
   const premise = pre.find((r) => r.product.name === 'Premise SC');
-  assert.equal(premise.product_per_litre, 2.5); // Owner's standard dose
+  assert.equal(premise.product_per_litre, 2.1); // Premise label (Owner chose label doses, Dec 2026)
   assert.equal(premise.rate_horizontal, 5);
-  assert.match(premise.source_note, /PestKill standard dose/);
+  assert.doesNotMatch(premise.source_note, /PestKill standard dose/);
   const durmet = pre.find((r) => r.product.name === 'Durmet TC');
-  assert.ok(durmet && durmet.product_per_litre === 20); // Chlorpyriphos: 20 ml/L
+  assert.ok(durmet && durmet.product_per_litre === 50); // Chlorpyriphos 20% EC: label / IS 6313 (1% a.i.)
+  const heraban = pre.find((r) => r.product.name === 'Heraban-TC');
+  assert.ok(heraban && heraban.product_per_litre === 50 && /Heranba/.test(heraban.source_note));
+  const spray = (await call('GET', '/doses/calculator?activity=general')).j.records;
+  assert.equal(spray.find((r) => r.product.name === 'Control X').product_per_litre, 20); // Heranba brochure
+  assert.ok(!spray.some((r) => /PestKill standard dose/.test(r.source_note || '')));
   const gel = (await call('GET', '/doses/calculator?activity=spot_bait')).j.records.find((r) => r.product.name === 'Maxforce Forte');
   assert.equal(gel.amount_per_sqm, 0.3);
   const fog = (await call('GET', '/doses/calculator?activity=fogging')).j.records.filter((r) => r.product.name === 'Kingfog ULV');

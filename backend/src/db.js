@@ -1048,44 +1048,64 @@ const applyBrochureDoses = async () => {
   return n;
 };
 
-// Owner's standard spray dilution (Dec 2026): Chlorpyriphos concentrates 20 ml per litre of water, every other liquid
-// concentrate 2.5 ml per litre. Gels, baits, granules, powders (grams), ready-to-use and fogging products keep their label
-// figures. Existing spray records are updated; liquid concentrates with no record get one.
-const OWNER_DOSE_KEY = 'catalog:doses-owner-rule-1';
-const LIQUID_CONCENTRATES = new Set(['EC', 'SC', 'CS', 'EW', 'SL', 'ME']);
+// Label doses (replaces the Owner's 2.5 ml rule). For a while every liquid concentrate was set to the Owner's standard
+// (Chlorpyriphos 20 ml/L, the rest 2.5 ml/L). On 20 Dec 2026 the Owner chose the product label and IS 6313 figures
+// instead. Records that the rule wrote go back to the brochure (label) figure; termite records of Chlorpyrifos with no
+// brochure record get the IS 6313 dilution (1.0% a.i.); any other record of the rule is removed, because no label
+// figure is on file for it (the Owner can add one in Admin). Records the Owner set themselves are not touched.
 const OWNER_DOSE_NOTE = 'PestKill standard dose (Owner): Chlorpyriphos 20 ml/L, other liquid concentrates 2.5 ml/L.';
-export const ownerDoseMl = (technical) => (/chlorpyri/i.test(technical || '') ? 20 : 2.5);
-const IS6313 = { termite_pre: { rate_horizontal: 5, rate_vertical: 7.5, rate_running: 2.25 }, termite_post: { rate_running: 2.25 } };
+const LABEL_DOSE_KEY = 'catalog:doses-label-1';
+export const is6313Ml = (technical, formulation) => {
+  if (!/^(EC|SC|EW|CS)$/i.test(formulation || '') || !/chlorpyri(f|ph)os/i.test(technical || '')) return null;
+  const m = /(\d+(?:\.\d+)?)\s*%/.exec(technical || '');
+  const pct = m ? Number(m[1]) : null;
+  if (!pct || pct <= 1) return null;
+  return Math.round((1 / pct) * 1000 * 10) / 10;
+};
 
-const applyOwnerDoseRule = async () => {
-  if (await db.get('SELECT 1 FROM app_settings WHERE key = ?', OWNER_DOSE_KEY)) return null;
-  const products = await db.all('SELECT id, brand, name, technical, formulation, category FROM products WHERE is_active = 1 ORDER BY id');
-  const first = new Map();
-  for (const p of products) { const k = `${p.brand}|${p.name}`.toLowerCase(); if (!first.has(k)) first.set(k, p); }
-  let n = 0;
-  for (const p of first.values()) {
-    if (!LIQUID_CONCENTRATES.has(String(p.formulation || '').toUpperCase())) continue;
-    const ml = ownerDoseMl(p.technical);
-    const existing = await db.all('SELECT id FROM dose_records WHERE product_id = ? AND product_per_litre IS NOT NULL', p.id);
-    for (const r of existing) {
-      await db.run(`UPDATE dose_records SET product_per_litre = ?, amount_unit = 'ml', source_note = ?, status = 'verified', verified_at = ${NOW}, updated_at = ${NOW} WHERE id = ?`, ml, OWNER_DOSE_NOTE, r.id);
-      n += 1;
-    }
-    if (existing.length) continue;
-    const termite = /termite/i.test(p.category || '') || /chlorpyri/i.test(p.technical || '');
-    for (const act of termite ? ['termite_pre', 'termite_post'] : ['general']) {
-      const vals = Object.fromEntries(DOSE_COLS.map((k) => [k, null]));
-      vals.product_per_litre = ml;
-      if (termite) Object.assign(vals, IS6313[act]);
-      await db.run(`INSERT INTO dose_records (product_id, activity, method, amount_unit, notes, source_note, status, verified_at, updated_at, ${DOSE_COLS.join(', ')})
-        VALUES (?, ?, ?, 'ml', NULL, ?, 'verified', ${NOW}, ${NOW}, ${DOSE_COLS.map(() => '?').join(', ')})`,
-      p.id, act, termite ? 'Soil treatment (IS 6313)' : 'Residual spray', OWNER_DOSE_NOTE, ...DOSE_COLS.map((c) => vals[c]));
-      n += 1;
-    }
+export const restoreLabelDoses = async () => {
+  if (await db.get('SELECT 1 FROM app_settings WHERE key = ?', LABEL_DOSE_KEY)) return null;
+  const seed = JSON.parse(fs.readFileSync(path.join(__dirname, 'data/doseSeed.json'), 'utf8'));
+  const products = await db.all('SELECT id, brand, name, technical FROM products WHERE is_active = 1 ORDER BY id');
+  const plan = new Map();
+  for (const row of brochureDosePlan(products, seed)) {
+    const k = `${row.product.brand}|${row.product.name}|${row.activity}`.toLowerCase();
+    if (!plan.has(k)) plan.set(k, row);
   }
-  await db.run('INSERT INTO app_settings (key, value) VALUES (?, ?) ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value', OWNER_DOSE_KEY, JSON.stringify({ records: n }));
-  console.log(`Owner standard doses applied: ${n}`);
-  return n;
+  const recs = await db.all(`SELECT d.id, d.activity, p.brand, p.name, p.technical, p.formulation FROM dose_records d
+    JOIN products p ON p.id = d.product_id WHERE d.source_note = ?`, OWNER_DOSE_NOTE);
+  const out = { label: 0, is6313: 0, removed: 0, no_label: [] };
+  for (const r of recs) {
+    const row = plan.get(`${r.brand}|${r.name}|${r.activity}`.toLowerCase());
+    if (row && await db.get('SELECT 1 FROM dose_records WHERE product_id = (SELECT product_id FROM dose_records WHERE id = ?) AND activity = ? AND method = ? AND id <> ?',
+      r.id, r.activity, row.method, r.id)) {
+      await db.run('DELETE FROM dose_records WHERE id = ?', r.id); // the label record is already there
+      out.label += 1;
+      continue;
+    }
+    if (row) {
+      await db.run(`UPDATE dose_records SET method = ?, amount_unit = ?, notes = ?, source_note = ?, updated_at = ${NOW},
+        ${DOSE_COLS.map((c) => `${c} = ?`).join(', ')} WHERE id = ?`,
+      row.method, row.unit, row.notes, row.src, ...DOSE_COLS.map((c) => row.vals[c]), r.id);
+      out.label += 1;
+      continue;
+    }
+    const ml = ['termite_pre', 'termite_post'].includes(r.activity) ? is6313Ml(r.technical, r.formulation) : null;
+    if (ml) {
+      const pct = Math.round((1000 / ml) * 100) / 100;
+      await db.run(`UPDATE dose_records SET product_per_litre = ?, amount_unit = 'ml', source_note = ?, updated_at = ${NOW} WHERE id = ?`,
+        ml, `IS 6313 (Part 2/3) : 2001: Chlorpyrifos 1.0% a.i. in the finished emulsion (${pct}% concentrate: 1.0 / ${pct} x 1000 = ${ml} ml per litre). Check this product's own label.`, r.id);
+      out.is6313 += 1;
+      continue;
+    }
+    await db.run('DELETE FROM dose_records WHERE id = ?', r.id);
+    out.removed += 1;
+    const label = `${r.brand} ${r.name}`;
+    if (!out.no_label.includes(label)) out.no_label.push(label);
+  }
+  await db.run('INSERT INTO app_settings (key, value) VALUES (?, ?) ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value', LABEL_DOSE_KEY, JSON.stringify(out));
+  if (recs.length) console.log(`Label doses restored: ${JSON.stringify({ ...out, no_label: out.no_label.length })}`);
+  return out;
 };
 
 // Login-token signing key. Uses JWT_SECRET when it is set to 32+ characters; otherwise a random
@@ -1115,7 +1135,7 @@ export const initDb = async () => {
   await applyHeranbaBrochure();
   await applyHeranbaMrps();
   await applyBrochureDoses();
-  await applyOwnerDoseRule();
+  await restoreLabelDoses();
   await seedRegistry();
   await seedMrpSources();
   return db;

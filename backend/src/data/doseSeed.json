@@ -1,44 +1,707 @@
-{"version": "doses-arbuda-envu-1",
- "is6313": {"termite_pre": {"rate_horizontal": 5, "rate_vertical": 7.5, "rate_running": 2.25},
-            "termite_post": {"rate_running": 2.25},
-            "note": "Solution volumes per IS 6313 (Part 2/3) : 2001; dilution from the product label."},
+{
+ "version": "doses-arbuda-envu-heranba-2",
+ "is6313": {
+  "termite_pre": {
+   "rate_horizontal": 5,
+   "rate_vertical": 7.5,
+   "rate_running": 2.25
+  },
+  "termite_post": {
+   "rate_running": 2.25
+  },
+  "note": "Solution volumes per IS 6313 (Part 2/3) : 2001; dilution from the product label."
+ },
  "records": [
- {"brand":"Arbuda","name":"Roachnil","activities":["cockroach","general","mosquito_residual"],"method":"Residual spray, indoor and outdoor","unit":"ml","product_per_litre":10,"src":"Arbuda brochure"},
- {"brand":"Arbuda","name":"Flyquit","activities":["general","cockroach"],"method":"Residual spray","unit":"ml","product_per_litre":25,"src":"Arbuda brochure"},
- {"brand":"Arbuda","name":"Roachbait Gel","activities":["spot_bait"],"method":"Gel dots 1.5–2 ft apart","unit":"g","amount_per_sqm":0.5,"notes":"Label: 0.3–0.5 g per m² (3–4 dots); 0.5 used for heavy infestation.","src":"Arbuda brochure"},
- {"brand":"Arbuda","name":"Deltafog","activities":["fogging"],"method":"Thermal fogging (diesel)","unit":"ml","product_per_ha":50,"diluent_per_ha":10,"src":"Arbuda brochure"},
- {"brand":"Arbuda","name":"Deltafog","activities":["fogging"],"method":"ULV fogging (diesel)","unit":"ml","product_per_ha":50,"diluent_per_ha":0.5,"src":"Arbuda brochure"},
- {"brand":"Arbuda","name":"Mosquil","activities":["cockroach","general","mosquito_residual"],"method":"Residual spray","unit":"ml","product_per_litre":10,"src":"Arbuda brochure"},
- {"brand":"Arbuda","name":"Termiquit","activities":["termite_pre","termite_post"],"method":"Anti-termite soil treatment","unit":"ml","product_per_litre":2.1,"is6313":true,"src":"Arbuda brochure"},
- {"brand":"Arbuda","name":"Termaout","activities":["termite_pre"],"method":"Pre-construction treatment","unit":"ml","product_per_litre":25,"is6313":true,"src":"Arbuda brochure"},
- {"brand":"Arbuda","name":"Termaout","activities":["termite_post"],"method":"Post-construction treatment","unit":"ml","product_per_litre":15,"is6313":true,"src":"Arbuda brochure"},
- {"brand":"Arbuda","name":"Termi-Secure","activities":["termite_pre"],"method":"Pre-construction treatment","unit":"ml","product_per_litre":20,"is6313":true,"src":"Arbuda brochure"},
- {"brand":"Arbuda","name":"Fly Bait","activities":["spot_bait"],"method":"Scatter bait where flies gather","unit":"g","amount_per_sqm":2,"notes":"Label: 1–2 g per m²; 2 used for heavy infestation.","src":"Arbuda brochure"},
- {"brand":"Arbuda","name":"Rat Bait","activities":["rodent"],"method":"Bait station / burrow","unit":"g","bait_per_point":50,"src":"Arbuda brochure"},
- {"brand":"Arbuda","name":"Fytox","activities":["spot_bait"],"method":"Dusting with a duster","unit":"g","amount_per_sqm":20,"notes":"Label: 10–20 g per m²; 20 used for heavy infestation.","src":"Arbuda brochure"},
- {"brand":"Arbuda","name":"Arban TC","activities":["termite_pre","termite_post"],"method":"Anti-termite soil treatment","unit":"ml","product_per_litre":50,"is6313":true,"src":"Arbuda brochure"},
- {"brand":"Arbuda","name":"Invader","activities":["cockroach","general","mosquito_residual"],"method":"Residual spray on surfaces","unit":"ml","product_per_litre":20,"src":"Arbuda brochure"},
- {"brand":"Arbuda","name":"Bait-O-Roach Gel","activities":["spot_bait"],"method":"Gel dots 2–3 ft apart","unit":"g","amount_per_sqm":0.5,"notes":"Label: 0.3–0.5 g per m²; 0.5 used for heavy infestation.","src":"Arbuda brochure"},
- {"brand":"Envu","name":"Temprid SC","activities":["bedbug","cockroach","general"],"method":"Residual spray","unit":"ml","product_per_litre":4,"rate_horizontal":0.05,"src":"Envu catalogue 2024"},
- {"brand":"Envu","name":"Responsar SC","activities":["cockroach","general","mosquito_residual"],"method":"Residual spray (porous surfaces)","unit":"ml","product_per_litre":20,"rate_horizontal":0.05,"notes":"Non-porous surfaces: 1 L covers 40 m² (0.025 L/m²).","src":"Envu catalogue 2024"},
- {"brand":"Envu","name":"K-Othrine Flow","activities":["cockroach","general","mosquito_residual"],"method":"Residual spray","unit":"ml","product_per_litre":10,"rate_horizontal":0.05,"notes":"Label: 1 L of solution covers 10–20 m² (0.05–0.1 L/m²).","src":"Envu catalogue 2024"},
- {"brand":"Envu","name":"Solfac EW","activities":["cockroach","general","mosquito_residual"],"method":"Residual spray","unit":"ml","product_per_litre":8,"rate_horizontal":0.05,"src":"Envu catalogue 2024"},
- {"brand":"Envu","name":"K-Othrine WG","activities":["cockroach","mosquito_residual"],"method":"Residual spray (heavy infestation)","unit":"g","product_per_litre":2,"rate_horizontal":0.05,"notes":"Light infestation: 25 ml/m² (1 L covers 40 m²).","src":"Envu catalogue 2024"},
- {"brand":"Envu","name":"Solfac WP","activities":["mosquito_residual"],"method":"Indoor residual spray, public health","unit":"g","product_per_litre":12.5,"rate_horizontal":0.02,"src":"Envu catalogue 2024"},
- {"brand":"Envu","name":"Solfac WP","activities":["general","cockroach"],"method":"House flies, cockroaches, mosquitoes in houses","unit":"g","product_per_litre":4,"rate_horizontal":0.05,"src":"Envu catalogue 2024"},
- {"brand":"Envu","name":"K-Obiol","activities":["general"],"method":"Grain stacks, warehouse floors and ceilings","unit":"g","product_per_litre":40,"rate_horizontal":0.03,"src":"Envu catalogue 2024"},
- {"brand":"Envu","name":"Premise SC","activities":["termite_pre","termite_post"],"method":"Anti-termite soil treatment","unit":"ml","product_per_litre":2.1,"is6313":true,"src":"Envu catalogue 2024"},
- {"brand":"Envu","name":"Agenda EC","activities":["termite_pre"],"method":"Pre-construction treatment","unit":"ml","product_per_litre":25,"is6313":true,"src":"Envu catalogue 2024"},
- {"brand":"Envu","name":"Agenda EC","activities":["termite_post"],"method":"Post-construction treatment","unit":"ml","product_per_litre":15,"is6313":true,"src":"Envu catalogue 2024"},
- {"brand":"Envu","name":"Maxforce Forte","activities":["spot_bait"],"method":"Gel spots of 100 mg (about 5 mm)","unit":"g","amount_per_sqm":0.3,"notes":"German cockroach 1–2 spots/m², American 2–3 spots/m²; 3 spots (0.3 g) used.","src":"Envu catalogue 2024"},
- {"brand":"Envu","name":"Maxforce Fusion","activities":["spot_bait"],"method":"Gel spots of 100 mg (about 5 mm)","unit":"g","amount_per_sqm":0.3,"notes":"German cockroach 1–2 spots/m², American 2–3 spots/m²; 3 spots (0.3 g) used.","src":"Envu catalogue 2024"},
- {"brand":"Envu","name":"Maxforce Quantum","activities":["spot_bait"],"method":"Ant gel spot per m²","unit":"g","amount_per_sqm":0.3,"notes":"Low infestation 200 mg/m²; moderate to high 300 mg/m².","src":"Envu catalogue 2024"},
- {"brand":"Envu","name":"Quick Bayt","activities":["spot_bait"],"method":"Paint-on strips for flies","unit":"g","amount_per_sqm":2,"notes":"200 g mixed in 150 ml warm water covers about 100 m².","src":"Envu catalogue 2024"},
- {"brand":"Envu","name":"Racumin Sure","activities":["rodent"],"method":"1 wax block per rat or mouse","unit":"g","bait_per_point":16.7,"notes":"100 g = 6 blocks; 2 blocks for a bandicoot.","src":"Envu catalogue 2024"},
- {"brand":"Envu","name":"Baraki","activities":["larvicide"],"method":"Clean water / domestic containers","unit":"g","product_per_1000l":2,"notes":"0.01 ppm a.i. = 2 g of 0.5% granules per 1000 L. Repeat every 3 weeks.","src":"Envu catalogue 2024"},
- {"brand":"Envu","name":"Baraki","activities":["larvicide"],"method":"Polluted water","unit":"g","product_per_1000l":4,"notes":"0.02 ppm a.i. = 4 g of 0.5% granules per 1000 L. Repeat every 3 weeks.","src":"Envu catalogue 2024"},
- {"brand":"Envu","name":"Aqua K-Othrine","activities":["fogging"],"method":"Thermal fogging (water)","unit":"ml","product_per_ha":25,"diluent_per_ha":10,"notes":"Label: 25 ml in 5–10 L water per hectare.","src":"Envu catalogue 2024"},
- {"brand":"Envu","name":"Aqua K-Othrine","activities":["fogging"],"method":"ULV fogging (water)","unit":"ml","product_per_ha":50,"diluent_per_ha":1,"src":"Envu catalogue 2024"},
- {"brand":"Envu","name":"Kingfog ULV","activities":["fogging"],"method":"Thermal fogging","unit":"ml","product_per_ha":50,"diluent_per_ha":10,"src":"Envu catalogue 2024"},
- {"brand":"Envu","name":"Kingfog ULV","activities":["fogging"],"method":"ULV fogging","unit":"ml","product_per_ha":50,"diluent_per_ha":0.5,"src":"Envu catalogue 2024"}
-]}
+  {
+   "brand": "Arbuda",
+   "name": "Roachnil",
+   "activities": [
+    "cockroach",
+    "general",
+    "mosquito_residual"
+   ],
+   "method": "Residual spray, indoor and outdoor",
+   "unit": "ml",
+   "product_per_litre": 10,
+   "src": "Arbuda brochure"
+  },
+  {
+   "brand": "Arbuda",
+   "name": "Flyquit",
+   "activities": [
+    "general",
+    "cockroach"
+   ],
+   "method": "Residual spray",
+   "unit": "ml",
+   "product_per_litre": 25,
+   "src": "Arbuda brochure"
+  },
+  {
+   "brand": "Arbuda",
+   "name": "Roachbait Gel",
+   "activities": [
+    "spot_bait"
+   ],
+   "method": "Gel dots 1.5–2 ft apart",
+   "unit": "g",
+   "amount_per_sqm": 0.5,
+   "notes": "Label: 0.3–0.5 g per m² (3–4 dots); 0.5 used for heavy infestation.",
+   "src": "Arbuda brochure"
+  },
+  {
+   "brand": "Arbuda",
+   "name": "Deltafog",
+   "activities": [
+    "fogging"
+   ],
+   "method": "Thermal fogging (diesel)",
+   "unit": "ml",
+   "product_per_ha": 50,
+   "diluent_per_ha": 10,
+   "src": "Arbuda brochure"
+  },
+  {
+   "brand": "Arbuda",
+   "name": "Deltafog",
+   "activities": [
+    "fogging"
+   ],
+   "method": "ULV fogging (diesel)",
+   "unit": "ml",
+   "product_per_ha": 50,
+   "diluent_per_ha": 0.5,
+   "src": "Arbuda brochure"
+  },
+  {
+   "brand": "Arbuda",
+   "name": "Mosquil",
+   "activities": [
+    "cockroach",
+    "general",
+    "mosquito_residual"
+   ],
+   "method": "Residual spray",
+   "unit": "ml",
+   "product_per_litre": 10,
+   "src": "Arbuda brochure"
+  },
+  {
+   "brand": "Arbuda",
+   "name": "Termiquit",
+   "activities": [
+    "termite_pre",
+    "termite_post"
+   ],
+   "method": "Anti-termite soil treatment",
+   "unit": "ml",
+   "product_per_litre": 2.1,
+   "is6313": true,
+   "src": "Arbuda brochure"
+  },
+  {
+   "brand": "Arbuda",
+   "name": "Termaout",
+   "activities": [
+    "termite_pre"
+   ],
+   "method": "Pre-construction treatment",
+   "unit": "ml",
+   "product_per_litre": 25,
+   "is6313": true,
+   "src": "Arbuda brochure"
+  },
+  {
+   "brand": "Arbuda",
+   "name": "Termaout",
+   "activities": [
+    "termite_post"
+   ],
+   "method": "Post-construction treatment",
+   "unit": "ml",
+   "product_per_litre": 15,
+   "is6313": true,
+   "src": "Arbuda brochure"
+  },
+  {
+   "brand": "Arbuda",
+   "name": "Termi-Secure",
+   "activities": [
+    "termite_pre"
+   ],
+   "method": "Pre-construction treatment",
+   "unit": "ml",
+   "product_per_litre": 20,
+   "is6313": true,
+   "src": "Arbuda brochure"
+  },
+  {
+   "brand": "Arbuda",
+   "name": "Fly Bait",
+   "activities": [
+    "spot_bait"
+   ],
+   "method": "Scatter bait where flies gather",
+   "unit": "g",
+   "amount_per_sqm": 2,
+   "notes": "Label: 1–2 g per m²; 2 used for heavy infestation.",
+   "src": "Arbuda brochure"
+  },
+  {
+   "brand": "Arbuda",
+   "name": "Rat Bait",
+   "activities": [
+    "rodent"
+   ],
+   "method": "Bait station / burrow",
+   "unit": "g",
+   "bait_per_point": 50,
+   "src": "Arbuda brochure"
+  },
+  {
+   "brand": "Arbuda",
+   "name": "Fytox",
+   "activities": [
+    "spot_bait"
+   ],
+   "method": "Dusting with a duster",
+   "unit": "g",
+   "amount_per_sqm": 20,
+   "notes": "Label: 10–20 g per m²; 20 used for heavy infestation.",
+   "src": "Arbuda brochure"
+  },
+  {
+   "brand": "Arbuda",
+   "name": "Arban TC",
+   "activities": [
+    "termite_pre",
+    "termite_post"
+   ],
+   "method": "Anti-termite soil treatment",
+   "unit": "ml",
+   "product_per_litre": 50,
+   "is6313": true,
+   "src": "Arbuda brochure"
+  },
+  {
+   "brand": "Arbuda",
+   "name": "Invader",
+   "activities": [
+    "cockroach",
+    "general",
+    "mosquito_residual"
+   ],
+   "method": "Residual spray on surfaces",
+   "unit": "ml",
+   "product_per_litre": 20,
+   "src": "Arbuda brochure"
+  },
+  {
+   "brand": "Arbuda",
+   "name": "Bait-O-Roach Gel",
+   "activities": [
+    "spot_bait"
+   ],
+   "method": "Gel dots 2–3 ft apart",
+   "unit": "g",
+   "amount_per_sqm": 0.5,
+   "notes": "Label: 0.3–0.5 g per m²; 0.5 used for heavy infestation.",
+   "src": "Arbuda brochure"
+  },
+  {
+   "brand": "Envu",
+   "name": "Temprid SC",
+   "activities": [
+    "bedbug",
+    "cockroach",
+    "general"
+   ],
+   "method": "Residual spray",
+   "unit": "ml",
+   "product_per_litre": 4,
+   "rate_horizontal": 0.05,
+   "src": "Envu catalogue 2024"
+  },
+  {
+   "brand": "Envu",
+   "name": "Responsar SC",
+   "activities": [
+    "cockroach",
+    "general",
+    "mosquito_residual"
+   ],
+   "method": "Residual spray (porous surfaces)",
+   "unit": "ml",
+   "product_per_litre": 20,
+   "rate_horizontal": 0.05,
+   "notes": "Non-porous surfaces: 1 L covers 40 m² (0.025 L/m²).",
+   "src": "Envu catalogue 2024"
+  },
+  {
+   "brand": "Envu",
+   "name": "K-Othrine Flow",
+   "activities": [
+    "cockroach",
+    "general",
+    "mosquito_residual"
+   ],
+   "method": "Residual spray",
+   "unit": "ml",
+   "product_per_litre": 10,
+   "rate_horizontal": 0.05,
+   "notes": "Label: 1 L of solution covers 10–20 m² (0.05–0.1 L/m²).",
+   "src": "Envu catalogue 2024"
+  },
+  {
+   "brand": "Envu",
+   "name": "Solfac EW",
+   "activities": [
+    "cockroach",
+    "general",
+    "mosquito_residual"
+   ],
+   "method": "Residual spray",
+   "unit": "ml",
+   "product_per_litre": 8,
+   "rate_horizontal": 0.05,
+   "src": "Envu catalogue 2024"
+  },
+  {
+   "brand": "Envu",
+   "name": "K-Othrine WG",
+   "activities": [
+    "cockroach",
+    "mosquito_residual"
+   ],
+   "method": "Residual spray (heavy infestation)",
+   "unit": "g",
+   "product_per_litre": 2,
+   "rate_horizontal": 0.05,
+   "notes": "Light infestation: 25 ml/m² (1 L covers 40 m²).",
+   "src": "Envu catalogue 2024"
+  },
+  {
+   "brand": "Envu",
+   "name": "Solfac WP",
+   "activities": [
+    "mosquito_residual"
+   ],
+   "method": "Indoor residual spray, public health",
+   "unit": "g",
+   "product_per_litre": 12.5,
+   "rate_horizontal": 0.02,
+   "src": "Envu catalogue 2024"
+  },
+  {
+   "brand": "Envu",
+   "name": "Solfac WP",
+   "activities": [
+    "general",
+    "cockroach"
+   ],
+   "method": "House flies, cockroaches, mosquitoes in houses",
+   "unit": "g",
+   "product_per_litre": 4,
+   "rate_horizontal": 0.05,
+   "src": "Envu catalogue 2024"
+  },
+  {
+   "brand": "Envu",
+   "name": "K-Obiol",
+   "activities": [
+    "general"
+   ],
+   "method": "Grain stacks, warehouse floors and ceilings",
+   "unit": "g",
+   "product_per_litre": 40,
+   "rate_horizontal": 0.03,
+   "src": "Envu catalogue 2024"
+  },
+  {
+   "brand": "Envu",
+   "name": "Premise SC",
+   "activities": [
+    "termite_pre",
+    "termite_post"
+   ],
+   "method": "Anti-termite soil treatment",
+   "unit": "ml",
+   "product_per_litre": 2.1,
+   "is6313": true,
+   "src": "Envu catalogue 2024"
+  },
+  {
+   "brand": "Envu",
+   "name": "Agenda EC",
+   "activities": [
+    "termite_pre"
+   ],
+   "method": "Pre-construction treatment",
+   "unit": "ml",
+   "product_per_litre": 25,
+   "is6313": true,
+   "src": "Envu catalogue 2024"
+  },
+  {
+   "brand": "Envu",
+   "name": "Agenda EC",
+   "activities": [
+    "termite_post"
+   ],
+   "method": "Post-construction treatment",
+   "unit": "ml",
+   "product_per_litre": 15,
+   "is6313": true,
+   "src": "Envu catalogue 2024"
+  },
+  {
+   "brand": "Envu",
+   "name": "Maxforce Forte",
+   "activities": [
+    "spot_bait"
+   ],
+   "method": "Gel spots of 100 mg (about 5 mm)",
+   "unit": "g",
+   "amount_per_sqm": 0.3,
+   "notes": "German cockroach 1–2 spots/m², American 2–3 spots/m²; 3 spots (0.3 g) used.",
+   "src": "Envu catalogue 2024"
+  },
+  {
+   "brand": "Envu",
+   "name": "Maxforce Fusion",
+   "activities": [
+    "spot_bait"
+   ],
+   "method": "Gel spots of 100 mg (about 5 mm)",
+   "unit": "g",
+   "amount_per_sqm": 0.3,
+   "notes": "German cockroach 1–2 spots/m², American 2–3 spots/m²; 3 spots (0.3 g) used.",
+   "src": "Envu catalogue 2024"
+  },
+  {
+   "brand": "Envu",
+   "name": "Maxforce Quantum",
+   "activities": [
+    "spot_bait"
+   ],
+   "method": "Ant gel spot per m²",
+   "unit": "g",
+   "amount_per_sqm": 0.3,
+   "notes": "Low infestation 200 mg/m²; moderate to high 300 mg/m².",
+   "src": "Envu catalogue 2024"
+  },
+  {
+   "brand": "Envu",
+   "name": "Quick Bayt",
+   "activities": [
+    "spot_bait"
+   ],
+   "method": "Paint-on strips for flies",
+   "unit": "g",
+   "amount_per_sqm": 2,
+   "notes": "200 g mixed in 150 ml warm water covers about 100 m².",
+   "src": "Envu catalogue 2024"
+  },
+  {
+   "brand": "Envu",
+   "name": "Racumin Sure",
+   "activities": [
+    "rodent"
+   ],
+   "method": "1 wax block per rat or mouse",
+   "unit": "g",
+   "bait_per_point": 16.7,
+   "notes": "100 g = 6 blocks; 2 blocks for a bandicoot.",
+   "src": "Envu catalogue 2024"
+  },
+  {
+   "brand": "Envu",
+   "name": "Baraki",
+   "activities": [
+    "larvicide"
+   ],
+   "method": "Clean water / domestic containers",
+   "unit": "g",
+   "product_per_1000l": 2,
+   "notes": "0.01 ppm a.i. = 2 g of 0.5% granules per 1000 L. Repeat every 3 weeks.",
+   "src": "Envu catalogue 2024"
+  },
+  {
+   "brand": "Envu",
+   "name": "Baraki",
+   "activities": [
+    "larvicide"
+   ],
+   "method": "Polluted water",
+   "unit": "g",
+   "product_per_1000l": 4,
+   "notes": "0.02 ppm a.i. = 4 g of 0.5% granules per 1000 L. Repeat every 3 weeks.",
+   "src": "Envu catalogue 2024"
+  },
+  {
+   "brand": "Envu",
+   "name": "Aqua K-Othrine",
+   "activities": [
+    "fogging"
+   ],
+   "method": "Thermal fogging (water)",
+   "unit": "ml",
+   "product_per_ha": 25,
+   "diluent_per_ha": 10,
+   "notes": "Label: 25 ml in 5–10 L water per hectare.",
+   "src": "Envu catalogue 2024"
+  },
+  {
+   "brand": "Envu",
+   "name": "Aqua K-Othrine",
+   "activities": [
+    "fogging"
+   ],
+   "method": "ULV fogging (water)",
+   "unit": "ml",
+   "product_per_ha": 50,
+   "diluent_per_ha": 1,
+   "src": "Envu catalogue 2024"
+  },
+  {
+   "brand": "Envu",
+   "name": "Kingfog ULV",
+   "activities": [
+    "fogging"
+   ],
+   "method": "Thermal fogging",
+   "unit": "ml",
+   "product_per_ha": 50,
+   "diluent_per_ha": 10,
+   "src": "Envu catalogue 2024"
+  },
+  {
+   "brand": "Envu",
+   "name": "Kingfog ULV",
+   "activities": [
+    "fogging"
+   ],
+   "method": "ULV fogging",
+   "unit": "ml",
+   "product_per_ha": 50,
+   "diluent_per_ha": 0.5,
+   "src": "Envu catalogue 2024"
+  },
+  {
+   "brand": "Heranba",
+   "name": "Deltaflow",
+   "activities": [
+    "cockroach",
+    "general",
+    "mosquito_residual"
+   ],
+   "method": "Residual spray",
+   "unit": "ml",
+   "product_per_litre": 10,
+   "notes": "Label: surface treatment 10 ml per litre of water. Bed nets: 10 ml in 500 ml water (synthetic, single net).",
+   "src": "Heranba Public Health brochure (26-03-2025)"
+  },
+  {
+   "brand": "Heranba",
+   "name": "Spectra",
+   "activities": [
+    "cockroach",
+    "general",
+    "mosquito_residual"
+   ],
+   "method": "Residual spray",
+   "unit": "ml",
+   "product_per_litre": 10,
+   "rate_horizontal": 0.02,
+   "notes": "Label: 10–20 ml per litre of water covers 50 m².",
+   "src": "Heranba Public Health brochure (26-03-2025)"
+  },
+  {
+   "brand": "Heranba",
+   "name": "Baxstorm",
+   "activities": [
+    "cockroach",
+    "general",
+    "mosquito_residual"
+   ],
+   "method": "Residual spray (porous surfaces)",
+   "unit": "ml",
+   "product_per_litre": 20,
+   "rate_horizontal": 0.05,
+   "notes": "Label: 1 L covers 20 m² porous or 40 m² non-porous surface.",
+   "src": "Heranba Public Health brochure (26-03-2025)"
+  },
+  {
+   "brand": "Heranba",
+   "name": "Control X",
+   "activities": [
+    "cockroach",
+    "general",
+    "mosquito_residual"
+   ],
+   "method": "Residual spray",
+   "unit": "ml",
+   "product_per_litre": 20,
+   "notes": "Label: 20 ml per litre of water.",
+   "src": "Heranba Public Health brochure (26-03-2025)"
+  },
+  {
+   "brand": "Heranba",
+   "name": "Stormguard",
+   "activities": [
+    "bedbug",
+    "cockroach",
+    "general"
+   ],
+   "method": "Residual spray",
+   "unit": "ml",
+   "product_per_litre": 4,
+   "rate_horizontal": 0.05,
+   "notes": "Label: 4 ml per litre of water covers 20 m².",
+   "src": "Heranba Public Health brochure (26-03-2025)"
+  },
+  {
+   "brand": "Heranba",
+   "name": "Flumetrix",
+   "activities": [
+    "cockroach",
+    "general",
+    "mosquito_residual"
+   ],
+   "method": "Residual spray",
+   "unit": "ml",
+   "product_per_litre": 8,
+   "rate_horizontal": 0.05,
+   "notes": "Label: 8 ml in 1 litre of water; 50 ml of solution per m² (1 L covers 20 m²).",
+   "src": "Heranba Public Health brochure (26-03-2025)"
+  },
+  {
+   "brand": "Heranba",
+   "name": "Fligon Plus",
+   "activities": [
+    "general"
+   ],
+   "method": "Residual spray (flies)",
+   "unit": "ml",
+   "product_per_litre": 1.5,
+   "rate_horizontal": 0.5,
+   "notes": "Label: 1.5–2 ml per litre of water covers 2 m².",
+   "src": "Heranba Public Health brochure (26-03-2025)"
+  },
+  {
+   "brand": "Heranba",
+   "name": "Protex",
+   "activities": [
+    "bedbug",
+    "cockroach",
+    "general"
+   ],
+   "method": "Residual spray",
+   "unit": "ml",
+   "product_per_litre": 25,
+   "rate_horizontal": 0.05,
+   "notes": "Label: 25–40 ml per litre of water; 50 ml of solution per m².",
+   "src": "Heranba Public Health brochure (26-03-2025)"
+  },
+  {
+   "brand": "Heranba",
+   "name": "Strikon 10 CS",
+   "activities": [
+    "general",
+    "mosquito_residual"
+   ],
+   "method": "Residual spray",
+   "unit": "ml",
+   "product_per_litre": 12.5,
+   "notes": "Label: 12.5 ml in 1 litre of water to cover 500 m².",
+   "src": "Heranba Public Health brochure (26-03-2025)"
+  },
+  {
+   "brand": "Heranba",
+   "name": "Bloom",
+   "activities": [
+    "cockroach",
+    "general"
+   ],
+   "method": "Residual spray",
+   "unit": "g",
+   "product_per_litre": 1.6,
+   "notes": "Label: 1.6 g per litre of water.",
+   "src": "Heranba Public Health brochure (26-03-2025)"
+  },
+  {
+   "brand": "Heranba",
+   "name": "Heraban-TC",
+   "activities": [
+    "termite_pre",
+    "termite_post"
+   ],
+   "method": "Anti-termite soil treatment",
+   "unit": "ml",
+   "product_per_litre": 50,
+   "is6313": true,
+   "src": "Heranba Public Health brochure (26-03-2025)"
+  },
+  {
+   "brand": "Heranba",
+   "name": "Mantra TC",
+   "activities": [
+    "termite_pre",
+    "termite_post"
+   ],
+   "method": "Anti-termite soil treatment",
+   "unit": "ml",
+   "product_per_litre": 2.1,
+   "is6313": true,
+   "src": "Heranba Public Health brochure (26-03-2025)"
+  },
+  {
+   "brand": "Heranba",
+   "name": "Termifinn-TC",
+   "activities": [
+    "termite_pre"
+   ],
+   "method": "Pre-construction treatment",
+   "unit": "ml",
+   "product_per_litre": 20,
+   "is6313": true,
+   "src": "Heranba Public Health brochure (26-03-2025)"
+  },
+  {
+   "brand": "Heranba",
+   "name": "Termifinn-TC",
+   "activities": [
+    "termite_post"
+   ],
+   "method": "Post-construction treatment",
+   "unit": "ml",
+   "product_per_litre": 20,
+   "is6313": true,
+   "src": "Heranba Public Health brochure (26-03-2025)"
+  },
+  {
+   "brand": "Heranba",
+   "name": "Reprove",
+   "activities": [
+    "termite_pre"
+   ],
+   "method": "Pre-construction treatment",
+   "unit": "ml",
+   "product_per_litre": 25,
+   "is6313": true,
+   "src": "Heranba Public Health brochure (26-03-2025)"
+  },
+  {
+   "brand": "Heranba",
+   "name": "Reprove",
+   "activities": [
+    "termite_post"
+   ],
+   "method": "Post-construction treatment",
+   "unit": "ml",
+   "product_per_litre": 15,
+   "is6313": true,
+   "src": "Heranba Public Health brochure (26-03-2025)"
+  }
+ ]
+}

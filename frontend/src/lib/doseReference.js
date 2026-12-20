@@ -52,11 +52,11 @@ export const referenceDose = (activity, product) => {
   const fields = {};
   const sources = {};
   for (const [k, r] of Object.entries(IS_RATES[activity] || {})) { fields[k] = r.value; sources[k] = { source: r.source, note: r.note }; }
-  // Owner's standard dilution: Chlorpyriphos 20 ml/L, every other liquid concentrate 2.5 ml/L.
-  if (product && /^(EC|SC|EW|CS|SL|ME)$/i.test(product.formulation || '')) {
-    const value = /chlorpyri/i.test(product.technical || '') ? 20 : 2.5;
-    fields.product_per_litre = value;
-    sources.product_per_litre = { source: 'PestKill standard dose', note: `${value} ml per litre of water` };
+  // Dilution: only where the standard gives one (Chlorpyrifos for termite work). Everything else comes from the label.
+  const dil = isDilution(activity, product);
+  if (dil) {
+    fields.product_per_litre = dil.value;
+    sources.product_per_litre = { source: dil.source, note: dil.note };
   }
   return { fields, sources };
 };
