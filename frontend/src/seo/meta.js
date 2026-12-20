@@ -10,7 +10,8 @@
 ------------------------------------------------------------------- */
 import businessConfig from '../data/businessConfig';
 import { services, pests, sectors, getService, getPest, getSector, RATES } from '../data/catalog';
-import { RESIDENTIAL, RATE_LIST_YEAR, residentialRate } from '../data/pricing';
+import { RESIDENTIAL, RATE_LIST_YEAR, residentialRate, AMC } from '../data/pricing';
+import { JAIPUR_COMMERCIAL, getJaipurCommercial, commercialPath, commercialFaqs, rateLinesFor, AMC_FAQS, COMMERCIAL_HUB_PATH, QUOTE_PATH, AMC_PATH, SAMPLES_PATH } from '../data/commercial';
 import { extraServices } from '../data/extraServices';
 import { CITIES, REGIONS, getCity, cityPath, cityFaqs } from '../data/rajasthan';
 import { JAIPUR_AREAS, getJaipurArea, jaipurAreaPath, areaFaqs } from '../data/jaipurAreas';
@@ -28,6 +29,7 @@ const inr = (n) => `₹${n.toLocaleString('en-IN')}`;
 const homeFrom = inr(RATES.home['1BHK']);
 const termiteFrom = `₹${RATES.termitePost.min}/sq.ft`;
 const DEFAULT_IMAGE = media.technician.src;
+const amcFrom = inr(Math.min(...AMC.filter((a) => a.price).map((a) => a.price)));
 
 const clip = (s, n = 158) => (s.length <= n ? s : `${s.slice(0, s.lastIndexOf(' ', n - 1))}…`);
 
@@ -211,6 +213,27 @@ const STATIC = {
     description: 'Audit-ready pest control for food plants, hotels, hospitals, pharma, warehouses, offices, schools and builders. Annual contracts, service reports and certificates.',
     crumbs: [{ name: 'For business', path: '/business' }],
   },
+  [QUOTE_PATH]: {
+    title: 'Business Pest Control Quote & Free Site Survey, Jaipur | PestKill',
+    description: `Get a written pest control quotation for your restaurant, hotel, hospital, godown, factory or office. Free site survey in Jaipur, AMC from ${amcFrom} per month + GST.`,
+    crumbs: [{ name: 'For business', path: '/business' }, { name: 'Business quote', path: QUOTE_PATH }],
+  },
+  [AMC_PATH]: {
+    title: 'Pest Control AMC Plans for Businesses in Jaipur | PestKill',
+    description: `Annual pest control contracts (AMC) for businesses from ${amcFrom} per month + GST: monthly visits, a service report every visit and audit-ready records. Free site survey.`,
+    crumbs: [{ name: 'For business', path: '/business' }, { name: 'AMC plans', path: AMC_PATH }],
+    schema: [faqPage(AMC_FAQS)],
+  },
+  [SAMPLES_PATH]: {
+    title: 'Sample Pest Control Service Report & Audit Records | PestKill',
+    description: 'See a sample pest control service report, pest sighting log, chemical record with MSDS and bait station map, plus an FSSAI audit checklist for pest control.',
+    crumbs: [{ name: 'For business', path: '/business' }, { name: 'Sample documents', path: SAMPLES_PATH }],
+  },
+  [COMMERCIAL_HUB_PATH]: {
+    title: 'Commercial Pest Control in Jaipur | व्यावसायिक पेस्ट कंट्रोल | PestKill',
+    description: `Commercial pest control in Jaipur for restaurants, hotels, hospitals, godowns, factories and offices. AMC from ${amcFrom}/month + GST, audit-ready reports, free site survey.`,
+    crumbs: [{ name: 'For business', path: '/business' }, { name: 'Commercial pest control in Jaipur', path: COMMERCIAL_HUB_PATH }],
+  },
   '/wood-borer-treatment': {
     title: 'Wood Borer Treatment & Plywood Chemicals, Jaipur | PestKill',
     description: `Wood borer (घुन) treatment for doors, furniture and havelis from ₹${WOOD_RATE.min}–${WOOD_RATE.max}/sq.ft., and wood treatment chemicals for plywood, veneer and handicraft units, with a dose calculator.`,
@@ -349,6 +372,23 @@ const dynamicPage = (path) => {
       crumbs: [{ name: 'Pest library', path: '/pests' }, { name: pest.name, path }],
     };
   }
+  if ((m = /^\/commercial-pest-control-jaipur\/([a-z-]+)$/.exec(path))) {
+    const page = getJaipurCommercial(m[1]);
+    if (!page) return null;
+    const description = `Pest control for ${page.short} in Jaipur: ${page.pests.map((p) => getPest(p.slug)?.name.toLowerCase()).filter(Boolean).join(', ')}. AMC from ${amcFrom}/month + GST, audit-ready reports, free site survey.`;
+    const hours = businessConfig.workingHours.replace(/^Mon-Sat:\s*/, 'Monday to Saturday, ');
+    return {
+      title: `Pest Control for ${page.name} in Jaipur | PestKill`,
+      description,
+      image: pestMedia[page.pests[0].slug]?.src,
+      schema: [
+        serviceSchema({ name: `Pest control for ${page.short} in Jaipur`, description, path,
+          area: { '@type': 'City', name: 'Jaipur' } }),
+        faqPage(commercialFaqs(page, rateLinesFor(page), amcFrom, hours)),
+        breadcrumb([{ name: 'For business', path: '/business' }, { name: 'Jaipur', path: COMMERCIAL_HUB_PATH }, { name: page.name, path }]),
+      ],
+    };
+  }
   if ((m = /^\/business\/([a-z-]+)$/.exec(path))) {
     const sector = getSector(m[1]);
     if (!sector) return null;
@@ -476,6 +516,7 @@ export const PRERENDER_PATHS = [
   ...services.filter((s) => s.path === `/services/${s.slug}` && !STATIC[s.path]).map((s) => s.path),
   ...pests.map((p) => `/pests/${p.slug}`),
   ...sectors.map((s) => `/business/${s.slug}`),
+  ...JAIPUR_COMMERCIAL.map((x) => commercialPath(x.slug)),
   ...BLOG_INDEX.map((p) => `/blog/${p.slug}`),
   ...GUIDES.map((g) => `/knowledge/${g.slug}`),
 ];
@@ -486,7 +527,7 @@ export const SERVER_RENDERED_PATHS = SHOP_LANDING_PATHS;
 /** Pages the sitemap should rank higher. */
 export const sitemapPriority = (path) => {
   if (path === '/') return '1.0';
-  if (path.startsWith('/pest-control/') || ['/termite-control', '/cockroach-control', '/bed-bug-treatment', '/rodent-control', '/services/anti-termite-piping', '/book', '/locations'].includes(path)) return '0.9';
+  if (path.startsWith('/pest-control/') || path.startsWith(COMMERCIAL_HUB_PATH) || ['/termite-control', '/cockroach-control', '/bed-bug-treatment', '/rodent-control', '/services/anti-termite-piping', '/book', '/locations'].includes(path)) return '0.9';
   if (path.startsWith('/services') || path.startsWith('/business') || path.startsWith('/shop/pest/') || path.startsWith('/shop/brand/')) return '0.8';
   return '0.6';
 };

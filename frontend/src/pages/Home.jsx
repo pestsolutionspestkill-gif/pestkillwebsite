@@ -21,6 +21,7 @@ import FormError from '../components/FormError';
 import { REDIRECTS } from '../seo/redirects';
 import HomeShop from '../components/HomeShop';
 import StoreVisit from '../components/StoreVisit';
+import HomeBusiness from '../components/HomeBusiness';
 
 const services = [
   { name: 'Anti-Termite Piping System', slug: 'anti-termite-piping', icon: Layers, desc: 'For new construction: a porous pipe network laid under your foundation. It can be recharged from outside later, with no drilling and no broken floors.', tag: 'New · Pre-construction' },
@@ -113,10 +114,11 @@ const Home = () => {
             Pest-free.<br /><span className="text-gradient">Done properly.</span>
           </p>
           <p className="hero-subtitle fade-up d2">
-            Termite, cockroach, rodent and bed bug control for homes and businesses by trained specialists, with a written treatment report.
+            Pest control contracts for restaurants, hotels, hospitals, godowns, factories and offices, and treatments for homes, by trained specialists with a written report after every visit.
           </p>
           <div className="hero-actions fade-up d3">
-            <Link to="/book" className="btn btn-primary btn-lg">Book Online</Link>
+            <Link to="/business/quote" className="btn btn-primary btn-lg">Business quote</Link>
+            <Link to="/book" className="btn btn-outline btn-lg">Book for home</Link>
             <a href="#inspect" className="link-more">Get a free inspection <ArrowRight size={17} /></a>
           </div>
           <div className="hero-proof fade-up d4">
@@ -137,6 +139,8 @@ const Home = () => {
           </figure>
         </div>
       </section>
+
+      <HomeBusiness />
 
       <PestSlider />
 
@@ -201,15 +205,6 @@ const Home = () => {
       {/* AUDIENCE SPLIT */}
       <section className="section-sm audience-section">
         <div className="container audience-grid">
-          <Link to="/services" className="audience-card">
-            <span className="icon-tile"><HomeIcon size={24} /></span>
-            <div>
-              <span className="audience-kicker">For your home</span>
-              <h3>Residential pest control</h3>
-              <p>Gel and spray treatments with published starting prices and online booking.</p>
-            </div>
-            <span className="audience-cta">Explore home services <ArrowRight size={16} /></span>
-          </Link>
           <Link to="/business" className="audience-card dark">
             <span className="icon-tile"><Building2 size={24} /></span>
             <div>
@@ -218,6 +213,15 @@ const Home = () => {
               <p>Audit-ready programmes for food, healthcare, hospitality, warehouses and offices.</p>
             </div>
             <span className="audience-cta">Explore business solutions <ArrowRight size={16} /></span>
+          </Link>
+          <Link to="/services" className="audience-card">
+            <span className="icon-tile"><HomeIcon size={24} /></span>
+            <div>
+              <span className="audience-kicker">For your home</span>
+              <h3>Residential pest control</h3>
+              <p>Gel and spray treatments with published starting prices and online booking.</p>
+            </div>
+            <span className="audience-cta">Explore home services <ArrowRight size={16} /></span>
           </Link>
         </div>
       </section>

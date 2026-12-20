@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, ClipboardCheck, FileText, UserCheck, CalendarClock, Building, LineChart } from 'lucide-react';
 import { sectors, services } from '../data/catalog';
+import { JAIPUR_COMMERCIAL, commercialPath, QUOTE_PATH, AMC_PATH, SAMPLES_PATH } from '../data/commercial';
 import { sectorMedia } from '../data/media';
 import './Hub.css';
 
@@ -24,8 +25,9 @@ const Business = () => {
           <h1>Commercial pest management <span className="text-gradient">you can audit</span></h1>
           <p>Documented, scheduled pest control programmes for food businesses, healthcare, hospitality, warehouses and offices.</p>
           <div className="hub-hero-actions">
-            <Link to="/book?service=general-pest-control" className="btn btn-primary btn-lg">Request a site survey <ArrowRight size={18} /></Link>
-            <Link to="/integrated-pest-management" className="btn btn-ghost btn-lg">Our IPM approach</Link>
+            <Link to={QUOTE_PATH} className="btn btn-primary btn-lg">Request a free site survey <ArrowRight size={18} /></Link>
+            <Link to={AMC_PATH} className="btn btn-ghost btn-lg">AMC plans and rates</Link>
+            <Link to={SAMPLES_PATH} className="btn btn-ghost btn-lg">Sample audit documents</Link>
           </div>
         </div>
       </section>
@@ -80,6 +82,23 @@ const Business = () => {
             {bizServices.map(({ icon: Icon, ...s }) => (
               <Link key={s.slug} to={s.path} className="chip-link"><Icon size={18} /> {s.name}</Link>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section bg-surface">
+        <div className="container">
+          <div className="section-head">
+            <span className="eyebrow">In Jaipur</span>
+            <h2 className="section-title">Commercial pest control <span className="text-gradient">in Jaipur</span></h2>
+          </div>
+          <div className="chip-links">
+            {JAIPUR_COMMERCIAL.map((p) => (
+              <Link key={p.slug} to={commercialPath(p.slug)} className="chip-link">{p.name}</Link>
+            ))}
+          </div>
+          <div className="hub-hero-actions">
+            <Link to={QUOTE_PATH} className="btn btn-primary btn-lg">Get a quote for your site <ArrowRight size={18} /></Link>
           </div>
         </div>
       </section>

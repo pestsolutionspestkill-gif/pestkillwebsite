@@ -2,6 +2,7 @@ import { Link, useParams, Navigate } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, AlertTriangle, CheckCircle, FileCheck2, Phone } from 'lucide-react';
 import { sectors, getSector, getPest } from '../data/catalog';
 import businessConfig from '../data/businessConfig';
+import { QUOTE_PATH, SAMPLES_PATH, AMC_PATH } from '../data/commercial';
 import { sectorMedia, creditLine } from '../data/media';
 import './Hub.css';
 
@@ -53,7 +54,7 @@ const SectorPage = () => {
             </div>
             <div className="hub-block">
               <h2><FileCheck2 size={22} /> Documentation</h2>
-              <p className="hub-lead">{sector.compliance} We share service reports after every visit and keep chemical details on record.</p>
+              <p className="hub-lead">{sector.compliance} We share service reports after every visit and keep chemical details on record. <Link to={SAMPLES_PATH}>See sample documents</Link> or <Link to={AMC_PATH}>compare AMC plans</Link>.</p>
             </div>
             <div className="hub-block">
               <h2>Key pests in this sector</h2>
@@ -70,7 +71,7 @@ const SectorPage = () => {
               <span className="eyebrow light">Free site survey</span>
               <h3>Get a written proposal</h3>
               <p>Our specialist inspects your site and shares a programme with visit schedule and pricing.</p>
-              <Link to="/contact" className="btn btn-primary btn-block">Request survey <ArrowRight size={16} /></Link>
+              <Link to={`${QUOTE_PATH}?sector=${sector.slug}`} className="btn btn-primary btn-block">Request survey <ArrowRight size={16} /></Link>
               <a href={`tel:${businessConfig.phoneNumber}`} className="hub-aside-link"><Phone size={14} /> {businessConfig.phoneNumber}</a>
             </div>
             <div className="hub-aside-card">

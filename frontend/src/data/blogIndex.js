@@ -2,6 +2,27 @@
 // Keep in step with the posts in pages/Blog.jsx and pages/BlogDetail.jsx.
 export const BLOG_INDEX = [
   {
+    slug: "fssai-pest-control-rules-restaurants-jaipur",
+    title: "FSSAI Pest Control Rules for Restaurants in Jaipur: What Records to Keep",
+    excerpt: "What FSSAI Schedule 4 expects on pest control, the records an inspector can ask for, and how an AMC from ₹3,500 per month keeps them ready.",
+    category: "Commercial",
+    date: "2026-12-20"
+  },
+  {
+    slug: "warehouse-godown-pest-control-jaipur",
+    title: "Warehouse and Godown Pest Control in Jaipur: Rats, Insects and Fumigation",
+    excerpt: "Why Jaipur godowns lose stock to rats, birds and stored-product insects, what a warehouse programme includes, and when fumigation is needed.",
+    category: "Commercial",
+    date: "2026-12-20"
+  },
+  {
+    slug: "choose-commercial-pest-control-amc-jaipur",
+    title: "How to Choose a Commercial Pest Control AMC in Jaipur: 10 Questions",
+    excerpt: "Ten questions to ask before signing a pest control contract for your business, from licences and records to visit schedules.",
+    category: "Commercial",
+    date: "2026-12-20"
+  },
+  {
     slug: "termite-treatment-jaipur-guide",
     title: "Deemak Ka Ilaaj Jaipur Mein: Pehchaan, Treatment Aur Kharcha",
     excerpt: "Ghar mein deemak ke sanket, pre-construction aur post-construction treatment ka fark, aur Jaipur mein ₹7-9 per sq.ft. se shuru kharcha.",

@@ -75,6 +75,9 @@ const BusinessPanel = () => (
       <p className="mega-heading">Approach</p>
       <Link to="/integrated-pest-management" className="mega-link plain"><span><strong>Integrated Pest Management</strong><small>Prevention-first programmes</small></span></Link>
       <Link to="/business" className="mega-link plain"><span><strong>Commercial solutions</strong><small>Audit-ready service plans</small></span></Link>
+      <Link to="/business/amc-plans" className="mega-link plain"><span><strong>AMC plans</strong><small>Annual contracts and rates</small></span></Link>
+      <Link to="/business/sample-reports" className="mega-link plain"><span><strong>Sample audit documents</strong><small>Service report, logs, MSDS</small></span></Link>
+      <Link to="/commercial-pest-control-jaipur" className="mega-link plain"><span><strong>Commercial pest control, Jaipur</strong><small>Restaurants, hotels, godowns, factories</small></span></Link>
       <Link to="/services/fumigation" className="mega-link plain"><span><strong>Fumigation</strong><small>Warehouses & commodities</small></span></Link>
       <Link to="/wood-borer-treatment" className="mega-link plain"><span><strong>Plywood & handicraft</strong><small>Wood borer treatment & chemicals</small></span></Link>
     </div>
@@ -82,7 +85,7 @@ const BusinessPanel = () => (
       <span className="eyebrow light">Free site survey</span>
       <h4>Get a written proposal for your premises</h4>
       <p>A specialist inspects your site and recommends a programme.</p>
-      <Link to="/contact" className="btn btn-primary btn-sm">Request survey <ArrowRight size={14} /></Link>
+      <Link to="/business/quote" className="btn btn-primary btn-sm">Request survey <ArrowRight size={14} /></Link>
     </div>
   </div>
 );

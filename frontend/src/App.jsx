@@ -14,6 +14,10 @@ const BookOnline = lazy(() => import('./pages/BookOnline'));
 const PestLibrary = lazy(() => import('./pages/PestLibrary'));
 const PestDetail = lazy(() => import('./pages/PestDetail'));
 const Business = lazy(() => import('./pages/Business'));
+const BusinessQuote = lazy(() => import('./pages/BusinessQuote'));
+const AmcPlans = lazy(() => import('./pages/AmcPlans'));
+const SampleReports = lazy(() => import('./pages/SampleReports'));
+const JaipurCommercial = lazy(() => import('./pages/JaipurCommercial'));
 const SectorPage = lazy(() => import('./pages/SectorPage'));
 const IPM = lazy(() => import('./pages/IPM'));
 const WoodBorer = lazy(() => import('./pages/WoodBorer'));
@@ -93,7 +97,12 @@ function App() {
           {['privacy-policy', 'terms', 'shipping-delivery', 'replacement-policy', 'disclaimer'].map((s) => <Route key={s} path={`/${s}`} element={<Policy slug={s} />} />)}
           <Route path="/pests/:slug" element={<PestDetail />} />
           <Route path="/business" element={<Business />} />
+          <Route path="/business/quote" element={<BusinessQuote />} />
+          <Route path="/business/amc-plans" element={<AmcPlans />} />
+          <Route path="/business/sample-reports" element={<SampleReports />} />
           <Route path="/business/:slug" element={<SectorPage />} />
+          <Route path="/commercial-pest-control-jaipur" element={<JaipurCommercial />} />
+          <Route path="/commercial-pest-control-jaipur/:slug" element={<JaipurCommercial />} />
           <Route path="/integrated-pest-management" element={<IPM />} />
           <Route path="/wood-borer-treatment" element={<WoodBorer />} />
           <Route path="/locations" element={<Locations />} />

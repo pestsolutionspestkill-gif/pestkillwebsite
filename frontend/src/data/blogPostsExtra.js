@@ -6,6 +6,142 @@
 
 export const EXTRA_POSTS = [
   {
+    _id: '24',
+    slug: 'fssai-pest-control-rules-restaurants-jaipur',
+    title: 'FSSAI Pest Control Rules for Restaurants in Jaipur: What Records to Keep',
+    excerpt: 'What FSSAI Schedule 4 expects from a restaurant or food business on pest control, the records an inspector can ask for, and how an AMC keeps them ready.',
+    image: '🍽️',
+    category: 'Commercial',
+    date: '2026-12-20',
+    displayDate: 'December 20, 2026',
+    readTime: '6 min read',
+    author: 'PestKill Expert Team',
+    content: `Every licensed food business in India, from a small cafe to a large kitchen, has to follow the hygiene rules in Schedule 4 of the FSS (Licensing and Registration of Food Businesses) Regulations, 2011. Pest control is a big part of those rules. A food safety officer or a customer auditor will not only look for cockroaches. They will also ask how you keep pests out and what records you have.
+
+**What Schedule 4 Expects**
+- The building and equipment are kept in good repair, with holes, drains and gaps sealed or covered with mesh
+- Food is stored in pest-proof containers, off the floor and away from walls
+- Infestations are dealt with immediately, using only permitted chemicals that do not put food at risk
+- Outside openings have insect screens, and doors close on their own
+- Drains do not let insects and rats in
+- Waste is kept in covered bins that are cleaned daily
+
+**Records an Inspector or Auditor Can Ask For**
+- Service reports from your pest control agency, for every visit
+- A record of the pesticides used, with dates and the areas treated
+- Safety data sheets (MSDS) for the products used
+- A list of repairs your agency recommended, and what you did about them
+- Your own pest sighting log, filled in by staff between visits
+Keep these records for at least one year. A file that shows steady, regular service is far more convincing than one treatment done the week before an inspection.
+
+**Why Restaurants in Jaipur See Repeat Cockroach Problems**
+German cockroaches live inside warm kitchen equipment, behind tiles and in drain lines. A floor spray kills the ones that are out in the open, but the colony inside a fridge motor or a drawer runner survives. Restaurants in busy markets also share drains with the shops and homes around them, so cockroaches and rats keep coming back from outside. Gel baiting inside equipment, drain treatment and sealing entry points work together; one alone rarely does.
+
+**How Often Should a Restaurant Get Pest Control?**
+The rules do not fix a number of visits. The right frequency depends on your kitchen, your neighbourhood and your past problems. Most food businesses are better protected by a regular annual contract than by calling someone after a guest complains. After a site survey, your agency should recommend a frequency and write it into the contract.
+
+**PestKill Rates for Restaurants (Jaipur)**
+- Restaurant / office pest control: ₹1,500 onwards per visit
+- Cockroach control: ₹1,200 per 1,000 sq.ft.
+- Rodent management: ₹2,000 onwards per visit
+- Annual contracts (AMC): from ₹3,500 per month
+
+*All rates exclude GST. Applicable GST is charged separately. The final quotation is given after a free site survey.*
+
+Want to see what the records look like? PestKill's website has sample service reports, sighting logs and chemical records, and a business enquiry form for a free site survey.`,
+  },
+  {
+    _id: '25',
+    slug: 'warehouse-godown-pest-control-jaipur',
+    title: 'Warehouse and Godown Pest Control in Jaipur: Rats, Insects and Fumigation',
+    excerpt: 'Why godowns in Jaipur lose stock to rats, birds and stored-product insects, what a good warehouse programme includes, and when fumigation is needed.',
+    image: '🏭',
+    category: 'Commercial',
+    date: '2026-12-20',
+    displayDate: 'December 20, 2026',
+    readTime: '6 min read',
+    author: 'PestKill Expert Team',
+    content: `Jaipur's godowns and warehouses, from Transport Nagar to Sitapura and the Vishwakarma Industrial Area, store grain, spices, packaged food, textiles, paper and building material. All of these attract pests. Damaged stock is money lost, and a buyer who finds insects or droppings can reject a whole consignment.
+
+**The Main Pests in Warehouses**
+- Rats and mice, which chew packaging, wiring and stock, and contaminate goods with urine and droppings
+- Pigeons, which nest in high roof trusses and soil stock and floors
+- Stored-product insects such as weevils and beetles, which spread through grain, pulses, spices and flour
+- Termites, which attack wooden pallets, racks and paper goods
+
+**What a Good Warehouse Programme Includes**
+- Numbered rodent bait stations along the outside wall and inside, checked at every visit
+- A map of the stations, so activity can be tracked month by month
+- Bird netting on roof trusses where pigeons roost
+- Anti-termite treatment for floors and pallets where needed
+- Fumigation of stock or containers when stored-product insects are found
+- A written report after every visit
+
+**When Is Fumigation Needed?**
+Fumigation uses a gas that reaches insects deep inside bags and stacks, where sprays cannot go. It is used for infested commodities, for stock before long storage or export, and for containers. It must be done by a trained team under controlled conditions, with the area sealed and cleared, and a fumigation certificate is issued afterwards.
+
+**Simple Steps for Godown Owners**
+- Keep stock on pallets, with a clear gap from the walls
+- Seal gaps under shutters and around pipes
+- Clean spilled grain and packaging waste every day
+- Check incoming stock for insects before it goes into the stack
+- Keep doors closed when loading is not going on
+
+**PestKill Rates for Warehouses (Jaipur)**
+- Warehouse pest control: ₹1,800 per 1,000 sq.ft.
+- Rodent management: ₹2,000 onwards per visit
+- Fumigation: quoted after site inspection
+- Bird net installation: ₹18-30 per sq.ft.
+
+*All rates exclude GST. Applicable GST is charged separately. The final quotation is given after a free site survey.*
+
+PestKill's teams work from Vidhyadhar Nagar and cover godowns and warehouses across Jaipur. Use the business enquiry form on the website to book a free site survey.`,
+  },
+  {
+    _id: '26',
+    slug: 'choose-commercial-pest-control-amc-jaipur',
+    title: 'How to Choose a Commercial Pest Control AMC in Jaipur: 10 Questions to Ask',
+    excerpt: 'Ten questions every business should ask before signing a pest control contract, from licences and records to visit schedules and what happens when pests come back.',
+    image: '📋',
+    category: 'Commercial',
+    date: '2026-12-20',
+    displayDate: 'December 20, 2026',
+    readTime: '5 min read',
+    author: 'PestKill Expert Team',
+    content: `A cheap pest control contract that does not work costs a business far more than it saves: a failed audit, a bad review or damaged stock. Whether you run a restaurant, hotel, hospital, factory, godown or office in Jaipur, ask these ten questions before you sign an annual maintenance contract (AMC).
+
+**10 Questions to Ask a Pest Control Company**
+1. Do you hold a valid Pest Control Licence? Ask for the licence number.
+2. Will you survey my site before giving a price?
+3. Will the scope, visit frequency and price be written down before work starts?
+4. What will I get after each visit? Ask to see a sample service report.
+5. Do you keep a record of the chemicals used, with their safety data sheets (MSDS)?
+6. Will you give us a pest sighting log and, for larger sites, a bait station map?
+7. Can visits be planned around our working hours?
+8. Who is my single point of contact if there is a complaint?
+9. What happens if pests come back between visits?
+10. Is GST included in the price, or added separately?
+
+**Warning Signs**
+- A price given on the phone without seeing the site
+- No written report after the visit
+- No idea which chemicals were used
+- A different person every time, and nobody who answers for the account
+
+**What a Good AMC Gives You**
+A good contract is not just a number of visits. It gives you a pest-free site, a clear record for every visit, and a partner who looks at the trend and fixes the reason pests keep coming back, such as a gap under a door or an open drain.
+
+**PestKill AMC Plans (Jaipur)**
+- Basic AMC: from ₹3,500 per month
+- Standard AMC: from ₹5,500 per month
+- Premium AMC: from ₹8,500 per month
+- Industrial, hotel and hospital plans: customised quotation
+
+*All prices exclude GST. Applicable GST is charged separately. The scope of each plan is written into your quotation after a free site survey.*
+
+You can see PestKill's sample service report and audit records on the website, and request a free site survey through the business enquiry form.`,
+  },
+  {
     _id: '20',
     slug: 'termite-treatment-jaipur-guide',
     title: 'Deemak Ka Ilaaj Jaipur Mein: Pehchaan, Treatment Ke Tareeke Aur Kharcha',
