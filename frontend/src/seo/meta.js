@@ -33,9 +33,44 @@ const amcFrom = inr(Math.min(...AMC.filter((a) => a.price).map((a) => a.price)))
 
 const clip = (s, n = 158) => (s.length <= n ? s : `${s.slice(0, s.lastIndexOf(' ', n - 1))}…`);
 
+// Blog titles: Google shows about 60-65 characters. A long post title keeps its first part
+// (before a colon or bracket) so new posts from the blog routine stay short without extra work.
+// A post can also set seoTitle to choose its own.
+const blogTitle = (post) => {
+  if (post.seoTitle) return post.seoTitle;
+  const t = post.title;
+  if (t.length <= 50) return `${t} | PestKill Blog`;
+  if (t.length <= 65) return t;
+  const head = t.split(/: | \(| - /)[0].trim();
+  if (head.length >= 25 && head.length <= 54) return `${head} | PestKill`;
+  if (head.length >= 25 && head.length <= 65) return head;
+  return clip(t, 65);
+};
+
 /* ---------- Structured data ---------- */
 const BUSINESS_ID = abs('/#business');
 const phoneE164 = businessConfig.phoneNumber.replace(/[^0-9+]/g, '');
+// Short business reference with its own name, phone and address, so pages that don't carry the
+// full LocalBusiness block still tell Google who provides the service and where.
+const PROVIDER = () => ({
+  '@type': 'LocalBusiness',
+  '@id': BUSINESS_ID,
+  name: businessConfig.businessName,
+  url: abs('/'),
+  telephone: phoneE164,
+  image: abs(DEFAULT_IMAGE),
+  priceRange: `${homeFrom}+`,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'F-52, Balaji Tower 1st, Sikar Road, Vidhyadhar Nagar',
+    addressLocality: 'Jaipur', addressRegion: 'Rajasthan', postalCode: '302039', addressCountry: 'IN',
+  },
+});
+// Publisher for articles: Google asks for the organisation's name and logo.
+const PUBLISHER = () => ({
+  '@type': 'Organization', '@id': BUSINESS_ID, name: businessConfig.businessName,
+  logo: { '@type': 'ImageObject', url: abs('/images/brand/pestkill-emblem.png'), width: 512, height: 512 },
+});
 
 const business = () => ({
   '@context': 'https://schema.org',
@@ -128,7 +163,7 @@ const serviceSchema = ({ name, description, path, svc, area }) => ({
   serviceType: svc?.name || name,
   description,
   url: abs(path),
-  provider: { '@id': BUSINESS_ID },
+  provider: PROVIDER(),
   areaServed: area || { '@type': 'State', name: 'Rajasthan' },
   ...(offerFor(svc) ? { offers: offerFor(svc) } : {}),
 });
@@ -205,7 +240,7 @@ const STATIC = {
     schema: [{
       '@context': 'https://schema.org', '@type': 'WebApplication', name: 'PestKill Pest Identifier',
       applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', url: abs('/pest-identifier'),
-      offers: { '@type': 'Offer', price: 0, priceCurrency: 'INR' }, provider: { '@id': BUSINESS_ID },
+      offers: { '@type': 'Offer', price: 0, priceCurrency: 'INR' }, provider: PROVIDER(),
     }],
   },
   '/business': {
@@ -408,10 +443,10 @@ const dynamicPage = (path) => {
       articleSection: post.category, inLanguage: 'en-IN', mainEntityOfPage: abs(path),
       image: abs(DEFAULT_IMAGE),
       author: { '@type': 'Organization', name: 'PestKill Expert Team', url: abs('/about') },
-      publisher: { '@id': BUSINESS_ID },
+      publisher: PUBLISHER(),
     };
     return {
-      title: post.title.length > 50 ? post.title : `${post.title} | PestKill Blog`,
+      title: blogTitle(post),
       description: clip(`${post.excerpt} Practical advice from PestKill's licensed pest control team in Jaipur.`), type: 'article',
       schema: [article, breadcrumb([{ name: 'Blog', path: '/blog' }, { name: post.title, path }])],
     };
@@ -428,7 +463,7 @@ const dynamicPage = (path) => {
       type: 'article',
       schema: [
         { '@context': 'https://schema.org', '@type': 'Article', headline: `${g.en.name}: identification and control`, about: { '@type': 'Thing', name: g.en.name, alternateName: g.scientific },
-          inLanguage: ['en-IN', 'hi-IN'], author: { '@type': 'Organization', name: 'PestKill Pest Solutions' }, publisher: { '@id': BUSINESS_ID }, mainEntityOfPage: abs(path) },
+          inLanguage: ['en-IN', 'hi-IN'], author: { '@type': 'Organization', name: 'PestKill Pest Solutions' }, publisher: PUBLISHER(), mainEntityOfPage: abs(path) },
         breadcrumb([{ name: 'Knowledge Centre', path: '/knowledge' }, { name: g.en.name, path }]),
       ],
     };
@@ -441,7 +476,7 @@ const dynamicPage = (path) => {
       title: `${info.name} for Pest Control | PCO Shop | PestKill`,
       description: `${info.short} for pest control professionals and businesses: prices, specifications and bulk orders. Genuine products with a GST invoice, dispatched from Jaipur.`,
       schema: [
-        { '@context': 'https://schema.org', '@type': 'CollectionPage', name: info.name, url: abs(path), isPartOf: { '@id': abs('/#website') }, about: info.short, provider: { '@id': BUSINESS_ID } },
+        { '@context': 'https://schema.org', '@type': 'CollectionPage', name: info.name, url: abs(path), isPartOf: { '@id': abs('/#website') }, about: info.short, provider: PROVIDER() },
         breadcrumb([{ name: 'PCO shop', path: '/shop' }, { name: info.short, path }]),
       ],
       dynamic: 'shop-list', apiPath: landingApiPath('category', key),
@@ -453,7 +488,7 @@ const dynamicPage = (path) => {
     if (!info) return null;
     const label = kind === 'pest' ? info.name : `${info.name} Pest Control Products`;
     const schema = [
-      { '@context': 'https://schema.org', '@type': 'CollectionPage', name: label, url: abs(path), isPartOf: { '@id': abs('/#website') }, about: kind === 'pest' ? info.short : info.name, provider: { '@id': BUSINESS_ID } },
+      { '@context': 'https://schema.org', '@type': 'CollectionPage', name: label, url: abs(path), isPartOf: { '@id': abs('/#website') }, about: kind === 'pest' ? info.short : info.name, provider: PROVIDER() },
       breadcrumb([{ name: 'PCO shop', path: '/shop' }, { name: kind === 'pest' ? info.short : info.name, path }]),
     ];
     if (kind === 'pest' && info.faqs.length) schema.push(faqPage(info.faqs));

@@ -162,7 +162,9 @@ export const mountWebsite = async (app, distDir) => {
   // Product page head: "Brand Name Pack Price" titles and Product structured data.
   const productHead = async (data, meta, site) => {
     const extra = await db.get('SELECT stock FROM products WHERE id = ?', data.id);
-    const name = [data.brand, data.name, data.pack_size].filter(Boolean).join(' ');
+    // "Pack size on request" is a shop label, not part of the product's name.
+    const pack = /on request/i.test(String(data.pack_size || '')) ? '' : data.pack_size;
+    const name = [data.brand, data.name, pack].filter(Boolean).join(' ');
     // The price a customer pays in the shop: checked MRP, matched reference price or offer.
     const prices = [data.shop_mrp, data.sale_price, data.offer?.price].filter((v) => v != null);
     const price = prices.length ? Math.min(...prices) : null;
@@ -189,7 +191,8 @@ export const mountWebsite = async (app, distDir) => {
         .map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: `${site}${u}` })),
     };
     const title = `${name} Price & Uses | PestKill`;
-    return { ...meta, title: title.length > 65 ? `${name} Price | PestKill` : title, description, image, schema: [product, crumbs] };
+    const short = `${name} Price | PestKill`;
+    return { ...meta, title: title.length <= 65 ? title : short.length <= 65 ? short : `${name} | PestKill`, description, image, schema: [product, crumbs] };
   };
 
   // Server-rendered shop pages, cached briefly so repeated visits are fast.

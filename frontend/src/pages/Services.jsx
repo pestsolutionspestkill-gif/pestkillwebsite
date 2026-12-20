@@ -10,6 +10,7 @@ import { residentialRate, AMC, inr } from '../data/pricing';
 import './Services.css';
 import Credentials, { LicenceLine } from '../components/Credentials';
 import FormError from '../components/FormError';
+import { REDIRECTS } from '../seo/redirects';
 
 const fromRate = (k) => `From ${inr(residentialRate(k).tiers['1BHK'])} (1BHK)`;
 
@@ -132,7 +133,7 @@ const Services = () => {
                 </ul>
                 <div className="service-actions">
                   <button className="btn btn-primary" onClick={() => handleServiceClick(service.name)}>Book Now</button>
-                  <Link to={service.link || `/services/${service.slug}`} className="btn btn-outline">Details <ArrowRight size={16} /></Link>
+                  <Link to={service.link || REDIRECTS[`/services/${service.slug}`] || `/services/${service.slug}`} className="btn btn-outline">Details <ArrowRight size={16} /></Link>
                 </div>
               </div>
             ))}

@@ -127,7 +127,7 @@ const Home = () => {
         </div>
         <div className="container fade-up d4">
           <figure className="hero-media photo-frame">
-            <img src={media.technician.src} alt={media.technician.alt} />
+            <img src={media.technician.src} width={media.technician.width} height={media.technician.height} alt={media.technician.alt} />
             <figcaption className="hero-media-caption">
               <strong>From {pricesFrom} + GST</strong>
               <span>Inspection · Treatment · Written report · + GST</span>
@@ -263,7 +263,7 @@ const Home = () => {
       <section className="section bg-surface">
         <div className="container why-layout">
           <div className="why-visual">
-            <img src={sectorMedia['food-processing'].src} alt={sectorMedia['food-processing'].alt} loading="lazy" />
+            <img src={sectorMedia['food-processing'].src} width={sectorMedia['food-processing'].width} height={sectorMedia['food-processing'].height} alt={sectorMedia['food-processing'].alt} loading="lazy" />
             <div className="why-badge">
               <Award size={28} />
               <div>
@@ -362,7 +362,7 @@ const Home = () => {
           <div className="pest-strip">
             {pests.map((p) => (
               <Link key={p.slug} to={`/pests/${p.slug}`} className="pest-chip">
-                <img className="pest-chip-photo" src={pestMedia[p.slug].src} alt={pestMedia[p.slug].alt} loading="lazy" />
+                <img className="pest-chip-photo" src={pestMedia[p.slug].src} width={pestMedia[p.slug].width} height={pestMedia[p.slug].height} alt={pestMedia[p.slug].alt} loading="lazy" />
                 <strong>{p.name}</strong>
                 <small>{p.tag}</small>
               </Link>

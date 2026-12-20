@@ -140,7 +140,7 @@ const PestIdentifier = () => {
         {result && (
           <div className="pid-result">
             <div className="pid-result-head">
-              {pestMedia[result.pest.slug] && <img src={pestMedia[result.pest.slug].src} alt={pestMedia[result.pest.slug].alt} />}
+              {pestMedia[result.pest.slug] && <img src={pestMedia[result.pest.slug].src} width={pestMedia[result.pest.slug].width} height={pestMedia[result.pest.slug].height} alt={pestMedia[result.pest.slug].alt} />}
               <div>
                 <span className="pid-step">{result.strong ? 'Most likely' : 'Likely'}</span>
                 <h2>{result.pest.name}</h2>

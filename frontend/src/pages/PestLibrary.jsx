@@ -33,7 +33,7 @@ const PestLibrary = () => {
               {list.map(({ icon: Icon, ...p }) => (
                 <Link key={p.slug} to={`/pests/${p.slug}`} className="pest-card has-photo">
                   <figure className="photo-frame pest-card-photo">
-                    <img src={pestMedia[p.slug].src} alt={pestMedia[p.slug].alt} loading="lazy" />
+                    <img src={pestMedia[p.slug].src} width={pestMedia[p.slug].width} height={pestMedia[p.slug].height} alt={pestMedia[p.slug].alt} loading="lazy" />
                     <span className="pest-card-badge"><Icon size={18} /></span>
                     <ArrowUpRight size={18} className="pest-card-arrow" />
                   </figure>

@@ -31,7 +31,7 @@ const SectorPage = () => {
             <p>{sector.intro}</p>
           </div>
           <figure className="photo-frame hub-hero-photo">
-            <img src={photo.src} alt={photo.alt} />
+            <img src={photo.src} width={photo.width} height={photo.height} alt={photo.alt} />
             <figcaption className="photo-credit">{creditLine(photo)}</figcaption>
           </figure>
         </div>

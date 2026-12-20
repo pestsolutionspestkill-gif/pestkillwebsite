@@ -254,7 +254,7 @@ const ServiceDetail = () => {
           </div>
           {service.photo ? (
             <figure className="sd-hero-media">
-              <img src={service.photo.src} alt={service.photo.alt} />
+              <img src={service.photo.src} width={service.photo.width} height={service.photo.height} alt={service.photo.alt} />
               <figcaption>{creditLine(service.photo)}</figcaption>
             </figure>
           ) : (

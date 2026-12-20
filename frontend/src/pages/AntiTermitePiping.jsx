@@ -108,7 +108,7 @@ const AntiTermitePiping = () => {
             </ul>
           </div>
           <figure className="photo-frame atp-photo">
-            <img src={media.foundation.src} alt={media.foundation.alt} />
+            <img src={media.foundation.src} width={media.foundation.width} height={media.foundation.height} alt={media.foundation.alt} />
             <figcaption className="photo-credit">{creditLine(media.foundation)}</figcaption>
             <span className="atp-photo-tag">Pipes are laid at this stage, before the floor</span>
           </figure>
