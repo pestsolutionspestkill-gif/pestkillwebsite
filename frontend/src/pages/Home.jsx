@@ -22,6 +22,8 @@ import { REDIRECTS } from '../seo/redirects';
 import HomeShop from '../components/HomeShop';
 import StoreVisit from '../components/StoreVisit';
 import HomeBusiness from '../components/HomeBusiness';
+import WarrantyTerms from '../components/WarrantyTerms';
+import ClientList from '../components/ClientList';
 
 const services = [
   { name: 'Anti-Termite Piping System', slug: 'anti-termite-piping', icon: Layers, desc: 'For new construction: a porous pipe network laid under your foundation. It can be recharged from outside later, with no drilling and no broken floors.', tag: 'New · Pre-construction' },
@@ -78,9 +80,9 @@ const Home = () => {
 
   const stats = [
     // Only facts that can be checked: licences, registrations and what we sell.
+    { value: `${businessConfig.experienceYears} years`, label: 'In the pest control industry' },
     { value: 'Licensed', label: 'Pest control & pesticide sale' },
     { value: 'Pan-India', label: 'Service, dispatched from Jaipur' },
-    { value: `${brands.length}`, label: 'Authorised product brands' },
     { value: 'GST', label: 'Invoice with every job and order' },
   ];
 
@@ -175,7 +177,7 @@ const Home = () => {
               <span className="icon-tile"><ShieldCheck size={22} /></span>
               <div>
                 <h3>Book a free inspection</h3>
-                <p>We call you back during working hours.</p>
+                <p>Open 24 hours, all 7 days.</p>
               </div>
             </div>
             {submitted ? (
@@ -312,6 +314,10 @@ const Home = () => {
           </div>
         </div>
       </section>
+
+      {/* CLIENTS + WARRANTY */}
+      <ClientList />
+      <WarrantyTerms />
 
       {/* PIPING HIGHLIGHT */}
       <section className="section-sm">

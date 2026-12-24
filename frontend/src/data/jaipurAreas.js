@@ -5,6 +5,8 @@
    Prices come from data/pricing.js; contact details from businessConfig.
    To stop listing a colony, delete its entry; links, sitemap and search update.
 ------------------------------------------------------------------- */
+import { WARRANTY_SUMMARY } from './warranty.js';
+
 
 const a = (slug, name, hi, zone, note, pests, tip, nearby) => ({ slug, name, hi, zone, note, pests, tip, nearby });
 
@@ -319,14 +321,14 @@ export const areaFaqs = (area, RATES, rate, hours) => {
       a: `General home pest control in ${area.name} is ${inr(RATES.home['1BHK'])} for a 1BHK, ${inr(RATES.home['2BHK'])} for a 2BHK and ${inr(RATES.home['3BHK'])} for a 3BHK.${cockroach ? ` Cockroach control alone starts at ${inr(cockroach['1BHK'])} for a 1BHK.` : ''} Anti-termite treatment for an existing building is ₹${RATES.termitePost.min}–${RATES.termitePost.max} per sq.ft. Prices exclude GST, which is charged separately, and the final price is confirmed after inspection.` },
     { q: `How soon can a technician come to ${area.name}?`,
       a: area.slug === 'vidhyadhar-nagar'
-        ? `Our office is in ${area.name}, so visits here are the quickest. Book online, call or WhatsApp us and we confirm a date and time slot. Office hours are ${hours}.`
-        : `Teams leave from our Vidhyadhar Nagar office. Book online, call or WhatsApp us and we confirm a date and time slot for ${area.name} when you book. Office hours are ${hours}.` },
+        ? `Our office is in ${area.name}, so visits here are the quickest. Book online, call or WhatsApp us and we confirm a date and time slot. We are ${hours}.`
+        : `Teams leave from our Vidhyadhar Nagar office. Book online, call or WhatsApp us and we confirm a date and time slot for ${area.name} when you book. We are ${hours}.` },
     { q: `Do you treat ${PEST_WORDS[first.slug] || first.slug} problems in ${area.name}?`,
       a: `Yes. ${first.why} We inspect first, explain what we found and treat the places where they live, not just where you see them.` },
     { q: `Is ${PEST_WORDS[second.slug] || second.slug} control in ${area.name} safe for children and pets?`,
       a: 'Yes, when the instructions are followed. Tell us about children, pets, elderly people or anyone with asthma when you book, and you get a Safe Home plan with what to do before the visit and when it is safe to go back into treated rooms.' },
     { q: `Do you give a warranty in ${area.name}?`,
-      a: 'Yes, for treatments that carry one, such as anti-termite work. The warranty period is written on your quotation, and you can see the days left and ask for a free re-treatment from your PestKill account.' },
+      a: `Yes. ${WARRANTY_SUMMARY} You can see the days left and ask for a free re-treatment from your PestKill account.` },
   ];
   if (area.pests.some((p) => p.slug === 'bed-bugs') && bedbug) {
     faqs.splice(3, 0, { q: `How much is bed bug treatment in ${area.name}?`,

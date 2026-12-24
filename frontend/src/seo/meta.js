@@ -97,8 +97,8 @@ const business = () => ({
   hasMap: businessConfig.googleMapLink,
   openingHoursSpecification: [{
     '@type': 'OpeningHoursSpecification',
-    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
-    opens: '09:30', closes: '18:00',
+    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+    opens: '00:00', closes: '23:59', // Google's form for open all day
   }],
   areaServed: [{ '@type': 'Country', name: 'India' }, { '@type': 'State', name: 'Rajasthan' }, ...CITIES.map((c) => ({ '@type': 'City', name: c.name }))],
   taxID: businessConfig.gstin || undefined,
@@ -198,7 +198,7 @@ const STATIC = {
     `Pre-construction porous pipe anti-termite system at ₹${RATES.porousPipe.min}–${RATES.porousPipe.max}/sq.ft. Pipes laid under the floor and refilled from outside, without drilling. Jaipur and all Rajasthan.`),
   '/termite-control': svcPage('termite-control', '/termite-control',
     'Termite & Deemak (दीमक) Treatment in Jaipur, Rajasthan | PestKill',
-    `Deemak ka ilaj: anti-termite treatment for homes from ₹${RATES.termitePost.min}–${RATES.termitePost.max}/sq.ft., pre-construction from ₹${RATES.termitePre.min}/sq.ft. (+ GST), written warranty. Free inspection.`),
+    `Deemak ka ilaj: anti-termite treatment for homes from ₹${RATES.termitePost.min}–${RATES.termitePost.max}/sq.ft., pre-construction from ₹${RATES.termitePre.min}/sq.ft. (+ GST), 3-year warranty. Free inspection.`),
   '/cockroach-control': svcPage('cockroach-control', '/cockroach-control',
     'Cockroach Control (कॉकरोच) in Jaipur & Rajasthan from ₹1,200 | PestKill',
     `Odourless gel and spray cockroach treatment for kitchens, homes, hotels and restaurants. 1BHK ${homeFrom}, 2BHK ${inr(RATES.home['2BHK'])}, 3BHK ${inr(RATES.home['3BHK'])} (+ GST), with photo proof.`),
@@ -358,7 +358,7 @@ const dynamicPage = (path) => {
     if (!area) return null;
     const top = area.pests.slice(0, 2).map((p) => getPest(p.slug)?.name.toLowerCase()).filter(Boolean);
     const description = `${area.hi} में पेस्ट कंट्रोल: pest control in ${area.name}, Jaipur for ${top.join(' and ')}. Homes from ${homeFrom}, termites from ${termiteFrom}. Call ${businessConfig.phoneNumber.replace('+91-', '')}.`;
-    const hours = businessConfig.workingHours.replace(/^Mon-Sat:\s*/, 'Monday to Saturday, ');
+    const hours = businessConfig.workingHours.toLowerCase();
     return {
       title: `Pest Control in ${area.name}, Jaipur | ${area.hi} | PestKill`,
       description,
@@ -411,7 +411,7 @@ const dynamicPage = (path) => {
     const page = getJaipurCommercial(m[1]);
     if (!page) return null;
     const description = `Pest control for ${page.short} in Jaipur: ${page.pests.map((p) => getPest(p.slug)?.name.toLowerCase()).filter(Boolean).join(', ')}. AMC from ${amcFrom}/month + GST, audit-ready reports, free site survey.`;
-    const hours = businessConfig.workingHours.replace(/^Mon-Sat:\s*/, 'Monday to Saturday, ');
+    const hours = businessConfig.workingHours.toLowerCase();
     return {
       title: `Pest Control for ${page.name} in Jaipur | PestKill`,
       description,

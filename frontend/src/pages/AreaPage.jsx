@@ -18,7 +18,7 @@ const AreaPage = () => {
 
   const { phoneNumber, whatsappNumber, workingHours, officeAddress } = businessConfig;
   const wa = `https://wa.me/${whatsappNumber.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(`Hi PestKill, I need pest control in ${area.name}, Jaipur.`)}`;
-  const faqs = areaFaqs(area, RATES, residentialRate, workingHours.replace(/^Mon-Sat:\s*/, 'Monday to Saturday, '));
+  const faqs = areaFaqs(area, RATES, residentialRate, workingHours.toLowerCase());
   const nearby = area.nearby.map(getJaipurArea).filter(Boolean);
   const sameZone = JAIPUR_AREAS.filter((x) => x.zone === area.zone && x.slug !== area.slug && !area.nearby.includes(x.slug));
   const cockroach = residentialRate('cockroach').tiers;

@@ -338,4 +338,5 @@
 .home-reviews .section-subtitle { margin: 8px 0 0; max-width: 560px; }
 .home-reviews-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .home-reviews-actions .btn { display: inline-flex; align-items: center; gap: 8px; }
+.home-reviews-actions .btn-ghost { background: var(--white); border-color: var(--emerald-600); color: var(--emerald-600); }
 @media (max-width: 640px) { .home-reviews { padding: 22px; } .home-reviews-actions .btn { width: 100%; justify-content: center; } }

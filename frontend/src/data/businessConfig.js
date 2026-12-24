@@ -23,7 +23,16 @@ const businessConfig = {
   // Google reviews: the listing's reviews, and the page where a customer writes one.
   googleReviewsLink: "https://search.google.com/local/reviews?placeid=ChIJGUCK_KCzbTkRVv8XBfRnHFM",
   googleWriteReviewLink: "https://search.google.com/local/writereview?placeid=ChIJGUCK_KCzbTkRVv8XBfRnHFM",
-  workingHours: "Mon-Sat: 9:30 AM - 6:00 PM",
+  // Open 24/7 (Owner's decision, 21 Dec 2026).
+  workingHours: "Open 24 hours, all 7 days",
+  // Years in the pest control industry, as stated by the Owner.
+  experienceYears: "12+",
+  // Clients who agreed to be named on the website (Owner, Dec 2026). Names only; no results are claimed.
+  clients: [
+    { name: "National Institute of Ayurveda", place: "Jaipur" },
+    { name: "Indo Auto Tech Pvt Ltd" },
+    { name: "Agriculture Insurance Corporation of India Ltd" },
+  ],
   // Business licences, exactly as printed on the licences. Shown site-wide; the owner manages
   // visibility, the licence copy and the verified authority/validity in Admin → Licences.
   licenceNumber: "PCO/Jaipur/DD/2025-26/68",

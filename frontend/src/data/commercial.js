@@ -48,7 +48,7 @@ export const AMC_INCLUDES = [
 ];
 
 export const AMC_STEPS = [
-  ['Tell us about your site', 'Fill the business enquiry form or call us. We call back during working hours.'],
+  ['Tell us about your site', 'Fill the business enquiry form or call us. We call you back.'],
   ['Free site survey', 'We inspect the premises and note pests, entry points, drains, waste areas and storage.'],
   ['Written proposal', 'You get the scope, visit frequency and price in writing, with GST shown separately.'],
   ['Regular visits and reports', 'Each visit ends with a service report. Records stay ready for your audits.'],
@@ -235,7 +235,7 @@ export const commercialFaqs = (page, rateLines, amcFrom, hours) => [
   },
   {
     q: 'Can you treat outside our working hours?',
-    a: `Visits are planned around your operating hours and agreed in your schedule. Our office hours are ${hours}.`,
+    a: `Visits are planned around your operating hours and agreed in your schedule. We are ${hours}.`,
   },
   {
     q: 'Is PestKill licensed?',

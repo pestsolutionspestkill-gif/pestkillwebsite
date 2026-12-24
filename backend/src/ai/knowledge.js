@@ -7,6 +7,7 @@ import { listProducts, PESTS } from '../routes/productRoutes.js';
 import businessConfig from '../../../frontend/src/data/businessConfig.js';
 import { rateListText } from '../../../frontend/src/data/pricing.js';
 import { GUIDES } from '../../../frontend/src/data/knowledge.js';
+import { WARRANTY_SUMMARY } from '../../../frontend/src/data/warranty.js';
 import { POLICIES } from '../../../frontend/src/data/policies.js';
 
 const SERVICE_PAGES = [
@@ -44,7 +45,8 @@ const staticChunks = () => {
       `${b.businessName}. Founder & CEO ${b.founder}. Office: ${b.officeAddress}. Phone/WhatsApp ${b.phoneNumber}. Email ${b.email}. Hours ${b.workingHours}. ` +
       `GSTIN ${b.gstin}. Udyam ${b.udyam}. Pest Control Licence ${b.licenceNumber}. Pesticide Sale Licence ${b.saleLicenceNumber}. ` +
       `${b.dispatchNote} There are no local offices or stationed teams outside Jaipur. Professional products are delivered across India. ` +
-      `Product brands: ${b.brands.join(', ')}.` },
+      `Product brands: ${b.brands.join(', ')}. Experience: ${b.experienceYears} years in pest control. ` +
+      `Clients include ${b.clients.map((c) => c.name).join(', ')}. Warranty: ${WARRANTY_SUMMARY}` },
     { id: 'pricing', kind: 'pricing', title: 'Official rate list (all service prices)', url: '/pricing', text: rateListText() },
     ...SERVICE_PAGES.map(([title, url, kw], i) => ({ id: `svc-${i}`, kind: 'service', title, url, text: `${title}. ${kw}.` })),
   ];

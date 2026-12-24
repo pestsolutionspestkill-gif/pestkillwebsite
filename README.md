@@ -361,7 +361,7 @@ Run `npm test` in `backend/` to run the API tests, which cover these features.
 - **Claims**: unverified figures were removed:
   - ratings, satisfaction guarantees, warranty periods, same-day promises, "local teams", government-project counts and absolute safety claims;
   - the unverifiable testimonials were also removed from the home page.
-  - Warranty is "as written on your quotation". Re-add any claim only with evidence.
+  - Warranty periods, years of experience and client names were set by the Owner in Dec 2026 (`frontend/src/data/warranty.js`, `businessConfig.js`). Add any other claim only with evidence.
 - **Social media**: no social links or icons for this release. `socialProfiles` stays empty, so nothing is added to structured data.
 - **Footer**: policy links, "© <current year> PestKill Pest Solutions. All Rights Reserved." and
   "Designed & Created By Prerit Mudgal". Only the name is a link, to https://wa.me/916375338302 in a new tab.

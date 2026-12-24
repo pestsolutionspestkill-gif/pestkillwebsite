@@ -12,7 +12,7 @@ import './CityPage.css';
 import './Commercial.css';
 
 const amcFrom = inr(AMC.filter((a) => a.price).reduce((m, a) => Math.min(m, a.price), Infinity));
-const hours = () => businessConfig.workingHours.replace(/^Mon-Sat:\s*/, 'Monday to Saturday, ');
+const hours = () => businessConfig.workingHours.toLowerCase();
 
 const Hero = ({ crumbs, pill, title, hi, lead, waText }) => {
   const { phoneNumber, whatsappNumber } = businessConfig;

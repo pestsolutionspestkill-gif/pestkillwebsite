@@ -30,7 +30,7 @@ const upcomingDays = () => {
   d.setHours(0, 0, 0, 0);
   while (days.length < 12) {
     d.setDate(d.getDate() + 1);
-    if (d.getDay() !== 0) days.push(new Date(d));
+    days.push(new Date(d));
   }
   return days;
 };
@@ -288,7 +288,7 @@ const BookOnline = () => {
                     </button>
                   ))}
                 </div>
-                <p className="book-hint"><ShieldCheck size={18} /> Sundays are closed. Our team confirms the exact time by phone.</p>
+                <p className="book-hint"><ShieldCheck size={18} /> We work all 7 days. Our team confirms the exact time by phone.</p>
               </>
             )}
 

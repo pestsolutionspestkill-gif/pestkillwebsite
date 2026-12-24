@@ -5,11 +5,12 @@ import { media } from '../data/media';
 import { FounderSection } from '../components/Founder';
 import './About.css';
 import Credentials from '../components/Credentials';
+import ClientList from '../components/ClientList';
 
 const values = [
   { icon: ShieldCheck, title: 'Integrity', text: 'Honest inspections, written quotations and no unnecessary treatments.' },
   { icon: Leaf, title: 'Safety first', text: 'Registered products applied by trained hands, exactly as the label directs.' },
-  { icon: Award, title: 'Proven results', text: 'Documented warranties of up to 10 years on termite treatment.' },
+  { icon: Award, title: 'Proven results', text: 'A 3-year warranty on termite treatment, written on your quotation.' },
   { icon: Users, title: 'Long relationships', text: 'Homes, hotels and institutions that have trusted us for years.' },
 ];
 
@@ -31,8 +32,8 @@ const About = () => {
           <div className="about-image">
             <img src={media.technician.src} width={media.technician.width} height={media.technician.height} alt={media.technician.alt} className="about-hero-img" />
             <div className="about-image-card">
-              <span>Years of service</span>
-              <strong>8+</strong>
+              <span>Years of experience</span>
+              <strong>{businessConfig.experienceYears}</strong>
             </div>
           </div>
           <div className="about-text">
@@ -48,6 +49,8 @@ const About = () => {
           </div>
         </div>
       </section>
+
+      <ClientList />
 
       <FounderSection />
 

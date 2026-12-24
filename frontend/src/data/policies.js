@@ -2,10 +2,11 @@
 // described as "set out in your quotation / order confirmation" rather than invented here.
 import businessConfig from './businessConfig.js';
 import { GST_NOTE } from './pricing.js';
+import { WARRANTY_SUMMARY } from './warranty.js';
 
 const { businessName, officeAddress, phoneNumber, email, gstin, udyam, licenceNumber, saleLicenceNumber } = businessConfig;
 const contact = `${businessName}, ${officeAddress}. Phone / WhatsApp: ${phoneNumber}. Email: ${email}.`;
-export const POLICY_UPDATED = '2026-11-29';
+export const POLICY_UPDATED = '2026-12-24';
 
 export const POLICIES = {
   'privacy-policy': {
@@ -70,7 +71,8 @@ export const POLICIES = {
         'Tell us about children, pets, elderly people, anyone with asthma or allergies, and any food or water storage areas before the visit.',
       ]],
       ['Warranty', [
-        'A warranty applies only where it is written on your quotation or invoice for that job, with its period and conditions. No other warranty is implied by this website.',
+        WARRANTY_SUMMARY,
+        'The quotation or invoice for your job is the final record of its warranty.',
       ]],
       ['Cancellation and rescheduling', [
         'To cancel or reschedule a visit, contact us as early as possible by phone or WhatsApp. Any terms for contract (AMC) or project work are set out in that quotation or agreement.',

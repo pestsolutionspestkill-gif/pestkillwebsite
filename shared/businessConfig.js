@@ -6,7 +6,7 @@ const businessConfig = {
   email: "pestsolutionspestkill@gmail.com",
   officeAddress: "F-52 Balaji tower 1st , Vidhyadhar Nagar , Jaipur, Rajasthan, India",
   googleMapEmbed: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3502.567974718769!3d75.924789!3d26.924789!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzbCsDU1JzQ2LjYiTiA3NcKwNTUnMjQuMk4!5e0!3m2!1sen!2sin!4v1600000000000",
-  workingHours: "Mon-Sat: 9:30 AM - 6:00 PM",
+  workingHours: "Open 24 hours, all 7 days",
   serviceCoverage: [
     // Rajasthan
     "Jaipur", "Jodhpur", "Udaipur", "Kota", "Bikaner", "Ajmer", "Bhilwara", "Alwar", "Bharatpur", "Sikar",

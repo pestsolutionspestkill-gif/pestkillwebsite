@@ -64,7 +64,7 @@ export const AMC = [
 export const RATE_TERMS = [
   'Rates are indicative; the final quotation is given after site inspection.',
   'GST is charged additionally as applicable.',
-  'Warranty only if specified in the written quotation or invoice.',
+  'Warranty: termite treatment 3 years; other single services free re-visit up to 3 months; AMC free complaint visits all year. Period and conditions are written on your quotation or invoice.',
   'Treatment method and chemical selection depend on the site assessment and applicable safety requirements.',
 ];
 

@@ -4,6 +4,7 @@ import { sectors, services } from '../data/catalog';
 import { JAIPUR_COMMERCIAL, commercialPath, QUOTE_PATH, AMC_PATH, SAMPLES_PATH } from '../data/commercial';
 import { sectorMedia } from '../data/media';
 import './Hub.css';
+import ClientList from '../components/ClientList';
 
 const pillars = [
   { icon: ClipboardCheck, title: 'Site survey & risk map', text: 'A specialist surveys your premises and marks risk zones, entry points and monitoring locations.' },
@@ -31,6 +32,8 @@ const Business = () => {
           </div>
         </div>
       </section>
+
+      <ClientList />
 
       <section className="section">
         <div className="container">

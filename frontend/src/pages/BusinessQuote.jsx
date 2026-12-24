@@ -100,7 +100,7 @@ const BusinessQuote = () => {
                 <CheckCircle size={48} />
                 <h2>Thank you, we have your enquiry</h2>
                 {done.ref && <span className="biz-ref">Reference {done.ref}</span>}
-                <p>We will call you during working hours ({workingHours}) to fix your free site survey.</p>
+                <p>We will call you to fix your free site survey. {workingHours}.</p>
                 <Link to={SAMPLES_PATH} className="btn btn-outline">See our sample audit documents</Link>
               </div>
             ) : (
@@ -188,7 +188,7 @@ const BusinessQuote = () => {
                 <button type="submit" className="btn btn-primary btn-lg btn-block" disabled={sending}>
                   {sending ? 'Sending…' : <>Request free site survey <ArrowRight size={18} /></>}
                 </button>
-                <p className="biz-note">No obligation. We call back during working hours ({workingHours}).</p>
+                <p className="biz-note">No obligation. {workingHours}.</p>
               </form>
             )}
           </div>

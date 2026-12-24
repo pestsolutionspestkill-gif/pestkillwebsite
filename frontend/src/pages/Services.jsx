@@ -6,6 +6,7 @@ import { scrollToId } from '../components/SmoothScroll';
 import { submitLead } from '../lib/api';
 import { RATES, sqftLabel, GST_NOTE } from '../data/catalog';
 import { residentialRate, AMC, inr } from '../data/pricing';
+import { WARRANTY_SUMMARY } from '../data/warranty';
 
 import './Services.css';
 import Credentials, { LicenceLine } from '../components/Credentials';
@@ -33,7 +34,7 @@ const Services = () => {
     {
       slug: 'termite-control', name: 'Termite Treatment', icon: <Bug size={32} />,
       price: `Post ₹${RATES.termitePost.min}–${RATES.termitePost.max} · Pre ₹${RATES.termitePre.min}–${RATES.termitePre.max} / sq.ft.`, duration: '2-4 hours',
-      description: 'Complete termite treatment using advanced techniques. We offer both pre-construction and post-construction treatment; warranty terms are written on your quotation.',
+      description: 'Complete termite treatment using advanced techniques. We offer both pre-construction and post-construction treatment, with a 3-year warranty.',
       features: ['Pre-construction treatment', 'Post-construction treatment', 'Soil treatment', 'Wood treatment', 'Written treatment report'],
       signs: ['Mud tubes on walls', 'Hollow sound in wood', 'Discarded wings', 'Blisters on wood surface'],
       process: ['Inspection → Soil treatment → Wood treatment → Barrier creation → Final inspection']
@@ -220,7 +221,7 @@ const Services = () => {
                 <textarea name="message" placeholder="Tell us about your pest problem..." className="form-input" rows="3" value={formData.message} onChange={handleChange} />
                 <FormError error={formError} />
                 <button type="submit" className="btn btn-primary" disabled={sending}>{sending ? 'Sending…' : 'Get Free Quote'}</button>
-                <p style={{fontSize: '0.85rem', color: '#666', marginTop: '12px', textAlign: 'center'}}>Mon–Sat, 9:30 AM – 6 PM</p>
+                <p style={{fontSize: '0.85rem', color: '#666', marginTop: '12px', textAlign: 'center'}}>{businessConfig.workingHours}</p>
                 <LicenceLine kind="pco" />
               </form>
             )}
@@ -246,7 +247,7 @@ const Services = () => {
             </div>
             <div className="faq-item">
               <h3>Do you provide warranty?</h3>
-              <p>Warranty terms depend on the treatment and site, and are written on your quotation and invoice for that job. We do not promise a warranty that is not in writing.</p>
+              <p>{WARRANTY_SUMMARY}</p>
             </div>
             <div className="faq-item">
               <h3>What areas do you serve?</h3>
