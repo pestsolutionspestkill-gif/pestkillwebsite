@@ -209,6 +209,10 @@ test('shop: catalogue, photos, PCO approval, offers, stock and orders', async ()
   let premise = r.j.products.find((p) => p.slug === 'envu-premise-sc-250-ml');
   // MRPs matched to a public listing (URL + date recorded) are public; others stay "price on request".
   assert.equal(premise.mrp, 1245, 'listing-verified MRP is public');
+  const { ONLINE_MRPS } = await import('../src/data/onlineMrp.js');
+  for (const [brand, name, pack, mrp] of ONLINE_MRPS) {
+    assert.equal(r.j.products.find((p) => p.brand === brand && p.name === name && p.pack_size === pack)?.mrp, mrp, `${name} ${pack}`);
+  }
   const premiseStaff = (await call('GET', `/products/${premise.slug}`, null, O)).j;
   assert.match(premiseStaff.mrp_source_url, /^https:\/\/pestobazaar\.com\/products\/premise-sc-250-ml$/);
   assert.equal(premiseStaff.mrp_checked_on, '2026-11-26');

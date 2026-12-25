@@ -931,6 +931,25 @@ export const applyHeranbaMrps = async () => {
   return updated;
 };
 
+// MRPs read on public product pages, only for packs that have none yet. Runs once per version.
+export const applyOnlineMrps = async () => {
+  const { ONLINE_MRPS, ONLINE_MRP_VERSION, ONLINE_MRP_CHECKED_ON } = await import('./data/onlineMrp.js');
+  const key = `mrp:${ONLINE_MRP_VERSION}`;
+  if (await db.get('SELECT 1 FROM app_settings WHERE key = ?', key)) return null;
+  let updated = 0;
+  await db.tx(async (t) => {
+    for (const [brand, name, pack, mrp, url, extra] of ONLINE_MRPS) {
+      const r = await t.run(`UPDATE products SET mrp = ?, mrp_note = ?, mrp_source_url = ?, mrp_checked_on = ?
+        WHERE brand = ? AND name = ? AND pack_size = ? AND mrp IS NULL`,
+      mrp, `Public listing${extra ? `, ${extra}` : ' (labelled MRP)'}; check against the printed pack`, url, ONLINE_MRP_CHECKED_ON, brand, name, pack);
+      updated += r?.changes ?? r?.rowCount ?? 0;
+    }
+  });
+  await db.run('INSERT INTO app_settings (key, value) VALUES (?, ?) ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value', key, JSON.stringify({ updated }));
+  console.log(`Online MRPs applied: ${updated}`);
+  return updated;
+};
+
 // Envu catalogue 2024: names, active ingredients, pack sizes and details for every product in it; missing packs are
 // added (with the photo of another pack of the same product). Prices, MRPs and photos stay. Runs once per version.
 const applyEnvuCatalogue = async () => {
@@ -1134,6 +1153,7 @@ export const initDb = async () => {
   await applyEnvuCatalogue();
   await applyHeranbaBrochure();
   await applyHeranbaMrps();
+  await applyOnlineMrps();
   await applyBrochureDoses();
   await restoreLabelDoses();
   await seedRegistry();
