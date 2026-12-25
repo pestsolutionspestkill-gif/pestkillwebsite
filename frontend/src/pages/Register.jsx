@@ -62,7 +62,7 @@ const Register = () => {
                 <div className="form-group">
                   <label className="form-label" htmlFor="name">Full name</label>
                   <input id="name" className="form-input" autoComplete="name" value={form.name} onChange={set('name')} maxLength={60} required />
-                  <p className="field-hint">As on your ID — letters only.</p>
+                  <p className="field-hint">As on your ID, letters only.</p>
                 </div>
                 <div className="auth-row">
                   <div className="form-group">

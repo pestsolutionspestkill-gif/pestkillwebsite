@@ -56,7 +56,7 @@ const ProductReviews = ({ product }) => {
     setBusy(true); setErr('');
     try {
       await api(`/product-reviews/${product.id}`, { method: 'POST', body: form });
-      setForm(null); setMsg('Thanks for your review!'); load();
+      setForm(null); setMsg('Thanks for your review'); load();
     } catch (x) { setErr(x.message); } finally { setBusy(false); }
   };
   const postQuestion = async (e) => {
@@ -163,7 +163,7 @@ const ProductReviews = ({ product }) => {
             <input placeholder="Have a question? e.g. Is it safe around pets?" maxLength={600} value={ask} onChange={(e) => setAsk(e.target.value)} />
             <button type="submit" className="btn btn-primary btn-sm" disabled={busy}>Ask</button>
           </form>
-        ) : <p className="rv-muted">{login} to ask a question — our experts answer.</p>}
+        ) : <p className="rv-muted">{login} to ask a question, our experts answer.</p>}
         {d && d.questions.length === 0 && <p className="rv-muted">No questions yet.</p>}
         <ul className="qa-list">
           {(d?.questions || []).map((q) => (

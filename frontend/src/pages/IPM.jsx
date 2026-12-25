@@ -15,8 +15,7 @@ const IPM = () => (
   <div className="hub-page">
     <section className="page-hero">
       <div className="container">
-        <span className="eyebrow light">Integrated Pest Management</span>
-        <h1>Smarter control, <span className="text-gradient">less chemistry</span></h1>
+        <h1>Smarter control, less chemistry</h1>
         <p>IPM combines inspection, prevention, monitoring and targeted treatment to control pests over the long term, using chemicals only where they are truly needed.</p>
       </div>
     </section>
@@ -24,8 +23,7 @@ const IPM = () => (
     <section className="section">
       <div className="container">
         <div className="section-head">
-          <span className="eyebrow">The IPM Cycle</span>
-          <h2 className="section-title">Six stages, <span className="text-gradient">repeated every visit</span></h2>
+          <h2 className="section-title">Six stages, repeated every visit</h2>
         </div>
         <div className="ipm-grid">
           {stages.map(({ icon: Icon, title, text }, i) => (
@@ -43,7 +41,6 @@ const IPM = () => (
     <section className="section bg-surface">
       <div className="container hub-split">
         <div>
-          <span className="eyebrow">Why IPM</span>
           <h2>Better results for sensitive environments</h2>
           <p className="hub-lead">Spraying on a calendar treats symptoms. IPM removes the reasons pests are present, which is why food businesses, hospitals and pharmaceutical sites rely on it.</p>
           <Link to="/business" className="btn btn-navy">Explore business solutions <ArrowRight size={16} /></Link>

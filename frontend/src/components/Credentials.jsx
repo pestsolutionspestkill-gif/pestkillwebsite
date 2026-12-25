@@ -69,7 +69,6 @@ export const Credentials = ({ id, only, compact = false, title = 'Licensed Opera
     <section id={id} className={`cred-section ${compact ? 'is-compact' : ''}`} aria-labelledby={`${id || 'cred'}-title`}>
       <div className="container">
         <div className="cred-head">
-          <span className="eyebrow">Credentials</span>
           <h2 id={`${id || 'cred'}-title`}>{title}</h2>
           <p>{intro || 'PestKill Pest Solutions operates under the licences below. Ask us for a copy at any time, or check it with the issuing office.'}</p>
         </div>

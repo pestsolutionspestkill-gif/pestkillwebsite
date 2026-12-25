@@ -11,7 +11,6 @@ const SectorPage = () => {
   const sector = getSector(slug);
   if (!sector) return <Navigate to="/business" replace />;
 
-  const Icon = sector.icon;
   const photo = sectorMedia[sector.slug];
   const sectorPests = sector.pests.map(getPest).filter(Boolean);
 
@@ -22,9 +21,7 @@ const SectorPage = () => {
           <div>
             <Link to="/business" className="hub-back"><ArrowLeft size={16} /> All industries</Link>
             <div className="pest-hero">
-              <span className="pest-hero-icon"><Icon size={32} /></span>
               <div>
-                <span className="eyebrow light">Industry Solutions</span>
                 <h1>{sector.name}</h1>
               </div>
             </div>
@@ -68,7 +65,6 @@ const SectorPage = () => {
 
           <aside className="hub-aside">
             <div className="hub-aside-card dark">
-              <span className="eyebrow light">Free site survey</span>
               <h3>Get a written proposal</h3>
               <p>Our specialist inspects your site and shares a programme with visit schedule and pricing.</p>
               <Link to={`${QUOTE_PATH}?sector=${sector.slug}`} className="btn btn-primary btn-block">Request survey <ArrowRight size={16} /></Link>

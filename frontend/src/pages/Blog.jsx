@@ -1,32 +1,8 @@
 import { Link } from 'react-router-dom';
 import { useState } from 'react';
-import { Bug, Zap, Shield, BedDouble, CloudRain, Leaf, HelpCircle, Building2, Sparkles } from 'lucide-react';
+import { photoFor } from '../data/media';
 import './Blog.css';
 import { EXTRA_POSTS } from '../data/blogPostsExtra';
-
-const categoryColors = {
-  'Termite Control': '#1a7a4a',
-  'Cockroach Control': '#7a1a1a',
-  'Rodent Control': '#4a3a1a',
-  'Bed Bugs': '#1a3a7a',
-  'Seasonal': '#2a5a7a',
-  'Prevention': '#3a6a2a',
-  'Commercial': '#4a3a6a',
-  'FAQ': '#6a4a2a',
-  'Guide': '#1a4a6a',
-};
-
-const categoryIcons = {
-  'Termite Control': <Bug size={32} />,
-  'Cockroach Control': <Zap size={32} />,
-  'Rodent Control': <Shield size={32} />,
-  'Bed Bugs': <BedDouble size={32} />,
-  'Seasonal': <CloudRain size={32} />,
-  'Prevention': <Leaf size={32} />,
-  'Commercial': <Building2 size={32} />,
-  'FAQ': <HelpCircle size={32} />,
-  'Guide': <Sparkles size={32} />,
-};
 
 const blogPosts = [
   ...EXTRA_POSTS,
@@ -95,7 +71,7 @@ Introduction
 
 Termites ek aisi problem hai jo aapke ghar ki deewaron ke ander quietly kaam karti hai. Jab aapko pata chalta hai ki termites aapke ghar mein enter ho gaye hain, tab bohot damage ho chuka hota hai. Isliye expert log kehta hai ki pre-construction termite treatment sabse best option hai.
 
-Jab aap naya ghar bana rahe hain, tab anti-termite piping treatment ek brilliant investment hai jo aapke ghar ko lifetime ke liye termites se bacha sakta hai. Porous pipe system ek aisa technique hai jo soil mein chemical uniformly distribute karta hai aur long-term protection deta hai.
+Jab aap naya ghar bana rahe hain, tab anti-termite piping treatment ek brilliant investment hai jo aapke ghar ko 10–15 saal tak termites se bacha sakta hai (refill ke saath). Porous pipe system ek aisa technique hai jo soil mein chemical uniformly distribute karta hai aur long-term protection deta hai.
 
 What is Porous Pipe System?
 
@@ -104,7 +80,7 @@ Porous pipe system ek special piping network hai jo foundation ke niche install 
 Concept samjhein:
 - Pipes ki wall mein micro-holes hoti hain
 - Chemical in holes se nikal kar soil mein soak karti hai
-- Yeh ek permanent chemical barrier banati hai
+- Yeh ek refillable chemical barrier banati hai
 - Termites jab bhi is zone mein enter karne ki koshish karein, unhe chemical se contact hota hai aur vo wapis chal di jate hain
 
 Step-by-Step Procedure
@@ -148,7 +124,7 @@ Why Porous Pipe is Best for Pre-Construction
 
 - Cost-effective: Initially thoda investment zyada lag sakta hai, but long-term mein paise bachte hain.
 - No structural damage: Building banne ke baad koi hacking nahi.
-- Permanent solution: Lifetime protection.
+- Lambi suraksha: refill ke saath 10–15 saal.
 
 Comparison: Porous Pipe vs Traditional Treatment
 
@@ -1025,15 +1001,15 @@ const Blog = () => {
     <div className="blog-page">
       <section className="blog-hero">
         <div className="container">
-          <h1>Pest Control <span className="text-gradient">Blog</span></h1>
-          <p>Expert tips, guides, and information for a pest-free home</p>
+          <h1>Pest Control Blog</h1>
+          <p>Guides on pests, prices and prevention in English and Hinglish</p>
         </div>
       </section>
 
       <section className="section">
         <div className="container">
           <div className="blog-filters">
-            <input type="text" placeholder="Search blogs..." className="search-input" value={search} onChange={(e) => setSearch(e.target.value)} />
+            <input type="text" placeholder="Search" aria-label="Search the blog" className="search-input" value={search} onChange={(e) => setSearch(e.target.value)} />
             <div className="category-filters">
               {categories.map(cat => (
                 <button key={cat} className={`category-btn ${filter === cat ? 'active' : ''}`} onClick={() => setFilter(cat)}>
@@ -1046,9 +1022,7 @@ const Blog = () => {
           <div className="blog-grid">
             {filteredPosts.map(post => (
               <Link key={post._id} to={`/blog/${post.slug}`} className="blog-card">
-                <div className="blog-image" style={{background: categoryColors[post.category] || '#0B1F3A', display:'flex', alignItems:'center', justifyContent:'center', color:'#fff', minHeight:'120px'}}>
-                  {categoryIcons[post.category] || <Sparkles size={32} />}
-                </div>
+                <img className="blog-photo" src={photoFor(post.category).src} width={photoFor(post.category).width} height={photoFor(post.category).height} alt="" loading="lazy" />
                 <div className="blog-content">
                   <span className="blog-category">{post.category}</span>
                   <h3>{post.title}</h3>

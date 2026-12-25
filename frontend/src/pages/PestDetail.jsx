@@ -11,7 +11,6 @@ const PestDetail = () => {
   if (!pest) return <Navigate to="/pests" replace />;
 
   const service = getService(pest.service);
-  const Icon = pest.icon;
   const photo = pestMedia[pest.slug];
   const related = pests.filter((p) => p.slug !== pest.slug && p.tag === pest.tag).slice(0, 3);
   const others = related.length ? related : pests.filter((p) => p.slug !== pest.slug).slice(0, 3);
@@ -23,7 +22,6 @@ const PestDetail = () => {
           <div>
             <Link to="/pests" className="hub-back"><ArrowLeft size={16} /> Pest library</Link>
             <div className="pest-hero">
-              <span className="pest-hero-icon"><Icon size={34} /></span>
               <div>
                 <span className="eyebrow light">{pest.tag}</span>
                 <h1>{pest.name}</h1>
@@ -65,7 +63,6 @@ const PestDetail = () => {
 
           <aside className="hub-aside">
             <div className="hub-aside-card dark">
-              <span className="eyebrow light">Recommended treatment</span>
               <h3>{service?.name}</h3>
               <p>{service?.summary}</p>
               <Link to={`/book?service=${service?.slug}`} className="btn btn-primary btn-block">Book online <ArrowRight size={16} /></Link>
@@ -88,7 +85,6 @@ const PestDetail = () => {
               <Link key={p.slug} to={`/pests/${p.slug}`} className="pest-card has-photo">
                 <figure className="photo-frame pest-card-photo">
                   <img src={pestMedia[p.slug].src} width={pestMedia[p.slug].width} height={pestMedia[p.slug].height} alt={pestMedia[p.slug].alt} loading="lazy" />
-                  <span className="pest-card-badge"><OIcon size={18} /></span>
                 </figure>
                 <span className="pest-tag">{p.tag}</span>
                 <h2>{p.name}</h2>

@@ -49,8 +49,7 @@ const Careers = () => {
     <div className="hub-page">
       <section className="page-hero">
         <div className="container">
-          <span className="eyebrow light">Careers</span>
-          <h1>Build a career that <span className="text-gradient">protects people</span></h1>
+          <h1>Build a career that protects people</h1>
           <p>Join a growing team keeping homes, hospitals and businesses safe across North India.</p>
         </div>
       </section>
@@ -72,8 +71,7 @@ const Careers = () => {
       <section className="section bg-surface">
         <div className="container">
           <div className="section-head">
-            <span className="eyebrow">Open Positions</span>
-            <h2 className="section-title">Current <span className="text-gradient">openings</span></h2>
+            <h2 className="section-title">Current openings</h2>
           </div>
           <div className="role-list">
             {roles.map((r) => (
@@ -95,7 +93,6 @@ const Careers = () => {
         <div className="container">
           <div className="apply-card">
             <div className="apply-copy">
-              <span className="eyebrow light">Apply Now</span>
               <h2>Send your application</h2>
               <p>Fill in your details and we'll contact you for an interview. You can share your CV on WhatsApp when we call.</p>
             </div>
@@ -106,7 +103,7 @@ const Careers = () => {
                 <form onSubmit={submit}>
                   <input className="form-input" placeholder="Full name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} required />
                   <input className="form-input" type="tel" placeholder="Mobile number" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} required />
-                  <select className="form-input" value={form.role} onChange={(e) => setForm({ ...form, role: e.target.value })}>
+                  <select aria-label="Role" className="form-input" value={form.role} onChange={(e) => setForm({ ...form, role: e.target.value })}>
                     {roles.map((r) => <option key={r.title}>{r.title}</option>)}
                   </select>
                   <div className="apply-row">

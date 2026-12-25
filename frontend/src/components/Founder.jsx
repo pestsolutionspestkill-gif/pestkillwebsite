@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Phone, Quote } from 'lucide-react';
+import { ArrowRight, Phone } from 'lucide-react';
 import businessConfig from '../data/businessConfig';
 import './Founder.css';
 
@@ -24,7 +24,6 @@ export const FounderSection = () => (
         <img src={founder.full} alt={`${founder.name}, ${founder.title} of ${founder.company}`} loading="lazy" />
       </figure>
       <div className="founder-copy">
-        <span className="eyebrow">A message from our {founder.title}</span>
         <h2>“{founder.promise}”</h2>
         {founder.message.map((p) => <p key={p.slice(0, 20)}>{p}</p>)}
         <div className="founder-sign">
@@ -46,8 +45,7 @@ export const FounderStrip = () => (
     <div className="container founder-strip-inner">
       <img className="founder-strip-photo" src={founder.portrait} alt={`${founder.name}, ${founder.title}`} loading="lazy" />
       <div className="founder-strip-copy">
-        <Quote size={22} className="founder-strip-quote" />
-        <p className="founder-strip-promise">{founder.promise} Honest inspections, genuine products and a written warranty — that is my personal promise to you.</p>
+        <p className="founder-strip-promise">{founder.promise} Honest inspections, genuine products and a written warranty. That is my personal promise to you.</p>
         <div className="founder-sign">
           <strong>{founder.name}</strong>
           <span>{founder.title}, {founder.company}</span>

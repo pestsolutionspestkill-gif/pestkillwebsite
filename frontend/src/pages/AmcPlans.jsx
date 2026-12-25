@@ -17,8 +17,7 @@ const AmcPlans = () => {
     <div className="hub-page biz-page">
       <section className="page-hero">
         <div className="container">
-          <span className="eyebrow light">AMC plans</span>
-          <h1>Annual pest control contracts <span className="text-gradient">for businesses</span></h1>
+          <h1>Annual pest control contracts for businesses</h1>
           <p>Monthly visits, a service report after every visit and records ready for audits. Plans start from {inr(fixed[0]?.price || 0)} per month + GST.</p>
           <div className="hub-hero-actions">
             <Link to={QUOTE_PATH} className="btn btn-primary btn-lg">Get an AMC quote <ArrowRight size={18} /></Link>
@@ -30,8 +29,7 @@ const AmcPlans = () => {
       <section className="section">
         <div className="container">
           <div className="section-head">
-            <span className="eyebrow">Plans</span>
-            <h2 className="section-title">AMC starting <span className="text-gradient">prices</span></h2>
+            <h2 className="section-title">AMC starting prices</h2>
             <p className="section-subtitle">{GST_NOTE} The final scope and price are written into your quotation after a free site survey.</p>
           </div>
           <div className="amc-grid">
@@ -56,8 +54,7 @@ const AmcPlans = () => {
       <section className="section bg-surface">
         <div className="container">
           <div className="section-head">
-            <span className="eyebrow">Included</span>
-            <h2 className="section-title">What every business contract <span className="text-gradient">includes</span></h2>
+            <h2 className="section-title">What every business contract includes</h2>
           </div>
           <div className="pillar-grid">
             {AMC_INCLUDES.map((i) => (
@@ -74,8 +71,7 @@ const AmcPlans = () => {
       <section className="section">
         <div className="container">
           <div className="section-head">
-            <span className="eyebrow">Commercial rates</span>
-            <h2 className="section-title">One-time and per-visit <span className="text-gradient">rates</span></h2>
+            <h2 className="section-title">One-time and per-visit rates</h2>
           </div>
           <table className="biz-table">
             <thead><tr><th scope="col">Service</th><th scope="col">Starting rate</th></tr></thead>
@@ -90,8 +86,7 @@ const AmcPlans = () => {
       <section className="section bg-surface">
         <div className="container">
           <div className="section-head">
-            <span className="eyebrow">How it works</span>
-            <h2 className="section-title">From enquiry to <span className="text-gradient">regular service</span></h2>
+            <h2 className="section-title">From enquiry to regular service</h2>
           </div>
           <ol className="biz-steps">
             {AMC_STEPS.map(([t, d]) => <li key={t}><strong>{t}</strong><span>{d}</span></li>)}
@@ -102,8 +97,7 @@ const AmcPlans = () => {
       <section className="section">
         <div className="container">
           <div className="section-head">
-            <span className="eyebrow">Questions</span>
-            <h2 className="section-title">AMC questions, <span className="text-gradient">answered</span></h2>
+            <h2 className="section-title">AMC questions, answered</h2>
           </div>
           <div className="biz-faq" style={{ margin: '0 auto' }}>
             {AMC_FAQS.map((f) => (

@@ -312,7 +312,7 @@ export const steps = [
 ];
 
 export const legend = [
-  { n: '1', hi: 'फर्श', en: 'Floor — stays untouched', swatch: C.concrete },
+  { n: '1', hi: 'फर्श', en: 'Floor, stays untouched', swatch: C.concrete },
   { n: '2', hi: 'छेद वाला पोरस पाइप', en: 'Porous pipe with tiny holes', swatch: C.green },
   { n: '3', hi: 'दीमक-रोधी दवा की सुरक्षा परत', en: 'Green layer of anti-termite chemical in the soil', swatch: 'rgba(14,159,110,0.35)' },
   { n: '4', hi: 'रीफिल पॉइंट (घर के बाहर)', en: 'Refill point outside the house', swatch: C.navy },
@@ -343,7 +343,7 @@ const PipeDiagram = () => (
       </figure>
     </div>
 
-    <figure className="pd-card pd-main">
+    <figure className="pd-card pd-main" tabIndex={0}>
       <CrossSection />
       <ol className="pd-legend">
         {legend.map((l) => (

@@ -10,12 +10,11 @@ const TermiteControl = () => {
     <div className="service-page">
       <section className="service-hero">
         <div className="container">
-          <span className="service-badge">Professional Service</span>
-          <h1>Professional <span className="text-gradient">Termite Control</span> Treatment in Jaipur, Rajasthan</h1>
-          <p className="hero-desc">Protect your home from silent destroyers. Get professional termite treatment with a written treatment report. Warranty terms are written on your quotation.</p>
+          <h1>Professional Termite Control Treatment in Jaipur, Rajasthan</h1>
+          <p className="hero-desc">Treatment before construction, or drill-and-fill in a finished building. 3-year warranty and a written treatment report.</p>
           <div className="hero-buttons">
-            <Link to="/contact" className="btn btn-primary">Get Free Quote</Link>
-            <a href="tel:+916375338302" className="btn btn-outline"><Phone size={16} style={{marginRight:'6px',verticalAlign:'middle'}} />Call Now</a>
+            <Link to="/contact" className="btn btn-primary">Get a free quote</Link>
+            <a href="tel:+916375338302" className="btn btn-outline"><Phone size={16} /> Call now</a>
           </div>
         </div>
       </section>
@@ -24,7 +23,7 @@ const TermiteControl = () => {
         <div className="container">
           <div className="service-content">
             <h2>Termite Control in Jaipur and across Rajasthan</h2>
-            <p>Termites are silent destroyers that can cause crores worth of damage to your property. At PestKill Pest Solutions, we provide <strong>professional termite control treatment across India</strong>, with teams dispatched from Jaipur and a written report for every job.</p>
+            <p>Termites eat wood from the inside, so the damage is often found late. We provide <strong>professional termite control treatment across India</strong>, with teams dispatched from Jaipur and a written report for every job.</p>
             
             <h3>Signs of Termite Infestation</h3>
             <div className="symptoms-grid">
@@ -41,7 +40,7 @@ const TermiteControl = () => {
               <div className="symptom-card">
                 <span className="symptom-icon"><Bug size={28} /></span>
                 <h4>Swarmers</h4>
-                <p>Flying termites in spring</p>
+                <p>Winged termites after the first rains</p>
               </div>
               <div className="symptom-card">
                 <span className="symptom-icon"><AlertTriangle size={28} /></span>
@@ -54,7 +53,7 @@ const TermiteControl = () => {
             <div className="service-features">
               <div className="feature-card">
                 <div className="feature-header">
-                  <span className="feature-number">01</span>
+                  <span className="station">1</span>
                   <h4>Pre-Construction Treatment</h4>
                 </div>
                 <p>Chemical soil treatment done before foundation is laid. Creates a protective barrier around your foundation.</p>
@@ -62,25 +61,25 @@ const TermiteControl = () => {
                   <li>Soil treatment with Fipronil</li>
                   <li>Foundation barrier</li>
                   <li>Under-floor treatment</li>
-                  <li>10 Years Warranty</li>
+                  <li>3-year written warranty</li>
                 </ul>
               </div>
               <div className="feature-card">
                 <div className="feature-header">
-                  <span className="feature-number">02</span>
+                  <span className="station">2</span>
                   <h4>Post-Construction Treatment</h4>
                 </div>
-                <p>For existing buildings with termite problems. No digging required.</p>
+                <p>For finished buildings with termite activity. Small holes are drilled, filled with termiticide and sealed.</p>
                 <ul>
                   <li>Drilling & injection</li>
                   <li>Soil drenching</li>
                   <li>Wood treatment</li>
-                  <li>5 Years Warranty</li>
+                  <li>3-year written warranty</li>
                 </ul>
               </div>
               <div className="feature-card">
                 <div className="feature-header">
-                  <span className="feature-number">03</span>
+                  <span className="station">3</span>
                   <h4>Furniture Treatment</h4>
                 </div>
                 <p>Specialized treatment for wooden furniture and antiques.</p>
@@ -88,13 +87,13 @@ const TermiteControl = () => {
                   <li>Injected treatment</li>
                   <li>Fumigation available</li>
                   <li>Surface coating</li>
-                  <li>Safe for antiques</li>
+                  <li>Tested on a small area first</li>
                 </ul>
               </div>
             </div>
 
             <h3>Products We Use</h3>
-            <div className="products-table">
+            <div className="products-table" tabIndex={0} role="region" aria-label="Products we use">
               <table>
                 <thead>
                   <tr>
@@ -187,17 +186,6 @@ const TermiteControl = () => {
       </section>
 
       <Credentials only={['pco']} compact title="Licensed pest management service" intro="Treatment is carried out under our pest control licence by trained technicians." />
-
-      <section className="cta-section">
-        <div className="container">
-          <h2>Protect Your Home from Termites</h2>
-          <p>Professional termite treatment by trained technicians, with a written report.</p>
-          <div className="cta-buttons">
-            <Link to="/contact" className="btn btn-primary">Get Free Quote</Link>
-            <a href="tel:+916375338302" className="btn btn-outline"><Phone size={16} style={{marginRight:'6px',verticalAlign:'middle'}} />Call: +91-63753-38302</a>
-          </div>
-        </div>
-      </section>
     </div>
   );
 };

@@ -10,12 +10,11 @@ const RodentControl = () => {
     <div className="service-page">
       <section className="service-hero">
         <div className="container">
-          <span className="service-badge">Professional Service</span>
-          <h1>Professional <span className="text-gradient">Rodent Control</span> Services in Jaipur, Rajasthan</h1>
-          <p className="hero-desc">Get rid of rats & mice permanently. Safe & professional rodent control.</p>
+          <h1>Professional Rodent Control Services in Jaipur, Rajasthan</h1>
+          <p className="hero-desc">Bait stations, traps and proofing for homes, shops and godowns.</p>
           <div className="hero-buttons">
-            <Link to="/contact" className="btn btn-primary">Get Free Quote</Link>
-            <a href="tel:+916375338302" className="btn btn-outline"><Phone size={16} style={{marginRight:'6px',verticalAlign:'middle'}} />Call Now</a>
+            <Link to="/contact" className="btn btn-primary">Get a free quote</Link>
+            <a href="tel:+916375338302" className="btn btn-outline"><Phone size={16} /> Call now</a>
           </div>
         </div>
       </section>
@@ -24,7 +23,7 @@ const RodentControl = () => {
         <div className="container">
           <div className="service-content">
             <h2>Rodent Control in Jaipur and across Rajasthan</h2>
-            <p>Rats and mice can cause serious damage to your property and spread diseases. Our <strong>professional rodent control services in Rajasthan</strong> provide safe and effective solutions.</p>
+            <p>Rats and mice can cause serious damage to your property and spread diseases. Our <strong>professional rodent control services in Rajasthan</strong> combine baiting with closing the gaps they enter through.</p>
             
             <h3>Signs of Rodent Infestation</h3>
             <div className="symptoms-grid">
@@ -54,7 +53,7 @@ const RodentControl = () => {
             <div className="service-features">
               <div className="feature-card">
                 <div className="feature-header">
-                  <span className="feature-number">01</span>
+                  <span className="station">1</span>
                   <h4>Rodent Proofing</h4>
                 </div>
                 <p>Seal entry points and gaps to prevent rodents from entering.</p>
@@ -66,7 +65,7 @@ const RodentControl = () => {
               </div>
               <div className="feature-card">
                 <div className="feature-header">
-                  <span className="feature-number">02</span>
+                  <span className="station">2</span>
                   <h4>Trapping</h4>
                 </div>
                 <p>Strategic placement of professional traps for capture.</p>
@@ -78,7 +77,7 @@ const RodentControl = () => {
               </div>
               <div className="feature-card">
                 <div className="feature-header">
-                  <span className="feature-number">03</span>
+                  <span className="station">3</span>
                   <h4>Baiting</h4>
                 </div>
                 <p>Safe rodenticides for effective population control.</p>
@@ -101,7 +100,7 @@ const RodentControl = () => {
               </div>
               <div className="faq-item">
                 <h4>How long does treatment take?</h4>
-                <p>Most treatments complete within 2-3 hours. Complete eradication may take 1-2 weeks.</p>
+                <p>Most treatments complete within 2-3 hours. Clearing an infestation usually takes 1 to 2 weeks.</p>
               </div>
               <div className="faq-item">
                 <h4>Do you offer warranty?</h4>
@@ -116,17 +115,6 @@ const RodentControl = () => {
       </section>
 
       <Credentials only={['pco']} compact title="Licensed pest management service" intro="Treatment is carried out under our pest control licence by trained technicians." />
-
-      <section className="cta-section">
-        <div className="container">
-          <h2>Get Rid of Rodents Forever</h2>
-          <p>Professional rodent control with proofing and monitoring.</p>
-          <div className="cta-buttons">
-            <Link to="/contact" className="btn btn-primary">Get Free Quote</Link>
-            <a href="tel:+916375338302" className="btn btn-outline"><Phone size={16} style={{marginRight:'6px',verticalAlign:'middle'}} />Call: +91-63753-38302</a>
-          </div>
-        </div>
-      </section>
     </div>
   );
 };

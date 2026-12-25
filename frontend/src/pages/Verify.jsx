@@ -19,7 +19,7 @@ const Verify = () => {
     setState({ loading: true, data: null, error: '' });
     api(`/verify/${encodeURIComponent(ref)}`)
       .then((data) => setState({ loading: false, data, error: '' }))
-      .catch((e) => setState({ loading: false, data: null, error: e.status === 404 ? 'No certificate exists with this number. It may be fake — please contact us.' : e.message }));
+      .catch((e) => setState({ loading: false, data: null, error: e.status === 404 ? 'No certificate exists with this number. It may be fake. Please contact us.' : e.message }));
   }, [ref]);
 
   const d = state.data;
@@ -57,8 +57,8 @@ const Verify = () => {
                 <dt><BadgeCheck size={14} /> Warranty</dt>
                 <dd>{d.warranty_status
                   ? d.warranty_status.active
-                    ? `${d.warranty} — active until ${day(d.warranty_status.until)} (${d.warranty_status.days_left} days left)`
-                    : `${d.warranty} — ended on ${day(d.warranty_status.until)}`
+                    ? `${d.warranty}, active until ${day(d.warranty_status.until)} (${d.warranty_status.days_left} days left)`
+                    : `${d.warranty}, ended on ${day(d.warranty_status.until)}`
                   : d.warranty || 'As per service agreement'}</dd>
               </div>
             </dl>

@@ -53,7 +53,6 @@ const Finder = () => {
   return (
     <div className="hs-finder" id="product-finder">
       <div className="hs-finder-head">
-        <span className="eyebrow">Need help choosing?</span>
         <h3>Find the right product in 3 steps</h3>
         <ol className="hs-steps" aria-label="Steps">
           {['Pick the pest', 'Tell us where', 'See what fits'].map((t, i) => <li key={t} className={step === i + 1 ? 'on' : step > i + 1 ? 'done' : ''}>{i + 1}. {t}</li>)}
@@ -97,12 +96,11 @@ const Finder = () => {
 const HomeShop = () => {
   const { data, error } = useProducts('/products?priced=1&limit=8');
   return (
-    <section className="section bg-surface home-shop" id="shop">
+    <section className="section home-shop" id="shop">
       <div className="container">
         <div className="hs-head">
           <div>
-            <span className="eyebrow">PCO Shop</span>
-            <h2 className="section-title">Genuine professional products, <span className="text-gradient">with prices</span></h2>
+            <h2 className="section-title">Genuine professional products, with prices</h2>
             <p className="section-subtitle">Sealed packs from {businessConfig.brands.length} authorised brands, a GST invoice with every order and dispatch from Jaipur.</p>
           </div>
           <Link to="/shop" className="btn btn-navy"><ShoppingBag size={16} /> Open the shop</Link>

@@ -1,10 +1,10 @@
 // Rate list: every PestKill service price in one place (residential, anti-termite, commercial,
 // specialised, AMC) with the terms. All figures come from data/pricing.js.
 import { Link } from 'react-router-dom';
-import { Home, Building2, Bug, Sparkles, CalendarCheck, ShieldCheck, Phone, ArrowRight, FileText, Star } from 'lucide-react';
+import { Home, Building2, Bug, Sparkles, CalendarCheck, ShieldCheck, Phone, ArrowRight, Star } from 'lucide-react';
 import businessConfig from '../data/businessConfig';
 import {
-  RATES, RESIDENTIAL, COMMERCIAL, SPECIALISED, AMC, RATE_TERMS, RATE_LIST_YEAR, GST_NOTE, inr, rangeLabel,
+  RATES, RESIDENTIAL, COMMERCIAL, SPECIALISED, AMC, RATE_TERMS, GST_NOTE, inr, rangeLabel,
 } from '../data/pricing';
 import './Pricing.css';
 
@@ -36,8 +36,7 @@ const Pricing = () => {
     <div className="rl-page">
       <section className="rl-hero">
         <div className="container">
-          <span className="rl-badge"><FileText size={14} /> Official rate list {RATE_LIST_YEAR}</span>
-          <h1>Clear prices for every <span className="text-gradient">pest control</span> service</h1>
+          <h1>Clear prices for every pest control service</h1>
           <p className="rl-lead">Homes, anti-termite, offices, warehouses, restaurants and AMC plans. Prices exclude GST; the final quotation is confirmed after inspection.</p>
           <div className="rl-hero-cta">
             <Link to="/book" className="btn btn-primary">Book a visit <ArrowRight size={16} /></Link>
@@ -113,8 +112,8 @@ const Pricing = () => {
           <Head id="amc" icon={CalendarCheck} title="Annual maintenance contracts (AMC)" text="Monthly visits for year-round protection. The scope is agreed in writing after a site survey." />
           <div className="rl-amc">
             {AMC.filter((a) => a.price).map((a) => (
-              <article key={a.key} className={`rl-plan${a.key === 'standard' ? ' featured' : ''}`}>
-                {a.key === 'standard' && <span className="rl-plan-tag">Most chosen</span>}
+              <article key={a.key} className={`rl-plan`}>
+                
                 <span className="rl-stars" role="img" aria-label={`Level ${a.tier} of 3`}>{Array.from({ length: a.tier }, (_, i) => <Star key={i} size={14} fill="currentColor" />)}</span>
                 <h3>{a.name}</h3>
                 <p className="rl-plan-price"><strong>{inr(a.price)}</strong><span>/ month onwards</span></p>

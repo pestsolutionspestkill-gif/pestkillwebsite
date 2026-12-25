@@ -6,8 +6,7 @@ const WarrantyTerms = () => (
   <section className="section" id="warranty">
     <div className="container">
       <div className="section-head">
-        <span className="eyebrow">Warranty</span>
-        <h2 className="section-title">If the pest comes back, <span className="text-gradient">so do we</span></h2>
+        <h2 className="section-title">If the pest comes back, so do we</h2>
         <p className="section-subtitle">{WARRANTY_NOTE}</p>
       </div>
       <div className="trust-grid">

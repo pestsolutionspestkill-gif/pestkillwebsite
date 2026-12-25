@@ -81,8 +81,7 @@ const BusinessQuote = () => {
     <div className="hub-page biz-page">
       <section className="page-hero">
         <div className="container">
-          <span className="eyebrow light">Business enquiry</span>
-          <h1>Get a pest control quote <span className="text-gradient">for your business</span></h1>
+          <h1>Get a pest control quote for your business</h1>
           <p>Restaurants, hotels, hospitals, godowns, factories, offices and societies. Tell us about your site and we will call back to fix a free site survey and a written proposal.</p>
           <div className="biz-trust">
             <span><BadgeCheck size={16} /> Pest Control Licence {licenceNumber}</span>

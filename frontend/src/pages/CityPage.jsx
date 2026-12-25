@@ -99,7 +99,6 @@ const CityPage = () => {
             <Link to="/book" className="btn btn-primary">Get my exact price <ArrowRight size={16} /></Link>
           </div>
           <div>
-            <span className="eyebrow">Only at PestKill</span>
             <h2>What you get with every visit</h2>
             <ul className="city-perks">
               <li><ShieldCheck size={20} /><div><strong>Warranty Wallet</strong><span>See the days left on your warranty and request a free re-treatment in one tap.</span></div></li>

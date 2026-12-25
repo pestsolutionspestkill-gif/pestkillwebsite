@@ -89,13 +89,13 @@ const ExploreDrawer = () => {
 
   return (
     <>
-      <nav className="side-explore" aria-label="Explore products">
+      {(pathname.startsWith('/shop') || pathname === '/cart') && <nav className="side-explore" aria-label="Explore products">
         {TABS.map(({ key, short, icon: Icon }) => (
           <button key={key} type="button" className={tab === key ? 'on' : ''} onClick={() => (tab === key ? close() : open(key))} aria-expanded={tab === key} aria-controls="explore-panel">
             <Icon size={16} /><span>{short}</span>
           </button>
         ))}
-      </nav>
+      </nav>}
 
       {tab && (
         <div className="ex-scrim" onMouseDown={(e) => { if (e.target === e.currentTarget) close(); }}>

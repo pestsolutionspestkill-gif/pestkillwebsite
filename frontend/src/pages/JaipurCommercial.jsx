@@ -1,7 +1,7 @@
 // Commercial pest control in Jaipur: the hub (/commercial-pest-control-jaipur) and one page per
 // business type (/commercial-pest-control-jaipur/<slug>). Data: data/commercial.js.
 import { Link, Navigate, useParams } from 'react-router-dom';
-import { ArrowRight, Phone, MessageCircle, FileText, ClipboardCheck, ChevronDown, Lightbulb, MapPin, CheckCircle, Building2 } from 'lucide-react';
+import { ArrowRight, Phone, MessageCircle, FileText, ClipboardCheck, ChevronDown, Lightbulb, MapPin, CheckCircle } from 'lucide-react';
 import { JAIPUR_COMMERCIAL, getJaipurCommercial, commercialPath, commercialFaqs, rateLinesFor, COMMERCIAL_HUB_PATH, QUOTE_PATH, AMC_PATH, SAMPLES_PATH } from '../data/commercial';
 import { AMC, GST_NOTE, inr, commercialRate, commercialLabel } from '../data/pricing';
 import { getPest, getService, getSector } from '../data/catalog';
@@ -64,13 +64,11 @@ const Hub = () => (
     <section className="section-sm">
       <div className="container">
         <div className="city-head">
-          <span className="eyebrow">By business type</span>
           <h2>Choose your type of business</h2>
         </div>
         <div className="sector-grid">
           {JAIPUR_COMMERCIAL.map((p) => (
             <Link key={p.slug} to={commercialPath(p.slug)} className="sector-card">
-              <span className="pest-card-icon"><Building2 size={24} /></span>
               <h3>{p.name}</h3>
               <p>{p.intro.split('. ')[0]}.</p>
               <span className="sector-link">Pest control for {p.short} <ArrowRight size={15} /></span>
@@ -82,13 +80,11 @@ const Hub = () => (
     <section className="section-sm bg-surface">
       <div className="container city-two">
         <div>
-          <span className="eyebrow">Plans</span>
           <h2>Annual contracts (AMC)</h2>
           <p className="city-muted">{AMC.filter((a) => a.price).map((a) => `${a.name} from ${inr(a.price)} per month`).join(', ')}. Hotels, hospitals and factories get a customised plan. {GST_NOTE}</p>
           <Link to={AMC_PATH} className="btn btn-primary">See AMC plans <ArrowRight size={16} /></Link>
         </div>
         <div>
-          <span className="eyebrow">Records</span>
           <h2>Ready for audits</h2>
           <p className="city-muted">Service report after every visit, chemical records with MSDS, sighting logs and bait station maps where your contract includes them.</p>
           <Link to={SAMPLES_PATH} className="btn btn-outline">See sample documents <ArrowRight size={16} /></Link>
@@ -119,7 +115,6 @@ const Detail = ({ page }) => {
       <section className="section-sm">
         <div className="container">
           <div className="city-head">
-            <span className="eyebrow">Common pests</span>
             <h2>What we deal with most in {page.short}</h2>
           </div>
           <div className="city-pests">
@@ -150,7 +145,6 @@ const Detail = ({ page }) => {
       <section className="section-sm bg-surface">
         <div className="container city-two">
           <div>
-            <span className="eyebrow">Our programme</span>
             <h2>How we protect {page.short}</h2>
             <ul className="city-perks">
               {page.programme.map((p) => <li key={p}><CheckCircle size={20} /><div><span>{p}</span></div></li>)}
@@ -162,7 +156,6 @@ const Detail = ({ page }) => {
             <Link to={SAMPLES_PATH} className="btn btn-outline">See sample documents <ArrowRight size={16} /></Link>
           </div>
           <div>
-            <span className="eyebrow">Prices</span>
             <h2>Starting rates</h2>
             <p className="city-muted">{GST_NOTE} The final quotation is given after a free site survey.</p>
             <table className="city-prices">

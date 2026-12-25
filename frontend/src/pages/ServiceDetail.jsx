@@ -49,7 +49,7 @@ const baseServices = {
   'cockroach-control': {
     name: 'Cockroach Control',
     title: 'Professional Cockroach Elimination',
-    desc: 'Complete cockroach control using gel baiting and spray treatment. Safe for children and pets.',
+    desc: 'Gel baiting and spray treatment for homes and kitchens, with a follow-up visit.',
     problemTitle: 'What is Cockroach Problem?',
     problemDesc: 'Cockroaches are one of the most common household pests in India. They thrive in warm, humid environments and can be found in kitchens, bathrooms, and sewers. German cockroaches and American cockroaches are the most prevalent species in Indian homes.',
     diseasesTitle: 'Health Risks - Diseases Caused',
@@ -122,7 +122,7 @@ const baseServices = {
   'bed-bugs': {
     name: 'Bed Bug Treatment',
     title: 'Bed Bug Extermination Service',
-    desc: 'Heat treatment combined with chemical application. Complete elimination with follow-up.',
+    desc: 'Two treatment visits for beds, mattresses and furniture, with a written report.',
     problemTitle: 'What is Bed Bug Problem?',
     problemDesc: 'Bed bugs are small, flat, reddish-brown insects that feed on human blood. They hide in mattresses, furniture, and cracks during the day and come out at night to feed. Bed bug infestations have increased dramatically in recent years due to increased travel.',
     diseasesTitle: 'Health Risks - Problems Caused',
@@ -138,11 +138,10 @@ const baseServices = {
     treatmentTitle: 'Our Treatment Process',
     treatments: [
       'Detailed inspection of all hiding spots',
-      'Heat treatment (45-50°C) for mattresses',
-      'Chemical spray treatment',
-      'Steam treatment for furniture',
+      'Insecticide treatment of mattress seams and bed joints',
+      'Treatment of furniture, skirting and wall cracks',
       'Mattress and pillow encasement',
-      'Follow-up treatment after 15 days'
+      'Second treatment visit after about 15 days'
     ],
     preventionTitle: 'How to Prevent Bed Bugs',
     prevention: [
@@ -153,7 +152,7 @@ const baseServices = {
       'Avoid buying second-hand furniture',
       'Seal cracks in bedroom walls'
     ],
-    features: ['Heat treatment', 'Chemical treatment', 'Steam treatment', 'Furniture treatment', 'Follow-up']
+    features: ['Mattress and bed treatment', 'Furniture treatment', 'Crack and crevice treatment', 'Second visit', 'Written treatment report']
   },
   'general-pest-control': {
     name: 'General Pest Control',
@@ -244,11 +243,10 @@ const ServiceDetail = () => {
         <div className="container sd-hero-inner">
           <div>
             <Link to="/services" className="sd-back"><ArrowLeft size={16} /> All services</Link>
-            <span className="eyebrow light">{service.name}</span>
             <h1>{service.title}</h1>
             <p>{service.desc}</p>
             <div className="sd-hero-actions">
-              <a href="#quote" className="btn btn-primary btn-lg">Get Free Quote <ArrowRight size={18} /></a>
+              <a href="#quote" className="btn btn-primary btn-lg">Get a free quote <ArrowRight size={18} /></a>
               <a href={`tel:${phoneNumber}`} className="btn btn-ghost btn-lg"><Phone size={18} /> {phoneNumber}</a>
             </div>
           </div>
@@ -272,7 +270,6 @@ const ServiceDetail = () => {
 
       <section className="section">
         <div className="container sd-narrow">
-          <span className="eyebrow">The Problem</span>
           <h2>{service.problemTitle}</h2>
           <p className="sd-lead">{service.problemDesc}</p>
         </div>
@@ -281,7 +278,6 @@ const ServiceDetail = () => {
       <section className="section bg-surface">
         <div className="container">
           <div className="section-head">
-            <span className="eyebrow">Risks</span>
             <h2 className="section-title">{service.diseasesTitle}</h2>
           </div>
           <div className="sd-risk-grid">
@@ -295,12 +291,11 @@ const ServiceDetail = () => {
       <section className="section">
         <div className="container">
           <div className="section-head">
-            <span className="eyebrow">Our Method</span>
             <h2 className="section-title">{service.treatmentTitle}</h2>
           </div>
           <div className="sd-steps">
             {service.treatments.map((t, i) => (
-              <div key={t} className="sd-step"><span>{String(i + 1).padStart(2, '0')}</span><p>{t}</p></div>
+              <div key={t} className="sd-step"><span className="station">{i + 1}</span><p>{t}</p></div>
             ))}
           </div>
         </div>
@@ -309,7 +304,6 @@ const ServiceDetail = () => {
       <section className="section bg-surface">
         <div className="container sd-split">
           <div>
-            <span className="eyebrow">Prevention</span>
             <h2>{service.preventionTitle}</h2>
             <ul className="sd-checklist">
               {service.prevention.map((tip) => <li key={tip}><CheckCircle size={18} />{tip}</li>)}
@@ -330,9 +324,8 @@ const ServiceDetail = () => {
         <div className="container">
           <div className="sd-quote">
             <div className="sd-quote-copy">
-              <span className="eyebrow light">Free Inspection</span>
               <h2>Get a quote for {service.name.toLowerCase()}</h2>
-              <p>Share a few details and our specialist will call you back during working hours.</p>
+              <p>Share a few details and our specialist will call you back.</p>
               <div className="sd-quote-links">
                 <a href={`tel:${phoneNumber}`}><Phone size={16} /> Call now</a>
                 <a href={wa}><MessageCircle size={16} /> WhatsApp</a>
@@ -351,13 +344,13 @@ const ServiceDetail = () => {
                   <input className="form-input" type="tel" placeholder="Phone number" value={form.phone} onChange={e => setForm({ ...form, phone: e.target.value })} required />
                   <textarea className="form-input" rows="3" placeholder="Describe your pest problem" value={form.message} onChange={e => setForm({ ...form, message: e.target.value })} />
                   <FormError error={formError} />
-                  <button type="submit" className="btn btn-primary btn-block btn-lg" disabled={sending}>{sending ? 'Sending…' : <>Get Free Quote <ArrowRight size={18} /></>}</button>
+                  <button type="submit" className="btn btn-primary btn-block btn-lg" disabled={sending}>{sending ? 'Sending…' : <>Get a free quote <ArrowRight size={18} /></>}</button>
                   <LicenceLine kind="pco" />
                 </form>
               )}
             </div>
           </div>
-          <p className="sd-author">Written by the <strong>PestKill Expert Team</strong> — licensed pest control specialists serving customers across India from Jaipur.</p>
+          <p className="sd-author">Written by the <strong>PestKill Expert Team</strong>, licensed pest control specialists serving customers across India from Jaipur.</p>
         </div>
       </section>
     </div>

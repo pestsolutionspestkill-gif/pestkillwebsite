@@ -66,7 +66,7 @@ const ClaimForm = ({ b, onDone, onClose }) => {
   return (
     <Modal title="Free re-treatment under warranty" onClose={onClose}>
       <form className="bk-form" onSubmit={submit}>
-        <p className="bk-muted">{b.service} · booking {b.ref}. Your warranty covers a free visit — no charge.</p>
+        <p className="bk-muted">{b.service} · booking {b.ref}. Your warranty covers a free visit, no charge.</p>
         <label>What's happening?<textarea rows="4" value={issue} onChange={(e) => setIssue(e.target.value)} minLength={10} maxLength={1000} required placeholder="e.g. Cockroaches seen again in the kitchen at night since last week" /></label>
         <label>Preferred date <small>(optional)</small><input type="date" min={today} value={date} onChange={(e) => setDate(e.target.value)} /></label>
         {error && <p className="form-error">{error}</p>}
@@ -188,7 +188,7 @@ const Bookings = () => {
   const active = data.filter((b) => b.warranty_status?.active).length;
   return (
     <>
-      {active > 0 && <p className="bk-summary"><ShieldCheck size={16} /> {active} service{active > 1 ? 's' : ''} under active warranty — request a free re-treatment any time from the card.</p>}
+      {active > 0 && <p className="bk-summary"><ShieldCheck size={16} /> {active} service{active > 1 ? 's' : ''} under active warranty, request a free re-treatment any time from the card.</p>}
       <div className="dash-list">
         {data.map((b) => <BookingCard key={b.ref} b={b} onUpdate={(nb) => setData((rows) => rows.map((r) => (r.ref === nb.ref ? nb : r)))} />)}
       </div>

@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import {
-  Phone, MessageCircle, Menu, X, ChevronDown, ArrowRight, Search, Clock, BadgeCheck, CalendarCheck, ShoppingCart, Store } from 'lucide-react';
+  Phone, MessageCircle, Menu, X, ChevronDown, ArrowRight, Search, Clock, BadgeCheck, ShoppingCart, Store } from 'lucide-react';
 import businessConfig from '../data/businessConfig';
 import { services, serviceGroups, sectors, pests } from '../data/catalog';
 import SearchPalette from './SearchPalette';
@@ -48,7 +48,6 @@ const ServicesPanel = () => (
       </div>
     ))}
     <div className="mega-feature">
-      <span className="eyebrow light">Book Online</span>
       <h4>Schedule a treatment in two minutes</h4>
       <p>See starting prices, pick a slot and get a confirmation call.</p>
       <Link to="/book" className="btn btn-primary btn-sm">Book now <ArrowRight size={14} /></Link>
@@ -82,7 +81,6 @@ const BusinessPanel = () => (
       <Link to="/wood-borer-treatment" className="mega-link plain"><span><strong>Plywood & handicraft</strong><small>Wood borer treatment & chemicals</small></span></Link>
     </div>
     <div className="mega-feature">
-      <span className="eyebrow light">Free site survey</span>
       <h4>Get a written proposal for your premises</h4>
       <p>A specialist inspects your site and recommends a programme.</p>
       <Link to="/business/quote" className="btn btn-primary btn-sm">Request survey <ArrowRight size={14} /></Link>
@@ -105,9 +103,8 @@ const PestsPanel = () => (
       </div>
     </div>
     <div className="mega-feature">
-      <span className="eyebrow light">Not sure what it is?</span>
       <h4>Pest Identifier</h4>
-      <p>Answer five quick questions — get the likely pest, how serious it is and the price to treat it.</p>
+      <p>Answer five questions to find the likely pest, how serious it is and the price to treat it.</p>
       <Link to="/pest-identifier" className="btn btn-primary btn-sm">Identify my pest <ArrowRight size={14} /></Link>
       <Link to="/knowledge" className="mega-kc-link">Knowledge Centre: species guides in English &amp; हिन्दी <ArrowRight size={14} /></Link>
     </div>
@@ -127,7 +124,6 @@ const CompanyPanel = () => (
       </div>
     </div>
     <div className="mega-feature">
-      <span className="eyebrow light">Head Office</span>
       <h4>Jaipur, Rajasthan</h4>
       <p>{businessConfig.officeAddress}</p>
       <Link to="/locations" className="btn btn-primary btn-sm">All locations <ArrowRight size={14} /></Link>
@@ -223,7 +219,7 @@ const Navbar = () => {
               <ShoppingCart size={19} />
               {cartCount > 0 && <span key={bump} className="nav-cart-badge">{cartCount > 99 ? '99+' : cartCount}</span>}
             </Link>
-            <Link to="/book" className="btn btn-primary btn-sm quote-btn"><CalendarCheck size={16} /> Book Online</Link>
+            <Link to="/book" className="btn btn-primary btn-sm quote-btn">Book Online</Link>
             <button type="button" className="menu-btn" aria-label="Toggle menu" onClick={() => setMobileOpen(!mobileOpen)}>
               {mobileOpen ? <X size={22} /> : <Menu size={22} />}
             </button>
@@ -248,7 +244,7 @@ const Navbar = () => {
         {[
           { id: 'services', label: 'Services', items: [{ name: 'Rate list 2026–27 (all prices)', path: '/pricing' }, ...services.map((s) => ({ name: s.name, path: s.path })), { name: 'Wood Borer Treatment', path: '/wood-borer-treatment' }] },
           { id: 'business', label: 'For Business', items: [{ name: 'Commercial solutions', path: '/business' }, { name: 'Integrated Pest Management', path: '/integrated-pest-management' }, { name: 'Plywood & handicraft (wood borer)', path: '/wood-borer-treatment' }, ...sectors.map((s) => ({ name: s.name, path: `/business/${s.slug}` }))] },
-          { id: 'pests', label: 'Pest Library', items: [{ name: 'Pest Identifier — what is it?', path: '/pest-identifier' }, { name: 'Knowledge Centre (English / हिन्दी)', path: '/knowledge' }, { name: 'All pests', path: '/pests' }, ...pests.map((p) => ({ name: p.name, path: `/pests/${p.slug}` }))] },
+          { id: 'pests', label: 'Pest Library', items: [{ name: 'Pest Identifier: what is it?', path: '/pest-identifier' }, { name: 'Knowledge Centre (English / हिन्दी)', path: '/knowledge' }, { name: 'All pests', path: '/pests' }, ...pests.map((p) => ({ name: p.name, path: `/pests/${p.slug}` }))] },
           { id: 'company', label: 'Company', items: companyLinks },
         ].map((sec) => (
           <div key={sec.id} className={`mobile-sec ${mobileSection === sec.id ? 'open' : ''}`}>
@@ -273,7 +269,6 @@ const Navbar = () => {
 
       <div className="floating-actions">
         <a href={wa} className="float-btn float-wa" aria-label="WhatsApp"><MessageCircle size={22} /></a>
-        <a href={`tel:${phoneNumber}`} className="float-btn float-call" aria-label="Call"><Phone size={20} /></a>
       </div>
     </>
   );

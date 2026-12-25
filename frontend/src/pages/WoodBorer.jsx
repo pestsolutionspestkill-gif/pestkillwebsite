@@ -80,8 +80,7 @@ const WoodBorer = () => {
     <div className="hub-page wb-page">
       <section className="page-hero">
         <div className="container">
-          <span className="eyebrow light">Wood borer · Plywood · Handicraft</span>
-          <h1>Wood borer treatment <span className="text-gradient">and wood chemicals</span></h1>
+          <h1>Wood borer treatment and wood chemicals</h1>
           <p lang="hi" className="wb-hi">लकड़ी के घुन (वुड बोरर) का इलाज और प्लाइवुड के लिए दवा</p>
           <p>Treatment for doors, frames, furniture and old havelis, and genuine wood treatment chemicals for plywood, veneer, furniture and handicraft units, with a dose calculator.</p>
           <div className="wb-hero-actions">
@@ -136,7 +135,6 @@ const WoodBorer = () => {
       <section className="section-sm">
         <div className="container">
           <div className="section-head left">
-            <span className="eyebrow">Products</span>
             <h2 className="section-title">Wood borer chemicals</h2>
             <p className="section-subtitle">Products whose makers list wood borers among their uses. Prices and packs as in the shop.</p>
           </div>

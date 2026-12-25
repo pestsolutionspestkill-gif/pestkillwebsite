@@ -167,7 +167,6 @@ const BookOnline = () => {
       <div className="book-page">
         <div className="container book-done">
           <span className="book-done-icon"><CheckCircle size={40} /></span>
-          <span className="eyebrow">Request received</span>
           <h1>Thank you, {details.name.split(' ')[0]}.</h1>
           <p>
             Your request reference is <strong>{bookingRef}</strong>. Our team will call you on <strong>{details.phone}</strong> to check availability for {details.city} and confirm the appointment. Your preferred slot ({slotLabel.label.toLowerCase()}, {dateLabel}) is not confirmed until that call.
@@ -191,8 +190,7 @@ const BookOnline = () => {
     <div className="book-page">
       <section className="book-hero">
         <div className="container">
-          <span className="eyebrow light">Book Online</span>
-          <h1>Book your pest control <span className="text-gradient">in two minutes</span></h1>
+          <h1>Book your pest control in two minutes</h1>
           <p>Choose a service and a preferred slot. Our teams are dispatched from Jaipur; we call you to confirm availability for your location before anything is booked. No payment needed now.</p>
         </div>
       </section>
@@ -339,7 +337,7 @@ const BookOnline = () => {
                     {errors.address && <span className="field-error">{errors.address}</span>}
                   </div>
                   <div className="form-group span-2">
-                    <span className="form-label">Safe Home plan <span className="optional">(optional — who lives at home?)</span></span>
+                    <span className="form-label">Safe Home plan <span className="optional">(optional, who lives at home?)</span></span>
                     <div className="household-chips">
                       {HOUSEHOLD_OPTIONS.map(({ key, label, icon: Icon }) => (
                         <button type="button" key={key} className={household[key] ? 'on' : ''} aria-pressed={Boolean(household[key])} onClick={() => setHousehold({ ...household, [key]: !household[key] })}>

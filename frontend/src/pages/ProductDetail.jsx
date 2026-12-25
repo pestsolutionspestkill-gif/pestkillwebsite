@@ -67,7 +67,7 @@ const ProductDetail = () => {
               e.currentTarget.style.setProperty('--zy', `${((e.clientY - r.top) / r.height) * 100}%`);
             }}>
             <PackShot product={p} />
-            {!p.image_url && <span className="pd-media-note">Illustration — the delivered pack carries the manufacturer's label, batch and expiry.</span>}
+            {!p.image_url && <span className="pd-media-note">Illustration, the delivered pack carries the manufacturer's label, batch and expiry.</span>}
             {p.image_url && p.image_meta?.credit && <span className="pd-media-note">Photo: {p.image_meta.credit}</span>}
           </div>
 

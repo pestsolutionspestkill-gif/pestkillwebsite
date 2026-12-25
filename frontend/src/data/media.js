@@ -51,3 +51,10 @@ export const serviceMedia = {
 };
 
 export const creditLine = (m) => `Photo: ${m.credit} / ${m.source}`;
+
+// A real pest or site photo for each category.
+export const categoryPhoto = {
+  'Termite Control': pestMedia.termites, 'Cockroach Control': pestMedia.cockroaches, 'Rodent Control': pestMedia.rodents, 'Bed Bugs': pestMedia['bed-bugs'],
+  Seasonal: pestMedia.mosquitoes, Prevention: pestMedia.ants, Commercial: sectorMedia['food-processing'], FAQ: media.technician, Guide: media.foundation,
+};
+export const photoFor = (category) => categoryPhoto[category] || media.technician;

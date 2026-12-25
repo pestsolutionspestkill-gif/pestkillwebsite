@@ -72,9 +72,8 @@ const AntiTermitePiping = () => {
     <div className="service-page atp-page">
       <section className="service-hero">
         <div className="container">
-          <span className="service-badge"><ShieldCheck size={14} /> Pre-Construction Treatment</span>
-          <h1>Anti-Termite Treatment using <span className="text-gradient">Porous Pipe System</span></h1>
-          <p className="hero-desc">A permanent, refillable chemical barrier laid beneath your foundation. It protects your new home for 10–15 years, with no drilling and no floor breaking.</p>
+          <h1>Anti-Termite Treatment using Porous Pipe System</h1>
+          <p className="hero-desc">A refillable chemical barrier laid beneath your foundation. It protects your new home for 10–15 years, with no drilling and no floor breaking.</p>
           <div className="hero-buttons">
             <Link to="/contact" className="btn btn-primary btn-lg">Get Free Site Consultation <ArrowRight size={18} /></Link>
             <a href={`tel:${phoneNumber}`} className="btn btn-outline btn-lg"><Phone size={18} /> Call {phoneNumber}</a>
@@ -97,7 +96,6 @@ const AntiTermitePiping = () => {
       <section className="section">
         <div className="container atp-split">
           <div>
-            <span className="eyebrow">What is it</span>
             <h2>A protective network beneath your foundation</h2>
             <p>Termites work silently inside walls and wooden fittings, and by the time they are noticed the damage is usually done. That is why experts recommend treating the soil <strong>before</strong> the building is finished.</p>
             <p>The porous pipe system is a special piping network installed under the foundation and floor. The pipe walls carry micro-pores, so termiticide pumped into the network seeps slowly and evenly into the surrounding soil and forms a continuous chemical barrier.</p>
@@ -118,8 +116,7 @@ const AntiTermitePiping = () => {
       <section className="section atp-visual" id="how-it-works">
         <div className="container">
           <div className="section-head">
-            <span className="eyebrow">तस्वीरों में समझें · See it in pictures</span>
-            <h2 className="section-title">दीमक से घर की <span className="text-gradient">पक्की सुरक्षा</span></h2>
+            <h2 className="section-title">दीमक से घर की पक्की सुरक्षा</h2>
             <p className="section-subtitle">How the porous pipe system keeps termites out of your home. Green means protection, red means danger.</p>
           </div>
           <PipeDiagram />
@@ -130,8 +127,7 @@ const AntiTermitePiping = () => {
       <section className="section bg-surface">
         <div className="container">
           <div className="section-head">
-            <span className="eyebrow">Step-by-Step Procedure</span>
-            <h2 className="section-title">How we install it <span className="text-gradient">on site</span></h2>
+            <h2 className="section-title">How we install it on site</h2>
             <p className="section-subtitle">We coordinate with your builder or contractor so each stage fits the construction schedule.</p>
           </div>
           <div className="atp-steps">
@@ -152,8 +148,7 @@ const AntiTermitePiping = () => {
       <section className="section">
         <div className="container">
           <div className="section-head">
-            <span className="eyebrow">Advantages</span>
-            <h2 className="section-title">Why porous pipe is best for <span className="text-gradient">new construction</span></h2>
+            <h2 className="section-title">Why porous pipe is best for new construction</h2>
           </div>
           <div className="atp-adv-grid">
             {advantages.map(({ title, text }) => (
@@ -172,8 +167,7 @@ const AntiTermitePiping = () => {
       <section className="section bg-surface">
         <div className="container">
           <div className="section-head">
-            <span className="eyebrow">Comparison</span>
-            <h2 className="section-title">Porous pipe vs <span className="text-gradient">traditional drilling</span></h2>
+            <h2 className="section-title">Porous pipe vs traditional drilling</h2>
           </div>
           <div className="atp-compare">
             <div className="atp-compare-row atp-compare-head">
@@ -196,8 +190,7 @@ const AntiTermitePiping = () => {
       <section className="section">
         <div className="container">
           <div className="section-head">
-            <span className="eyebrow">Who it's for</span>
-            <h2 className="section-title">Built for every kind of <span className="text-gradient">new project</span></h2>
+            <h2 className="section-title">Built for every kind of new project</h2>
           </div>
           <div className="atp-aud-grid">
             {audiences.map(({ icon: Icon, title, text }) => (
@@ -239,8 +232,7 @@ const AntiTermitePiping = () => {
       <section className="section bg-surface">
         <div className="container">
           <div className="section-head">
-            <span className="eyebrow">FAQ</span>
-            <h2 className="section-title">Frequently asked <span className="text-gradient">questions</span></h2>
+            <h2 className="section-title">Frequently asked questions</h2>
           </div>
           <div className="faq-section atp-faq">
             {faqs.map(({ q, a }) => (

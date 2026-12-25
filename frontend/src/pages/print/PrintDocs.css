@@ -84,9 +84,9 @@
 }
 @media (max-width: 760px) {
   .doc.a4 { padding: 20px 16px; min-height: 0; font-size: 12px; }
-  .doc-head, .doc-parties, .doc-sum { grid-template-columns: 1fr; flex-direction: column; }
+  .doc-head, .doc-parties, .doc-sum { grid-template-columns: minmax(0, 1fr); flex-direction: column; }
   .doc-title { align-items: flex-start; text-align: left; }
-  .cert-grid { grid-template-columns: 1fr; }
+  .cert-grid { grid-template-columns: minmax(0, 1fr); }
   .cert-grid > div:nth-child(odd) { border-right: none; }
   .doc-table { font-size: 11px; }
 }

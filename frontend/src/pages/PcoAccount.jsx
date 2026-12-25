@@ -12,7 +12,7 @@ const EMPTY = { firmName: '', licenceNo: '', licenceValidTill: '', gstin: '', ad
 
 const StatusCard = ({ buyer }) => {
   const map = {
-    approved: [BadgeCheck, 'ok', 'Approved — you can order', 'Your PCO buyer account is verified. Browse the shop and order online.'],
+    approved: [BadgeCheck, 'ok', 'Approved, you can order', 'Your PCO buyer account is verified. Browse the shop and order online.'],
     pending: [Clock, 'wait', 'Under review', 'We are checking your licence details. This usually takes one working day; we may call you.'],
     rejected: [XCircle, 'no', 'Needs changes', buyer.admin_note || 'Please correct your details and submit again.'],
   };
@@ -41,7 +41,7 @@ const FileField = ({ label, hint, file, uploaded, required, onChange }) => (
     {label}{!required && <small> (optional)</small>}
     <span className={`pco-file-box ${file || uploaded ? 'done' : ''}`}>
       {file ? <FileCheck2 size={18} /> : <Upload size={18} />}
-      <span>{file ? file.name : uploaded ? 'Uploaded — choose a file to replace' : hint}</span>
+      <span>{file ? file.name : uploaded ? 'Uploaded, choose a file to replace' : hint}</span>
     </span>
     <input type="file" accept="application/pdf,image/jpeg,image/png,image/webp" hidden onChange={(e) => onChange(e.target.files[0] || null)} />
   </label>
@@ -120,8 +120,8 @@ const PcoAccount = () => {
       <div className="container pco-grid">
         <div className="pco-intro">
           <span className="eyebrow"><Store size={14} /> PCO Buyer Account</span>
-          <h1>Buy professional chemicals<br /><span className="text-gradient">as a verified PCO.</span></h1>
-          <p>Insecticides for pest control are sold only to licensed operators. Register your firm once — after we verify your licence, you can order genuine Envu, Syngenta, Heranba, Arbuda and Kalyani products online.</p>
+          <h1>Buy professional chemicals<br />as a verified PCO.</h1>
+          <p>Insecticides for pest control are sold only to licensed operators. Register your firm once, after we verify your licence, you can order genuine Envu, Syngenta, Heranba, Arbuda and Kalyani products online.</p>
           <ol className="pco-steps">
             <li><strong>Apply</strong><span>Firm name, licence number and validity, a copy of the licence, and your delivery address.</span></li>
             <li><strong>Verification</strong><span>We check the licence copy and your GSTIN, usually within one working day.</span></li>
@@ -175,7 +175,7 @@ const PcoAccount = () => {
                 <label>PIN code<input {...f('pincode')} inputMode="numeric" maxLength={6} /></label>
               </div>
               {error && <p className="form-error">{error}</p>}
-              <button type="submit" className="btn btn-primary btn-block" disabled={busy}>{busy ? (user ? 'Submitting…' : 'Sending code…') : buyer ? 'Submit again for review' : user ? 'Submit application' : 'Continue — verify email'}</button>
+              <button type="submit" className="btn btn-primary btn-block" disabled={busy}>{busy ? (user ? 'Submitting…' : 'Sending code…') : buyer ? 'Submit again for review' : user ? 'Submit application' : 'Continue, verify email'}</button>
             </form>
           )}
         </div>

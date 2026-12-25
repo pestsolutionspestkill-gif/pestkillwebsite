@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import businessConfig from '../data/businessConfig';
 import { LicenceLine } from './Credentials';
-import { Phone, MessageCircle, Mail, MapPin, Clock, ArrowRight, ShieldCheck, Award, Leaf } from 'lucide-react';
+import { Phone, MessageCircle, Mail, MapPin, Clock, ShieldCheck, Award, Leaf } from 'lucide-react';
 import { Logo } from './Navbar';
 import { services as catalogServices } from '../data/catalog';
 import './Footer.css';
@@ -51,12 +51,11 @@ const Footer = () => {
       <div className="container">
         <div className="footer-cta">
           <div>
-            <span className="eyebrow light">Free Site Inspection</span>
-            <h2>Protect what matters. <span className="text-gradient">Book today.</span></h2>
-            <p>Trained technicians, registered products used as the label directs, and a written treatment report.</p>
+            <h2>Seen a pest? Book a free inspection</h2>
+            <p>Free across Jaipur. You get a fixed quote in writing before any work starts.</p>
           </div>
           <div className="footer-cta-actions">
-            <Link to="/#inspect" className="btn btn-primary btn-lg">Get Free Quote <ArrowRight size={18} /></Link>
+            <Link to="/#inspect" className="btn btn-white btn-lg">Book an inspection</Link>
             <a href={`tel:${phoneNumber}`} className="btn btn-ghost btn-lg"><Phone size={18} /> {phoneNumber}</a>
           </div>
         </div>

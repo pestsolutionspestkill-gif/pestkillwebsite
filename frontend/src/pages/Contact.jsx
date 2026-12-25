@@ -41,8 +41,7 @@ const Contact = () => {
     <div className="contact-page">
       <section className="contact-hero">
         <div className="container">
-          <span className="eyebrow light">Contact</span>
-          <h1 className="page-title">Let's make your space <span className="text-gradient">pest-free</span></h1>
+          <h1 className="page-title">Let's make your space pest-free</h1>
           <p className="page-subtitle">Speak with a specialist, request an inspection or get a written quotation.</p>
         </div>
       </section>
@@ -51,8 +50,8 @@ const Contact = () => {
         <div className="container">
           <div className="contact-grid">
             <div className="contact-info">
-              <h2>Get In Touch</h2>
-              <p>Have questions? We'd love to hear from you.</p>
+              <h2>Call, message or visit</h2>
+              <p>Calling is the fastest way to fix a visit.</p>
               <div className="contact-methods">
                 <div className="contact-method">
                   <span><Phone size={20} /></span>
@@ -95,14 +94,14 @@ const Contact = () => {
             <div className="contact-form-container">
               {submitted ? (
                 <div className="success-message">
-                  <CheckCircle size={56} style={{color:'#0E9F6E'}} />
-                  <h3>Thank You!</h3>
-                  <p>We've received your message. Our team will contact you shortly.</p>
+                  <CheckCircle size={56} />
+                  <h3>Message received</h3>
+                  <p>Our team will contact you shortly.</p>
                   <button className="btn btn-primary" onClick={() => setSubmitted(false)}>Send Another</button>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="contact-form">
-                  <h3>Send us a Message</h3>
+                  <h3>Send a message</h3>
                   <div className="form-group">
                     <label className="form-label" htmlFor="c-name">Name *</label>
                     <input type="text" name="name" id="c-name" className="form-input" value={formData.name} onChange={handleChange} required />
@@ -137,10 +136,10 @@ const Contact = () => {
       <Credentials compact />
 
       {/* Google Map */}
-      <section style={{padding: '60px 0', background: '#fafafa'}}>
+      <section className="section bg-surface">
         <div className="container">
-          <h2 style={{textAlign: 'center', marginBottom: '32px', fontSize: '2rem'}}>Our Location</h2>
-          <div style={{borderRadius: '16px', overflow: 'hidden', boxShadow: '0 4px 20px rgba(0,0,0,0.1)'}}>
+          <h2 className="section-title">Our location</h2>
+          <div className="contact-map">
             <iframe 
               src={businessConfig.googleMapEmbed}
               width="100%" 

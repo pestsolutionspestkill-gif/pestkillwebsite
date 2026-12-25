@@ -1,30 +1,8 @@
 import { useParams, Link, Navigate } from 'react-router-dom';
-import { Bug, Zap, Shield, BedDouble, CloudRain, Leaf, Building2, HelpCircle, Sparkles, User } from 'lucide-react';
+import { User } from 'lucide-react';
+import { photoFor } from '../data/media';
 import './Blog.css';
 import { EXTRA_POSTS_BY_SLUG } from '../data/blogPostsExtra';
-
-const catColors = {
-  'Termite Control': '#1a7a4a',
-  'Cockroach Control': '#7a1a1a',
-  'Rodent Control': '#4a3a1a',
-  'Bed Bugs': '#1a3a7a',
-  'Seasonal': '#2a5a7a',
-  'Prevention': '#3a6a2a',
-  'Commercial': '#4a3a6a',
-  'FAQ': '#6a4a2a',
-  'Guide': '#1a4a6a',
-};
-const catIcons = {
-  'Termite Control': <Bug size={40} />,
-  'Cockroach Control': <Zap size={40} />,
-  'Rodent Control': <Shield size={40} />,
-  'Bed Bugs': <BedDouble size={40} />,
-  'Seasonal': <CloudRain size={40} />,
-  'Prevention': <Leaf size={40} />,
-  'Commercial': <Building2 size={40} />,
-  'FAQ': <HelpCircle size={40} />,
-  'Guide': <Sparkles size={40} />,
-};
 
 const blogPosts = {
   'winter-pest-control-jaipur': {
@@ -90,7 +68,7 @@ Introduction
 
 Termites ek aisi problem hai jo aapke ghar ki deewaron ke ander quietly kaam karti hai. Jab aapko pata chalta hai ki termites aapke ghar mein enter ho gaye hain, tab bohot damage ho chuka hota hai. Isliye expert log kehta hai ki pre-construction termite treatment sabse best option hai.
 
-Jab aap naya ghar bana rahe hain, tab anti-termite piping treatment ek brilliant investment hai jo aapke ghar ko lifetime ke liye termites se bacha sakta hai. Porous pipe system ek aisa technique hai jo soil mein chemical uniformly distribute karta hai aur long-term protection deta hai.
+Jab aap naya ghar bana rahe hain, tab anti-termite piping treatment ek brilliant investment hai jo aapke ghar ko 10–15 saal tak termites se bacha sakta hai (refill ke saath). Porous pipe system ek aisa technique hai jo soil mein chemical uniformly distribute karta hai aur long-term protection deta hai.
 
 What is Porous Pipe System?
 
@@ -99,7 +77,7 @@ Porous pipe system ek special piping network hai jo foundation ke niche install 
 Concept samjhein:
 - Pipes ki wall mein micro-holes hoti hain
 - Chemical in holes se nikal kar soil mein soak karti hai
-- Yeh ek permanent chemical barrier banati hai
+- Yeh ek refillable chemical barrier banati hai
 - Termites jab bhi is zone mein enter karne ki koshish karein, unhe chemical se contact hota hai aur vo wapis chal di jate hain
 
 Step-by-Step Procedure
@@ -143,7 +121,7 @@ Why Porous Pipe is Best for Pre-Construction
 
 - Cost-effective: Initially thoda investment zyada lag sakta hai, but long-term mein paise bachte hain.
 - No structural damage: Building banne ke baad koi hacking nahi.
-- Permanent solution: Lifetime protection.
+- Lambi suraksha: refill ke saath 10–15 saal.
 
 Comparison: Porous Pipe vs Traditional Treatment
 
@@ -972,9 +950,7 @@ const BlogDetail = () => {
       <section className="section">
         <div className="container">
           <div className="blog-content">
-            <div className="blog-featured-image" style={{background: catColors[post.category] || '#0B1F3A', display:'flex', alignItems:'center', justifyContent:'center', color:'#fff', minHeight:'200px'}}>
-              {catIcons[post.category] || <Sparkles size={40} />}
-            </div>
+            <img className="blog-featured-photo" src={photoFor(post.category).src} width={photoFor(post.category).width} height={photoFor(post.category).height} alt={photoFor(post.category).alt} />
             {paragraphs.map((para, index) => (
               <div key={index} className="blog-paragraph">
                 {/^\*[^*][\s\S]*[^*]\*$/.test(para.trim()) ? (
@@ -986,12 +962,6 @@ const BlogDetail = () => {
                 )}
               </div>
             ))}
-          </div>
-
-          <div className="blog-cta">
-            <h3>Need Professional Help?</h3>
-            <p>Contact our expert team for a free consultation</p>
-            <Link to="/services" className="btn btn-primary">Get Free Quote</Link>
           </div>
 
           <div className="author-credit">

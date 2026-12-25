@@ -10,7 +10,6 @@ const Policy = ({ slug }) => {
     <div className="policy-page">
       <div className="container policy-wrap">
         <header>
-          <span className="eyebrow">Policies</span>
           <h1>{p.title}</h1>
           <p>{p.intro}</p>
           <small>Last updated {new Date(`${POLICY_UPDATED}T00:00:00`).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}</small>

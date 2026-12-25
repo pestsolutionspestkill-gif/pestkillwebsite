@@ -55,7 +55,7 @@ export const services = [
   {
     slug: 'bed-bugs', name: 'Bed Bug Treatment', short: 'Bed Bug Treatment',
     group: 'general', segment: ['home', 'business'], icon: BedDouble, path: '/bed-bug-treatment',
-    summary: 'Heat, steam and chemical protocol for every life stage.',
+    summary: 'Two treatment visits for beds, furniture and cracks.',
     pricing: homePricing('bedbug'),
   },
   {
@@ -208,7 +208,7 @@ export const getPest = (slug) => pests.find((p) => p.slug === slug);
 export const sectors = [
   {
     slug: 'food-processing', name: 'Food Processing & Manufacturing', icon: UtensilsCrossed,
-    intro: 'Food plants and kitchens need zero-tolerance pest programmes that stand up to customer and regulatory audits.',
+    intro: 'Food plants and kitchens need pest programmes that stand up to customer and regulatory audits.',
     challenges: ['Stored-product insects in raw material', 'Rodents in godowns and loading bays', 'Flies around waste and processing lines', 'Audit documentation requirements'],
     approach: ['Site survey and risk mapping', 'Numbered rodent bait stations with trend reports', 'Food-safe treatments around production areas', 'Service reports and pest sighting logs for audits'],
     pests: ['rodents', 'cockroaches', 'flies'],
@@ -258,7 +258,7 @@ export const sectors = [
     slug: 'education', name: 'Schools & Institutions', icon: GraduationCap,
     intro: 'Campuses need safe, well-timed treatments that never put students at risk.',
     challenges: ['Mosquito breeding on large campuses', 'Termites in furniture and libraries', 'Cockroaches in canteens and hostels', 'Treatments only during holidays'],
-    approach: ['Holiday-schedule treatments', 'Anti-termite protection for libraries and furniture', 'Campus-wide mosquito programmes', 'Low-toxicity chemistry only'],
+    approach: ['Holiday-schedule treatments', 'Anti-termite protection for libraries and furniture', 'Campus-wide mosquito programmes', 'Products chosen for occupied campuses'],
     pests: ['mosquitoes', 'termites', 'cockroaches'],
     compliance: 'Service certificates for institutional and government records.',
   },

@@ -101,8 +101,8 @@ const Cart = () => {
                     <span className="pcard-brand">{p.brand}</span>
                     <Link to={`/shop/${p.slug}`} className="cart-line-name">{p.name} · {p.pack_size}</Link>
                     <span className="pcard-tech">{p.technical}</span>
-                    {info.onRequest ? <span className="form-error">Price on request — remove this item and ask us for a quote.</span>
-                      : !p.in_stock ? <span className="form-error">Out of stock — please remove.</span>
+                    {info.onRequest ? <span className="form-error">Price on request, remove this item and ask us for a quote.</span>
+                      : !p.in_stock ? <span className="form-error">Out of stock, please remove.</span>
                         : <span className="cart-unit">{rupees(info.pay)} each{info.kind !== 'mrp' && info.mrp != null && <s> MRP {rupees(info.mrp)}</s>}{info.kind === 'offer' && <em className="cart-offer"> {info.offer.label || 'Offer'}</em>}</span>}
                     <div className="cart-line-actions">
                       <div className="qty small">

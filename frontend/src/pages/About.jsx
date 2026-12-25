@@ -15,14 +15,13 @@ const values = [
 ];
 
 const About = () => {
-  const { businessName, phoneNumber, email, officeAddress, googleMapLink, brands, formulations } = businessConfig;
+  const { phoneNumber, email, officeAddress, googleMapLink, brands, formulations } = businessConfig;
 
   return (
     <div className="about-page">
       <section className="about-hero">
         <div className="container">
-          <span className="eyebrow light">About Us</span>
-          <h1>Professional pest control, <span className="text-gradient">built on integrity</span></h1>
+          <h1>Professional pest control, built on integrity</h1>
           <p>A Jaipur-based team protecting homes, businesses and public institutions across North India.</p>
         </div>
       </section>
@@ -37,8 +36,7 @@ const About = () => {
             </div>
           </div>
           <div className="about-text">
-            <span className="eyebrow">Our Story</span>
-            <h2>Welcome to {businessName}</h2>
+            <h2>Who we are</h2>
             <p>We are a pest management company committed to safe, effective and environmentally responsible solutions. For residential, commercial and industrial clients, we understand that a pest-free environment is about health, hygiene and peace of mind.</p>
             <p>Our trained team uses proven techniques and genuine, registered products, and documents every job with a written treatment report. We provide pest control services across India, with teams dispatched from our Jaipur office, and deliver professional products across India.</p>
             <div className="about-stats">
@@ -59,8 +57,7 @@ const About = () => {
       <section className="section">
         <div className="container">
           <div className="section-head">
-            <span className="eyebrow">What We Stand For</span>
-            <h2 className="section-title">Values behind <span className="text-gradient">every visit</span></h2>
+            <h2 className="section-title">Values behind every visit</h2>
           </div>
           <div className="values-grid">
             {values.map(({ icon: Icon, title, text }) => (
@@ -81,8 +78,7 @@ const About = () => {
       <section className="section">
         <div className="container">
           <div className="section-head">
-            <span className="eyebrow">Visit Us</span>
-            <h2 className="section-title">Our <span className="text-gradient">location</span></h2>
+            <h2 className="section-title">Our location</h2>
           </div>
           <div className="about-map">
             <iframe

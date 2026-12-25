@@ -22,8 +22,7 @@ const Business = () => {
     <div className="hub-page">
       <section className="page-hero">
         <div className="container">
-          <span className="eyebrow light">For Business</span>
-          <h1>Commercial pest management <span className="text-gradient">you can audit</span></h1>
+          <h1>Commercial pest management you can audit</h1>
           <p>Documented, scheduled pest control programmes for food businesses, healthcare, hospitality, warehouses and offices.</p>
           <div className="hub-hero-actions">
             <Link to={QUOTE_PATH} className="btn btn-primary btn-lg">Request a free site survey <ArrowRight size={18} /></Link>
@@ -38,15 +37,13 @@ const Business = () => {
       <section className="section">
         <div className="container">
           <div className="section-head">
-            <span className="eyebrow">Industries</span>
-            <h2 className="section-title">Programmes built for <span className="text-gradient">your sector</span></h2>
+            <h2 className="section-title">Programmes built for your sector</h2>
           </div>
           <div className="sector-grid">
             {sectors.map(({ icon: Icon, ...s }) => (
               <Link key={s.slug} to={`/business/${s.slug}`} className="sector-card has-photo">
                 <figure className="photo-frame sector-photo">
                   <img src={sectorMedia[s.slug].src} width={sectorMedia[s.slug].width} height={sectorMedia[s.slug].height} alt={sectorMedia[s.slug].alt} loading="lazy" />
-                  <span className="pest-card-badge"><Icon size={18} /></span>
                 </figure>
                 <h3>{s.name}</h3>
                 <p>{s.intro}</p>
@@ -60,8 +57,7 @@ const Business = () => {
       <section className="section bg-surface">
         <div className="container">
           <div className="section-head">
-            <span className="eyebrow">How We Work</span>
-            <h2 className="section-title">What every commercial client <span className="text-gradient">receives</span></h2>
+            <h2 className="section-title">What every commercial client receives</h2>
           </div>
           <div className="pillar-grid">
             {pillars.map(({ icon: Icon, title, text }) => (
@@ -78,7 +74,6 @@ const Business = () => {
       <section className="section">
         <div className="container">
           <div className="section-head">
-            <span className="eyebrow">Services</span>
             <h2 className="section-title">Commercial services</h2>
           </div>
           <div className="chip-links">
@@ -92,8 +87,7 @@ const Business = () => {
       <section className="section bg-surface">
         <div className="container">
           <div className="section-head">
-            <span className="eyebrow">In Jaipur</span>
-            <h2 className="section-title">Commercial pest control <span className="text-gradient">in Jaipur</span></h2>
+            <h2 className="section-title">Commercial pest control in Jaipur</h2>
           </div>
           <div className="chip-links">
             {JAIPUR_COMMERCIAL.map((p) => (

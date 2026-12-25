@@ -1,7 +1,6 @@
 import { lazy, Suspense } from 'react';
 import { Routes, Route, useLocation, Link, Navigate } from 'react-router-dom';
 import RouteSeo from './seo/RouteSeo';
-import Motion from './components/Motion';
 import ExploreDrawer from './components/ExploreDrawer';
 import BottomNav from './components/BottomNav';
 import { REDIRECTS } from './seo/redirects';
@@ -79,7 +78,6 @@ function App() {
     <div className="app">
       <SmoothScroll />
       <RouteSeo />
-      {!consoleMode && <Motion />}
       {!consoleMode && <Navbar />}
       <main style={{ minHeight: '100vh', paddingTop: consoleMode ? 0 : 'var(--nav-h)' }}>
         <Suspense fallback={<PageLoading />}>

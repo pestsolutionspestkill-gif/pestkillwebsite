@@ -1,6 +1,6 @@
 // "Ask PestKill AI" button on every public page. The chat itself loads on first open.
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
-import { Sparkles, X } from 'lucide-react';
+import { MessagesSquare, X } from 'lucide-react';
 import './ChatWidget.css';
 
 const AiChat = lazy(() => import('./AiChat'));
@@ -33,7 +33,7 @@ const ChatWidget = () => {
     <>
       <button ref={launcher} type="button" className={`pk-ai-launcher${open ? ' is-open' : ''}`} aria-expanded={open} aria-controls="pk-ai-panel"
         onClick={() => { setUsed(true); setOpen((o) => !o); }} aria-label={open ? 'Close PestKill AI' : 'Ask PestKill AI'}>
-        {open ? <X size={22} /> : <Sparkles size={20} />}
+        {open ? <X size={22} /> : <MessagesSquare size={20} />}
         <span className="pk-ai-launcher-text">Ask PestKill AI</span>
       </button>
       {used && (

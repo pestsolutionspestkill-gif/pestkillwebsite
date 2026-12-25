@@ -43,7 +43,6 @@ const StoreVisit = ({ compact = false }) => {
               : <div className="visit-placeholder" aria-hidden="true"><Building2 size={56} /><span>PestKill Pest Solutions</span><small>Vidhyadhar Nagar, Jaipur</small></div>}
           </div>
           <div className="visit-body">
-            <span className="eyebrow">Visit us</span>
             <h2>{s.title}</h2>
             {s.text && <p className="visit-text">{s.text}</p>}
             <ul className="visit-facts">

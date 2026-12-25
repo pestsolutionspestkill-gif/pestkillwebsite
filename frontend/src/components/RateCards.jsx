@@ -18,8 +18,8 @@ const RateCards = ({ includes = ['Inspection', 'Complete treatment', 'Follow-up 
         <div className="price">{inr(tiers['1BHK'])}<span>/home</span></div>
         <ul>{includes.map((i) => <li key={i}>{i}</li>)}</ul>
       </div>
-      <div className="pricing-card popular">
-        <span className="popular-badge">Most booked</span>
+      <div className="pricing-card">
+        
         <h4>2 BHK</h4>
         <div className="price">{inr(tiers['2BHK'])}<span>/home</span></div>
         <ul>{includes.map((i) => <li key={i}>{i}</li>)}</ul>

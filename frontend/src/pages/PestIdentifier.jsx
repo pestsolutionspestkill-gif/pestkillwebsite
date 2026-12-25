@@ -42,9 +42,9 @@ const QUESTIONS = [
     id: 'when', title: 'Kab dikhta hai?', sub: 'When do you notice it most?',
     options: [
       { id: 'night', label: 'At night, when the lights go on', icon: Moon, score: { cockroaches: 2, rodents: 2, lizards: 1 } },
-      { id: 'sleep', label: 'While sleeping — bites by morning', icon: BedDouble, score: { 'bed-bugs': 3, mosquitoes: 2 } },
+      { id: 'sleep', label: 'While sleeping, bites by morning', icon: BedDouble, score: { 'bed-bugs': 3, mosquitoes: 2 } },
       { id: 'day', label: 'During the day', icon: Sun, score: { flies: 2, ants: 2, pigeons: 1, mosquitoes: 1 } },
-      { id: 'signs', label: 'Never seen it — only the damage or signs', icon: Eye, score: { termites: 3, rodents: 2, 'bed-bugs': 1 } },
+      { id: 'signs', label: 'Never seen it, only the damage or signs', icon: Eye, score: { termites: 3, rodents: 2, 'bed-bugs': 1 } },
     ],
   },
   {
@@ -70,7 +70,7 @@ const QUESTIONS = [
 const ALWAYS_URGENT = new Set(['termites', 'rodents', 'bed-bugs']);
 const LEVELS = [
   null,
-  { label: 'Early stage', tone: 'low', text: 'Act now — treating early is quicker and cheaper.' },
+  { label: 'Early stage', tone: 'low', text: 'Act now, treating early is quicker and cheaper.' },
   { label: 'Active infestation', tone: 'mid', text: 'It is breeding. Professional treatment is recommended this week.' },
   { label: 'Severe infestation', tone: 'high', text: 'Book a treatment as soon as possible to stop the spread.' },
 ];
@@ -106,14 +106,14 @@ const PestIdentifier = () => {
   const q = QUESTIONS[step];
   const restart = () => { setAnswers({}); setStep(0); };
   const wa = result && `https://wa.me/${businessConfig.whatsappNumber.replace(/\D/g, '')}?text=${encodeURIComponent(
-    `Hello PestKill, the Pest Identifier suggests ${result.pest.name} (${LEVELS[result.level].label}) at my ${answers.home === 'business' ? 'business' : answers.home}. I am sending a photo — please confirm and share the price.`,
+    `Hello PestKill, the Pest Identifier suggests ${result.pest.name} (${LEVELS[result.level].label}) at my ${answers.home === 'business' ? 'business' : answers.home}. I am sending a photo, please confirm and share the price.`,
   )}`;
 
   return (
     <div className="pid-page">
       <section className="pid-hero">
         <span className="pid-badge"><ScanSearch size={15} /> Pest Identifier</span>
-        <h1>Kaunsa keeda hai?<br /><span className="text-gradient">Find out in 30 seconds.</span></h1>
+        <h1>Kaunsa keeda hai?<br />Find out in 30 seconds.</h1>
         <p>Answer five quick questions. We'll tell you what it most likely is, how serious it is, and what it costs to treat.</p>
       </section>
 
@@ -148,7 +148,7 @@ const PestIdentifier = () => {
                 <p>{LEVELS[result.level].text}</p>
               </div>
             </div>
-            {result.alt && <p className="pid-alt">It could also be <Link to={`/pests/${result.alt.slug}`}>{result.alt.name}</Link> — a photo on WhatsApp lets our expert confirm.</p>}
+            {result.alt && <p className="pid-alt">It could also be <Link to={`/pests/${result.alt.slug}`}>{result.alt.name}</Link>, a photo on WhatsApp lets our expert confirm.</p>}
 
             <div className="pid-cols">
               <div>

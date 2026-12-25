@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import businessConfig from '../data/businessConfig';
-import { Bug, Zap, Shield, BedDouble, ShieldCheck, Tag, Clock, CheckCircle, Layers, ArrowRight, Home as HomeIcon, Hotel, Hospital, Building2, Warehouse, GraduationCap, HardHat, UtensilsCrossed } from 'lucide-react';
+import { Tag, Clock, CheckCircle, ArrowRight, Home as HomeIcon, Hotel, Hospital, Building2, Warehouse, GraduationCap, HardHat, UtensilsCrossed } from 'lucide-react';
 import { scrollToId } from '../components/SmoothScroll';
 import { submitLead } from '../lib/api';
 import { RATES, sqftLabel, GST_NOTE } from '../data/catalog';
@@ -11,8 +11,10 @@ import { WARRANTY_SUMMARY } from '../data/warranty';
 import './Services.css';
 import Credentials, { LicenceLine } from '../components/Credentials';
 import FormError from '../components/FormError';
+import { media, serviceMedia } from '../data/media';
 import { REDIRECTS } from '../seo/redirects';
 
+const photoOf = (slug) => serviceMedia[slug] || media.foundation;
 const fromRate = (k) => `From ${inr(residentialRate(k).tiers['1BHK'])} (1BHK)`;
 
 const Services = () => {
@@ -26,45 +28,45 @@ const Services = () => {
 
   const services = [
     {
-      slug: 'anti-termite-piping', name: 'Anti-Termite Piping (Porous Pipe)', icon: <Layers size={32} />, link: '/services/anti-termite-piping', isNew: true,
+      slug: 'anti-termite-piping', name: 'Anti-Termite Piping (Porous Pipe)', link: '/services/anti-termite-piping', isNew: true,
       price: sqftLabel(RATES.porousPipe), duration: 'At foundation stage',
-      description: 'Pre-construction porous pipe network laid under the foundation and floor. Termiticide can be refilled from outside for years — no drilling, no floor breaking.',
+      description: 'Pre-construction porous pipe network laid under the foundation and floor. Termiticide can be refilled from outside for years, with no drilling and no floor breaking.',
       features: ['Porous pipe layout under plinth', 'External refill points', 'Re-treatment without drilling', '10–15 year protection', 'Ideal for new homes & projects'],
     },
     {
-      slug: 'termite-control', name: 'Termite Treatment', icon: <Bug size={32} />,
+      slug: 'termite-control', name: 'Termite Treatment',
       price: `Post ₹${RATES.termitePost.min}–${RATES.termitePost.max} · Pre ₹${RATES.termitePre.min}–${RATES.termitePre.max} / sq.ft.`, duration: '2-4 hours',
-      description: 'Complete termite treatment using advanced techniques. We offer both pre-construction and post-construction treatment, with a 3-year warranty.',
+      description: 'Treatment before construction, or drill-and-fill in a finished building, with a 3-year warranty.',
       features: ['Pre-construction treatment', 'Post-construction treatment', 'Soil treatment', 'Wood treatment', 'Written treatment report'],
       signs: ['Mud tubes on walls', 'Hollow sound in wood', 'Discarded wings', 'Blisters on wood surface'],
       process: ['Inspection → Soil treatment → Wood treatment → Barrier creation → Final inspection']
     },
     { 
-      slug: 'cockroach-control', name: 'Cockroach Control', icon: <Zap size={32} />,
+      slug: 'cockroach-control', name: 'Cockroach Control',
       price: fromRate('cockroach'), duration: '1-2 hours',
-      description: 'Professional cockroach elimination using gel baiting and spray treatment. Safe for children and pets.',
+      description: 'Gel baiting and spray treatment for homes and kitchens, with a follow-up visit.',
       features: ['Gel treatment', 'Spray application', 'Crack & crevice treatment', 'Follow-up visit'],
       signs: ['Droppings', 'Egg cases', 'Foul odor', 'Live insects'],
       process: ['Inspection → Identification → Gel application → Spray treatment → Follow-up']
     },
     { 
-      slug: 'rodent-control', name: 'Rodent Control', icon: <Shield size={32} />,
+      slug: 'rodent-control', name: 'Rodent Control',
       price: fromRate('rodent'), duration: '1-3 hours',
-      description: 'Complete rat and mouse control with permanent proofing solutions. We use both chemical and non-chemical methods.',
+      description: 'Rat and mouse control with baiting, traps and proofing of entry points.',
       features: ['Rat control', 'Mouse control', 'Proofing', 'Monitoring stations'],
       signs: ['Droppings', 'Gnaw marks', 'Urine stains', 'Scratching sounds'],
       process: ['Inspection → Rodent identification → Baiting → Proofing → Monitoring']
     },
     { 
-      slug: 'bed-bugs', name: 'Bed Bug Treatment', icon: <BedDouble size={32} />,
+      slug: 'bed-bugs', name: 'Bed Bug Treatment',
       price: fromRate('bedbug'), duration: '3-5 hours',
-      description: 'Heat treatment combined with chemical application for complete bed bug elimination. Safe and effective.',
-      features: ['Heat treatment', 'Chemical treatment', 'Steam treatment', 'Furniture treatment'],
+      description: 'Two treatment visits for mattresses, beds, furniture and cracks.',
+      features: ['Mattress and bed treatment', 'Furniture treatment', 'Crack and crevice treatment', 'Second visit'],
       signs: ['Bite marks', 'Blood stains', 'Egg casings', 'Musty odor'],
-      process: ['Inspection → Heat treatment → Chemical spray → Steam → Follow-up']
+      process: ['Inspection → First treatment → Second visit → Report']
     },
     { 
-      slug: 'general-pest-control', name: 'General Pest Control', icon: <ShieldCheck size={32} />,
+      slug: 'general-pest-control', name: 'General Pest Control',
       price: fromRate('general'), duration: '1-2 hours',
       description: 'Annual pest control contract covering all common pests. Regular maintenance and emergency support.',
       features: ['Cockroach control', 'Ant control', 'Spider control', 'Annual contract', 'Emergency support'],
@@ -104,9 +106,8 @@ const Services = () => {
       {/* Hero */}
       <section className="services-hero">
         <div className="container">
-          <span className="eyebrow light">Our Services</span>
-          <h1>Professional <span className="text-gradient">Pest Control</span> Services</h1>
-          <p>Termite, cockroach, rodent & bed bug control in Jaipur & Rajasthan. Get a free quote today!</p>
+          <h1>Professional Pest Control Services</h1>
+          <p>Termite, cockroach, rodent and bed bug control in Jaipur and Rajasthan, with published prices.</p>
           <div className="hero-actions">
             <Link to="/book" className="btn btn-primary">Book a visit <ArrowRight size={16} /></Link>
             <Link to="/pricing" className="btn btn-outline">See the rate list 2026–27</Link>
@@ -121,20 +122,22 @@ const Services = () => {
           <div className="services-grid">
             {services.map((service, index) => (
               <div key={index} id={service.slug} className="service-card">
-                <div className="service-icon">{service.icon}</div>
-                {service.isNew && <span className="service-new">New</span>}
+                <img className="service-photo" src={photoOf(service.slug).src} width={photoOf(service.slug).width} height={photoOf(service.slug).height} alt={photoOf(service.slug).alt} loading="lazy" />
+                <div className="service-in">
+                
                 <h2>{service.name}</h2>
                 <p className="service-desc">{service.description}</p>
                 <div className="service-meta">
-                  <span><Tag size={14} style={{marginRight:'4px',verticalAlign:'middle'}} />{service.price}</span>
-                  <span><Clock size={14} style={{marginRight:'4px',verticalAlign:'middle'}} />{service.duration}</span>
+                  <span><Tag size={14} />{service.price}</span>
+                  <span><Clock size={14} />{service.duration}</span>
                 </div>
                 <ul className="service-features">
-                  {service.features.map((f, i) => <li key={i}><CheckCircle size={14} style={{marginRight:'6px',verticalAlign:'middle',color:'#0E9F6E'}} />{f}</li>)}
+                  {service.features.map((f, i) => <li key={i}><CheckCircle size={14} />{f}</li>)}
                 </ul>
                 <div className="service-actions">
-                  <button className="btn btn-primary" onClick={() => handleServiceClick(service.name)}>Book Now</button>
+                  <button className="btn btn-primary" onClick={() => handleServiceClick(service.name)}>Book</button>
                   <Link to={service.link || REDIRECTS[`/services/${service.slug}`] || `/services/${service.slug}`} className="btn btn-outline">Details <ArrowRight size={16} /></Link>
+                </div>
                 </div>
               </div>
             ))}
@@ -146,13 +149,12 @@ const Services = () => {
       <section className="section bg-surface">
         <div className="container">
           <div className="section-head">
-            <span className="eyebrow">Who We Serve</span>
-            <h2 className="section-title">Solutions for every <span className="text-gradient">property type</span></h2>
+            <h2 className="section-title">Solutions for every property type</h2>
             <p className="section-subtitle">Every site gets a treatment plan matched to its layout, occupancy and hygiene requirements.</p>
           </div>
           <div className="industries-grid">
             {[
-              { icon: HomeIcon, title: 'Homes & Apartments', text: 'Odourless gel and low-toxicity treatments safe for children and pets.' },
+              { icon: HomeIcon, title: 'Homes & Apartments', text: 'Odourless gel where it suits, with clear advice for children and pets.' },
               { icon: HardHat, title: 'Builders & New Projects', text: 'Pre-construction soil treatment and porous pipe systems with completion certificates.' },
               { icon: Hotel, title: 'Hotels & Resorts', text: 'Discreet scheduled visits and bed bug protocols that keep rooms in service.' },
               { icon: UtensilsCrossed, title: 'Restaurants & Kitchens', text: 'Food-safe cockroach and rodent programmes with audit-ready service reports.' },
@@ -175,18 +177,16 @@ const Services = () => {
       <section className="section">
         <div className="container">
           <div className="section-head">
-            <span className="eyebrow">Annual Maintenance</span>
-            <h2 className="section-title">Year-round protection with an <span className="text-gradient">AMC</span></h2>
+            <h2 className="section-title">Year-round protection with an AMC</h2>
             <p className="section-subtitle">Monthly scheduled visits for homes, offices and businesses. Starting prices below exclude GST; the scope and final price are agreed in writing after a site survey.</p>
           </div>
           <div className="amc-grid">
             {AMC.filter((a) => a.price).map((plan) => (
-              <div key={plan.key} className={`amc-card ${plan.key === 'standard' ? 'popular' : ''}`}>
-                {plan.key === 'standard' && <span className="amc-badge">Most chosen</span>}
+              <div key={plan.key} className="amc-card">
                 <h3>{plan.name}</h3>
                 <p className="amc-price"><strong>{inr(plan.price)}</strong><span>/month onwards</span></p>
                 <p className="amc-visits">{plan.frequency} service visits</p>
-                <button className={`btn ${plan.key === 'standard' ? 'btn-primary' : 'btn-outline'} btn-block`} onClick={() => handleServiceClick(plan.name)}>Request quote</button>
+                <button className="btn btn-outline btn-block" onClick={() => handleServiceClick(plan.name)}>Request quote</button>
               </div>
             ))}
           </div>
@@ -203,13 +203,13 @@ const Services = () => {
       <section className="form-section section">
         <div className="container">
           <div className="form-card" id="book">
-            <h2>Book Free Inspection</h2>
-            <p>Fill the form and we'll call you back during working hours.</p>
+            <h2>Book a free inspection</h2>
+            <p>Fill the form and we call you back.</p>
             
             {success ? (
               <div className="success-message">
-                <CheckCircle size={48} style={{color:'#0E9F6E'}} />
-                <h3>Request Submitted!</h3>
+                <CheckCircle size={48} />
+                <h3>Request received</h3>
                 <p>We'll call you shortly.</p>
               </div>
             ) : (
@@ -221,7 +221,7 @@ const Services = () => {
                 <textarea name="message" placeholder="Tell us about your pest problem..." className="form-input" rows="3" value={formData.message} onChange={handleChange} />
                 <FormError error={formError} />
                 <button type="submit" className="btn btn-primary" disabled={sending}>{sending ? 'Sending…' : 'Get Free Quote'}</button>
-                <p style={{fontSize: '0.85rem', color: '#666', marginTop: '12px', textAlign: 'center'}}>{businessConfig.workingHours}</p>
+                <p className="form-hours">{businessConfig.workingHours}</p>
                 <LicenceLine kind="pco" />
               </form>
             )}
@@ -233,8 +233,7 @@ const Services = () => {
       <section className="faq-section section">
         <div className="container">
           <div className="section-head">
-            <span className="eyebrow">FAQ</span>
-            <h2 className="section-title">Frequently asked <span className="text-gradient">questions</span></h2>
+            <h2 className="section-title">Frequently asked questions</h2>
           </div>
           <div className="faq-grid">
             <div className="faq-item">

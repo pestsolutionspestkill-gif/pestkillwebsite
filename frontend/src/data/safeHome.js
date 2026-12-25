@@ -37,20 +37,20 @@ export const safeHomePlan = (service, household) => {
 
   const before = [
     'Clear kitchen counters and store food, utensils and toothbrushes in closed cupboards.',
-    'Keep the areas where you see pests easy to reach — the technician needs the corners and gaps.',
+    'Keep the areas where you see pests easy to reach: the technician needs the corners and gaps.',
   ];
   const after = [];
 
   if (kind === 'gel') {
     before.push('No need to leave home: gel is placed as small dots inside cracks and hinges, away from reach.');
-    after.push('Do not wipe or spray cleaners on the gel dots for at least 2 weeks.', 'Avoid using any cockroach spray at home — it repels them away from the gel.');
+    after.push('Do not wipe or spray cleaners on the gel dots for at least 2 weeks.', 'Avoid using any cockroach spray at home: it repels them away from the gel.');
   }
   if (kind === 'spray' || kind === 'bedbug' || kind === 'space') {
     before.push('Plan to stay out of the rooms being treated for the suggested time below.', 'Open windows of the rooms to be treated if possible.');
     after.push('Ventilate the treated rooms well before going back in.', 'Wipe kitchen platforms and dining tables with a damp cloth before cooking or eating.');
   }
   if (kind === 'bedbug') {
-    before.push('Remove bedsheets, pillow covers and curtains; wash them in hot water if possible.', 'Keep mattresses and sofas accessible — seams and joints are treated.');
+    before.push('Remove bedsheets, pillow covers and curtains; wash them in hot water if possible.', 'Keep mattresses and sofas accessible: seams and joints are treated.');
     after.push('Use fresh, washed linen. A follow-up visit is usually needed to catch newly hatched bugs.');
   }
   if (kind === 'termite') {
@@ -58,8 +58,8 @@ export const safeHomePlan = (service, household) => {
     after.push('Keep children and pets away from drill holes until they are sealed.', 'Do not wash the treated floor edges with heavy water for a few days.');
   }
   if (kind === 'rodent') {
-    before.push('Note where you hear or see rats — ceilings, store rooms, kitchen.');
-    after.push('Never move or open bait stations. Keep them out of reach of children and pets.', 'Tell us if you notice a smell — we remove dead rodents on request.');
+    before.push('Note where you hear or see rats: ceilings, store rooms, kitchen.');
+    after.push('Never move or open bait stations. Keep them out of reach of children and pets.', 'Tell us if you notice a smell. We remove dead rodents on request.');
   }
   if (kind === 'fumigation') {
     before.push('Fumigation needs the area to be sealed and vacated; our team will give you a written timing plan.');
@@ -76,17 +76,17 @@ export const safeHomePlan = (service, household) => {
   }
   if (h.aquarium) before.push('Cover the aquarium with a cloth or cling wrap and switch off the air pump during spraying.');
   if (h.pregnant || h.asthma || h.elderly) {
-    before.push('Tell the technician on arrival — we use lower-odour options and spot treatment where possible.');
+    before.push('Tell the technician on arrival. We use lower-odour options and spot treatment where possible.');
     after.push('Ventilate longer than usual before the family member returns to the treated rooms.');
   }
-  after.push('Keep your treatment certificate safe — it carries your warranty and a QR code for verification.');
+  after.push('Keep your treatment certificate safe. It carries your warranty and a QR code for verification.');
 
   return { kind, waitHours, before, after };
 };
 
 export const kindLabel = {
-  gel: 'Gel baiting — no need to vacate',
-  rodent: 'Bait stations — no need to vacate',
+  gel: 'Gel baiting, no need to vacate',
+  rodent: 'Bait stations, no need to vacate',
   termite: 'Drill & fill anti-termite',
   spray: 'Residual spray',
   bedbug: 'Bed bug treatment',

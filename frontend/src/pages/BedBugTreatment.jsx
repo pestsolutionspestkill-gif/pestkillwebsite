@@ -10,12 +10,11 @@ const BedBugTreatment = () => {
     <div className="service-page">
       <section className="service-hero">
         <div className="container">
-          <span className="service-badge">Professional Service</span>
-          <h1>Professional <span className="text-gradient">Bed Bug Treatment</span> in Jaipur, Rajasthan</h1>
-          <p className="hero-desc">Say goodbye to bed bugs. Advanced heat & chemical treatment for complete eradication.</p>
+          <h1>Professional Bed Bug Treatment in Jaipur, Rajasthan</h1>
+          <p className="hero-desc">Two treatment visits for mattresses, beds, furniture and cracks, with a written report.</p>
           <div className="hero-buttons">
-            <Link to="/contact" className="btn btn-primary">Get Free Quote</Link>
-            <a href="tel:+916375338302" className="btn btn-outline"><Phone size={16} style={{marginRight:'6px',verticalAlign:'middle'}} />Call Now</a>
+            <Link to="/contact" className="btn btn-primary">Get a free quote</Link>
+            <a href="tel:+916375338302" className="btn btn-outline"><Phone size={16} /> Call now</a>
           </div>
         </div>
       </section>
@@ -24,7 +23,7 @@ const BedBugTreatment = () => {
         <div className="container">
           <div className="service-content">
             <h2>Bed Bug Treatment in Jaipur and across Rajasthan</h2>
-            <p>Bed bugs can turn your peaceful sleep into a nightmare. These nocturnal pests hide in mattresses, furniture, and cracks, feeding on your blood. Our <strong>professional bed bug treatment in Rajasthan</strong> provides complete eradication.</p>
+            <p>Bed bugs hide by day in mattress seams, bed frames and cracks, and come out at night to feed. One spray rarely reaches the eggs, so our <strong>professional bed bug treatment in Rajasthan</strong> is planned as two visits.</p>
             
             <h3>Signs of Bed Bug Infestation</h3>
             <div className="symptoms-grid">
@@ -50,83 +49,51 @@ const BedBugTreatment = () => {
               </div>
             </div>
 
-            <h3>Our Bed Bug Treatment Methods</h3>
+            <h3>How We Treat Bed Bugs</h3>
             <div className="service-features">
               <div className="feature-card">
                 <div className="feature-header">
-                  <span className="feature-number">01</span>
-                  <h4>Heat Treatment</h4>
+                  <span className="station">1</span>
+                  <h4>Find and prepare</h4>
                 </div>
-                <p>Advanced thermal remediation that raises room temperature to 50°C+ to kill bed bugs at all stages.</p>
+                <p>We check every hiding place and tell you what to wash, empty or move.</p>
                 <ul>
-                  <li>Chemical-free solution</li>
-                  <li>Kills all life stages</li>
-                  <li>Penetrates deep hiding areas</li>
-                  <li>Safe for furniture</li>
+                  <li>Mattress seams and bed joints</li>
+                  <li>Sofas, chairs and curtains</li>
+                  <li>Skirting, sockets and wall cracks</li>
+                  <li>Wash bedding in hot water</li>
                 </ul>
               </div>
               <div className="feature-card">
                 <div className="feature-header">
-                  <span className="feature-number">02</span>
-                  <h4>Chemical Treatment</h4>
+                  <span className="station">2</span>
+                  <h4>First treatment</h4>
                 </div>
-                <p>Professional-grade insecticides applied to cracks, crevices, and hiding spots.</p>
+                <p>Registered insecticide is applied where the bugs hide, as the product label directs.</p>
                 <ul>
-                  <li>Residual protection</li>
-                  <li>Long-lasting results</li>
-                  <li>Complete coverage</li>
-                  <li>Follow-up treatment</li>
+                  <li>Seams, slats and headboards</li>
+                  <li>Furniture joints</li>
+                  <li>Cracks and crevices</li>
+                  <li>Safety advice for the household</li>
                 </ul>
               </div>
               <div className="feature-card">
                 <div className="feature-header">
-                  <span className="feature-number">03</span>
-                  <h4>Fumigation</h4>
+                  <span className="station">3</span>
+                  <h4>Second visit</h4>
                 </div>
-                <p>For severe infestations, we offer tent fumigation for complete property treatment.</p>
+                <p>We return after about 15 days for the bugs that have hatched since the first visit.</p>
                 <ul>
-                  <li>Complete eradication</li>
-                  <li>Deep penetration</li>
-                  <li>Whole room treatment</li>
-                  <li>Professional service</li>
+                  <li>Re-check of every room</li>
+                  <li>Treatment of fresh activity</li>
+                  <li>Advice to keep them out</li>
+                  <li>Written report</li>
                 </ul>
-              </div>
-            </div>
-
-            <h3>Our Treatment Process</h3>
-            <div className="process-steps">
-              <div className="process-step">
-                <div className="step-number">1</div>
-                <div className="step-content">
-                  <h4>Inspection</h4>
-                  <p>Free on-site inspection to identify infestation level and hiding spots</p>
-                </div>
-              </div>
-              <div className="process-step">
-                <div className="step-number">2</div>
-                <div className="step-content">
-                  <h4>Preparation</h4>
-                  <p>We guide you on preparing the area for treatment</p>
-                </div>
-              </div>
-              <div className="process-step">
-                <div className="step-number">3</div>
-                <div className="step-content">
-                  <h4>Treatment</h4>
-                  <p>Professional treatment using heat or chemical methods</p>
-                </div>
-              </div>
-              <div className="process-step">
-                <div className="step-number">4</div>
-                <div className="step-content">
-                  <h4>Follow-up</h4>
-                  <p>Follow-up visit included; re-treatment terms are written on your quotation</p>
-                </div>
               </div>
             </div>
 
             <h3>Bed Bug Treatment Pricing</h3>
-            <RateCards rate="bedbug" includes={['Heat & chemical treatment', 'Mattress & furniture', 'Follow-up visit']} />
+            <RateCards rate="bedbug" includes={['Insecticide treatment', 'Mattress & furniture', 'Follow-up visit']} />
 
             <h3>Prevention Tips</h3>
             <div className="tips-list">
@@ -164,11 +131,11 @@ const BedBugTreatment = () => {
             <div className="faq-section">
               <div className="faq-item">
                 <h4>How long does bed bug treatment take?</h4>
-                <p>Heat treatment takes 4-8 hours depending on room size. Chemical treatment takes 2-3 hours.</p>
+                <p>About 2 to 3 hours for each visit, depending on the number of rooms. We tell you how long to keep the rooms closed afterwards.</p>
               </div>
               <div className="faq-item">
                 <h4>Do I need to throw away my mattress?</h4>
-                <p>No! Our heat treatment kills bed bugs in mattresses without throwing them away. Only severely infested items may need disposal.</p>
+                <p>Usually not. We treat the seams and joints of the mattress. Only badly infested items may need to go.</p>
               </div>
               <div className="faq-item">
                 <h4>Are bed bugs visible to naked eye?</h4>
@@ -187,17 +154,6 @@ const BedBugTreatment = () => {
       </section>
 
       <Credentials only={['pco']} compact title="Licensed pest management service" intro="Treatment is carried out under our pest control licence by trained technicians." />
-
-      <section className="cta-section">
-        <div className="container">
-          <h2>Get Rid of Bed Bugs Completely</h2>
-          <p>Professional bed bug treatment with heat & chemical solutions. Book today!</p>
-          <div className="cta-buttons">
-            <Link to="/contact" className="btn btn-primary">Get Free Quote</Link>
-            <a href="tel:+916375338302" className="btn btn-outline"><Phone size={16} style={{marginRight:'6px',verticalAlign:'middle'}} />Call: +91-63753-38302</a>
-          </div>
-        </div>
-      </section>
     </div>
   );
 };

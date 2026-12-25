@@ -21,7 +21,7 @@ export const BuyerBanner = () => {
     return <div className="buyer-banner wait"><Clock size={18} /> <span>{buyer.licence_expired ? 'Your licence validity has passed.' : 'Your account has no licence validity date on record.'} Ordering is paused until you update it.</span><Link to="/pco-account" className="btn btn-primary btn-sm">Update licence</Link></div>;
   }
   if (approved) {
-    return <div className="buyer-banner ok"><BadgeCheck size={18} /> <span><strong>{buyer.firm_name}</strong> — verified PCO buyer. You can order online.</span></div>;
+    return <div className="buyer-banner ok"><BadgeCheck size={18} /> <span><strong>{buyer.firm_name}</strong>, verified PCO buyer. You can order online.</span></div>;
   }
   if (buyer?.status === 'pending') {
     return <div className="buyer-banner wait"><Clock size={18} /> <span>Your PCO buyer application is under review. You can fill your cart now; ordering opens once approved.</span></div>;
@@ -151,8 +151,7 @@ const Shop = () => {
     <div className="shop-page">
       <section className="shop-hero">
         <div className="container">
-          <span className="eyebrow">PestKill PCO Store</span>
-          <h1>Professional chemicals.<br /><span className="text-gradient">Genuine. At MRP or better.</span></h1>
+          <h1>Professional chemicals.<br />Genuine. At MRP or better.</h1>
           <p>Authorised products from Envu, Syngenta, Heranba, Arbuda and Kalyani for licensed pest control operators.</p>
           <div className="shop-trust">
             <span><BadgeCheck size={16} /> Genuine, sealed packs</span>

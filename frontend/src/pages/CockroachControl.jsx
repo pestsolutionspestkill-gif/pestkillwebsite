@@ -10,12 +10,11 @@ const CockroachControl = () => {
     <div className="service-page">
       <section className="service-hero">
         <div className="container">
-          <span className="service-badge">Professional Service</span>
-          <h1>Professional <span className="text-gradient">Cockroach Control</span> Services in Jaipur, Rajasthan</h1>
-          <p className="hero-desc">Get rid of cockroaches permanently. Professional cockroach extermination for homes & businesses.</p>
+          <h1>Professional Cockroach Control Services in Jaipur, Rajasthan</h1>
+          <p className="hero-desc">Gel and spray treatment for homes, kitchens and restaurants, with a follow-up visit.</p>
           <div className="hero-buttons">
-            <Link to="/contact" className="btn btn-primary">Get Free Quote</Link>
-            <a href="tel:+916375338302" className="btn btn-outline"><Phone size={16} style={{marginRight:'6px',verticalAlign:'middle'}} />Call Now</a>
+            <Link to="/contact" className="btn btn-primary">Get a free quote</Link>
+            <a href="tel:+916375338302" className="btn btn-outline"><Phone size={16} /> Call now</a>
           </div>
         </div>
       </section>
@@ -24,7 +23,7 @@ const CockroachControl = () => {
         <div className="container">
           <div className="service-content">
             <h2>Cockroach Control in Jaipur and across Rajasthan</h2>
-            <p>Cockroaches are not just unsightly - they can spread diseases and trigger allergies. Our <strong>professional cockroach control services in Rajasthan</strong> provide permanent solutions for your home or business.</p>
+            <p>Cockroaches spread bacteria and can trigger asthma and allergies. Our <strong>professional cockroach control services in Rajasthan</strong> treat the places they breed, not only the floor.</p>
             
             <h3>Types of Cockroaches We Treat</h3>
             <div className="symptoms-grid">
@@ -54,20 +53,20 @@ const CockroachControl = () => {
             <div className="service-features">
               <div className="feature-card">
                 <div className="feature-header">
-                  <span className="feature-number">01</span>
+                  <span className="station">1</span>
                   <h4>Gel Treatment</h4>
                 </div>
-                <p>Professional-grade cockroach gel applied in cracks and crevices. Safe for homes with children and pets.</p>
+                <p>Professional-grade cockroach gel applied in cracks and crevices. You can usually stay at home.</p>
                 <ul>
                   <li>Targeted application</li>
-                  <li>Domino effect</li>
+                  <li>Spreads through the colony</li>
                   <li>Long-lasting results</li>
-                  <li>Safe & odorless</li>
+                  <li>Odourless</li>
                 </ul>
               </div>
               <div className="feature-card">
                 <div className="feature-header">
-                  <span className="feature-number">02</span>
+                  <span className="station">2</span>
                   <h4>Spray Treatment</h4>
                 </div>
                 <p>Residual spray treatment for immediate knockdown and long-term prevention.</p>
@@ -80,21 +79,21 @@ const CockroachControl = () => {
               </div>
               <div className="feature-card">
                 <div className="feature-header">
-                  <span className="feature-number">03</span>
-                  <h4>Complete Exclusion</h4>
+                  <span className="station">3</span>
+                  <h4>Sealing and Prevention</h4>
                 </div>
                 <p>Seal entry points and provide preventive treatment to stop re-infestation.</p>
                 <ul>
                   <li>Entry point sealing</li>
                   <li>Prevention tips</li>
                   <li>Maintenance plan</li>
-                  <li>Guaranteed results</li>
+                  <li>Follow-up visit</li>
                 </ul>
               </div>
             </div>
 
             <h3>Products We Use</h3>
-            <div className="products-table">
+            <div className="products-table" tabIndex={0} role="region" aria-label="Products we use">
               <table>
                 <thead>
                   <tr>
@@ -185,17 +184,6 @@ const CockroachControl = () => {
       </section>
 
       <Credentials only={['pco']} compact title="Licensed pest management service" intro="Treatment is carried out under our pest control licence by trained technicians." />
-
-      <section className="cta-section">
-        <div className="container">
-          <h2>Get Rid of Cockroaches Forever</h2>
-          <p>Professional cockroach control with a follow-up visit. Book today!</p>
-          <div className="cta-buttons">
-            <Link to="/contact" className="btn btn-primary">Get Free Quote</Link>
-            <a href="tel:+916375338302" className="btn btn-outline"><Phone size={16} style={{marginRight:'6px',verticalAlign:'middle'}} />Call: +91-63753-38302</a>
-          </div>
-        </div>
-      </section>
     </div>
   );
 };

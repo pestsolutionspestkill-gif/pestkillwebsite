@@ -32,8 +32,7 @@ const Locations = () => {
     <div className="hub-page">
       <section className="page-hero">
         <div className="container">
-          <span className="eyebrow light">Locations</span>
-          <h1>Pest control in <span className="text-gradient">every city of Rajasthan</span></h1>
+          <h1>Pest control in every city of Rajasthan</h1>
           <p>Head office in Jaipur. {CITIES.length} Rajasthan cities have their own page with local pests, prices and areas, and we serve locations across India with teams dispatched from Jaipur.</p>
           <label className="hub-search">
             <Search size={18} />
@@ -66,7 +65,6 @@ const Locations = () => {
 
           <aside className="hub-aside">
             <div className="hub-aside-card dark">
-              <span className="eyebrow light">Head Office</span>
               <h3>Jaipur, Rajasthan</h3>
               <ul className="office-list">
                 <li><MapPin size={16} /> {officeAddress}</li>

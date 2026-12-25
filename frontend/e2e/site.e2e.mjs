@@ -69,7 +69,7 @@ after(async () => { await browser?.close(); server?.kill(); fakeAi.close(); });
 const openPage = async ({ mobile = false, bypassCSP = false, reducedMotion = 'no-preference' } = {}) => {
   const ctx = await browser.newContext({ viewport: mobile ? { width: 390, height: 844 } : { width: 1280, height: 900 }, isMobile: mobile, hasTouch: mobile, bypassCSP, reducedMotion });
   await ctx.addInitScript(() => {
-    try { sessionStorage.setItem('pk_intro', '1'); } catch { /* ignore */ }
+    try { localStorage.setItem('pk_intro', '1'); } catch { /* ignore */ }
     window.__csp = [];
     document.addEventListener('securitypolicyviolation', (e) => window.__csp.push(`${e.violatedDirective} ${e.blockedURI}`));
   });
@@ -292,7 +292,7 @@ test('mobile shop: no sideways scrolling, two-column grid, buy bar always visibl
 const ownerToken = async () => (await api('POST', '/users/login', OWNER)).j.token;
 const pdfData = (t) => `data:application/pdf;base64,${Buffer.from(`%PDF-1.4\n% ${t}\n`).toString('base64')}`;
 
-test('journey 1: termite slide → service → dosage calculator with a verified product', async () => {
+test('journey 1: termite card → service → dosage calculator with a verified product', async () => {
   const O = await ownerToken();
   const prod = (await api('GET', '/products?q=Premise')).j.products.find((p) => p.pack_size === '1 L');
   const rec = (await api('POST', '/doses', { productId: prod.id, activity: 'termite_pre', method: 'Soil treatment (test fixture)', productPerLitre: 2, rateHorizontal: 5, rateVertical: 7.5, rateRunning: 7.5 }, O)).j;
@@ -300,8 +300,7 @@ test('journey 1: termite slide → service → dosage calculator with a verified
 
   const page = await openPage();
   await page.goto(`${BASE}/`);
-  await page.click('.ps-dots button[aria-label="Termite Control"]');
-  await page.click('.ps-slide.is-active .ps-cta');
+  await page.click('.svc-grid a:has-text("Termite Control")');
   await page.waitForURL('**/termite-control');
   await page.goto(`${BASE}/shop/dose-calculator?activity=termite_pre`);
   await page.waitForSelector('button[aria-pressed="true"]:has-text("Verified label data (1)")');
@@ -330,7 +329,7 @@ test('journey 2: brand drawer → Syngenta → product → technical documents �
   const doc = (await api('POST', '/documents', { productId: prod.id, kind: 'msds', title: 'Safety data sheet', version: '3.0', manufacturer: 'Syngenta', dataUrl: pdfData('sds') }, O)).j;
 
   const page = await openPage();
-  await page.goto(`${BASE}/`);
+  await page.goto(`${BASE}/shop`);
   await page.click('.side-explore button:has-text("Brand")');
   await page.waitForSelector('#explore-panel .ex-list a:has-text("Syngenta")');
   await page.click('#explore-panel .ex-list a:has-text("Syngenta")');
@@ -393,21 +392,10 @@ test('journey 4: admin uploads an SDS from the console and customers can see it'
   await customer.context().close();
 });
 
-test('journey 5: mobile home → swipe slider → explore drawer → pest → product', async () => {
+test('journey 5: mobile home → explore drawer → pest → product', async () => {
   const page = await openPage({ mobile: true });
   await page.goto(`${BASE}/`);
-  const stage = await page.waitForSelector('.ps-stage');
-  await page.evaluate(() => document.querySelector('.ps-stage').scrollIntoView({ block: 'center' }));
-  await page.waitForTimeout(1200); // smooth scrolling settles
-  const before = await stage.getAttribute('aria-label');
-  const box = await stage.boundingBox();
-  // A real finger swipe from right to left (touch events through the DevTools protocol).
-  const cdp = await page.context().newCDPSession(page);
-  const y = box.y + box.height / 2;
-  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: box.x + box.width * 0.8, y }] });
-  for (let i = 1; i <= 6; i += 1) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: box.x + box.width * (0.8 - i * 0.1), y }] });
-  await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
-  await page.waitForFunction((b) => document.querySelector('.ps-stage').getAttribute('aria-label') !== b, before);
+  assert.equal(await page.$('.side-explore'), null, 'product tabs stay off the home page');
   await page.click('.bottom-nav .bn-explore');
   await page.waitForSelector('#explore-panel');
   await page.click('#explore-panel .ex-tabs button:has-text("Pest")');
@@ -449,7 +437,7 @@ test('responsive: no sideways scrolling from 360 px to 1440 px', async () => {
   const issues = [];
   for (const width of [360, 375, 390, 414, 768, 1024, 1440]) {
     const ctx = await browser.newContext({ viewport: { width, height: 860 }, isMobile: width < 768 });
-    await ctx.addInitScript(() => { try { sessionStorage.setItem('pk_intro', '1'); } catch { /* ignore */ } });
+    await ctx.addInitScript(() => { try { localStorage.setItem('pk_intro', '1'); } catch { /* ignore */ } });
     const page = await ctx.newPage();
     for (const p of pages) {
       await page.goto(BASE + p);
@@ -825,11 +813,11 @@ test('prices and claims: official rates with GST note; unverified claims are gon
     /Snake Rescue[\s\S]*Inspection based/, /Premium AMC[\s\S]*₹8,500/, /Hospital & Healthcare AMC/, /GST is charged additionally/]) assert.match(rl, x);
   await page.click('.rl-table a[aria-label="Book Bed Bug Treatment"]');
   await page.waitForURL('**/book?service=bed-bugs');
-  for (const p of ['/', '/services', '/termite-control', '/cockroach-control', '/rodent-control', '/about', '/pest-control/jaipur']) {
+  for (const p of ['/', '/services', '/termite-control', '/cockroach-control', '/rodent-control', '/bed-bug-treatment', '/about', '/pest-control/jaipur']) {
     await page.goto(BASE + p);
     await page.waitForSelector('h1');
     const text = await page.evaluate(() => document.body.innerText);
-    for (const bad of [/4\.9\s*\/\s*5/, /100% satisfaction/i, /10[- ]year warranty/i, /same[- ]day/i, /local teams/i, /government projects/i, /completely safe/i, /₹6[–-]9/, /₹22[–-]25\b/]) {
+    for (const bad of [/4\.9\s*\/\s*5/, /100% satisfaction/i, /10[- ]year warranty/i, /same[- ]day/i, /local teams/i, /government projects/i, /completely safe/i, /(5|10) years warranty/i, /permanent/i, /guaranteed/i, /₹6[–-]9/, /₹22[–-]25\b/]) {
       assert.doesNotMatch(text, bad, `${p} still says ${bad}`);
     }
   }

@@ -37,7 +37,7 @@ const Head = ({ title, sub }) => (
 );
 
 const Table = ({ head, rows }) => (
-  <div style={{ overflowX: 'auto' }}>
+  <div style={{ overflowX: 'auto' }} tabIndex={0} role="region" aria-label="Table">
     <table className="biz-table">
       <thead><tr>{head.map((h) => <th key={h} scope="col">{h}</th>)}</tr></thead>
       <tbody>{rows.map((r) => <tr key={r.join('|')}>{r.map((v, i) => <td key={i}>{v}</td>)}</tr>)}</tbody>
@@ -51,8 +51,7 @@ const SampleReports = () => (
   <div className="hub-page biz-page">
     <section className="page-hero">
       <div className="container">
-        <span className="eyebrow light">Audit-ready records</span>
-        <h1>Sample documents <span className="text-gradient">our business clients get</span></h1>
+        <h1>Sample documents our business clients get</h1>
         <p>See the records before you sign. These are samples for a made-up restaurant; your documents carry your own site, dates and findings. The exact set depends on your contract.</p>
         <div className="hub-hero-actions">
           <Link to={QUOTE_PATH} className="btn btn-primary btn-lg">Get a quote for your site <ArrowRight size={18} /></Link>
@@ -118,8 +117,7 @@ const SampleReports = () => (
     <section className="section bg-surface">
       <div className="container">
         <div className="section-head">
-          <span className="eyebrow">Checklist</span>
-          <h2 className="section-title">What an auditor usually asks <span className="text-gradient">about pest control</span></h2>
+          <h2 className="section-title">What an auditor usually asks about pest control</h2>
           <p className="section-subtitle">Use this list to check your file before an FSSAI inspection or a customer audit.</p>
         </div>
         <ul className="sample-checklist">

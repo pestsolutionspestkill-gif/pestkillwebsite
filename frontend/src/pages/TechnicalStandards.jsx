@@ -25,7 +25,6 @@ const TechnicalStandards = () => {
     <div className="std-page">
       <section className="std-hero">
         <div className="container">
-          <span className="eyebrow">Technical reference</span>
           <h1>Technical standards</h1>
           <p>Indian Standards that relate to anti-termite work in buildings, with where each detail was checked. Product dilutions and application rates always come from the product&apos;s approved label, never from this list.</p>
         </div>

@@ -14,8 +14,7 @@ const PestLibrary = () => {
     <div className="hub-page">
       <section className="page-hero">
         <div className="container">
-          <span className="eyebrow light">Pest Library</span>
-          <h1>Identify your <span className="text-gradient">pest problem</span></h1>
+          <h1>Identify your pest problem</h1>
           <p>Learn how to recognise common pests, the signs they leave behind and the risks they bring, then see how we treat them.</p>
           <label className="hub-search">
             <Search size={18} />
@@ -34,7 +33,6 @@ const PestLibrary = () => {
                 <Link key={p.slug} to={`/pests/${p.slug}`} className="pest-card has-photo">
                   <figure className="photo-frame pest-card-photo">
                     <img src={pestMedia[p.slug].src} width={pestMedia[p.slug].width} height={pestMedia[p.slug].height} alt={pestMedia[p.slug].alt} loading="lazy" />
-                    <span className="pest-card-badge"><Icon size={18} /></span>
                     <ArrowUpRight size={18} className="pest-card-arrow" />
                   </figure>
                   <span className="pest-tag">{p.tag}</span>

@@ -51,7 +51,7 @@ const businessConfig = {
     { name: "Termite Control", slug: "termite-control", icon: "termite", desc: "Pre- and post-construction treatment with a written report" },
     { name: "Cockroach Control", slug: "cockroach-control", icon: "cockroach", desc: "Gel baiting and residual spray with a follow-up visit" },
     { name: "Rodent Control", slug: "rodent-control", icon: "rodent", desc: "Proofing, bait stations and monitoring" },
-    { name: "Bed Bug Treatment", slug: "bed-bugs", icon: "bedbug", desc: "Heat treatment with chemical application" },
+    { name: "Bed Bug Treatment", slug: "bed-bugs", icon: "bedbug", desc: "Two treatment visits with a follow-up" },
     { name: "General Pest Control", slug: "general-pest-control", icon: "pest", desc: "Annual contract with regular maintenance" }
   ],
   serviceCoverage: [
