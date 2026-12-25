@@ -111,3 +111,6 @@
   .coverage { columns: 2; }
 }
 
+
+.coverage-title { margin: 40px 0 16px; font-size: var(--fs-3); line-height: 1.2; }
+#root .home .sg-areas { margin-top: 24px; }

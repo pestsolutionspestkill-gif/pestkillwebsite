@@ -36,7 +36,12 @@ export const mountWebsite = async (app, distDir) => {
   const shell = fs.existsSync(shellFile) ? fs.readFileSync(shellFile, 'utf8') : fs.readFileSync(indexFile, 'utf8');
   const prerendered = new Set(seo?.PRERENDER_PATHS || []);
   let builtAt = new Date().toISOString().slice(0, 10);
-  try { builtAt = JSON.parse(fs.readFileSync(path.join(distDir, 'prerendered.json'), 'utf8')).builtAt.slice(0, 10); } catch { /* older build */ }
+  let pageLinks = {}; // CSS and code links for the shop pages this server renders itself
+  try {
+    const built = JSON.parse(fs.readFileSync(path.join(distDir, 'prerendered.json'), 'utf8'));
+    builtAt = built.builtAt.slice(0, 10);
+    pageLinks = built.links || {};
+  } catch { /* older build */ }
 
   // Content-Security-Policy for every web page. Inline scripts are allowed only by the hash of the
   // exact scripts in the built page (the intro animation), so injected scripts cannot run.
@@ -220,7 +225,8 @@ export const mountWebsite = async (app, distDir) => {
     const html = shell
       .replace(/<title>[\s\S]*?<\/title>/, '')
       .replace('<!--pk-head-->', `${seo.headTags(meta)}\n    <script type="application/json" id="pk-data">${jsonForScript(preload)}</script>`)
-      .replace('<div id="root"></div>', `<div id="root">${body}</div>`);
+      .replace('</head>', () => `    ${pageLinks[meta.dynamic === 'product' ? 'product' : 'list'] || ''}\n  </head>`)
+      .replace('<div id="root"></div>', () => `<div id="root">${body}</div>`);
     const out = { at: Date.now(), html, status: 200 };
     if (rendered.size > 500) rendered.clear();
     rendered.set(cacheKey, out);

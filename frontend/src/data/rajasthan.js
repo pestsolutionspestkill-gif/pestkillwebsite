@@ -1,3 +1,4 @@
+import { residentialRate } from './pricing.js';
 /* ------------------------------------------------------------------
    Rajasthan service areas: one entry per city page (/pest-control/<slug>).
    Each city carries its own local context so pages are genuinely useful,
@@ -239,7 +240,18 @@ const inr = (n) => `₹${n.toLocaleString('en-IN')}`;
 export const cityFaqs = (city, RATES) => {
   const home = `${inr(RATES.home['1BHK'])} for a 1BHK, ${inr(RATES.home['2BHK'])} for a 2BHK and ${inr(RATES.home['3BHK'])} for a 3BHK`;
   const where = city.areas.length ? `${city.areas.slice(0, 6).join(', ')} and every other part of ${city.name}` : `all of ${city.name}`;
+  const price = (key) => { const r = residentialRate(key).tiers; return `${inr(r['1BHK'])} / ${inr(r['2BHK'])} / ${inr(r['3BHK'])}`; };
   return [
+    ...(city.hq ? [
+      { q: 'Which is the best pest control company in Jaipur?', a: 'Compare on facts you can check: a valid pest control licence, prices in writing, the product name on the report, a written warranty and Google reviews. PestKill publishes its licence number, full price list and warranty terms on this website, so you can compare before you call.' },
+      { q: 'Is pest control 100 percent effective?', a: 'No treatment can promise that no insect will ever enter again, because pests come from outside. A proper treatment clears the present problem, and the free re-visit or warranty covers you if it returns in that period.' },
+      { q: 'Is there pest control near me in Jaipur that is open now?', a: 'We are open 24 hours, all 7 days, and cover every colony of Jaipur from our Vidhyadhar Nagar office. Call or WhatsApp 63753 38302 and we give you the first free slot.' },
+      { q: 'Do you handle animals such as snakes, monkeys and bees in Jaipur?', a: 'Snake and wildlife calls are quoted after we understand the situation, and bee hives are ₹1,500–5,000 each. Stray dogs and cattle are handled by the municipal corporation, not by pest control companies.' },
+    ] : []),
+    { q: `What is the pest control price list in ${city.name}?`,
+      a: `For 1BHK / 2BHK / 3BHK homes in ${city.name}: general pest control ${price('general')}, cockroach ${price('cockroach')}, bed bugs ${price('bedbug')}, rats ${price('rodent')}, mosquitoes ${price('mosquito')}. GST is extra.` },
+    { q: `What is the pest control contact number for ${city.name}?`,
+      a: `Call or WhatsApp PestKill on 63753 38302, open 24 hours, all 7 days. ${city.hq ? 'Our office is at F-52, Balaji Tower 1st, Sikar Road, Vidhyadhar Nagar, Jaipur 302039.' : `Our office is in Jaipur, and we give you a visit date for ${city.name} on the call.`}` },
     { q: `How much does pest control cost in ${city.name}?`,
       a: `General home pest control is ${home}; single-pest treatments such as cockroach or ant control start lower (see the rate list on /pricing). Anti-termite treatment costs ₹${RATES.termitePost.min}–${RATES.termitePost.max} per sq.ft. for existing buildings and ₹${RATES.termitePre.min}–${RATES.termitePre.max} per sq.ft. before construction. Prices are exclusive of GST, which is charged separately. The final price is confirmed after inspection.` },
     { q: `Do you provide termite (deemak) treatment in ${city.name}?`,

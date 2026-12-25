@@ -5,6 +5,7 @@ import { CITIES, REGIONS, getCity, cityPath, cityFaqs } from '../data/rajasthan'
 import { RATES, getPest, getService, sqftLabel, GST_NOTE } from '../data/catalog';
 import { pestMedia } from '../data/media';
 import businessConfig from '../data/businessConfig';
+import { residentialRate } from '../data/pricing';
 import './CityPage.css';
 import Credentials from '../components/Credentials';
 import { jaipurAreaByName } from '../data/jaipurAreas';
@@ -28,6 +29,7 @@ const CityPage = () => {
     { label: 'Home pest control · 1BHK', value: inr(RATES.home['1BHK']) },
     { label: 'Home pest control · 2BHK', value: inr(RATES.home['2BHK']) },
     { label: 'Home pest control · 3BHK', value: inr(RATES.home['3BHK']) },
+    ...['cockroach', 'bedbug', 'rodent'].map((k) => ({ label: `${residentialRate(k).name} · 1BHK / 2BHK / 3BHK`, value: Object.values(residentialRate(k).tiers).map(inr).join(' / ') })),
     { label: 'Anti-termite · existing building', value: sqftLabel(RATES.termitePost) },
     { label: 'Anti-termite · pre-construction', value: sqftLabel(RATES.termitePre) },
     { label: 'Porous pipe anti-termite system', value: sqftLabel(RATES.porousPipe) },
@@ -49,7 +51,7 @@ const CityPage = () => {
             <a href={`tel:${phoneNumber}`} className="btn btn-white"><Phone size={18} /> {phoneNumber}</a>
             <a href={wa} target="_blank" rel="noopener noreferrer" className="btn btn-ghost"><MessageCircle size={18} /> WhatsApp</a>
           </div>
-          <p className="city-note">Teams dispatched from Jaipur · Written treatment report · Licensed pest control operator</p>
+          <p className="city-note">{city.hq ? 'Office in Vidhyadhar Nagar' : 'Teams dispatched from Jaipur'} · Written treatment report · Licensed pest control operator</p>
         </div>
       </section>
 
@@ -89,7 +91,7 @@ const CityPage = () => {
         <div className="container city-two">
           <div>
             <span className="eyebrow">Prices in {city.name}</span>
-            <h2>Clear starting prices</h2>
+            <h2>Pest control price list, {city.name}</h2>
             <p className="city-muted">The same published rates apply everywhere we work. {GST_NOTE} The final price is confirmed after inspection, before any work starts.</p>
             <table className="city-prices">
               <tbody>

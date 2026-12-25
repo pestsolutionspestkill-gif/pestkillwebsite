@@ -3,6 +3,7 @@ import { Phone, AlertCircle, Droplets, BedDouble, Search, Trash2, Luggage, Bug }
 import RateCards from '../components/RateCards';
 import './ServiceDetail.css';
 import CityLinks from '../components/CityLinks';
+import ServiceGuide from '../components/ServiceGuide';
 import Credentials from '../components/Credentials';
 
 const BedBugTreatment = () => {
@@ -10,7 +11,7 @@ const BedBugTreatment = () => {
     <div className="service-page">
       <section className="service-hero">
         <div className="container">
-          <h1>Professional Bed Bug Treatment in Jaipur, Rajasthan</h1>
+          <h1>Bed bug (khatmal) treatment in Jaipur</h1>
           <p className="hero-desc">Two treatment visits for mattresses, beds, furniture and cracks, with a written report.</p>
           <div className="hero-buttons">
             <Link to="/contact" className="btn btn-primary">Get a free quote</Link>
@@ -126,28 +127,16 @@ const BedBugTreatment = () => {
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
 
-            <h3>Frequently Asked Questions</h3>
-            <div className="faq-section">
-              <div className="faq-item">
-                <h4>How long does bed bug treatment take?</h4>
-                <p>About 2 to 3 hours for each visit, depending on the number of rooms. We tell you how long to keep the rooms closed afterwards.</p>
-              </div>
-              <div className="faq-item">
-                <h4>Do I need to throw away my mattress?</h4>
-                <p>Usually not. We treat the seams and joints of the mattress. Only badly infested items may need to go.</p>
-              </div>
-              <div className="faq-item">
-                <h4>Are bed bugs visible to naked eye?</h4>
-                <p>Adult bed bugs are visible (about 5mm). They're reddish-brown and hide in tiny cracks during the day.</p>
-              </div>
-              <div className="faq-item">
-                <h4>Can I treat bed bugs myself?</h4>
-                <p>DIY methods often fail. Professional treatment reaches hiding places and every life stage, with a follow-up visit.</p>
-              </div>
-            </div>
+      <ServiceGuide id="bed-bugs" />
 
-            <h3>Cities We Serve</h3>
+      <section className="section-sm">
+        <div className="container">
+          <div className="service-content">
+            <h2>Cities we serve in Rajasthan</h2>
             <CityLinks />
           </div>
         </div>

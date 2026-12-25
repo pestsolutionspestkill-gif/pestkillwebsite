@@ -7,7 +7,8 @@
    only when the owner provides them.
 ------------------------------------------------------------------- */
 
-import { GST_NOTE, commercialRate, commercialLabel } from './pricing';
+import { tidy } from './serviceGuides.js';
+import { GST_NOTE, commercialRate, commercialLabel, AMC, inr, amcVisits, amcBedBugs } from './pricing';
 
 export const COMMERCIAL_HUB_PATH = '/commercial-pest-control-jaipur';
 export const commercialPath = (slug) => `${COMMERCIAL_HUB_PATH}/${slug}`;
@@ -27,7 +28,7 @@ export const BUSINESS_TYPES = [
   { value: 'Office / IT / bank', match: ['offices-showrooms', 'offices'] },
   { value: 'School / college / hostel', match: ['education'] },
   { value: 'Housing society / builder', match: ['builders'] },
-  { value: 'Shop / showroom / mall', match: [] },
+  { value: 'Shop / showroom / mall', match: ['malls-retail'] },
   { value: 'Government office / PSU', match: [] },
   { value: 'Other', match: [] },
 ];
@@ -56,6 +57,8 @@ export const AMC_STEPS = [
 ];
 
 export const AMC_FAQS = [
+  { q: 'What are the pest control AMC charges?', a: `${AMC.filter((a) => a.price).map((a) => `${a.name}: ${inr(a.price)} a year, ${amcVisits(a)}, ${amcBedBugs(a).toLowerCase()}`).join('. ')}. GST is extra. Large sites are quoted after a free survey.` },
+  { q: 'What should a pest control AMC format include?', a: 'Names and address of both parties, the pests and areas covered, number of visits with months, products to be used, price with GST and payment dates, what happens on a complaint between visits, what is not covered, and how either side can end it. Our blog has a format you can copy.' },
   { q: 'What is an AMC in pest control?', a: 'An annual maintenance contract (AMC) is a yearly plan with regular visits at a fixed schedule, instead of calling a pest control company only after a problem appears. Each visit is recorded in a service report.' },
   { q: 'What is the difference between Basic, Standard and Premium AMC?', a: 'Basic is 3 scheduled visits a year and does not cover bed bugs. Standard is 3 visits a year with bed bugs included. Premium is 4 visits a year with bed bugs included. You also get a free visit for any complaint during the year (on Basic, except bed bugs). The full scope is written into your quotation after the free site survey.' },
   { q: 'Which businesses need a customised AMC?', a: 'Factories, food plants, hotels, restaurants, hospitals, warehouses and multi-branch businesses usually need a plan made for the site, with monitoring points and audit records. These are quoted after a site survey.' },
@@ -212,7 +215,98 @@ export const JAIPUR_COMMERCIAL = [
     docs: ['Visit report for the admin or facility team', 'One contract and report format for many branches', 'Treatment certificate with QR check'],
     tip: 'If you have several branches, put them on one AMC. One schedule and one report format makes it easier to check that every branch was serviced.',
   }),
+  c({
+    slug: 'malls-retail',
+    name: 'Malls, Shops & Retail Stores',
+    short: 'malls, shops and retail stores',
+    hi: 'मॉल, दुकान और रिटेल स्टोर',
+    sector: 'offices',
+    rateKeys: ['general', 'cockroach', 'rodent', 'fly'],
+    intro: 'A mall is many businesses under one roof, so a pest in one shop is a pest for all. We plan common areas, food courts, basements and individual stores together for malls, markets and retail chains in Jaipur.',
+    where: 'Malviya Nagar, JLN Marg, Vaishali Nagar, C-Scheme, MI Road, Raja Park, Vidhyadhar Nagar and the walled city markets',
+    pests: [
+      { slug: 'rodents', why: 'Rats use service corridors, false ceilings and garbage rooms to move between shops.' },
+      { slug: 'cockroaches', why: 'Food court kitchens share drains, so one untreated outlet keeps the others infested.' },
+      { slug: 'flies', why: 'Open food counters and waste points draw flies in the hot months.' },
+    ],
+    programme: [
+      'Zone plan: food court, stores, basement, garbage room and washrooms',
+      'Visits after closing time, floor by floor',
+      'Numbered rodent stations in service corridors and basements',
+      'Drain treatment for the full food court on the same night',
+      'One report for facility management, with shop-wise remarks',
+    ],
+    docs: ['Zone-wise service report', 'Bait station map and activity record', 'Product list with MSDS for tenants'],
+    tip: 'Treat every food court outlet on the same night. If one kitchen is skipped, cockroaches move there and come back within weeks.',
+  }),
 ];
+
+/* Checklists and questions that belong to one business type only. */
+const EXTRAS = tidy({
+  'restaurants-cafes': {
+    checklist: {
+      title: 'Pest control checklist for a restaurant kitchen',
+      text: 'Go through this once a week. It covers what a food safety officer usually looks at first.',
+      items: ['No gaps under back doors; doors close on their own', 'Drains covered with mesh and scrubbed', 'Food off the floor and in closed containers', 'Bins covered and emptied every night', 'No grease behind the range, fridge and dishwasher', 'Fly screens on open windows', 'Pest sighting log filled in by staff', 'Latest service report and product record in the file'],
+      link: ['See sample reports and logs', '/business/sample-reports'],
+    },
+    faqs: [
+      { q: 'Do I get a pest control certificate for my restaurant?', a: 'Yes. You get a treatment certificate with a QR code that anyone can check on our website, plus a service report for each visit. FSSAI looks at the record over time, so keep every report, not only the certificate.' },
+      { q: 'What does pest control cost for a small cafe?', a: `A single visit starts at ${commercialLabel(commercialRate('office'))}. For a year, plans start at ${inr(AMC[0].price)} (${AMC[0].visits} visits). GST is extra.` },
+    ],
+  },
+  hotels: {
+    checklist: {
+      title: 'Pest control checklist for a hotel',
+      text: 'For housekeeping, kitchen and maintenance teams.',
+      items: ['Mattress seams and headboards checked when a room is turned over', 'Luggage racks and sofa joints checked for bed bugs', 'Used linen carried in closed bags', 'Room with a complaint closed, with the rooms beside, above and below checked', 'Kitchen drains and grease points cleaned nightly', 'Lawn, fountain and AC trays free of standing water', 'Ledges and ducts netted against pigeons', 'Room-wise record kept with dates'],
+      link: ['Hotel and restaurant checklist in detail', '/blog/hotel-restaurant-pest-control-checklist'],
+    },
+    faqs: [
+      { q: 'Do you give a pest control certificate for hotels?', a: 'Yes. Each treatment has a certificate with a QR check, and the room-wise record and kitchen reports go in your file for brand and hygiene audits.' },
+      { q: 'A guest has complained of bed bugs. What should we do first?', a: 'Move the guest and wash their clothes hot, close the room, do not shift its bedding to another room, and call us. We check that room and the ones around it, treat them and return after about 15 days.' },
+    ],
+  },
+  'warehouses-godowns': {
+    checklist: {
+      title: 'Pest control procedure (SOP) for a warehouse',
+      text: 'The same steps, in the same order, on every visit.',
+      items: ['Check incoming goods and pallets before they are stacked', 'Keep stock 45 cm from walls and off the floor', 'Inspect every numbered bait station and note activity', 'Look for droppings, gnawing, webbing and live insects', 'Treat floor edges, drains and dock doors as the label directs', 'Fumigate only infested stock, sealed and signed', 'Record findings and repairs needed, with dates', 'Review the record each month and move stations if needed'],
+      link: ['Full warehouse SOP and checklist', '/blog/warehouse-pest-control-sop-checklist'],
+    },
+    faqs: [
+      { q: 'What does warehouse pest control cost in Jaipur?', a: `${commercialLabel(commercialRate('warehouse'))}, plus GST. Rodent management is ${commercialLabel(commercialRate('rodent'))}, and fumigation is quoted after inspection.` },
+      { q: 'Can you share a pest control SOP for our warehouse?', a: 'Yes. The steps above are a starting point. After the site survey we write one for your building, with a station map and visit dates.' },
+    ],
+  },
+  'offices-showrooms': {
+    faqs: [
+      { q: 'Is there a smell after office pest control?', a: 'Gel in pantries and desks has no smell. Where a spray is needed, we do it after hours or before a weekly off, so the office is aired before staff return.' },
+      { q: 'What does pest control for an office near me cost?', a: `A visit starts at ${commercialLabel(commercialRate('office'))}, or ${commercialLabel(commercialRate('general'))} by area. Yearly plans start at ${inr(AMC[0].price)}. GST is extra.` },
+    ],
+  },
+  'factories-industrial': {
+    faqs: [
+      { q: 'Do you provide industrial pest control in VKIA and Sitapura?', a: 'Yes, in Vishwakarma Industrial Area, Sitapura, Jhotwara, Bagru and Mahindra World City. VKIA is a few minutes from our Vidhyadhar Nagar office.' },
+      { q: 'Can your team follow our gate pass and safety rules?', a: 'Yes. Send us your entry, PPE and permit rules before the survey, and we include them in the proposal.' },
+    ],
+  },
+  'malls-retail': {
+    faqs: [
+      { q: 'Do you provide pest control services for malls in Jaipur?', a: 'Yes, for mall management and for single stores. After a survey we quote common areas and tenant units separately, so each party knows its share.' },
+      { q: 'Can a single shop take pest control?', a: `Yes. General pest control is ${commercialLabel(commercialRate('general'))} and cockroach control ${commercialLabel(commercialRate('cockroach'))}, plus GST.` },
+    ],
+  },
+});
+JAIPUR_COMMERCIAL.forEach((p) => Object.assign(p, EXTRAS[p.slug]));
+
+/** Questions on the main commercial page. */
+export const HUB_FAQS = tidy([
+  { q: 'What is commercial pest control?', a: 'Pest control for places of work: restaurants, hotels, hospitals, godowns, factories, shops and offices. It runs on a schedule, is done around working hours, and leaves records that an auditor can check.' },
+  { q: 'How do I choose the best commercial pest control company in Jaipur?', a: 'Ask for the pest control licence, a sample service report, the names of products with safety data sheets, a written visit schedule, and who answers when there is a complaint between visits. Then compare prices.' },
+  { q: 'What do commercial pest control companies near me charge in Jaipur?', a: `General pest control is ${commercialLabel(commercialRate('general'))}, cockroach control ${commercialLabel(commercialRate('cockroach'))}, warehouses ${commercialLabel(commercialRate('warehouse'))} and restaurants or offices ${commercialLabel(commercialRate('office'))}. GST is extra, and the site survey is free.` },
+  { q: 'Do you serve malls and shopping complexes?', a: 'Yes. Common areas, food courts, basements and stores are planned as one programme, with visits after closing time.' },
+]);
 
 export const getJaipurCommercial = (slug) => JAIPUR_COMMERCIAL.find((x) => x.slug === slug);
 
@@ -221,9 +315,10 @@ export const rateLinesFor = (page) => page.rateKeys.map(commercialRate).filter(B
 
 /** FAQs for a Jaipur commercial page. Rates are passed in so prices always match the rate list. */
 export const commercialFaqs = (page, rateLines, amcFrom, hours) => [
+  ...(page.faqs || []),
   {
     q: `How much does pest control cost for ${page.short} in Jaipur?`,
-    a: `PestKill's commercial rates start at ${rateLines}. Annual maintenance contracts (AMC) start from ${amcFrom} per year. All prices exclude GST, and the final quotation is given after a free site survey.`,
+    a: `PestKill's commercial rates start at ${rateLines.replace(/\.$/, "")}. Annual maintenance contracts (AMC) start from ${amcFrom} per year. All prices exclude GST, and the final quotation is given after a free site survey.`,
   },
   {
     q: 'How often should a business get pest control?',

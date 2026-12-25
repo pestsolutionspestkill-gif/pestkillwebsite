@@ -9,6 +9,7 @@ import { submitLead } from '../lib/api';
 import './ServiceDetail.css';
 import Credentials, { LicenceLine } from '../components/Credentials';
 import FormError from '../components/FormError';
+import ServiceGuide from '../components/ServiceGuide';
 
 const baseServices = {
   'termite-control': {
@@ -156,7 +157,7 @@ const baseServices = {
   },
   'general-pest-control': {
     name: 'General Pest Control',
-    title: 'Annual Pest Control Contract',
+    title: 'General Pest Control for Homes in Jaipur',
     desc: 'Complete annual protection for all common pests. Regular maintenance and emergency support.',
     problemTitle: 'What is General Pest Problem?',
     problemDesc: 'General pest control covers multiple pests including ants, spiders, flies, silverfish, and other insects that invade homes and offices. These pests can contaminate food, damage property, and spread diseases. Each pest has different behavior and requires specific treatment.',
@@ -317,6 +318,8 @@ const ServiceDetail = () => {
           </div>
         </div>
       </section>
+
+      <ServiceGuide id={slug} />
 
       <Credentials only={['pco']} compact title="Licensed pest management service" intro="Every treatment is carried out under our pest control licence by trained technicians." />
 

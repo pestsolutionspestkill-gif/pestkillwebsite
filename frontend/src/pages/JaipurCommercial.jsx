@@ -2,13 +2,14 @@
 // business type (/commercial-pest-control-jaipur/<slug>). Data: data/commercial.js.
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { ArrowRight, Phone, MessageCircle, FileText, ClipboardCheck, ChevronDown, Lightbulb, MapPin, CheckCircle } from 'lucide-react';
-import { JAIPUR_COMMERCIAL, getJaipurCommercial, commercialPath, commercialFaqs, rateLinesFor, COMMERCIAL_HUB_PATH, QUOTE_PATH, AMC_PATH, SAMPLES_PATH } from '../data/commercial';
+import { JAIPUR_COMMERCIAL, getJaipurCommercial, commercialPath, commercialFaqs, rateLinesFor, COMMERCIAL_HUB_PATH, QUOTE_PATH, AMC_PATH, SAMPLES_PATH, HUB_FAQS } from '../data/commercial';
 import { AMC, GST_NOTE, inr, commercialRate, commercialLabel } from '../data/pricing';
 import { getPest, getService, getSector } from '../data/catalog';
 import { pestMedia } from '../data/media';
 import businessConfig from '../data/businessConfig';
 import Credentials from '../components/Credentials';
 import './CityPage.css';
+import './Hub.css';
 import './Commercial.css';
 
 const amcFrom = inr(AMC.filter((a) => a.price).reduce((m, a) => Math.min(m, a.price), Infinity));
@@ -92,6 +93,7 @@ const Hub = () => (
       </div>
     </section>
     <Credentials />
+    <Faqs title="Commercial pest control in Jaipur: questions" faqs={HUB_FAQS} />
   </div>
 );
 
@@ -169,6 +171,21 @@ const Detail = ({ page }) => {
           </div>
         </div>
       </section>
+
+      {page.checklist && (
+        <section className="section-sm">
+          <div className="container">
+            <div className="city-head">
+              <h2>{page.checklist.title}</h2>
+              <p>{page.checklist.text}</p>
+            </div>
+            <ul className="city-perks city-check">
+              {page.checklist.items.map((x) => <li key={x}><CheckCircle size={20} /><div><span>{x}</span></div></li>)}
+            </ul>
+            {page.checklist.link && <p className="city-muted"><Link to={page.checklist.link[1]}>{page.checklist.link[0]} <ArrowRight size={14} /></Link></p>}
+          </div>
+        </section>
+      )}
 
       <section className="section-sm">
         <div className="container">

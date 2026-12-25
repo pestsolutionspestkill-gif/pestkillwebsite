@@ -3,6 +3,7 @@ import { Phone, AlertCircle, Check } from 'lucide-react';
 import RateCards from '../components/RateCards';
 import './ServiceDetail.css';
 import CityLinks from '../components/CityLinks';
+import ServiceGuide from '../components/ServiceGuide';
 import Credentials from '../components/Credentials';
 
 const CockroachControl = () => {
@@ -10,7 +11,7 @@ const CockroachControl = () => {
     <div className="service-page">
       <section className="service-hero">
         <div className="container">
-          <h1>Professional Cockroach Control Services in Jaipur, Rajasthan</h1>
+          <h1>Cockroach control services in Jaipur</h1>
           <p className="hero-desc">Gel and spray treatment for homes, kitchens and restaurants, with a follow-up visit.</p>
           <div className="hero-buttons">
             <Link to="/contact" className="btn btn-primary">Get a free quote</Link>
@@ -110,8 +111,8 @@ const CockroachControl = () => {
                   </tr>
                   <tr>
                     <td>Maxforce Forte</td>
-                    <td>Fipronil 0.03% Gel</td>
-                    <td>Bait stations</td>
+                    <td>Fipronil 0.05% Gel</td>
+                    <td>Kitchens and cabinets</td>
                   </tr>
                   <tr>
                     <td>Heranba Heranil Gel</td>
@@ -156,28 +157,16 @@ const CockroachControl = () => {
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
 
-            <h3>Frequently Asked Questions</h3>
-            <div className="faq-section">
-              <div className="faq-item">
-                <h4>How long does cockroach treatment take?</h4>
-                <p>Treatment typically takes 1-2 hours depending on the size of the property. You can resume normal activities immediately after.</p>
-              </div>
-              <div className="faq-item">
-                <h4>Is cockroach treatment safe for pets?</h4>
-                <p>Gel is placed in cracks and hinges where pets and children cannot reach it, as the product label directs. Tell us about pets when you book and we will explain any precautions for the products used.</p>
-              </div>
-              <div className="faq-item">
-                <h4>How do cockroaches enter my home?</h4>
-                <p>Cockroaches can enter through cracks, drains, vents, gaps in doors, and even on clothing. We provide exclusion services to prevent re-entry.</p>
-              </div>
-              <div className="faq-item">
-                <h4>Do you offer annual maintenance contracts?</h4>
-                <p>Yes, we offer annual maintenance contracts with 3 or 4 scheduled visits a year. Contact us for a quote for your home or business.</p>
-              </div>
-            </div>
+      <ServiceGuide id="cockroach-control" />
 
-            <h3>Cities We Serve</h3>
+      <section className="section-sm">
+        <div className="container">
+          <div className="service-content">
+            <h2>Cities we serve in Rajasthan</h2>
             <CityLinks />
           </div>
         </div>

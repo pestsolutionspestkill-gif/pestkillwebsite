@@ -103,3 +103,5 @@
 @media (prefers-reduced-motion: reduce) { .rl-jump a, .rl-table tbody tr { transition: none; } }
 
 .rl-body { padding-top: 32px; }
+
+.rl-card .sg-areas { margin-top: 0; }

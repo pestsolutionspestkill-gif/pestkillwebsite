@@ -15,7 +15,7 @@ export const HOME_SERVICES = [
 ];
 
 export const OTHER_SERVICES = [
-  { title: 'Bee Hive Removal', to: '/contact?subject=Bee%20hive%20removal' },
+  { title: 'Bee Hive Removal', to: '/services/honey-bee-removal' },
   { title: 'Wildlife Management', to: '/contact?subject=Wildlife%20management' },
   { title: 'Lizard Control', to: '/services/lizard-control' },
   { title: 'Disinfection', to: '/services/disinfection' },

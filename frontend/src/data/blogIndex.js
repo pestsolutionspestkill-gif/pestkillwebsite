@@ -1,6 +1,95 @@
 // Blog post list used for page titles, descriptions, the sitemap and article structured data.
-// Keep in step with the posts in pages/Blog.jsx and pages/BlogDetail.jsx.
+// The blog page lists these entries; the text is in data/blogGuides.js, data/blogPostsExtra.js or pages/BlogDetail.jsx.
 export const BLOG_INDEX = [
+  {
+    slug: "deemak-marne-ki-dawa",
+    title: "दीमक मारने की दवा: कौन सी अच्छी है, दाम और छिड़काव का तरीका",
+    excerpt: "दीमक की दवा के नाम, घर पर छिड़काव कैसे करें, घरेलू उपाय कितना काम करते हैं और इलाज का ख़र्च।",
+    seoTitle: "दीमक मारने की दवा: नाम, दाम और छिड़काव का तरीका",
+    category: "Termite Control",
+    date: "2026-12-26"
+  },
+  {
+    slug: "cockroach-marne-ka-tarika",
+    title: "Cockroach Marne Ka Tarika: Dawa, Gel, Spray Aur Gharelu Upay",
+    excerpt: "Cockroach marne ke 5 steps, gel aur spray ka fark, gharelu upay ka sach, aur Jaipur mein service ka rate.",
+    category: "Cockroach Control",
+    date: "2026-12-26"
+  },
+  {
+    slug: "khatmal-marne-ki-dawa",
+    title: "Khatmal Marne Ki Dawa: Kaun Si Lagayein, Aur Katne Par Kya Karein",
+    excerpt: "Khatmal ki dawa aur spray ke naam, lagane se pehle ki taiyari, katne ka asar aur gharelu upay ka sach.",
+    seoTitle: "Khatmal Marne Ki Dawa, Spray Aur Gharelu Upay",
+    category: "Bed Bugs",
+    date: "2026-12-26"
+  },
+  {
+    slug: "chuha-bhagane-ka-upay",
+    title: "Chuha Bhagane Ka Upay: Trap, Dawa Aur Raste Band Karne Ka Tareeka",
+    excerpt: "Chuha ko ghar se kaise bhagaye, kaun si dawa kahan sahi hai, aur chuha kaat le to kya karein.",
+    seoTitle: "Chuha Bhagane Ka Upay Aur Dawa: 5 Steps",
+    category: "Rodent Control",
+    date: "2026-12-26"
+  },
+  {
+    slug: "anti-termite-treatment-is-code-guide",
+    title: "Anti-Termite Treatment as per IS 6313: Types, Coverage per Litre and Rate",
+    excerpt: "Types of anti-termite treatment for soil and foundation, litres per square metre in the IS code, chemicals, and rate per sq.m.",
+    seoTitle: "Anti-Termite Treatment as per IS Code: Coverage & Rate",
+    category: "Termite Control",
+    date: "2026-12-26"
+  },
+  {
+    slug: "hotel-restaurant-pest-control-checklist",
+    title: "Pest Control Checklist and Certificate for Hotels and Restaurants",
+    excerpt: "A checklist for kitchens, stores and rooms that you can copy, and what a pest control certificate really covers.",
+    category: "Commercial",
+    date: "2026-12-26"
+  },
+  {
+    slug: "warehouse-pest-control-sop-checklist",
+    title: "SOP for Pest Control in a Warehouse, with Checklist",
+    excerpt: "A ready pest control procedure for godowns: goods inward, storage, bait stations, fumigation and a visit checklist.",
+    category: "Commercial",
+    date: "2026-12-26"
+  },
+  {
+    slug: "pest-control-amc-format-charges",
+    title: "Pest Control AMC Format and Charges in Jaipur",
+    excerpt: "What an AMC costs in Jaipur, a 12-point contract format you can copy, and what to check before signing.",
+    category: "Commercial",
+    date: "2026-12-26"
+  },
+  {
+    slug: "lakdi-mein-ghun-ka-ilaaj",
+    title: "Lakdi Mein Ghun Ka Ilaaj: Wood Borer Treatment in Hindi",
+    excerpt: "Ghun aur deemak mein fark, dawa bharne ka tareeka, ghar par kya kar sakte hain aur treatment ka rate.",
+    category: "Termite Control",
+    date: "2026-12-26"
+  },
+  {
+    slug: "pest-control-kya-hota-hai",
+    title: "पेस्ट कंट्रोल क्या होता है? तरीका, केमिकल और चार्ज",
+    excerpt: "पेस्ट कंट्रोल का मतलब, हर कीट का इलाज और दाम, कौन सा केमिकल लगता है और घर पर क्या करें।",
+    category: "Guide",
+    date: "2026-12-26"
+  },
+  {
+    slug: "pest-control-chemicals-name-list",
+    title: "Pest Control Chemicals Name List: Termite, Cockroach, Bed Bug, Rat",
+    excerpt: "Pest control chemicals by pest, with active ingredients and product names, what hotels use, and Premise termiticide details.",
+    seoTitle: "Pest Control Chemicals Name List by Pest",
+    category: "Guide",
+    date: "2026-12-26"
+  },
+  {
+    slug: "maxforce-gel-use-price",
+    title: "Maxforce Gel: Kaise Use Kare, Price Aur Hindi Mein Upyog",
+    excerpt: "Maxforce Forte, Fusion aur Quantum ka fark, gel lagane ka sahi tareeka, price kahan dekhein aur MSDS.",
+    category: "Cockroach Control",
+    date: "2026-12-26"
+  },
   {
     slug: "fssai-pest-control-rules-restaurants-jaipur",
     title: "FSSAI Pest Control Rules for Restaurants in Jaipur: What Records to Keep",

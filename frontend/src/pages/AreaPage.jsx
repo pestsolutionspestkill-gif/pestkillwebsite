@@ -7,6 +7,7 @@ import { residentialRate } from '../data/pricing';
 import { pestMedia } from '../data/media';
 import businessConfig from '../data/businessConfig';
 import Credentials from '../components/Credentials';
+import { areaExtras } from '../data/jaipurAreaExtras';
 import './CityPage.css';
 
 const inr = (n) => `₹${n.toLocaleString('en-IN')}`;
@@ -19,6 +20,7 @@ const AreaPage = () => {
   const { phoneNumber, whatsappNumber, workingHours, officeAddress } = businessConfig;
   const wa = `https://wa.me/${whatsappNumber.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(`Hi PestKill, I need pest control in ${area.name}, Jaipur.`)}`;
   const faqs = areaFaqs(area, RATES, residentialRate, workingHours.toLowerCase());
+  const extra = areaExtras(area.slug);
   const nearby = area.nearby.map(getJaipurArea).filter(Boolean);
   const sameZone = JAIPUR_AREAS.filter((x) => x.zone === area.zone && x.slug !== area.slug && !area.nearby.includes(x.slug));
   const cockroach = residentialRate('cockroach').tiers;
@@ -30,6 +32,7 @@ const AreaPage = () => {
     { label: 'Home pest control · 3BHK', value: inr(RATES.home['3BHK']) },
     { label: 'Cockroach control · 1BHK / 2BHK / 3BHK', value: `${inr(cockroach['1BHK'])} / ${inr(cockroach['2BHK'])} / ${inr(cockroach['3BHK'])}` },
     { label: 'Bed bug treatment · 1BHK / 2BHK / 3BHK', value: `${inr(bedbug['1BHK'])} / ${inr(bedbug['2BHK'])} / ${inr(bedbug['3BHK'])}` },
+    { label: 'Rat control · 1BHK / 2BHK / 3BHK', value: Object.values(residentialRate('rodent').tiers).map(inr).join(' / ') },
     { label: 'Anti-termite · existing building', value: sqftLabel(RATES.termitePost) },
     { label: 'Anti-termite · pre-construction', value: sqftLabel(RATES.termitePre) },
   ];
@@ -107,11 +110,28 @@ const AreaPage = () => {
               <li><Camera size={20} /><div><strong>Photo proof</strong><span>Before and after photos and a visit report in your account.</span></div></li>
               <li><QrCode size={20} /><div><strong>QR-verified certificate</strong><span>Landlords, buyers and auditors can check it instantly.</span></div></li>
               <li><HeartHandshake size={20} /><div><strong>Safe Home plan</strong><span>Prep checklist and re-entry time for kids, pets and elders.</span></div></li>
-              <li><Clock size={20} /><div><strong>Office hours</strong><span>{workingHours} · {officeAddress}</span></div></li>
+              <li><Clock size={20} /><div><strong>Open all day</strong><span>{workingHours} · {officeAddress}</span></div></li>
             </ul>
           </div>
         </div>
       </section>
+
+      {extra && (
+        <section className="section-sm">
+          <div className="container">
+            <div className="city-block">
+              <h2>Useful in {area.name}</h2>
+              <div className="city-jobs">
+                {extra.jobs.map((j) => <div key={j.title}><h3>{j.title}</h3><p className="city-muted">{j.text}</p><Link to={j.to}>Details <ArrowRight size={14} /></Link></div>)}
+              </div>
+            </div>
+            <div className="city-block">
+              <h2>Parts of {area.name} we cover</h2>
+              <ul className="city-areas">{extra.places.map((p) => <li key={p}>{p}</li>)}</ul>
+            </div>
+          </div>
+        </section>
+      )}
 
       <section className="section-sm">
         <div className="container">

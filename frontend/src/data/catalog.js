@@ -1,5 +1,5 @@
 import {
-  Bug, Zap, Shield, BedDouble, ShieldCheck, Layers, Droplets, Wind, SprayCan, Bird, Rat,
+  Bug, Zap, Shield, BedDouble, ShieldCheck, Layers, Droplets, Wind, SprayCan, Bird, Rat, Hexagon,
   UtensilsCrossed, Hotel, Hospital, FlaskConical, Warehouse, Building2, GraduationCap, HardHat,
 } from 'lucide-react';
 
@@ -93,6 +93,12 @@ export const services = [
     group: 'specialist', segment: ['home', 'business'], icon: Bird, path: '/services/bird-control',
     summary: 'Bird netting and spikes for balconies, ducts and facades.',
     pricing: specialPricing('bird-net'),
+  },
+  {
+    slug: 'honey-bee-removal', name: 'Honey Bee & Hive Removal', short: 'Bee Hive Removal',
+    group: 'specialist', segment: ['home', 'business'], icon: Hexagon, path: '/services/honey-bee-removal',
+    summary: 'Controlled removal of bee hives from balconies, walls and trees.',
+    pricing: specialPricing('bee-hive'),
   },
   {
     slug: 'disinfection', name: 'Disinfection & Sanitisation', short: 'Disinfection',

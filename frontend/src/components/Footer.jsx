@@ -7,6 +7,7 @@ import { Logo } from './Navbar';
 import { services as catalogServices } from '../data/catalog';
 import './Footer.css';
 import { CITIES, cityPath } from '../data/rajasthan';
+import { getJaipurArea, jaipurAreaPath } from '../data/jaipurAreas';
 
 const quickLinks = [
   { label: 'Book Online', path: '/book' },
@@ -31,6 +32,8 @@ const quickLinks = [
 ];
 
 const cities = CITIES.slice(0, 8).map((c) => ({ label: c.name, path: cityPath(c.slug) })).concat({ label: 'All Rajasthan cities', path: '/locations' });
+
+const areas = ['vidhyadhar-nagar', 'mansarovar', 'vaishali-nagar', 'malviya-nagar', 'jagatpura', 'jhotwara', 'sanganer'].map((s) => ({ label: getJaipurArea(s).name, path: jaipurAreaPath(s) })).concat({ label: 'All of Jaipur', path: cityPath('jaipur') });
 
 // Developer credit: the name opens WhatsApp chat with the developer.
 const DEV_WA = 'https://wa.me/916375338302';
@@ -96,13 +99,14 @@ const Footer = () => {
 
           <FooterList title="Services">
             <ul>
-              {catalogServices.slice(0, 9).map(s => <li key={s.slug}><Link to={s.path}>{s.short}</Link></li>)}
+              {catalogServices.filter((s) => s.slug !== 'disinfection').map(s => <li key={s.slug}><Link to={s.path}>{s.short}</Link></li>)}
             </ul>
           </FooterList>
 
-          <FooterList title="Cities">
+          <FooterList title="Areas we serve">
             <ul>
-              {cities.map(c => <li key={c.path}><Link to={c.path}>{c.label}</Link></li>)}
+              {areas.map(c => <li key={c.path}><Link to={c.path}>{c.label}</Link></li>)}
+              {cities.slice(1).map(c => <li key={c.path}><Link to={c.path}>{c.label}</Link></li>)}
             </ul>
           </FooterList>
 

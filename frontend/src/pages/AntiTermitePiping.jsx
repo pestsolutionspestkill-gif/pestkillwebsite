@@ -9,13 +9,13 @@ import PipeDiagram from '../components/PipeDiagram';
 import { RATES, GST_NOTE } from '../data/catalog';
 
 const pipe = RATES.porousPipe;
-const pre = RATES.termitePre;
 const post = RATES.termitePost;
 import { pipeWork } from '../data/media';
 import { PipeWork, SoilWork } from '../components/SiteWork';
 import './ServiceDetail.css';
 import './AntiTermitePiping.css';
 import Credentials from '../components/Credentials';
+import ServiceGuide from '../components/ServiceGuide';
 
 const facts = [
   { icon: Clock, value: '10–15 yrs', label: 'Protection with refills' },
@@ -59,7 +59,6 @@ const audiences = [
 
 const faqs = [
   { q: 'Is porous pipe treatment necessary for every new home?', a: 'It is highly recommended. Termites enter from the soil, and a pre-construction barrier is the most reliable and economical way to stop them.' },
-  { q: 'How much does it cost in Rajasthan?', a: `₹${pipe.min}–${pipe.max} per sq.ft. The final quote depends on the plinth area and pipe layout, and is given after we review your drawings. For comparison, regular pre-construction soil treatment is ₹${pre.min}–${pre.max} per sq.ft.` },
   { q: 'Can it be installed after construction?', a: 'It is possible only when the flooring is being completely removed, and it is costlier and more difficult. For finished buildings we recommend our drill-fill post-construction treatment.' },
   { q: 'How long does the protection last?', a: 'Typically 10–15 years when the system is recharged through the refill points as advised during periodic inspections.' },
   { q: 'At what construction stage should I contact you?', a: 'Ideally when the foundation is being planned, and no later than when the plinth is complete and before the PCC or flooring is laid.' },
@@ -244,10 +243,12 @@ const AntiTermitePiping = () => {
         </div>
       </section>
 
+      <ServiceGuide id="anti-termite-piping" />
+
       <section className="section bg-surface">
         <div className="container">
           <div className="section-head">
-            <h2 className="section-title">Frequently asked questions</h2>
+            <h2 className="section-title">More about the pipe system</h2>
           </div>
           <div className="faq-section atp-faq">
             {faqs.map(({ q, a }) => (

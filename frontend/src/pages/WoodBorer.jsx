@@ -5,6 +5,7 @@ import { api } from '../lib/api';
 import businessConfig from '../data/businessConfig';
 import { WOOD_RATE, WOOD_DOSE, WOOD_FAQS, woodMix, woodSolutionFrom } from '../data/woodBorer';
 import { MiniProduct } from '../components/HomeShop';
+import ServiceGuide from '../components/ServiceGuide';
 import DeliveryCheck from '../components/DeliveryCheck';
 import '../components/HomeShop.css';
 import './Hub.css';
@@ -80,7 +81,7 @@ const WoodBorer = () => {
     <div className="hub-page wb-page">
       <section className="page-hero">
         <div className="container">
-          <h1>Wood borer treatment and wood chemicals</h1>
+          <h1>Wood borer treatment in Jaipur, and wood chemicals</h1>
           <p lang="hi" className="wb-hi">लकड़ी के घुन (वुड बोरर) का इलाज और प्लाइवुड के लिए दवा</p>
           <p>Treatment for doors, frames, furniture and old havelis, and genuine wood treatment chemicals for plywood, veneer, furniture and handicraft units, with a dose calculator.</p>
           <div className="wb-hero-actions">
@@ -142,6 +143,8 @@ const WoodBorer = () => {
           <p className="wb-more"><Link to="/shop/pest/termite">All termite and wood chemicals <ArrowRight size={15} /></Link></p>
         </div>
       </section>
+
+      <ServiceGuide id="wood-borer" areas={false} />
 
       <section className="section-sm bg-surface">
         <div className="container wb-faq">

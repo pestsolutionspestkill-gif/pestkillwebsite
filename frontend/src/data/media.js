@@ -61,6 +61,7 @@ export const serviceMedia = {
   'fly-control': pestMedia.flies,
   'lizard-control': pestMedia.lizards,
   'bird-control': pestMedia.pigeons,
+  'honey-bee-removal': media.technician,
   disinfection: media.technician,
   fumigation: sectorMedia.warehousing,
 };

@@ -6,6 +6,7 @@
    To stop listing a colony, delete its entry; links, sitemap and search update.
 ------------------------------------------------------------------- */
 import { WARRANTY_SUMMARY } from './warranty.js';
+import { areaExtras } from './jaipurAreaExtras.js';
 
 
 const a = (slug, name, hi, zone, note, pests, tip, nearby) => ({ slug, name, hi, zone, note, pests, tip, nearby });
@@ -334,5 +335,5 @@ export const areaFaqs = (area, RATES, rate, hours) => {
     faqs.splice(3, 0, { q: `How much is bed bug treatment in ${area.name}?`,
       a: `Bed bug treatment is ${inr(bedbug['1BHK'])} for a 1BHK, ${inr(bedbug['2BHK'])} for a 2BHK and ${inr(bedbug['3BHK'])} for a 3BHK, plus GST. Hostels and PGs get a quotation after inspection.` });
   }
-  return faqs;
+  return [...(areaExtras(area.slug)?.faqs || []), ...faqs];
 };

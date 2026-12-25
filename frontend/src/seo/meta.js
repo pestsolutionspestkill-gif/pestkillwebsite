@@ -11,7 +11,7 @@
 import businessConfig from '../data/businessConfig';
 import { services, pests, sectors, getService, getPest, getSector, RATES } from '../data/catalog';
 import { RESIDENTIAL, RATE_LIST_YEAR, residentialRate, AMC } from '../data/pricing';
-import { JAIPUR_COMMERCIAL, getJaipurCommercial, commercialPath, commercialFaqs, rateLinesFor, AMC_FAQS, COMMERCIAL_HUB_PATH, QUOTE_PATH, AMC_PATH, SAMPLES_PATH } from '../data/commercial';
+import { JAIPUR_COMMERCIAL, getJaipurCommercial, commercialPath, commercialFaqs, rateLinesFor, AMC_FAQS, HUB_FAQS, COMMERCIAL_HUB_PATH, QUOTE_PATH, AMC_PATH, SAMPLES_PATH } from '../data/commercial';
 import { extraServices } from '../data/extraServices';
 import { CITIES, REGIONS, getCity, cityPath, cityFaqs } from '../data/rajasthan';
 import { JAIPUR_AREAS, getJaipurArea, jaipurAreaPath, areaFaqs } from '../data/jaipurAreas';
@@ -19,8 +19,9 @@ import { BLOG_INDEX, getBlogMeta } from '../data/blogIndex';
 import { HOME_FAQS } from '../data/homeFaqs';
 import { GUIDES, getGuide } from '../data/knowledge';
 import { PEST_LANDING, BRAND_LANDING, CATEGORY_LANDING, landingApiPath, SHOP_LANDING_PATHS } from '../data/shopLanding';
-import { pestMedia, serviceMedia, sectorMedia, media } from '../data/media';
+import { pestMedia, serviceMedia, sectorMedia, media, photoFor } from '../data/media';
 import { WOOD_FAQS, WOOD_RATE } from '../data/woodBorer';
+import { getServiceGuide, PRICE_FAQS } from '../data/serviceGuides';
 
 export const SITE_URL_TOKEN = '__PK_SITE_URL__';
 export const SITE_NAME = 'PestKill Pest Solutions';
@@ -29,6 +30,7 @@ const inr = (n) => `₹${n.toLocaleString('en-IN')}`;
 const homeFrom = inr(RATES.home['1BHK']);
 const termiteFrom = `₹${RATES.termitePost.min}/sq.ft`;
 const DEFAULT_IMAGE = media.technician.src;
+const from1 = (key) => inr(residentialRate(key).tiers['1BHK']);
 const amcFrom = inr(Math.min(...AMC.filter((a) => a.price).map((a) => a.price)));
 
 const clip = (s, n = 158) => (s.length <= n ? s : `${s.slice(0, s.lastIndexOf(' ', n - 1))}…`);
@@ -173,7 +175,8 @@ const svcPage = (slug, path, title, description) => {
   const svc = getService(slug);
   return {
     title, description, image: serviceMedia[slug]?.src,
-    schema: [serviceSchema({ name: svc?.name || title, description, path, svc }), breadcrumb([{ name: 'Services', path: '/services' }, { name: svc?.short || title, path }])],
+    schema: [serviceSchema({ name: svc?.name || title, description, path, svc, area: [{ '@type': 'City', name: 'Jaipur' }, { '@type': 'State', name: 'Rajasthan' }] }),
+      ...(getServiceGuide(slug)?.faqs.length ? [faqPage(getServiceGuide(slug).faqs)] : []), breadcrumb([{ name: 'Services', path: '/services' }, { name: svc?.short || title, path }])],
   };
 };
 
@@ -184,30 +187,43 @@ const STATIC = {
     schema: [business(), website(), faqPage(HOME_FAQS)],
   },
   '/pricing': {
-    title: `Pest Control Rate List ${RATE_LIST_YEAR} – Prices in Jaipur & Rajasthan | PestKill`,
-    description: `All PestKill prices: home pest control from ${inr(Math.min(...RESIDENTIAL.map((r) => r.tiers['1BHK'])))} (1BHK), anti-termite from ₹${RATES.termitePost.min}/sq.ft., commercial from ₹1,200 per 1,000 sq.ft., AMC from ${amcFrom}/year. GST extra.`,
+    title: `Pest Control Price List Jaipur ${RATE_LIST_YEAR}: 1, 2, 3 BHK | PestKill`,
+    description: `Pest control price in Jaipur: homes from ${inr(Math.min(...RESIDENTIAL.map((r) => r.tiers['1BHK'])))} (1BHK), cockroach ${from1('cockroach')}, bed bugs ${from1('bedbug')}, termite from ₹${RATES.termitePost.min}/sq.ft., AMC from ${amcFrom}/year. GST extra.`,
+    schema: [faqPage(PRICE_FAQS)],
     crumbs: [{ name: 'Services', path: '/services' }, { name: 'Rate list', path: '/pricing' }],
   },
   '/services': {
-    title: 'Pest Control Services & Prices in Rajasthan | PestKill',
+    title: 'Pest Control Services in Jaipur with Prices | PestKill',
     description: `All pest control services with published prices: termite, porous pipe, cockroach, bed bug, rodent, mosquito, bird netting and fumigation. Homes from ${homeFrom}.`,
     crumbs: [{ name: 'Services', path: '/services' }],
   },
   '/services/anti-termite-piping': svcPage('anti-termite-piping', '/services/anti-termite-piping',
-    'Anti-Termite Piping (Porous Pipe System) in Jaipur | PestKill',
-    `Pre-construction porous pipe anti-termite system at ₹${RATES.porousPipe.min}–${RATES.porousPipe.max}/sq.ft. Pipes laid under the floor and refilled from outside, without drilling. Jaipur and all Rajasthan.`),
+    'Anti-Termite Pipe System: Price & Installation, Jaipur | PestKill',
+    `Anti-termite pipe (reticulation) system at ₹${RATES.porousPipe.min}–${RATES.porousPipe.max}/sq.ft. Pipes laid under the floor and refilled from outside, without drilling. Jaipur and all Rajasthan.`),
   '/termite-control': svcPage('termite-control', '/termite-control',
-    'Termite & Deemak (दीमक) Treatment in Jaipur, Rajasthan | PestKill',
-    `Deemak ka ilaj: anti-termite treatment for homes from ₹${RATES.termitePost.min}–${RATES.termitePost.max}/sq.ft., pre-construction from ₹${RATES.termitePre.min}/sq.ft. (+ GST), 3-year warranty. Free inspection.`),
+    'Termite Treatment in Jaipur (दीमक का इलाज): Cost | PestKill',
+    `Termite control in Jaipur, deemak ka ilaaj: finished homes ₹${RATES.termitePost.min}–${RATES.termitePost.max}/sq.ft., pre-construction from ₹${RATES.termitePre.min}/sq.ft. (+ GST), 3-year warranty. Free inspection.`),
   '/cockroach-control': svcPage('cockroach-control', '/cockroach-control',
-    'Cockroach Control (कॉकरोच) in Jaipur & Rajasthan from ₹1,200 | PestKill',
-    `Odourless gel and spray cockroach treatment for kitchens, homes, hotels and restaurants. 1BHK ${homeFrom}, 2BHK ${inr(RATES.home['2BHK'])}, 3BHK ${inr(RATES.home['3BHK'])} (+ GST), with photo proof.`),
+    `Cockroach Pest Control in Jaipur from ${from1('cockroach')} (कॉकरोच) | PestKill`,
+    `Odourless gel and spray cockroach treatment for kitchens, homes, hotels and restaurants. 1BHK ${from1('cockroach')}, 2BHK ${inr(residentialRate('cockroach').tiers['2BHK'])}, 3BHK ${inr(residentialRate('cockroach').tiers['3BHK'])} + GST.`),
   '/bed-bug-treatment': svcPage('bed-bugs', '/bed-bug-treatment',
-    'Bed Bug & Khatmal (खटमल) Treatment in Jaipur, Rajasthan | PestKill',
-    `Bed bug (khatmal) treatment for homes, hostels, PGs and hotels with a follow-up visit. Homes from ${homeFrom}. Inspection, written report, Safe Home plan.`),
+    'Bed Bug Treatment in Jaipur: Price & Method (खटमल) | PestKill',
+    `Bed bug (khatmal) treatment for homes, hostels, PGs and hotels in Jaipur: two visits, from ${from1('bedbug')} for a 1BHK + GST, written report and free re-visit up to 3 months.`),
   '/rodent-control': svcPage('rodent-control', '/rodent-control',
-    'Rat & Chuha (चूहा) Control in Jaipur & Rajasthan | PestKill',
-    'Rat and mouse (chuha) control with bait stations, trapping and proofing for homes, shops, godowns and factories. Audit-ready reports for food and pharma units.'),
+    'Rat & Rodent Control in Jaipur: Services & Price (चूहा) | PestKill',
+    `Rat control services in Jaipur from ${from1('rodent')} (1BHK) + GST: traps, bait stations and closing the gaps, for homes, shops, restaurants and godowns.`),
+  '/services/bird-control': svcPage('bird-control', '/services/bird-control',
+    'Pigeon Net & Bird Netting in Jaipur: Price | कबूतर जाली | PestKill',
+    'Pigeon net installation in Jaipur for balconies, ducts and shafts at ₹18–30 per sq.ft. + GST. Bird spikes ₹120–180 per running ft. Free site visit.'),
+  '/services/mosquito-control': svcPage('mosquito-control', '/services/mosquito-control',
+    'Mosquito Control & Fogging Services in Jaipur: Cost | PestKill',
+    `Mosquito fogging in Jaipur from ₹2,500 per acre and home treatment from ${from1('mosquito')} (1BHK) + GST. Larvicide, residual spray and fogging for homes and societies.`),
+  '/services/honey-bee-removal': svcPage('honey-bee-removal', '/services/honey-bee-removal',
+    'Honey Bee Removal in Jaipur: Hive Removal Cost | PestKill',
+    'Honey bee hive (मधुमक्खी का छत्ता) removal in Jaipur at ₹1,500–5,000 per hive + GST, from balconies, walls, trees and tanks. Free site visit.'),
+  '/services/fumigation': svcPage('fumigation', '/services/fumigation',
+    'Fumigation Services in Jaipur for Godowns & Stock | PestKill',
+    'Fumigation in Jaipur for grain, godowns, containers and stored goods by trained operators, with a certificate. Price after a free site inspection.'),
   '/book': {
     title: 'Book Pest Control Online in Rajasthan | Instant Price | PestKill',
     description: `Book pest control in 60 seconds. Choose a service, see the starting price, pick a date and time slot. Homes from ${homeFrom} + GST. We confirm availability for your location by phone.`,
@@ -254,7 +270,7 @@ const STATIC = {
     crumbs: [{ name: 'For business', path: '/business' }, { name: 'Business quote', path: QUOTE_PATH }],
   },
   [AMC_PATH]: {
-    title: 'Pest Control AMC Plans for Businesses in Jaipur | PestKill',
+    title: 'Pest Control AMC Charges & Plans in Jaipur | PestKill',
     description: `Annual pest control contracts (AMC) for businesses from ${amcFrom} per year + GST: 3 or 4 scheduled visits, a service report every visit and audit-ready records. Free site survey.`,
     crumbs: [{ name: 'For business', path: '/business' }, { name: 'AMC plans', path: AMC_PATH }],
     schema: [faqPage(AMC_FAQS)],
@@ -268,9 +284,10 @@ const STATIC = {
     title: 'Commercial Pest Control in Jaipur | व्यावसायिक पेस्ट कंट्रोल | PestKill',
     description: `Commercial pest control in Jaipur for restaurants, hotels, hospitals, godowns, factories and offices. AMC from ${amcFrom}/year + GST, audit-ready reports, free site survey.`,
     crumbs: [{ name: 'For business', path: '/business' }, { name: 'Commercial pest control in Jaipur', path: COMMERCIAL_HUB_PATH }],
+    schema: [faqPage(HUB_FAQS)],
   },
   '/wood-borer-treatment': {
-    title: 'Wood Borer Treatment & Plywood Chemicals, Jaipur | PestKill',
+    title: 'Wood Borer Treatment in Jaipur: Price & Chemicals | PestKill',
     description: `Wood borer (घुन) treatment for doors, furniture and havelis from ₹${WOOD_RATE.min}–${WOOD_RATE.max}/sq.ft., and wood treatment chemicals for plywood, veneer and handicraft units, with a dose calculator.`,
     crumbs: [{ name: 'Services', path: '/services' }, { name: 'Wood borer & plywood', path: '/wood-borer-treatment' }],
     schema: [faqPage(WOOD_FAQS)],
@@ -307,8 +324,8 @@ const STATIC = {
     crumbs: [{ name: 'Blog', path: '/blog' }],
   },
   '/shop': {
-    title: 'PCO Shop: Professional Pest Control Products at MRP | PestKill',
-    description: 'Licensed pest control operators can buy ENVU, Syngenta, Heranba, Arbuda and Kalyani professional products at MRP from our Jaipur distributor shop.',
+    title: 'Pest Control Chemicals Shop in Jaipur: Price List | PestKill',
+    description: 'Pest control chemicals for termites, cockroaches, bed bugs and rats. Licensed operators can buy Envu, Syngenta, Heranba, Arbuda and Kalyani at MRP from Jaipur.',
     crumbs: [{ name: 'PCO shop', path: '/shop' }],
   },
   '/shop/dose-calculator': {
@@ -348,7 +365,7 @@ export { REDIRECTS } from './redirects';
 // Hindi words people search with, added to service page titles.
 const SERVICE_HI = {
   'mosquito-control': 'मच्छर', 'fly-control': 'मक्खी', 'general-pest-control': 'पेस्ट कंट्रोल', 'bird-control': 'कबूतर जाली', 'lizard-control': 'छिपकली',
-  'cockroach-control': 'कॉकरोच', 'termite-control': 'दीमक', 'rodent-control': 'चूहा', 'bed-bugs': 'खटमल',
+  'honey-bee-removal': 'मधुमक्खी', 'cockroach-control': 'कॉकरोच', 'termite-control': 'दीमक', 'rodent-control': 'चूहा', 'bed-bugs': 'खटमल',
 };
 
 const dynamicPage = (path) => {
@@ -360,7 +377,7 @@ const dynamicPage = (path) => {
     const description = `${area.hi} में पेस्ट कंट्रोल: pest control in ${area.name}, Jaipur for ${top.join(' and ')}. Homes from ${homeFrom}, termites from ${termiteFrom}. Call ${businessConfig.phoneNumber.replace('+91-', '')}.`;
     const hours = businessConfig.workingHours.toLowerCase();
     return {
-      title: `Pest Control in ${area.name}, Jaipur | ${area.hi} | PestKill`,
+      title: `Pest Control in ${area.name}, Jaipur: Price from ${homeFrom} | PestKill`,
       description,
       image: pestMedia[area.pests[0].slug]?.src,
       schema: [
@@ -378,7 +395,7 @@ const dynamicPage = (path) => {
     const top = region.pests.slice(0, 3).map((p) => getPest(p.slug)?.name.toLowerCase()).filter(Boolean);
     const description = `${city.hi} में पेस्ट कंट्रोल: pest control in ${city.name} for ${top.slice(0, 2).join(' and ')}. Homes from ${homeFrom}, termites from ${termiteFrom}. Call ${businessConfig.phoneNumber.replace('+91-', '')}.`;
     return {
-      title: `Pest Control in ${city.name} | ${city.hi} पेस्ट कंट्रोल | PestKill`,
+      title: city.hq ? 'Pest Control in Jaipur: Services, Price & Contact | PestKill' : `Pest Control in ${city.name}: Price List & Contact | PestKill`,
       description,
       image: pestMedia[region.pests[0].slug]?.src,
       schema: [
@@ -440,13 +457,14 @@ const dynamicPage = (path) => {
     const article = {
       '@context': 'https://schema.org', '@type': 'BlogPosting',
       headline: post.title, description: post.excerpt, datePublished: post.date, dateModified: post.date,
-      articleSection: post.category, inLanguage: 'en-IN', mainEntityOfPage: abs(path),
-      image: abs(DEFAULT_IMAGE),
-      author: { '@type': 'Organization', name: 'PestKill Expert Team', url: abs('/about') },
+      articleSection: post.category, inLanguage: /[\u0900-\u097F]/.test(post.title) ? 'hi-IN' : 'en-IN', mainEntityOfPage: abs(path),
+      image: abs(photoFor(post.category).src),
+      author: { '@type': 'Person', name: businessConfig.founder, jobTitle: businessConfig.founderTitle, url: abs('/about') },
       publisher: PUBLISHER(),
     };
     return {
       title: blogTitle(post),
+      image: photoFor(post.category).src,
       description: clip(`${post.excerpt} Practical advice from PestKill's licensed pest control team in Jaipur.`), type: 'article',
       schema: [article, breadcrumb([{ name: 'Blog', path: '/blog' }, { name: post.title, path }])],
     };
@@ -562,7 +580,7 @@ export const SERVER_RENDERED_PATHS = SHOP_LANDING_PATHS;
 /** Pages the sitemap should rank higher. */
 export const sitemapPriority = (path) => {
   if (path === '/') return '1.0';
-  if (path.startsWith('/pest-control/') || path.startsWith(COMMERCIAL_HUB_PATH) || ['/termite-control', '/cockroach-control', '/bed-bug-treatment', '/rodent-control', '/services/anti-termite-piping', '/book', '/locations'].includes(path)) return '0.9';
+  if (path.startsWith('/pest-control/') || path.startsWith(COMMERCIAL_HUB_PATH) || ['/pricing', '/services/bird-control', '/termite-control', '/cockroach-control', '/bed-bug-treatment', '/rodent-control', '/services/anti-termite-piping', '/book', '/locations'].includes(path)) return '0.9';
   if (path.startsWith('/services') || path.startsWith('/business') || path.startsWith('/shop/pest/') || path.startsWith('/shop/brand/')) return '0.8';
   return '0.6';
 };

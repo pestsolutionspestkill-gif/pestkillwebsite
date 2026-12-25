@@ -4,6 +4,7 @@ import { RATES, GST_NOTE } from '../data/catalog';
 import './ServiceDetail.css';
 import { PipeWork, SoilWork } from '../components/SiteWork';
 import CityLinks from '../components/CityLinks';
+import ServiceGuide from '../components/ServiceGuide';
 import Credentials from '../components/Credentials';
 
 const TermiteControl = () => {
@@ -11,7 +12,7 @@ const TermiteControl = () => {
     <div className="service-page">
       <section className="service-hero">
         <div className="container">
-          <h1>Professional Termite Control Treatment in Jaipur, Rajasthan</h1>
+          <h1>Termite control and deemak treatment in Jaipur</h1>
           <p className="hero-desc">Treatment before construction, or drill-and-fill in a finished building. 3-year warranty and a written treatment report.</p>
           <div className="hero-buttons">
             <Link to="/contact" className="btn btn-primary">Get a free quote</Link>
@@ -113,19 +114,19 @@ const TermiteControl = () => {
                 </thead>
                 <tbody>
                   <tr>
-                    <td>ENVU Agenda</td>
+                    <td>Envu Agenda EC</td>
                     <td>Fipronil 2.92% EC</td>
                     <td>Soil treatment</td>
                   </tr>
                   <tr>
-                    <td>Heranba Heranil Plus</td>
-                    <td>Fipronil 5% SC</td>
-                    <td>Wood treatment</td>
+                    <td>Envu Premise SC</td>
+                    <td>Imidacloprid 30.5% SC</td>
+                    <td>Soil treatment</td>
                   </tr>
                   <tr>
-                    <td>Arbuda Termiticide</td>
-                    <td>Chlorpyrifos 20% EC</td>
-                    <td>Perimeter</td>
+                    <td>Arbuda Termi-Secure</td>
+                    <td>Bifenthrin 2.5% EC</td>
+                    <td>Soil and wood, also wood borers</td>
                   </tr>
                 </tbody>
               </table>
@@ -140,7 +141,7 @@ const TermiteControl = () => {
                 <ul>
                   <li>Drilling & injection</li>
                   <li>Wood treatment</li>
-                  <li>Warranty as per quotation</li>
+                  <li>3-year written warranty</li>
                 </ul>
               </div>
               <div className="pricing-card">
@@ -149,7 +150,7 @@ const TermiteControl = () => {
                 <ul>
                   <li>Foundation treatment</li>
                   <li>Soil drenching</li>
-                  <li>Warranty as per quotation</li>
+                  <li>3-year written warranty</li>
                 </ul>
               </div>
               <div className="pricing-card">
@@ -163,32 +164,16 @@ const TermiteControl = () => {
               </div>
             </div>
             <p className="gst-note">{GST_NOTE} The final price is confirmed after inspection.</p>
+          </div>
+        </div>
+      </section>
 
-            <h3>Frequently Asked Questions</h3>
-            <div className="faq-section">
-              <div className="faq-item">
-                <h4>How long does termite treatment take?</h4>
-                <p>Post-construction treatment takes 1-3 days depending on area size. Pre-construction is done during building phase.</p>
-              </div>
-              <div className="faq-item">
-                <h4>Is termite treatment safe for children?</h4>
-                <p>The waiting time before treated areas can be used depends on the product and method, and follows the product label. We tell you exactly which areas to avoid and for how long, and what to do for children and pets.</p>
-              </div>
-              <div className="faq-item">
-                <h4>How long does the treatment last?</h4>
-                <p>How long protection lasts depends on the product, soil, construction and later disturbance of the treated soil. Any warranty we give is written on your quotation, with its period and conditions.</p>
-              </div>
-              <div className="faq-item">
-                <h4>Do you provide free inspection?</h4>
-                <p>Yes, we offer free on-site inspection in all major cities of Rajasthan.</p>
-              </div>
-              <div className="faq-item">
-                <h4>What causes termites in homes?</h4>
-                <p>Termites are attracted to moisture, wood contact with soil, foundation cracks, and wooden furniture.</p>
-              </div>
-            </div>
+      <ServiceGuide id="termite-control" />
 
-            <h3>Cities We Serve</h3>
+      <section className="section-sm">
+        <div className="container">
+          <div className="service-content">
+            <h2>Cities we serve in Rajasthan</h2>
             <CityLinks />
           </div>
         </div>

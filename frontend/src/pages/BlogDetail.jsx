@@ -3,6 +3,9 @@ import { User } from 'lucide-react';
 import { photoFor } from '../data/media';
 import './Blog.css';
 import { EXTRA_POSTS_BY_SLUG } from '../data/blogPostsExtra';
+import { GUIDE_CONTENT } from '../data/blogGuides';
+import { BLOG_INDEX, getBlogMeta } from '../data/blogIndex';
+import PostBody from '../components/PostBody';
 
 const blogPosts = {
   'winter-pest-control-jaipur': {
@@ -890,11 +893,13 @@ Call us or book online for inspection.`,
 
 **Average Costs:**
 
-*Home Pest Control (cockroaches, bed bugs, rodents, ants, mosquitoes):*
+*Homes (1BHK / 2BHK / 3BHK):*
 
-- 1BHK: ₹1,200
-- 2BHK: ₹1,500
-- 3BHK: ₹1,800
+- General pest control: ₹1,200 / ₹1,500 / ₹1,800
+- Cockroach control: ₹900 / ₹1,200 / ₹1,500
+- Bed bug treatment: ₹1,800 / ₹2,500 / ₹3,200
+- Rodent control: ₹1,200 / ₹1,600 / ₹2,000
+- Mosquito treatment: ₹1,000 / ₹1,300 / ₹1,600
 - Bigger homes and villas: quote after inspection
 
 *Anti-Termite Treatment:*
@@ -907,7 +912,9 @@ Call us or book online for inspection.`,
 
 *Commercial Sites:*
 
-- Quoted after a free site survey
+- General pest control: ₹1,500 per 1,000 sq ft
+- Restaurant or office visit: from ₹1,500
+- Larger sites: quoted after a free site survey
 
 **What's Included:**
 
@@ -927,12 +934,29 @@ Call us or book online for inspection.`,
   }
 };
 
+const longDate = (d) => new Date(`${d}T00:00:00Z`).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+// The service a reader of each category is most likely to need.
+const SERVICE_FOR = {
+  'Termite Control': ['Termite treatment in Jaipur', '/termite-control'],
+  'Cockroach Control': ['Cockroach control in Jaipur', '/cockroach-control'],
+  'Bed Bugs': ['Bed bug treatment in Jaipur', '/bed-bug-treatment'],
+  'Rodent Control': ['Rat control in Jaipur', '/rodent-control'],
+  Commercial: ['Commercial pest control in Jaipur', '/commercial-pest-control-jaipur'],
+  Seasonal: ['Pest control in Jaipur', '/pest-control/jaipur'],
+  Prevention: ['Pest control in Jaipur', '/pest-control/jaipur'],
+  FAQ: ['Pest control in Jaipur', '/pest-control/jaipur'],
+  Guide: ['Pest control in Jaipur', '/pest-control/jaipur'],
+};
+
 const BlogDetail = () => {
   const { slug } = useParams();
-  const post = EXTRA_POSTS_BY_SLUG[slug] || blogPosts[slug];
+  const guide = GUIDE_CONTENT[slug];
+  const meta = getBlogMeta(slug);
+  const post = guide && meta ? { ...meta, readTime: guide.readTime, content: guide.body, date: longDate(meta.date) } : EXTRA_POSTS_BY_SLUG[slug] || blogPosts[slug];
   if (!post) return <Navigate to="/blog" replace />;
 
-  const paragraphs = post.content.split('\n\n').filter(p => p.trim());
+  const service = SERVICE_FOR[post.category];
+  const related = BLOG_INDEX.filter((p) => p.slug !== slug && p.category === post.category).slice(0, 5);
 
   return (
     <div className="blog-detail-page">
@@ -951,18 +975,19 @@ const BlogDetail = () => {
         <div className="container">
           <div className="blog-content">
             <img className="blog-featured-photo" src={photoFor(post.category).src} width={photoFor(post.category).width} height={photoFor(post.category).height} alt={photoFor(post.category).alt} />
-            {paragraphs.map((para, index) => (
-              <div key={index} className="blog-paragraph">
-                {/^\*[^*][\s\S]*[^*]\*$/.test(para.trim()) ? (
-                  <p><em>{para.trim().slice(1, -1)}</em></p>
-                ) : para.includes('**') ? (
-                  <div dangerouslySetInnerHTML={{__html: para.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>')}} />
-                ) : (
-                  <p>{para}</p>
-                )}
-              </div>
-            ))}
+            <PostBody text={post.content} />
           </div>
+
+          <aside className="post-next">
+            {service && <Link to={service[1]} className="btn btn-primary">{service[0]}</Link>}
+            <Link to="/pricing" className="btn btn-outline">Jaipur price list</Link>
+          </aside>
+          {related.length > 0 && (
+            <nav className="post-related" aria-label="Related guides">
+              <h2>Related guides</h2>
+              <ul>{related.map((p) => <li key={p.slug}><Link to={`/blog/${p.slug}`}>{p.title}</Link></li>)}</ul>
+            </nav>
+          )}
 
           <div className="author-credit">
             <span className="author-icon"><User size={22} /></span>

@@ -29,7 +29,7 @@ const HomeBusiness = () => (
         </div>
       </div>
       <ul className="hb-sectors">
-        {JAIPUR_COMMERCIAL.map((p) => {
+        {JAIPUR_COMMERCIAL.slice(0, 6).map((p) => {
           const m = sectorMedia[PHOTOS[p.slug]] || sectorMedia.offices;
           return (
             <li key={p.slug}>

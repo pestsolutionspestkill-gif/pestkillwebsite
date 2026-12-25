@@ -2,7 +2,7 @@
 export const extraServices = {
   'mosquito-control': {
     name: 'Mosquito Control',
-    title: 'Mosquito Control for Homes, Societies & Campuses',
+    title: 'Mosquito Control & Fogging Services in Jaipur',
     desc: 'Integrated larviciding, fogging and ULV space spraying that targets mosquitoes at the breeding source, not just the adults you see.',
     problemTitle: 'Why mosquitoes keep coming back',
     problemDesc: 'Spraying adult mosquitoes alone gives only a few days of relief. Larvae keep developing in coolers, sumps, drains and construction pits, so new adults emerge every week. Lasting control means finding and treating breeding sites while knocking down the adult population.',
@@ -16,7 +16,7 @@ export const extraServices = {
   },
   'fly-control': {
     name: 'Fly Control',
-    title: 'Fly Control for Kitchens, Food Units & Dairies',
+    title: 'Fly Control in Jaipur for Kitchens, Food Units & Dairies',
     desc: 'Reduce house flies with source management, targeted baits and residual treatment around waste and food areas.',
     problemTitle: 'Flies start where waste is',
     problemDesc: 'A single fly can lay hundreds of eggs in garbage, drains or manure, and larvae become adult flies within days in warm weather. Effective control removes breeding sources and treats the surfaces where flies rest, instead of relying on repeated spraying.',
@@ -30,7 +30,7 @@ export const extraServices = {
   },
   'lizard-control': {
     name: 'Lizard Control',
-    title: 'Lizard Control for Homes & Kitchens',
+    title: 'Lizard Control in Jaipur for Homes & Kitchens',
     desc: 'Odour-controlled treatment of lizard resting and entry points, combined with insect control so lizards have nothing to feed on.',
     problemTitle: 'Why lizards move in',
     problemDesc: 'House lizards follow food. Insects gathering around lights, kitchens and balconies attract them, and warm gaps behind furniture, frames and cabinets give them shelter. We treat both the lizards and the insect activity that draws them in.',
@@ -42,9 +42,23 @@ export const extraServices = {
     prevention: ['Reduce insects around outdoor lights', 'Seal gaps around windows and AC pipes', 'Declutter behind cupboards', 'Keep kitchen counters clean'],
     features: ['Home treatment', 'Kitchen-safe application', 'Insect control included', 'Follow-up support'],
   },
+  'honey-bee-removal': {
+    name: 'Honey Bee & Hive Removal',
+    title: 'Honey Bee Hive Removal in Jaipur',
+    desc: 'Controlled removal of bee hives from balconies, walls, trees and water tanks, by technicians in protective clothing.',
+    problemTitle: 'Why a hive near people is a risk',
+    problemDesc: 'Bees are useful insects and leave people alone when they are not disturbed. A hive on a balcony, stair or school wall is different: noise, smoke or a thrown stone can make the whole colony attack. The safest step is to keep away and have the hive removed at the right time of day.',
+    diseasesTitle: 'What can go wrong',
+    diseases: ['Many stings at once when a hive is disturbed', 'Severe allergy in some people, which needs a hospital', 'Danger to children, pets and people on a height', 'Honey and wax staining walls and attracting ants'],
+    treatmentTitle: 'How we remove a hive',
+    treatments: ['Photo or site visit to see the size, height and access', 'Area below cleared, and people told to stay indoors', 'Removal in protective clothing, when the bees are least active', 'Hive carried away from the premises', 'Advice on cleaning wax marks and closing the spot'],
+    preventionTitle: 'Stop a new hive',
+    prevention: ['Close open ducts and shafts with mesh', 'Clean old wax marks completely', 'Look at balconies and tanks in spring', 'Call when a swarm is new and still small'],
+    features: ['Homes and flats', 'Schools and offices', 'Hotels', 'Water tanks and trees', 'Price per hive', 'Free site visit in Jaipur'],
+  },
   'bird-control': {
     name: 'Bird Control & Netting',
-    title: 'Bird Netting & Bird Control Solutions',
+    title: 'Pigeon Net & Bird Netting Services in Jaipur',
     desc: 'Humane bird netting and spike systems that stop pigeons nesting on balconies, AC ledges, ducts and building facades.',
     problemTitle: 'The trouble with pigeons',
     problemDesc: 'Pigeons return to the same ledges every day to roost and nest. Their droppings stain and corrode surfaces, block drains and can carry pathogens. Physical exclusion such as netting and spikes is the most effective long-term solution, and it does not harm the birds.',
@@ -72,7 +86,7 @@ export const extraServices = {
   },
   fumigation: {
     name: 'Fumigation',
-    title: 'Fumigation for Warehouses, Commodities & Containers',
+    title: 'Fumigation Services in Jaipur for Godowns & Stock',
     desc: 'Professional fumigation that eliminates stored-product insects in grain, packaging, wood and closed spaces, carried out by trained operators following safety protocols.',
     problemTitle: 'Hidden insects in stored goods',
     problemDesc: 'Beetles, weevils and moths can live deep inside grain, packaging and wooden pallets where sprays cannot reach. Fumigation uses a gas that penetrates the commodity and the enclosed space, giving complete treatment when it is done correctly under a sealed cover.',

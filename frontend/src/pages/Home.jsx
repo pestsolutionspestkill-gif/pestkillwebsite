@@ -17,6 +17,7 @@ import HomeBusiness from '../components/HomeBusiness';
 import WarrantyTerms from '../components/WarrantyTerms';
 import ClientList from '../components/ClientList';
 import ReportSheet from '../components/ReportSheet';
+import { AreaLinks } from '../components/ServiceGuide';
 import './Home.css';
 
 // Every service offered in the free-inspection form.
@@ -225,6 +226,8 @@ const Home = () => {
             <h2 className="section-title">Where we work</h2>
             <p className="section-subtitle">{businessConfig.dispatchNote}</p>
           </div>
+          <AreaLinks title="Colonies in Jaipur" />
+          <h2 className="coverage-title">Cities</h2>
           <ul className="coverage">{cities.slice(0, 8).map(cityItem)}</ul>
           <details className="coverage-more">
             <summary>Show all {cities.length} cities</summary>

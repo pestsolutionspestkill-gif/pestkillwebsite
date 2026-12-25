@@ -37,6 +37,9 @@ export const woodSolutionFrom = (productMl) => {
 };
 
 export const WOOD_FAQS = [
+  { q: 'What is the price of wood borer treatment?', a: `₹${WOOD_RATE.min}–${WOOD_RATE.max} per sq.ft. of wood surface, plus GST. A door of 7 × 3 ft treated on both sides is 42 sq.ft., so about ₹${WOOD_RATE.min * 42}–${WOOD_RATE.max * 42}. The final price follows an inspection.` },
+  { q: 'Can I treat wood borer at home myself?', a: 'For one small item, a ready-to-use wood preservative can be brushed on and injected in the holes, following its label, outdoors and with gloves. Beams, doors and built-in furniture need proper injection, as the larvae live deep inside.' },
+  { q: 'लकड़ी में घुन लग जाए तो क्या करें?', a: 'लकड़ी के नीचे आटे जैसा बुरादा और छोटे गोल छेद घुन की पहचान हैं। उस सामान को बाकी लकड़ी से अलग रखें, बुरादा साफ़ करें और छेदों में दवा भरवाएँ। PestKill जयपुर में घुन का इलाज प्रति वर्ग फुट के हिसाब से करता है।' },
   { q: 'How do I know if it is wood borer and not termites?', a: 'Wood borers (powder-post beetles, ghun) leave small round exit holes and fine, flour-like powder below the wood. Termites leave mud tubes and soil-filled galleries and usually come up from the ground. Both can damage furniture, so a correct inspection matters before treatment.' },
   { q: 'Can finished furniture and doors be treated?', a: 'Yes. Our technicians treat doors, frames, beams and furniture in place by brushing and injecting the chemical into the holes, as directed on the product label. The price is per square foot of wood surface treated.' },
   { q: 'Do you supply chemicals to plywood, veneer and handicraft units?', a: 'Yes. We supply sealed packs of wood treatment chemicals with a GST invoice and dispatch from Jaipur. Licensed operators can open a PCO account; for bulk or regular supply ask for a trade price on WhatsApp.' },

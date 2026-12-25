@@ -6,6 +6,8 @@ import businessConfig from '../data/businessConfig';
 import {
   RATES, RESIDENTIAL, COMMERCIAL, SPECIALISED, AMC, RATE_TERMS, GST_NOTE, inr, rangeLabel, amcVisits, amcBedBugs
 } from '../data/pricing';
+import { PRICE_FAQS } from '../data/serviceGuides';
+import { GuideTable, FaqList, AreaLinks } from '../components/ServiceGuide';
 import './Pricing.css';
 
 const SECTIONS = [
@@ -36,8 +38,8 @@ const Pricing = () => {
     <div className="rl-page">
       <section className="rl-hero">
         <div className="container">
-          <h1>Clear prices for every pest control service</h1>
-          <p className="rl-lead">Homes, anti-termite, offices, warehouses, restaurants and AMC plans. Prices exclude GST; the final quotation is confirmed after inspection.</p>
+          <h1>Pest control price list for Jaipur</h1>
+          <p className="rl-lead">Every price in one place: 1, 2 and 3 BHK homes, termites, offices, restaurants, godowns and yearly plans. Prices exclude GST and are confirmed after a free inspection.</p>
           <div className="rl-hero-cta">
             <Link to="/book" className="btn btn-primary">Book a visit <ArrowRight size={16} /></Link>
             <a href={`tel:${phone}`} className="btn btn-outline"><Phone size={16} /> {phone}</a>
@@ -126,6 +128,26 @@ const Pricing = () => {
             {AMC.filter((a) => !a.price).map((a) => <li key={a.key}><strong>{a.name}</strong><span>{a.frequency} · written quotation</span></li>)}
           </ul>
         </section>
+
+        {/* What changes the price */}
+        <section className="rl-card">
+          <Head id="how" icon={ShieldCheck} title="What changes the price" text="So you can compare two quotations fairly." />
+          <GuideTable label="What changes the price" head={['Point', 'Costs less', 'Costs more']} rows={[
+            ['Size', 'A 1 BHK flat', 'A villa or a house with a garden'],
+            ['How far it has spread', 'Seen in one room', 'Every room, or shared drains'],
+            ['Type of pest', 'Ants, cockroaches', 'Bed bugs and termites, which need more work'],
+            ['Access', 'Ground floor', 'High ledges, ducts, false ceilings'],
+            ['Visits', 'One visit', 'Yearly plan, but less per visit'],
+          ]} />
+        </section>
+
+        {/* Questions */}
+        <section className="rl-card">
+          <Head id="questions" icon={Home} title="Price questions" />
+          <FaqList faqs={PRICE_FAQS} />
+        </section>
+
+        <section className="rl-card"><AreaLinks title="The same prices in every colony" /></section>
 
         {/* Terms */}
         <section className="rl-terms" aria-labelledby="rl-terms-title">

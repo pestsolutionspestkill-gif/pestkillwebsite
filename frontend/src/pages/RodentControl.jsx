@@ -3,6 +3,7 @@ import { Phone, AlertCircle, Scissors, Volume2, AlertTriangle } from 'lucide-rea
 import RateCards from '../components/RateCards';
 import './ServiceDetail.css';
 import CityLinks from '../components/CityLinks';
+import ServiceGuide from '../components/ServiceGuide';
 import Credentials from '../components/Credentials';
 
 const RodentControl = () => {
@@ -10,7 +11,7 @@ const RodentControl = () => {
     <div className="service-page">
       <section className="service-hero">
         <div className="container">
-          <h1>Professional Rodent Control Services in Jaipur, Rajasthan</h1>
+          <h1>Rat and rodent control services in Jaipur</h1>
           <p className="hero-desc">Bait stations, traps and proofing for homes, shops and godowns.</p>
           <div className="hero-buttons">
             <Link to="/contact" className="btn btn-primary">Get a free quote</Link>
@@ -80,7 +81,7 @@ const RodentControl = () => {
                   <span className="station">3</span>
                   <h4>Baiting</h4>
                 </div>
-                <p>Safe rodenticides for effective population control.</p>
+                <p>Rodenticide in locked stations, where children and pets cannot reach.</p>
                 <ul>
                   <li>Professional baits</li>
                   <li>Safe placement</li>
@@ -91,24 +92,16 @@ const RodentControl = () => {
 
             <h3>Rodent Control Pricing</h3>
             <RateCards rate="rodent" includes={['Inspection & proofing', 'Bait stations', 'Follow-up visit']} />
+          </div>
+        </div>
+      </section>
 
-            <h3>Frequently Asked Questions</h3>
-            <div className="faq-section">
-              <div className="faq-item">
-                <h4>Are rodenticides safe for children?</h4>
-                <p>We use professional-grade products placed in secure locations inaccessible to children and pets.</p>
-              </div>
-              <div className="faq-item">
-                <h4>How long does treatment take?</h4>
-                <p>Most treatments complete within 2-3 hours. Clearing an infestation usually takes 1 to 2 weeks.</p>
-              </div>
-              <div className="faq-item">
-                <h4>Do you offer warranty?</h4>
-                <p>Warranty terms depend on the site and the proofing work done, and are written on your quotation.</p>
-              </div>
-            </div>
+      <ServiceGuide id="rodent-control" />
 
-            <h3>Cities We Serve</h3>
+      <section className="section-sm">
+        <div className="container">
+          <div className="service-content">
+            <h2>Cities we serve in Rajasthan</h2>
             <CityLinks />
           </div>
         </div>

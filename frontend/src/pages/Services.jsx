@@ -11,8 +11,21 @@ import { WARRANTY_SUMMARY } from '../data/warranty';
 import './Services.css';
 import Credentials, { LicenceLine } from '../components/Credentials';
 import FormError from '../components/FormError';
+import { AreaLinks } from '../components/ServiceGuide';
 import { media, serviceMedia } from '../data/media';
 import { REDIRECTS } from '../seo/redirects';
+
+const MORE_SERVICES = [
+  ['Mosquito control and fogging', '/services/mosquito-control'],
+  ['Pigeon net and bird netting', '/services/bird-control'],
+  ['Honey bee and hive removal', '/services/honey-bee-removal'],
+  ['Wood borer treatment', '/wood-borer-treatment'],
+  ['Fumigation', '/services/fumigation'],
+  ['Fly control', '/services/fly-control'],
+  ['Lizard control', '/services/lizard-control'],
+  ['Disinfection', '/services/disinfection'],
+  ['Commercial pest control in Jaipur', '/commercial-pest-control-jaipur'],
+];
 
 const photoOf = (slug) => serviceMedia[slug] || media.foundation;
 const fromRate = (k) => `From ${inr(residentialRate(k).tiers['1BHK'])} (1BHK)`;
@@ -35,7 +48,7 @@ const Services = () => {
     },
     {
       slug: 'termite-control', name: 'Termite Treatment',
-      price: `Post ₹${RATES.termitePost.min}–${RATES.termitePost.max} · Pre ₹${RATES.termitePre.min}–${RATES.termitePre.max} / sq.ft.`, duration: '2-4 hours',
+      price: `Post ₹${RATES.termitePost.min}–${RATES.termitePost.max} · Pre ₹${RATES.termitePre.min}–${RATES.termitePre.max} / sq.ft.`, duration: '1-3 days, by area',
       description: 'Treatment before construction, or drill-and-fill in a finished building, with a 3-year warranty.',
       features: ['Pre-construction treatment', 'Post-construction treatment', 'Soil treatment', 'Wood treatment', 'Written treatment report'],
       signs: ['Mud tubes on walls', 'Hollow sound in wood', 'Discarded wings', 'Blisters on wood surface'],
@@ -59,7 +72,7 @@ const Services = () => {
     },
     { 
       slug: 'bed-bugs', name: 'Bed Bug Treatment',
-      price: fromRate('bedbug'), duration: '3-5 hours',
+      price: fromRate('bedbug'), duration: '2-3 hours a visit',
       description: 'Two treatment visits for mattresses, beds, furniture and cracks.',
       features: ['Mattress and bed treatment', 'Furniture treatment', 'Crack and crevice treatment', 'Second visit'],
       signs: ['Bite marks', 'Blood stains', 'Egg casings', 'Musty odor'],
@@ -106,7 +119,7 @@ const Services = () => {
       {/* Hero */}
       <section className="services-hero">
         <div className="container">
-          <h1>Professional Pest Control Services</h1>
+          <h1>Pest control services in Jaipur</h1>
           <p>Termite, cockroach, rodent and bed bug control in Jaipur and Rajasthan, with published prices.</p>
           <div className="hero-actions">
             <Link to="/book" className="btn btn-primary">Book a visit <ArrowRight size={16} /></Link>
@@ -142,6 +155,18 @@ const Services = () => {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="section-sm">
+        <div className="container sg-inner">
+          <div className="sg-more">
+            <h2>More services</h2>
+            <ul>
+              {MORE_SERVICES.map(([label, to]) => <li key={to}><Link to={to}>{label} <ArrowRight size={14} aria-hidden="true" /></Link></li>)}
+            </ul>
+          </div>
+          <AreaLinks title="Pest control by colony in Jaipur" />
         </div>
       </section>
 
@@ -242,7 +267,7 @@ const Services = () => {
             </div>
             <div className="faq-item">
               <h3>How long does treatment take?</h3>
-              <p>Most treatments complete within 1-4 hours depending on the area and infestation level.</p>
+              <p>Cockroach and general treatment takes 1 to 2 hours, bed bugs 2 to 3 hours a visit, and termite drilling 1 to 3 days, depending on the area.</p>
             </div>
             <div className="faq-item">
               <h3>Do you provide warranty?</h3>
