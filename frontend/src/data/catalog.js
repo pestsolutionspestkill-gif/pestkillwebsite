@@ -250,7 +250,7 @@ export const sectors = [
     slug: 'offices', name: 'Offices & IT Parks', icon: Building2,
     intro: 'Pest-free workplaces protect your people, your equipment and your brand.',
     challenges: ['Cockroaches in pantries and cafeterias', 'Rodents in false ceilings and server rooms', 'Mosquitoes around landscaped areas', 'Work-hour disruption'],
-    approach: ['After-hours and weekend treatments', 'Odourless gel in pantries', 'Rodent proofing of cable shafts', 'Quarterly AMC with a single point of contact'],
+    approach: ['After-hours and weekend treatments', 'Odourless gel in pantries', 'Rodent proofing of cable shafts', 'AMC with a single point of contact'],
     pests: ['cockroaches', 'rodents', 'mosquitoes'],
     compliance: 'AMC reports for facility and admin teams.',
   },

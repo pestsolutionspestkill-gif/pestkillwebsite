@@ -810,7 +810,7 @@ test('prices and claims: official rates with GST note; unverified claims are gon
   const rl = await page.textContent('main');
   for (const x of [/Silverfish Treatment₹1,000₹1,300₹1,600/, /Rodent Control₹1,200₹1,600₹2,000/, /Post-construction anti-termite[\s\S]*₹7–₹9/, /Pre-construction anti-termite[\s\S]*₹12–₹15/,
     /Porous pipe[\s\S]*₹22–₹27/, /Warehouse Pest Control[\s\S]*₹1,800/, /Mosquito Fogging[\s\S]*per acre[\s\S]*₹2,500 onwards/, /Bird Spike Installation[\s\S]*₹120–₹180 per running ft\./,
-    /Snake Rescue[\s\S]*Inspection based/, /Premium AMC[\s\S]*₹8,500/, /Hospital & Healthcare AMC/, /GST is charged additionally/]) assert.match(rl, x);
+    /Snake Rescue[\s\S]*Inspection based/, /Premium AMC[\s\S]*₹8,000/, /Hospital & Healthcare AMC/, /GST is charged additionally/]) assert.match(rl, x);
   await page.click('.rl-table a[aria-label="Book Bed Bug Treatment"]');
   await page.waitForURL('**/book?service=bed-bugs');
   for (const p of ['/', '/services', '/termite-control', '/cockroach-control', '/rodent-control', '/bed-bug-treatment', '/about', '/pest-control/jaipur']) {

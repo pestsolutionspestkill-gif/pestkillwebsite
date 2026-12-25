@@ -44,7 +44,7 @@ The rules do not fix a number of visits. The right frequency depends on your kit
 - Restaurant / office pest control: ₹1,500 onwards per visit
 - Cockroach control: ₹1,200 per 1,000 sq.ft.
 - Rodent management: ₹2,000 onwards per visit
-- Annual contracts (AMC): from ₹3,500 per month
+- Annual contracts (AMC): from ₹3,500 per year
 
 *All rates exclude GST. Applicable GST is charged separately. The final quotation is given after a free site survey.*
 
@@ -132,9 +132,9 @@ PestKill's teams work from Vidhyadhar Nagar and cover godowns and warehouses acr
 A good contract is not just a number of visits. It gives you a pest-free site, a clear record for every visit, and a partner who looks at the trend and fixes the reason pests keep coming back, such as a gap under a door or an open drain.
 
 **PestKill AMC Plans (Jaipur)**
-- Basic AMC: from ₹3,500 per month
-- Standard AMC: from ₹5,500 per month
-- Premium AMC: from ₹8,500 per month
+- Basic AMC: from ₹3,500 per year (3 visits, bed bugs not included)
+- Standard AMC: from ₹5,500 per year (3 visits, bed bugs included)
+- Premium AMC: from ₹8,000 per year (4 visits, bed bugs included)
 - Industrial, hotel and hospital plans: customised quotation
 
 *All prices exclude GST. Applicable GST is charged separately. The scope of each plan is written into your quotation after a free site survey.*

@@ -86,7 +86,7 @@ const BusinessQuote = () => {
           <div className="biz-trust">
             <span><BadgeCheck size={16} /> Pest Control Licence {licenceNumber}</span>
             <span><FileText size={16} /> Service report after every visit</span>
-            <span><CalendarCheck size={16} /> AMC from {inr(amcFrom)} per month + GST</span>
+            <span><CalendarCheck size={16} /> AMC from {inr(amcFrom)} per year + GST</span>
           </div>
         </div>
       </section>

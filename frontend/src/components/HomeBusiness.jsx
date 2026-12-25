@@ -17,7 +17,7 @@ const HomeBusiness = () => (
     <div className="container hb-grid">
       <div className="hb-copy">
         <h2 id="home-biz-title">Pest control contracts that stand up to audits</h2>
-        <p>Annual contracts (AMC) start at {amcFrom} per month + GST. The site survey is free and the proposal is in writing.</p>
+        <p>Annual contracts (AMC) start at {amcFrom} per year + GST. The site survey is free and the proposal is in writing.</p>
         <ul>
           <li>A service report after every visit, ready for FSSAI and customer audits</li>
           <li>A record of every chemical used, with its safety data sheet (MSDS)</li>

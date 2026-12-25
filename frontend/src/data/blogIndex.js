@@ -4,7 +4,7 @@ export const BLOG_INDEX = [
   {
     slug: "fssai-pest-control-rules-restaurants-jaipur",
     title: "FSSAI Pest Control Rules for Restaurants in Jaipur: What Records to Keep",
-    excerpt: "What FSSAI Schedule 4 expects on pest control, the records an inspector can ask for, and how an AMC from ₹3,500 per month keeps them ready.",
+    excerpt: "What FSSAI Schedule 4 expects on pest control, the records an inspector can ask for, and how an AMC from ₹3,500 per year keeps them ready.",
     category: "Commercial",
     date: "2026-12-20"
   },

@@ -5,7 +5,7 @@ import { Tag, Clock, CheckCircle, ArrowRight, Home as HomeIcon, Hotel, Hospital,
 import { scrollToId } from '../components/SmoothScroll';
 import { submitLead } from '../lib/api';
 import { RATES, sqftLabel, GST_NOTE } from '../data/catalog';
-import { residentialRate, AMC, inr } from '../data/pricing';
+import { residentialRate, AMC, inr, amcVisits, amcBedBugs } from '../data/pricing';
 import { WARRANTY_SUMMARY } from '../data/warranty';
 
 import './Services.css';
@@ -159,7 +159,7 @@ const Services = () => {
               { icon: Hotel, title: 'Hotels & Resorts', text: 'Discreet scheduled visits and bed bug protocols that keep rooms in service.' },
               { icon: UtensilsCrossed, title: 'Restaurants & Kitchens', text: 'Food-safe cockroach and rodent programmes with audit-ready service reports.' },
               { icon: Hospital, title: 'Hospitals & Clinics', text: 'Strict-hygiene treatments planned around patient areas and operation theatres.' },
-              { icon: Building2, title: 'Offices & IT Parks', text: 'After-hours treatment and quarterly AMCs with minimal disruption to work.' },
+              { icon: Building2, title: 'Offices & IT Parks', text: 'After-hours treatment and AMCs with minimal disruption to work.' },
               { icon: Warehouse, title: 'Warehouses & Godowns', text: 'Rodent bait stations, stored-grain pest control and fumigation support.' },
               { icon: GraduationCap, title: 'Schools & Institutions', text: 'Holiday-schedule treatments using registered products as the label directs.' },
             ].map(({ icon: Icon, title, text }) => (
@@ -178,14 +178,14 @@ const Services = () => {
         <div className="container">
           <div className="section-head">
             <h2 className="section-title">Year-round protection with an AMC</h2>
-            <p className="section-subtitle">Monthly scheduled visits for homes, offices and businesses. Starting prices below exclude GST; the scope and final price are agreed in writing after a site survey.</p>
+            <p className="section-subtitle">3 or 4 scheduled visits a year, plus a free visit for any complaint, for homes, offices and businesses. Starting prices below exclude GST; the scope and final price are agreed in writing after a site survey.</p>
           </div>
           <div className="amc-grid">
             {AMC.filter((a) => a.price).map((plan) => (
               <div key={plan.key} className="amc-card">
                 <h3>{plan.name}</h3>
-                <p className="amc-price"><strong>{inr(plan.price)}</strong><span>/month onwards</span></p>
-                <p className="amc-visits">{plan.frequency} service visits</p>
+                <p className="amc-price"><strong>{inr(plan.price)}</strong><span>/year onwards</span></p>
+                <p className="amc-visits">{amcVisits(plan)}<br />{amcBedBugs(plan)}</p>
                 <button className="btn btn-outline btn-block" onClick={() => handleServiceClick(plan.name)}>Request quote</button>
               </div>
             ))}

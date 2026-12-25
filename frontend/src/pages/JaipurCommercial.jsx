@@ -32,7 +32,7 @@ const Hero = ({ crumbs, pill, title, hi, lead, waText }) => {
           <a href={`tel:${phoneNumber}`} className="btn btn-white"><Phone size={18} /> {phoneNumber}</a>
           <a href={`https://wa.me/${whatsappNumber.replace(/\D/g, '')}?text=${encodeURIComponent(waText)}`} target="_blank" rel="noopener noreferrer" className="btn btn-ghost"><MessageCircle size={18} /> WhatsApp</a>
         </div>
-        <p className="city-note">Licensed pest control operator · Service report after every visit · AMC from {amcFrom} per month + GST</p>
+        <p className="city-note">Licensed pest control operator · Service report after every visit · AMC from {amcFrom} per year + GST</p>
       </div>
     </section>
   );
@@ -81,7 +81,7 @@ const Hub = () => (
       <div className="container city-two">
         <div>
           <h2>Annual contracts (AMC)</h2>
-          <p className="city-muted">{AMC.filter((a) => a.price).map((a) => `${a.name} from ${inr(a.price)} per month`).join(', ')}. Hotels, hospitals and factories get a customised plan. {GST_NOTE}</p>
+          <p className="city-muted">{AMC.filter((a) => a.price).map((a) => `${a.name} from ${inr(a.price)} per year (${a.visits} visits)`).join(', ')}. Hotels, hospitals and factories get a customised plan. {GST_NOTE}</p>
           <Link to={AMC_PATH} className="btn btn-primary">See AMC plans <ArrowRight size={16} /></Link>
         </div>
         <div>
@@ -161,7 +161,7 @@ const Detail = ({ page }) => {
             <table className="city-prices">
               <tbody>
                 {rates.map((r) => <tr key={r.key}><th scope="row">{r.name}</th><td>{commercialLabel(r)}</td></tr>)}
-                <tr><th scope="row">Annual contract (AMC)</th><td>from {amcFrom} per month</td></tr>
+                <tr><th scope="row">Annual contract (AMC)</th><td>from {amcFrom} per year</td></tr>
               </tbody>
             </table>
             <Link to={`${QUOTE_PATH}?sector=${page.slug}`} className="btn btn-primary">Get my site's price <ArrowRight size={16} /></Link>

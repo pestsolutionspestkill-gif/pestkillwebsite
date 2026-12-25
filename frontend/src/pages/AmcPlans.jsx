@@ -1,7 +1,7 @@
 // AMC (annual maintenance contract) plans for businesses. Prices come from data/pricing.js.
 import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle, ChevronDown, FileText, Phone } from 'lucide-react';
-import { AMC, COMMERCIAL, GST_NOTE, RATE_TERMS, inr, commercialLabel } from '../data/pricing';
+import { AMC, COMMERCIAL, GST_NOTE, RATE_TERMS, inr, commercialLabel, amcVisits, amcBedBugs } from '../data/pricing';
 import { AMC_INCLUDES, AMC_STEPS, AMC_FAQS, QUOTE_PATH, SAMPLES_PATH, COMMERCIAL_HUB_PATH } from '../data/commercial';
 import businessConfig from '../data/businessConfig';
 import './Hub.css';
@@ -18,7 +18,7 @@ const AmcPlans = () => {
       <section className="page-hero">
         <div className="container">
           <h1>Annual pest control contracts for businesses</h1>
-          <p>Monthly visits, a service report after every visit and records ready for audits. Plans start from {inr(fixed[0]?.price || 0)} per month + GST.</p>
+          <p>3 or 4 scheduled visits a year, a service report after every visit and records ready for audits. Plans start from {inr(fixed[0]?.price || 0)} per year + GST.</p>
           <div className="hub-hero-actions">
             <Link to={QUOTE_PATH} className="btn btn-primary btn-lg">Get an AMC quote <ArrowRight size={18} /></Link>
             <Link to={SAMPLES_PATH} className="btn btn-ghost btn-lg">See sample reports</Link>
@@ -36,9 +36,9 @@ const AmcPlans = () => {
             {fixed.map((a) => (
               <div key={a.key} className={`amc-card${a.tier === 2 ? ' featured' : ''}`}>
                 <h3>{a.name}</h3>
-                <span className="amc-freq">{a.frequency} visits</span>
-                <span className="amc-price">{inr(a.price)}<small>per month onwards + GST</small></span>
-                <p>Scope, areas and pests covered are agreed in writing after the site survey.</p>
+                <span className="amc-freq">{amcVisits(a)}</span>
+                <span className="amc-price">{inr(a.price)}<small>per year onwards + GST</small></span>
+                <p><strong>{amcBedBugs(a)}.</strong> Free visit for any {a.bedBugs ? '' : 'other '}complaint during the year. Areas and pests covered are written in your quotation.</p>
                 <Link to={`${QUOTE_PATH}?plan=${a.key}`} className="btn btn-outline btn-block">Get this quote</Link>
               </div>
             ))}

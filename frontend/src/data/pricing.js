@@ -51,11 +51,12 @@ export const SPECIALISED = [
   { key: 'wildlife', name: 'Wildlife Removal', note: 'Monkeys, birds and other unwanted wildlife', quote: 'After site inspection' },
 ];
 
-/** Annual maintenance contracts: starting price per month, or a quotation. */
+/** Annual maintenance contracts: starting price per year, or a quotation. */
+// Plan prices are for the whole year (confirmed by the owner, 25 Dec 2026), for homes and businesses.
 export const AMC = [
-  { key: 'basic', name: 'Basic AMC', tier: 1, frequency: 'Monthly', price: 3500 },
-  { key: 'standard', name: 'Standard AMC', tier: 2, frequency: 'Monthly', price: 5500 },
-  { key: 'premium', name: 'Premium AMC', tier: 3, frequency: 'Monthly', price: 8500 },
+  { key: 'basic', name: 'Basic AMC', tier: 1, visits: 3, bedBugs: false, price: 3500 },
+  { key: 'standard', name: 'Standard AMC', tier: 2, visits: 3, bedBugs: true, price: 5500 },
+  { key: 'premium', name: 'Premium AMC', tier: 3, visits: 4, bedBugs: true, price: 8000 },
   { key: 'industrial', name: 'Industrial AMC', frequency: 'Customised' },
   { key: 'hotel', name: 'Hotel & Restaurant AMC', frequency: 'Customised' },
   { key: 'hospital', name: 'Hospital & Healthcare AMC', frequency: 'Customised' },
@@ -75,6 +76,8 @@ export const inr = (n) => `₹${Number(n).toLocaleString('en-IN')}`;
 export const rangeLabel = (r) => `${inr(r.min)}–${inr(r.max)}`;
 export const commercialLabel = (c) => `${inr(c.price)}${c.from ? ' onwards' : ''} ${c.unit}`;
 export const specialisedLabel = (s) => (s.quote ? s.quote : `${rangeLabel(s)} ${s.unit}`);
+export const amcVisits = (a) => `${a.visits} scheduled visits a year`;
+export const amcBedBugs = (a) => (a.bedBugs ? 'Bed bugs included' : 'Bed bugs not included');
 export const tiersLabel = (t) => `${inr(t['1BHK'])} (1BHK) · ${inr(t['2BHK'])} (2BHK) · ${inr(t['3BHK'])} (3BHK)`;
 
 /** The whole rate list as plain text (PestKill AI source and structured data). */
@@ -84,6 +87,6 @@ export const rateListText = () => [
   `Anti-termite: post-construction (existing buildings) ${inr(RATES.termitePost.min)}–${inr(RATES.termitePost.max)} per sq.ft.; pre-construction ${inr(RATES.termitePre.min)}–${inr(RATES.termitePre.max)} per sq.ft.; porous pipe system ${inr(RATES.porousPipe.min)}–${inr(RATES.porousPipe.max)} per sq.ft.`,
   `Commercial & industrial: ${COMMERCIAL.map((c) => `${c.name} ${commercialLabel(c)}`).join('; ')}.`,
   `Specialised: ${SPECIALISED.map((s) => `${s.name} ${specialisedLabel(s)}`).join('; ')}.`,
-  `Annual maintenance contracts (AMC): ${AMC.map((a) => `${a.name} ${a.price ? `from ${inr(a.price)} per month` : 'customised quotation'}`).join('; ')}.`,
+  `Annual maintenance contracts (AMC): ${AMC.map((a) => `${a.name} ${a.price ? `from ${inr(a.price)} per year (${amcVisits(a)}, ${amcBedBugs(a).toLowerCase()})` : 'customised quotation'}`).join('; ')}.`,
   `Terms: ${RATE_TERMS.join(' ')} Homes larger than 3BHK, villas and complex sites are quoted after inspection.`,
 ].join('\n');

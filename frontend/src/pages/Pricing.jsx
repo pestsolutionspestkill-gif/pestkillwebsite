@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { Home, Building2, Bug, Sparkles, CalendarCheck, ShieldCheck, Phone, ArrowRight, Star } from 'lucide-react';
 import businessConfig from '../data/businessConfig';
 import {
-  RATES, RESIDENTIAL, COMMERCIAL, SPECIALISED, AMC, RATE_TERMS, GST_NOTE, inr, rangeLabel,
+  RATES, RESIDENTIAL, COMMERCIAL, SPECIALISED, AMC, RATE_TERMS, GST_NOTE, inr, rangeLabel, amcVisits, amcBedBugs
 } from '../data/pricing';
 import './Pricing.css';
 
@@ -109,15 +109,15 @@ const Pricing = () => {
 
         {/* AMC */}
         <section className="rl-card rl-amc-card">
-          <Head id="amc" icon={CalendarCheck} title="Annual maintenance contracts (AMC)" text="Monthly visits for year-round protection. The scope is agreed in writing after a site survey." />
+          <Head id="amc" icon={CalendarCheck} title="Annual maintenance contracts (AMC)" text="For homes and businesses: 3 or 4 scheduled visits a year, plus a free visit for any complaint. The scope is agreed in writing after a site survey." />
           <div className="rl-amc">
             {AMC.filter((a) => a.price).map((a) => (
               <article key={a.key} className={`rl-plan`}>
                 
                 <span className="rl-stars" role="img" aria-label={`Level ${a.tier} of 3`}>{Array.from({ length: a.tier }, (_, i) => <Star key={i} size={14} fill="currentColor" />)}</span>
                 <h3>{a.name}</h3>
-                <p className="rl-plan-price"><strong>{inr(a.price)}</strong><span>/ month onwards</span></p>
-                <p className="rl-plan-freq">{a.frequency} service visits</p>
+                <p className="rl-plan-price"><strong>{inr(a.price)}</strong><span>/ year onwards</span></p>
+                <p className="rl-plan-freq">{amcVisits(a)}<br />{amcBedBugs(a)}</p>
                 <Link to={`/contact?subject=${encodeURIComponent(`${a.name} quotation`)}`} className={`btn btn-block ${a.key === 'standard' ? 'btn-primary' : 'btn-outline'}`}>Get a quote</Link>
               </article>
             ))}

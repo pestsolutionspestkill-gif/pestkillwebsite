@@ -173,7 +173,7 @@ const CockroachControl = () => {
               </div>
               <div className="faq-item">
                 <h4>Do you offer annual maintenance contracts?</h4>
-                <p>Yes, we offer annual maintenance contracts with quarterly treatments. Contact us for a quote for your home or business.</p>
+                <p>Yes, we offer annual maintenance contracts with 3 or 4 scheduled visits a year. Contact us for a quote for your home or business.</p>
               </div>
             </div>
 

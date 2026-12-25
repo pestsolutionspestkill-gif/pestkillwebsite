@@ -57,7 +57,7 @@ export const AMC_STEPS = [
 
 export const AMC_FAQS = [
   { q: 'What is an AMC in pest control?', a: 'An annual maintenance contract (AMC) is a yearly plan with regular visits at a fixed schedule, instead of calling a pest control company only after a problem appears. Each visit is recorded in a service report.' },
-  { q: 'What is the difference between Basic, Standard and Premium AMC?', a: 'They are starting prices for sites of different sizes and risk. The exact scope of your plan (areas, pests and visit frequency) is written into your quotation after the free site survey.' },
+  { q: 'What is the difference between Basic, Standard and Premium AMC?', a: 'Basic is 3 scheduled visits a year and does not cover bed bugs. Standard is 3 visits a year with bed bugs included. Premium is 4 visits a year with bed bugs included. You also get a free visit for any complaint during the year (on Basic, except bed bugs). The full scope is written into your quotation after the free site survey.' },
   { q: 'Which businesses need a customised AMC?', a: 'Factories, food plants, hotels, restaurants, hospitals, warehouses and multi-branch businesses usually need a plan made for the site, with monitoring points and audit records. These are quoted after a site survey.' },
   { q: 'Is GST included in AMC prices?', a: GST_NOTE },
   { q: 'Do you give records for FSSAI and other audits?', a: 'Yes. Every visit ends with a service report, and we keep the product records and safety data sheets (MSDS). See the sample documents page for the formats.' },
@@ -223,11 +223,11 @@ export const rateLinesFor = (page) => page.rateKeys.map(commercialRate).filter(B
 export const commercialFaqs = (page, rateLines, amcFrom, hours) => [
   {
     q: `How much does pest control cost for ${page.short} in Jaipur?`,
-    a: `PestKill's commercial rates start at ${rateLines}. Annual maintenance contracts (AMC) start from ${amcFrom} per month. All prices exclude GST, and the final quotation is given after a free site survey.`,
+    a: `PestKill's commercial rates start at ${rateLines}. Annual maintenance contracts (AMC) start from ${amcFrom} per year. All prices exclude GST, and the final quotation is given after a free site survey.`,
   },
   {
     q: 'How often should a business get pest control?',
-    a: 'It depends on the risk at your site. After the free site survey we recommend a visit frequency, such as monthly or every two or three months, and write it into your contract.',
+    a: 'It depends on the risk at your site. After the free site survey we recommend a visit frequency, and write it into your contract.',
   },
   {
     q: 'Do you give documents for audits and inspections?',
@@ -249,14 +249,14 @@ export const SAMPLE_SITE = 'Sample Restaurant, C-Scheme, Jaipur';
 export const SAMPLE_REPORT = {
   rows: [
     ['Site', SAMPLE_SITE],
-    ['Visit', 'Monthly visit 4 of 12 · AMC'],
+    ['Visit', 'Visit 2 of 4 · AMC'],
     ['Date and time', '12 March · 7:30 AM to 9:00 AM'],
     ['Areas covered', 'Kitchen, store, dish area, dining, washrooms, back yard, drains'],
     ['Pests seen', 'Cockroaches: low, behind the dish washer. Rats: no activity. Flies: low, near the waste bins.'],
     ['Treatment done', 'Gel bait in equipment and cabinets; drain treatment; bait stations checked and refilled'],
     ['Bait stations', '6 checked · 0 with activity · 1 bait replaced (station 4)'],
     ['Action for the client', 'Seal the gap under the back door. Keep waste bins closed and wash them daily.'],
-    ['Next visit', 'Second week of April'],
+    ['Next visit', 'Second week of June'],
   ],
 };
 

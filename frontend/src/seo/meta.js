@@ -185,7 +185,7 @@ const STATIC = {
   },
   '/pricing': {
     title: `Pest Control Rate List ${RATE_LIST_YEAR} – Prices in Jaipur & Rajasthan | PestKill`,
-    description: `All PestKill prices: home pest control from ${inr(Math.min(...RESIDENTIAL.map((r) => r.tiers['1BHK'])))} (1BHK), anti-termite from ₹${RATES.termitePost.min}/sq.ft., commercial from ₹1,200 per 1,000 sq.ft., AMC from ₹3,500/month. GST extra.`,
+    description: `All PestKill prices: home pest control from ${inr(Math.min(...RESIDENTIAL.map((r) => r.tiers['1BHK'])))} (1BHK), anti-termite from ₹${RATES.termitePost.min}/sq.ft., commercial from ₹1,200 per 1,000 sq.ft., AMC from ${amcFrom}/year. GST extra.`,
     crumbs: [{ name: 'Services', path: '/services' }, { name: 'Rate list', path: '/pricing' }],
   },
   '/services': {
@@ -250,12 +250,12 @@ const STATIC = {
   },
   [QUOTE_PATH]: {
     title: 'Business Pest Control Quote & Free Site Survey, Jaipur | PestKill',
-    description: `Get a written pest control quotation for your restaurant, hotel, hospital, godown, factory or office. Free site survey in Jaipur, AMC from ${amcFrom} per month + GST.`,
+    description: `Get a written pest control quotation for your restaurant, hotel, hospital, godown, factory or office. Free site survey in Jaipur, AMC from ${amcFrom} per year + GST.`,
     crumbs: [{ name: 'For business', path: '/business' }, { name: 'Business quote', path: QUOTE_PATH }],
   },
   [AMC_PATH]: {
     title: 'Pest Control AMC Plans for Businesses in Jaipur | PestKill',
-    description: `Annual pest control contracts (AMC) for businesses from ${amcFrom} per month + GST: monthly visits, a service report every visit and audit-ready records. Free site survey.`,
+    description: `Annual pest control contracts (AMC) for businesses from ${amcFrom} per year + GST: 3 or 4 scheduled visits, a service report every visit and audit-ready records. Free site survey.`,
     crumbs: [{ name: 'For business', path: '/business' }, { name: 'AMC plans', path: AMC_PATH }],
     schema: [faqPage(AMC_FAQS)],
   },
@@ -266,7 +266,7 @@ const STATIC = {
   },
   [COMMERCIAL_HUB_PATH]: {
     title: 'Commercial Pest Control in Jaipur | व्यावसायिक पेस्ट कंट्रोल | PestKill',
-    description: `Commercial pest control in Jaipur for restaurants, hotels, hospitals, godowns, factories and offices. AMC from ${amcFrom}/month + GST, audit-ready reports, free site survey.`,
+    description: `Commercial pest control in Jaipur for restaurants, hotels, hospitals, godowns, factories and offices. AMC from ${amcFrom}/year + GST, audit-ready reports, free site survey.`,
     crumbs: [{ name: 'For business', path: '/business' }, { name: 'Commercial pest control in Jaipur', path: COMMERCIAL_HUB_PATH }],
   },
   '/wood-borer-treatment': {
@@ -410,7 +410,7 @@ const dynamicPage = (path) => {
   if ((m = /^\/commercial-pest-control-jaipur\/([a-z-]+)$/.exec(path))) {
     const page = getJaipurCommercial(m[1]);
     if (!page) return null;
-    const description = `Pest control for ${page.short} in Jaipur: ${page.pests.map((p) => getPest(p.slug)?.name.toLowerCase()).filter(Boolean).join(', ')}. AMC from ${amcFrom}/month + GST, audit-ready reports, free site survey.`;
+    const description = `Pest control for ${page.short} in Jaipur: ${page.pests.map((p) => getPest(p.slug)?.name.toLowerCase()).filter(Boolean).join(', ')}. AMC from ${amcFrom}/year + GST, audit-ready reports, free site survey.`;
     const hours = businessConfig.workingHours.toLowerCase();
     return {
       title: `Pest Control for ${page.name} in Jaipur | PestKill`,
