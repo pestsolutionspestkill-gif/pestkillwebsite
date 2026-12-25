@@ -1,12 +1,12 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Navigate, useLocation } from 'react-router-dom';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Link, Navigate, useLocation } from 'react-router-dom';
 import {
   LayoutDashboard, CalendarCheck, MessageSquareWarning, Briefcase, Users, UserCog, KeyRound, ScrollText,
   LogOut, Search, X, Phone, MessageCircle, Mail, MapPin, RefreshCw, Trash2, Plus, Lock, ShieldCheck, CheckCircle,
-  BarChart3, CalendarDays, Wrench, ReceiptText, Award, Package, ShoppingBag, Store, RotateCcw, FileText, Tags, BadgeCheck, BookOpen, IndianRupee, Download, Sparkles, UserCheck, Truck } from 'lucide-react';
+  BarChart3, CalendarDays, Wrench, ReceiptText, Award, Package, ShoppingBag, Store, RotateCcw, FileText, Tags, BadgeCheck, BookOpen, IndianRupee, Download, Sparkles, UserCheck, Truck, Menu, Globe } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { api, waLink, reviewRequestLink } from '../lib/api';
-import { fmtDate, fmtDay, parseDate, label, STATUS_TONE, LEAD_STATUSES, Badge, useLoad, State, downloadCsv, csvName } from './admin/shared';
+import { fmtDate, fmtDay, parseDate, label, STATUS_TONE, LEAD_STATUSES, Badge, useLoad, State, downloadCsv, csvName, useCellLabels } from './admin/shared';
 import { Logo } from '../components/Navbar';
 import Analytics from './admin/Analytics';
 import AiAdmin from './admin/AiAdmin';
@@ -352,7 +352,7 @@ const UserTable = ({ rows, me, canEdit, canDelete, canRoles, onUpdate, onDelete,
           return (
             <tr key={u.id}>
               <td><strong>{u.name}</strong>{self && <small>You</small>}</td>
-              <td>{u.email}<small>{u.phone}</small></td>
+              <td className="contact-cell">{u.email}<small>{u.phone}</small></td>
               <td>
                 {canRoles && !self && !protectedOwner ? (
                   <select value={u.role} onChange={(e) => onUpdate(u, { role: e.target.value })}>
@@ -366,7 +366,7 @@ const UserTable = ({ rows, me, canEdit, canDelete, canRoles, onUpdate, onDelete,
               <td className="row-actions">
                 {u.role === 'manager' && onPermissions && <button type="button" className="icon-btn" title="Permissions" onClick={() => onPermissions(u)}><KeyRound size={15} /></button>}
                 {canEdit && !self && !protectedOwner && (
-                  <button type="button" className="text-btn" onClick={() => onUpdate(u, { isActive: !u.is_active })}>{u.is_active ? 'Suspend' : 'Activate'}</button>
+                  <button type="button" className="text-btn" onClick={() => { if (!u.is_active || window.confirm(`Suspend ${u.name}? They are signed out at once and cannot sign in until you activate the account again.`)) onUpdate(u, { isActive: !u.is_active }); }}>{u.is_active ? 'Suspend' : 'Activate'}</button>
                 )}
                 {canDelete(u) && !self && (u.role !== 'owner' || me.primary_owner) && (
                   <button type="button" className="icon-btn danger" title="Delete" onClick={() => onDelete(u)}><Trash2 size={15} /></button>
@@ -597,6 +597,31 @@ const Admin = () => {
     return () => window.removeEventListener('hashchange', onHash);
   }, []);
   const current = sections.find((s) => s.id === active) || sections[0];
+  const currentId = current?.id;
+  const labelCells = useCellLabels();
+  const navRef = useRef(null);
+  const [menuOpen, setMenuOpen] = useState(false);
+  // Phones: keep the open section visible in the tab strip, and start each section at its top.
+  useEffect(() => {
+    const nav = navRef.current;
+    if (!nav) return undefined;
+    const centre = () => {
+      const btn = nav.querySelector('button.active');
+      if (btn && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = btn.offsetLeft - nav.offsetLeft - (nav.clientWidth - btn.offsetWidth) / 2;
+    };
+    centre();
+    const ro = new ResizeObserver(centre); // the phone was turned, or the window resized
+    ro.observe(nav);
+    return () => ro.disconnect();
+  }, [currentId, loading]);
+  useEffect(() => { window.scrollTo(0, 0); }, [currentId]);
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+    const onKey = (e) => { if (e.key === 'Escape') setMenuOpen(false); };
+    document.addEventListener('keydown', onKey);
+    document.body.style.overflow = 'hidden';
+    return () => { document.removeEventListener('keydown', onKey); document.body.style.overflow = ''; };
+  }, [menuOpen]);
 
   const notify = useCallback((message, tone = 'success') => {
     setToast({ message, tone, id: Date.now() });
@@ -618,7 +643,8 @@ const Admin = () => {
           <span className="avatar-sm">{user.name.split(' ').map((n) => n[0]).join('').slice(0, 2)}</span>
           <div><strong>{user.name}</strong><span className={`role role-${user.role}`}>{label(user.role)}</span></div>
         </div>
-        <nav>
+        <button type="button" className="admin-menu-btn" onClick={() => setMenuOpen(true)} aria-haspopup="dialog" aria-expanded={menuOpen}><Menu size={18} /> Menu</button>
+        <nav ref={navRef} aria-label="Console sections">
           {sections.map(({ id, label: l, icon: Icon }) => (
             <button key={id} type="button" className={current?.id === id ? 'active' : ''} onClick={() => go(id)}><Icon size={18} /> {l}</button>
           ))}
@@ -626,7 +652,26 @@ const Admin = () => {
         <button type="button" className="admin-logout" onClick={logout}><LogOut size={16} /> Sign out</button>
       </aside>
 
-      <main className="admin-main">
+      {menuOpen && (
+        <div className="admin-menu" role="dialog" aria-modal="true" aria-label="All sections" data-lenis-prevent>
+          <div className="admin-menu-head"><Logo /><button type="button" className="icon-btn" onClick={() => setMenuOpen(false)} aria-label="Close menu" autoFocus><X size={18} /></button></div>
+          <div className="admin-me">
+            <span className="avatar-sm">{user.name.split(' ').map((n) => n[0]).join('').slice(0, 2)}</span>
+            <div><strong>{user.name}</strong><span className={`role role-${user.role}`}>{label(user.role)}</span></div>
+          </div>
+          <div className="admin-menu-grid">
+            {sections.map(({ id, label: l, icon: Icon }) => (
+              <button key={id} type="button" className={currentId === id ? 'active' : ''} onClick={() => { go(id); setMenuOpen(false); }}><Icon size={18} /> {l}</button>
+            ))}
+          </div>
+          <div className="admin-menu-foot">
+            <Link to="/" className="btn btn-outline btn-sm"><Globe size={16} /> View website</Link>
+            <button type="button" className="btn btn-outline btn-sm" onClick={logout}><LogOut size={16} /> Sign out</button>
+          </div>
+        </div>
+      )}
+
+      <main className="admin-main" ref={labelCells}>
         {!current ? (
           <div className="adm-state">
             <ShieldCheck size={28} />

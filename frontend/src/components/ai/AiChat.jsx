@@ -71,13 +71,26 @@ const AiText = ({ text, sources }) => {
       return;
     }
     list = null;
+    // The assistant is told not to write tables; if one slips through, show it as a table and not as raw "|" text.
+    if (/^\s*\|.*\|\s*$/.test(line)) {
+      const cells = line.trim().slice(1, -1).split('|').map((c) => c.trim());
+      if (cells.every((c) => /^:?-+:?$/.test(c))) return;
+      const prev = blocks[blocks.length - 1];
+      if (prev?.type === 'table') prev.rows.push(cells); else blocks.push({ type: 'table', rows: [cells], key: i });
+      return;
+    }
     if (!line.trim()) return;
     const h = /^#{1,4}\s+(.*)$/.exec(line);
     blocks.push(h ? { type: 'h', text: h[1], key: i } : { type: 'p', text: line, key: i });
   });
   return blocks.map((b) => (b.type === 'ul'
     ? <ul key={b.key}>{b.items.map((t, j) => <li key={j}><Inline text={t} sources={sources} /></li>)}</ul>
-    : b.type === 'h' ? <h4 key={b.key}><Inline text={b.text} sources={sources} /></h4> : <p key={b.key}><Inline text={b.text} sources={sources} /></p>));
+    : b.type === 'table' ? (
+      <div key={b.key} className="ai-table"><table>
+        <thead><tr>{b.rows[0].map((t, j) => <th key={j}><Inline text={t} sources={sources} /></th>)}</tr></thead>
+        <tbody>{b.rows.slice(1).map((r, k) => <tr key={k}>{r.map((t, j) => <td key={j}><Inline text={t} sources={sources} /></td>)}</tr>)}</tbody>
+      </table></div>
+    ) : b.type === 'h' ? <h4 key={b.key}><Inline text={b.text} sources={sources} /></h4> : <p key={b.key}><Inline text={b.text} sources={sources} /></p>));
 };
 
 const Feedback = ({ id, convoKey }) => {

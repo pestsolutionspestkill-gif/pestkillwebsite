@@ -1,5 +1,6 @@
 import { useParams, Link } from 'react-router-dom';
 import { useState } from 'react';
+import { showOnMount } from '../components/SmoothScroll';
 import businessConfig from '../data/businessConfig';
 import { AlertTriangle, CheckCircle, Phone, MessageCircle, ArrowRight, ArrowLeft } from 'lucide-react';
 import { extraServices } from '../data/extraServices';
@@ -336,7 +337,7 @@ const ServiceDetail = () => {
             </div>
             <div className="sd-quote-form">
               {sent ? (
-                <div className="success-message">
+                <div className="success-message" ref={showOnMount}>
                   <CheckCircle size={44} />
                   <h3>Thank you</h3>
                   <p>Our team will contact you shortly.</p>

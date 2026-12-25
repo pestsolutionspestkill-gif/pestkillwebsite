@@ -115,6 +115,7 @@ export const InvoiceForm = ({ lead, invoice, onClose, onCreated, onSaved, notify
             {items.map((it, i) => (
               <div key={i} className="inv-item">
                 <input value={it.description} onChange={(e) => setItem(i, 'description', e.target.value)} placeholder="Service description" required />
+                <span className="cell-label">Qty</span><span className="cell-label">Unit</span><span className="cell-label">Rate (₹)</span>
                 <input type="number" min="0" step="any" value={it.qty} onChange={(e) => setItem(i, 'qty', e.target.value)} required />
                 <input value={it.unit} onChange={(e) => setItem(i, 'unit', e.target.value)} />
                 <input type="number" min="0" step="any" value={it.rate} onChange={(e) => setItem(i, 'rate', e.target.value)} required />

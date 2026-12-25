@@ -136,6 +136,7 @@
 .post-table th { font-size: 0.875rem; color: var(--muted); background: var(--surface); }
 .post-table tr:last-child td { border-bottom: 0; }
 .post-next { display: flex; flex-wrap: wrap; gap: 12px; max-width: 760px; margin: 40px auto 0; }
+.post-next .btn { max-width: 100%; padding-block: 8px; white-space: normal; text-align: center; }
 .post-related { max-width: 760px; margin: 40px auto 0; }
 .post-related h2 { margin-bottom: 8px; font-size: var(--fs-4); }
 .post-related li { border-bottom: 1px solid var(--line); }

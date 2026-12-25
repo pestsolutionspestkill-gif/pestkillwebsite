@@ -77,3 +77,8 @@
 .city-jobs h3 { margin-bottom: 4px; font-size: 1.125rem; }
 .city-jobs a { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; font-weight: 600; color: var(--emerald-600); }
 .city-check li { padding: 0; background: none; }
+
+@media (max-width: 400px) {
+  .city-prices th, .city-prices td { padding: 12px; }
+  .city-prices td { white-space: normal; }
+}

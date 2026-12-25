@@ -55,3 +55,5 @@
   .pid-cols, .pid-price { grid-template-columns: minmax(0, 1fr); }
   .pid-actions .btn { width: 100%; }
 }
+@media (max-width: 768px) { .pid-back { min-height: 44px; } }
+@media (max-width: 400px) { .pid-actions .btn { height: auto; padding: 8px 12px; white-space: normal; } }

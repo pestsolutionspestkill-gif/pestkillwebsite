@@ -5,6 +5,7 @@
 import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowRight, CheckCircle, ShieldCheck, FileText, ClipboardCheck, Phone, MessageCircle, CalendarCheck, BadgeCheck } from 'lucide-react';
+import { showOnMount } from '../components/SmoothScroll';
 import businessConfig from '../data/businessConfig';
 import { BUSINESS_TYPES, VISIT_OPTIONS, AUDIT_OPTIONS, PEST_OPTIONS, businessTypeFor, AMC_PATH, SAMPLES_PATH } from '../data/commercial';
 import { AMC, inr } from '../data/pricing';
@@ -95,7 +96,7 @@ const BusinessQuote = () => {
         <div className="container biz-quote-layout">
           <div className="biz-form">
             {done ? (
-              <div className="biz-done" role="status">
+              <div className="biz-done" ref={showOnMount} role="status">
                 <CheckCircle size={48} />
                 <h2>Thank you, we have your enquiry</h2>
                 {done.ref && <span className="biz-ref">Reference {done.ref}</span>}

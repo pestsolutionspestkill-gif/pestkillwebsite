@@ -81,3 +81,10 @@
 .ai-photo-chip button { position: absolute; top: 1px; right: 1px; width: 18px; height: 18px; display: grid; place-items: center; color: #fff; background: rgba(0, 0, 0, .65); border-radius: 50%; }
 .ai-disclaimer { padding: 0 16px 8px; font-size: 0.75rem; line-height: 1.4; color: var(--muted); }
 .ai-disclaimer a { display: inline-flex; align-items: center; gap: 3px; font-weight: 600; color: var(--emerald-700); white-space: nowrap; }
+@media (max-width: 768px) {
+  .ai-composer textarea { font-size: 1rem; }
+  .ai-tool, .ai-feedback button { width: 36px; height: 36px; }
+}
+.ai-table { max-width: 100%; overflow-x: auto; margin: 8px 0; }
+.ai-table table { width: 100%; border-collapse: collapse; font-size: 0.8125rem; }
+.ai-table :is(th, td) { padding: 6px 8px; text-align: left; border-bottom: 1px solid var(--line); }

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import businessConfig from '../data/businessConfig';
 import { Tag, Clock, CheckCircle, ArrowRight, Home as HomeIcon, Hotel, Hospital, Building2, Warehouse, GraduationCap, HardHat, UtensilsCrossed } from 'lucide-react';
-import { scrollToId } from '../components/SmoothScroll';
+import { scrollToId, showOnMount } from '../components/SmoothScroll';
 import { submitLead } from '../lib/api';
 import { RATES, sqftLabel, GST_NOTE } from '../data/catalog';
 import { residentialRate, AMC, inr, amcVisits, amcBedBugs } from '../data/pricing';
@@ -232,7 +232,7 @@ const Services = () => {
             <p>Fill the form and we call you back.</p>
             
             {success ? (
-              <div className="success-message">
+              <div className="success-message" ref={showOnMount}>
                 <CheckCircle size={48} />
                 <h3>Request received</h3>
                 <p>We'll call you shortly.</p>

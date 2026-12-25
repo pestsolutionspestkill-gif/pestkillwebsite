@@ -163,13 +163,6 @@ const ProductDetail = () => {
 
         <RecentlyViewed exclude={p.slug} />
       </div>
-      {!info.onRequest && p.in_stock && (
-        <div className="pd-sticky" role="region" aria-label="Buy">
-          <div><strong>{rupees(info.pay)}</strong>{info.off > 0 && <span>{info.off}% off</span>}</div>
-          <AddToCart product={p} qty={qty} />
-          <button type="button" className="btn btn-navy btn-sm" onClick={buyNow}><Zap size={15} /> Buy now</button>
-        </div>
-      )}
     </div>
   );
 };

@@ -303,7 +303,9 @@ test('journey 1: termite card → service → dosage calculator with a verified 
   await page.click('.svc-grid a:has-text("Termite Control")');
   await page.waitForURL('**/termite-control');
   await page.goto(`${BASE}/shop/dose-calculator?activity=termite_pre`);
-  await page.waitForSelector('button[aria-pressed="true"]:has-text("Verified label data (1)")');
+  await page.waitForSelector('button[aria-pressed="true"]:has-text("Verified label data")');
+  // Label data for other products is on file too: choose the one under test.
+  await page.locator('select', { has: page.locator(`option[value="${rec.id}"]`) }).selectOption(String(rec.id));
   await page.fill('.dc-field:has-text("Building length") input', '10');
   await page.fill('.dc-field:has-text("Building width") input', '8');
   await page.fill('.dc-field:has-text("Trench width") input', '0.6');
@@ -381,7 +383,7 @@ test('journey 4: admin uploads an SDS from the console and customers can see it'
   await page.waitForSelector('.doc-row:has-text("Agenda safety data sheet")');
 
   const customer = await openPage();
-  await customer.goto(`${BASE}/shop/envu-agenda-25-ec-100-ml`);
+  await customer.goto(`${BASE}/shop/envu-agenda-ec-100-ml`);
   await customer.waitForSelector('.px-docs');
   assert.match(await customer.textContent('.px-docs'), /Agenda safety data sheet[\s\S]*Version 1\.2/);
   const href = await customer.getAttribute('.px-doc-actions a:has-text("View")', 'href');
@@ -597,7 +599,7 @@ test('journey 8: owner manages products, photos, licences, standards and referen
   await page.fill(`${drawer} .photo-source label:has-text("Credit") input`, 'Own photo, PestKill store');
   await page.click(`${drawer} .photo-source button:has-text("Save source")`);
   await page.waitForSelector(`${drawer} .photo-source:has-text("Own photo, PestKill store")`);
-  assert.equal((await api('GET', `/products?q=${encodeURIComponent('E2E Test Gel')}`)).j.products[0].mrp, null, 'unchecked MRP is price on request');
+  assert.equal((await api('GET', `/products?q=${encodeURIComponent('E2E Test Gel')}`)).j.products[0].mrp, 450, 'the price entered is shown (no product is "price on request")');
   await page.fill(`${drawer} label:has-text("MRP (₹") input`, '480');
   await page.check(`${drawer} label:has-text("I have checked this MRP") input`);
   await page.click(`${drawer} button[type="submit"]:has-text("Save changes")`);
@@ -823,12 +825,12 @@ test('prices and claims: official rates with GST note; unverified claims are gon
   }
   await page.goto(`${BASE}/`);
   assert.match(await page.textContent('main'), /dispatched from Jaipur/);
-  // An MRP with no checked source (pack or public page) is never shown to customers…
+  // Every product shows a price…
   await page.goto(`${BASE}/shop/syngenta-icon-10-cs-100-ml`);
   await page.waitForSelector('.pd-info');
-  assert.match(await page.textContent('.pd-info'), /Price on request/);
-  // …while one matched to a public listing (URL and date recorded) is.
-  await page.goto(`${BASE}/shop/envu-agenda-25-ec-100-ml`);
+  assert.match(await page.textContent('.pd-info'), /₹\d/);
+  assert.doesNotMatch(await page.textContent('.pd-info'), /Price on request/);
+  await page.goto(`${BASE}/shop/envu-agenda-ec-100-ml`);
   await page.waitForSelector('.pd-info');
   assert.match(await page.textContent('.pd-info'), /₹320/);
   await page.context().close();
@@ -1126,7 +1128,7 @@ test('team: the owner makes a customer a technician from the role list', async (
   await page.click('aside button:has-text("Customers")');
   const row = page.locator('.adm-table tr', { hasText: 'ramesh.newtech.e2e@gmail.com' });
   const options = await row.locator('select option').allTextContents();
-  assert.deepEqual(options, ['Client', 'Technician', 'Manager', 'Owner']);
+  assert.deepEqual(options, ['Client', 'Technician', 'Manager', 'Owner (co-owner, full access)']);
   await row.locator('select').selectOption('technician');
   await page.waitForFunction(() => ![...document.querySelectorAll('.adm-table tr')].some((tr) => tr.textContent.includes('ramesh.newtech.e2e@gmail.com')));
   await page.click('aside button:has-text("Team")');
@@ -1210,6 +1212,88 @@ test('shop: recently viewed products and sharing a product', async () => {
   await page.waitForSelector('.share-done:has-text("Link copied")');
   const wa = await page.$eval('.share-row a[aria-label="Share on WhatsApp"]', (a) => a.getAttribute('href'));
   assert.match(wa, /^https:\/\/wa\.me\/\?text=/);
+  assert.deepEqual(await page.problems(), []);
+  await page.context().close();
+});
+
+/* ---------- Layout of the staff console, customer account, booking and invoice on small screens ---------- */
+// Elements that stick out of the screen (sideways) and are not inside something that scrolls.
+const offScreen = (page) => page.evaluate(() => {
+  const W = document.documentElement.clientWidth;
+  const out = [];
+  if (document.documentElement.scrollWidth > W) out.push(`page is ${document.documentElement.scrollWidth - W}px too wide`);
+  for (const e of document.querySelectorAll('main *')) {
+    const r = e.getBoundingClientRect();
+    if (r.width < 4 || r.height < 2 || r.right <= W + 1 || e.closest('svg, [aria-hidden="true"]')) continue;
+    let scrolls = false;
+    for (let p = e.parentElement; p && p !== document.body; p = p.parentElement) if (/(auto|scroll)/.test(getComputedStyle(p).overflowX)) { scrolls = true; break; }
+    if (!scrolls) out.push(`${e.tagName}.${e.className} ends at ${Math.round(r.right)} of ${W}`);
+  }
+  for (const e of document.querySelectorAll('input[type="checkbox"]')) if (e.getBoundingClientRect().width > 52) out.push('a switch or checkbox is stretched');
+  return [...new Set(out)].slice(0, 5);
+});
+const CONSOLE_TABS = ['overview', 'analytics', 'bookings', 'schedule', 'attendance', 'claims', 'invoices', 'orders', 'products', 'documents', 'catalogue', 'reference-prices',
+  'store', 'licences', 'standards', 'buyers', 'complaints', 'applications', 'customers', 'team', 'permissions', 'ai', 'audit'];
+
+test('responsive console: every section fits from 320 px to 1280 px, with menu and sign out on phones', async () => {
+  const page = await openPage({ mobile: true });
+  await loginUi(page, OWNER.email, OWNER.password);
+  await page.waitForURL('**/admin**');
+  const issues = [];
+  for (const tab of CONSOLE_TABS) {
+    await page.goto('about:blank');
+    await page.goto(`${BASE}/admin#${tab}`);
+    await page.waitForSelector('.admin-main h1');
+    await page.waitForTimeout(350);
+    if (tab === 'ai') { await page.click('.ai-sections button:has-text("Settings")'); await page.waitForSelector('.ai-switch-row .switch'); }
+    for (const width of [320, 360, 412, 768, 1024, 1280]) {
+      await page.setViewportSize({ width, height: 860 });
+      await page.waitForTimeout(40);
+      for (const i of await offScreen(page)) issues.push(`${tab} at ${width}px: ${i}`);
+    }
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.waitForTimeout(200);
+    const box = await page.evaluate(() => { const r = document.querySelector('.admin-side nav button.active').getBoundingClientRect(); return [r.left, r.right, innerWidth]; });
+    if (box[0] < 0 || box[1] > box[2] + 1) issues.push(`${tab}: the open tab is not visible in the strip`);
+  }
+  assert.deepEqual(issues, []);
+  await page.click('.admin-menu-btn');
+  await page.click('.admin-menu-grid button:has-text("Bookings")');
+  await page.waitForSelector('h1:has-text("Bookings")');
+  await page.click('.admin-menu-btn');
+  await page.click('.admin-menu button:has-text("Sign out")');
+  await page.waitForURL((u) => !u.pathname.startsWith('/admin'));
+  assert.deepEqual(await page.problems(), []);
+  await page.context().close();
+});
+
+test('responsive booking and invoice: buttons, confirmation and amounts stay on a 320 px screen', async () => {
+  const page = await openPage({ mobile: true });
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto(`${BASE}/book`);
+  const next = () => page.click('button:has-text("Continue")');
+  await page.click('.book-option:has-text("Cockroach")'); await next();
+  await page.locator('button:text-is("Home")').first().click();
+  await page.click('.book-size'); await next();
+  await page.click('.book-date'); await page.click('.book-slot'); await next();
+  await page.fill('#b-name', 'Meena Gupta'); await page.fill('#b-phone', '9829061599');
+  await page.fill('#b-address', '14 Malviya Nagar, Jaipur'); await page.fill('#b-pin', '302017'); await next();
+  await page.waitForSelector('button:has-text("Send booking request")');
+  const btn = await page.locator('button:has-text("Send booking request")').boundingBox();
+  assert.ok(btn.x >= 0 && btn.x + btn.width <= 320, `send button is on the screen: ${JSON.stringify(btn)}`);
+  await page.click('button:has-text("Send booking request")');
+  await page.waitForSelector('.book-done h1');
+  await page.waitForTimeout(200);
+  assert.deepEqual(await offScreen(page), []);
+  const h1 = await page.locator('.book-done h1').boundingBox();
+  assert.ok(h1.y >= 0 && h1.y < 640, `the confirmation is in view, not scrolled past: ${h1.y}`);
+
+  const O = await ownerToken();
+  const inv = (await api('POST', '/invoices', { customerName: 'Meena Gupta', customerPhone: '9829061599', gstRate: 18, items: [{ description: 'Anti-termite treatment of ground floor and basement', qty: 1200, unit: 'sq.ft.', rate: 10 }] }, O)).j;
+  await page.evaluate((t) => localStorage.setItem('pk_token', t), O);
+  await page.goto(`${BASE}/print/invoice/${inv.id}`);
+  await page.waitForSelector('.doc-table');
+  assert.deepEqual(await offScreen(page), []);
   assert.deepEqual(await page.problems(), []);
   await page.context().close();
 });

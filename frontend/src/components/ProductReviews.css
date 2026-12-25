@@ -59,14 +59,3 @@
 .qa-a { margin: 0 0 8px; padding-left: 20px; line-height: 1.5; }
 .qa-wait { padding-left: 20px; font-style: italic; }
 
-/* Sticky buy bar on phones (Flipkart-style) */
-.pd-sticky { display: none; }
-@media (max-width: 720px) {
-  .pd-sticky { position: fixed; z-index: 40; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 8px;
-    padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: rgba(255,255,255,0.96);
-    box-shadow: var(--shadow-md); animation: pd-up 0.35s ease both; }
-  .pd-sticky strong { font-size: 1.125rem; }
-  .pd-sticky span { margin-left: 8px; color: #388E3C; font-weight: 600; font-size: 0.875rem; }
-  .pd-page { padding-bottom: 76px; }
-}
-@keyframes pd-up { from { transform: translateY(100%); } to { transform: none; } }

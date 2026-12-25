@@ -1,3 +1,4 @@
+import { showOnMount } from '../components/SmoothScroll';
 import StoreVisit from '../components/StoreVisit';
 import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
@@ -93,7 +94,7 @@ const Contact = () => {
             
             <div className="contact-form-container">
               {submitted ? (
-                <div className="success-message">
+                <div className="success-message" ref={showOnMount}>
                   <CheckCircle size={56} />
                   <h3>Message received</h3>
                   <p>Our team will contact you shortly.</p>

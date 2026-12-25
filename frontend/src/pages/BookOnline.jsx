@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { submitLead } from '../lib/api';
 import { Link, useSearchParams } from 'react-router-dom';
@@ -105,8 +105,20 @@ const BookOnline = () => {
     if (details.city.trim().length < 2) e.city = 'Enter your city or town';
     if (!validPin(details.pincode)) e.pincode = 'Enter a valid 6-digit PIN code';
     setErrors(e);
-    return Object.keys(e).length === 0;
+    const first = Object.keys(e)[0];
+    if (first) requestAnimationFrame(() => document.getElementById(`b-${{ pincode: 'pin' }[first] || first}`)?.focus());
+    return !first;
   };
+
+  // Each new step, and the confirmation, starts in view: the page height changes and would leave people further down.
+  const cardRef = useRef(null);
+  const shown = useRef(step);
+  useEffect(() => {
+    if (shown.current === step) return;
+    shown.current = step;
+    if (cardRef.current?.getBoundingClientRect().top < 0) cardRef.current.scrollIntoView({ block: 'start' });
+  }, [step]);
+  useEffect(() => { if (bookingRef) window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); }, [bookingRef]);
 
   const next = () => {
     if (step === 3 && !validateDetails()) return;
@@ -196,7 +208,7 @@ const BookOnline = () => {
       </section>
 
       <div className="container book-layout">
-        <div className="book-card">
+        <div className="book-card" ref={cardRef}>
           <ol className="book-progress" aria-label="Booking steps">
             {STEPS.map((label, i) => (
               <li key={label} className={i < step ? 'done' : i === step ? 'current' : ''}>

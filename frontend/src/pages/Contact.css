@@ -43,3 +43,5 @@
 @media (max-width: 992px) { .contact-page .contact-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; } }
 @media (max-width: 576px) { .contact-page .contact-form-container { padding: 28px 24px; } }
 .contact-map { overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius-lg); }
+.contact-page .contact-grid > *, .contact-page .contact-method > * { min-width: 0; }
+.contact-page .contact-method > span { flex-shrink: 0; }

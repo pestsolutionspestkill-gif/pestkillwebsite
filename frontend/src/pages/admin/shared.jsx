@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { api } from '../../lib/api';
 
 export const parseDate = (s) => (s ? new Date(/[zZ]|[+-]\d\d:?\d\d$/.test(s) || s.includes('T') ? s : `${s.replace(' ', 'T')}Z`) : null);
@@ -46,6 +46,32 @@ export const useLoad = (path) => {
   }, [path]);
   useEffect(() => { reload(); }, [reload]);
   return { data, setData, error, loading, reload };
+};
+
+/**
+ * Ref callback for a container of console tables: copies each column heading onto its cells
+ * (data-label), so the phone layout can show rows as labelled cards.
+ */
+export const useCellLabels = () => {
+  const observer = useRef(null);
+  return useCallback((root) => {
+    observer.current?.disconnect();
+    if (!root) return;
+    const run = () => root.querySelectorAll('table.adm-table').forEach((t) => {
+      const heads = [...(t.tHead?.rows[0]?.cells || [])].map((c) => c.dataset.short || c.textContent.trim());
+      for (const row of t.tBodies[0]?.rows || []) {
+        let col = 0;
+        for (const cell of row.cells) {
+          const text = cell.colSpan > 1 ? '' : heads[col] || '';
+          if (cell.dataset.label !== text) cell.dataset.label = text;
+          col += cell.colSpan;
+        }
+      }
+    });
+    run();
+    observer.current = new MutationObserver(run);
+    observer.current.observe(root, { childList: true, subtree: true });
+  }, []);
 };
 
 export const State = ({ loading, error, empty, children }) => {

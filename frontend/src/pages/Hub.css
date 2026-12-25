@@ -103,6 +103,8 @@
 .office-list { list-style: none; display: flex; flex-direction: column; gap: 16px; margin: 16px 0 24px; }
 .office-list li { display: flex; gap: 8px; font-size: 0.875rem; color: rgba(255,255,255,0.78); line-height: 1.5; }
 .office-list svg { color: var(--emerald-400); margin-top: 3px; }
+.office-list li > * { min-width: 0; overflow-wrap: anywhere; }
+.office-list svg { min-width: auto; }
 .office-list a:hover { color: var(--white); }
 
 /* Chips */

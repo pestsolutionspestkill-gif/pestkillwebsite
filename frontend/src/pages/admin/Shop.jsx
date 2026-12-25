@@ -326,7 +326,7 @@ const BulkEditor = ({ rows, onSaved, onCancel, notify }) => {
       )}
       <div className="table-wrap">
         <table className="adm-table static bulk-table">
-          <thead><tr><th>Photo</th><th>Product</th><th>MRP ₹</th><th>✓</th><th>Offer ₹</th><th>Offer name</th><th>Ends</th><th>PCO ₹</th><th>Stock</th></tr></thead>
+          <thead><tr><th>Photo</th><th>Product</th><th>MRP ₹</th><th data-short="MRP checked">✓</th><th>Offer ₹</th><th>Offer name</th><th>Ends</th><th>PCO ₹</th><th>Stock</th></tr></thead>
           <tbody>{rows.map((p) => {
             const dirty = changed.some((c) => c.id === p.id);
             const mrp = Number(val(p, 'mrp', 'mrp'));
@@ -481,6 +481,7 @@ const OrderEdit = ({ order, onCancel, onSaved, notify }) => {
         {items.map((it, idx) => (
           <div key={it.productId} className="order-edit-row">
             <span className="clip">{it.label}</span>
+            <span className="cell-label">Qty</span><span className="cell-label">Rate (₹)</span><span className="cell-label" />
             <input type="number" min="1" max="999" step="1" value={it.quantity} disabled={locked} onChange={(e) => setItem(idx, 'quantity', e.target.value)} aria-label={`Quantity of ${it.label}`} required />
             <input type="number" min="0" step="0.01" value={it.price} disabled={locked} onChange={(e) => setItem(idx, 'price', e.target.value)} aria-label={`Rate of ${it.label}`} required />
             <button type="button" className="icon-btn danger" disabled={locked || items.length === 1} onClick={() => setItems(items.filter((_, i) => i !== idx))} aria-label={`Remove ${it.label}`}><Trash2 size={14} /></button>

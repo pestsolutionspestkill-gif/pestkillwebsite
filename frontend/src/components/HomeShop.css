@@ -76,3 +76,4 @@
 .home-shop .lic-line { margin-top: 12px; }
 .shop-help .hs-termite { margin-top: 0; }
 @media (max-width: 760px) { .hs-termite a { display: inline-flex; align-items: center; min-height: 44px; } }
+@media (max-width: 768px) { .hs-textbtn { min-height: 40px; } }

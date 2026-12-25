@@ -82,7 +82,7 @@
   .doc-toolbar, .floating-actions { display: none !important; }
   .doc.a4 { box-shadow: none; max-width: none; width: 210mm; }
 }
-@media (max-width: 760px) {
+@media screen and (max-width: 760px) {
   .doc.a4 { padding: 20px 16px; min-height: 0; font-size: 12px; }
   .doc-head, .doc-parties, .doc-sum { grid-template-columns: minmax(0, 1fr); flex-direction: column; }
   .doc-title { align-items: flex-start; text-align: left; }
@@ -93,3 +93,39 @@
 .cert-qr { display: flex; align-items: center; gap: 10px; margin-right: auto; font-size: 10.5px; color: #6E6E73; line-height: 1.4; }
 .cert-qr img { width: 84px; height: 84px; border: 1px solid #E8E8ED; border-radius: 8px; }
 .cert-qr strong { color: #1D1D1F; font-weight: 600; word-break: break-all; }
+
+/* Reading an invoice or certificate on a phone (screen only: the A4 print layout is unchanged) */
+@media screen and (max-width: 760px) {
+  .doc-page { padding: 16px 12px 40px; }
+  .doc-toolbar { flex-wrap: wrap; gap: 8px; }
+  .doc.a4 { font-size: 14px; }
+  .doc-head > *, .doc-parties > *, .doc-sum > *, .doc-brand > div { min-width: 0; }
+  .doc-brand span, .doc-parties span, .doc-words, .cert-grid dd { overflow-wrap: anywhere; }
+  .doc-brand span, .doc-title span, .doc-notes, .doc-warranty dl, .doc-warranty p, .doc-foot, .doc-sign span, .cert-terms, .cert-notes, .cert-qr { font-size: 12px; }
+  .doc-parties h4, .doc-table th, .doc-words span, .cert-grid dt { font-size: 11.5px; }
+  .doc-foot { flex-wrap: wrap; gap: 24px; margin-top: 32px; }
+  .doc-stamp { top: 16px; right: 16px; font-size: 16px; padding: 4px 10px; }
+  .cert .cert-border { min-height: 0; padding: 20px 14px; }
+  .doc-mark { width: 44px; height: 44px; }
+  .cert-foot { flex-wrap: wrap; }
+  .cert-qr { flex: 1 1 100%; min-width: 0; }
+  .cert-qr > span { min-width: 0; }
+  .cert-qr img { flex: none; }
+}
+@media screen and (max-width: 600px) {
+  .doc-table, .doc-table tbody { display: block; }
+  .doc-table thead { display: none; }
+  .doc-table tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 12px; padding: 12px 0; border-bottom: 1px solid #D2D2D7; }
+  .doc-table tbody tr:first-child { border-top: 1px solid #D2D2D7; }
+  .doc-table td { padding: 0; border: 0; font-size: 14px; overflow-wrap: anywhere; }
+  .doc-table .num { text-align: left; white-space: normal; }
+  .doc-table td::before { display: block; font-size: 11.5px; font-weight: 600; color: #6E6E73; }
+  .doc-table td:nth-child(1) { display: none; }
+  .doc-table td:nth-child(2) { grid-column: 1 / -1; font-weight: 600; }
+  .doc-table td:nth-child(3)::before { content: 'SAC'; }
+  .doc-table td:nth-child(4)::before { content: 'Qty'; }
+  .doc-table td:nth-child(5)::before { content: 'Unit'; }
+  .doc-table td:nth-child(6)::before { content: 'Rate'; }
+  .doc-table td:nth-child(7) { grid-column: 2 / -1; font-weight: 700; }
+  .doc-table td:nth-child(7)::before { content: 'Amount'; }
+}

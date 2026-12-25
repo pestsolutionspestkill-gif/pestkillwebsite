@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 
 const niceMax = (v) => {
   if (v <= 4) return 4;
@@ -16,13 +16,22 @@ export const DailyBars = ({ data, valueKey, title, format = (v) => v.toLocaleStr
   const [hover, setHover] = useState(null);
   const [table, setTable] = useState(false);
   const ref = useRef(null);
-  const W = 720; const H = 220; const padL = 36; const padB = 24; const padT = 8;
+  // Drawn at the real width, so labels keep their size on phones.
+  const [W, setW] = useState(720);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return undefined;
+    const ro = new ResizeObserver(([e]) => { const w = Math.round(e.contentRect.width); if (w > 0) setW(w); });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [table]);
+  const H = 220; const padL = 48; const padB = 24; const padT = 8;
   const max = useMemo(() => niceMax(Math.max(0, ...data.map((d) => d[valueKey]))), [data, valueKey]);
   const plotW = W - padL; const plotH = H - padB - padT;
   const slot = plotW / data.length;
-  const barW = Math.max(3, Math.min(22, slot - 2));
+  const barW = Math.max(1, Math.min(22, slot - 2));
   const ticks = [0, 0.25, 0.5, 0.75, 1].map((f) => Math.round(max * f));
-  const labelEvery = Math.ceil(data.length / 8);
+  const labelEvery = Math.ceil(data.length / Math.max(2, Math.min(8, Math.floor(plotW / 60))));
   const total = data.reduce((s, d) => s + d[valueKey], 0);
 
   return (
@@ -72,7 +81,7 @@ export const DailyBars = ({ data, valueKey, title, format = (v) => v.toLocaleStr
             })}
           </svg>
           {hover !== null && (
-            <div className="chart-tip" style={{ left: `${((padL + hover * slot + slot / 2) / W) * 100}%` }}>
+            <div className="chart-tip" style={{ left: Math.min(W - 44, Math.max(44, padL + hover * slot + slot / 2)) }}>
               <span>{dayLabel(data[hover].date)}</span>
               <strong>{format(data[hover][valueKey])}</strong>
             </div>

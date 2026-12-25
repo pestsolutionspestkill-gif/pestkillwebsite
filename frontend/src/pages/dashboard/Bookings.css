@@ -69,3 +69,9 @@
   .bk-side { align-items: flex-start; text-align: left; }
   .bk-proof dl { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Long button text wraps instead of widening the page */
+.bk-wallet .btn { max-width: 100%; height: auto; padding-block: 8px; white-space: normal; text-align: left; }
+.bk-form label small { font-size: 0.75rem; }
+.bk-modal-card .icon-btn { width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; border-radius: 50%; color: var(--ink-soft); box-shadow: inset 0 0 0 1px var(--line); }
+@media (max-width: 600px) { .bk-modal { padding: 12px; } .bk-modal-card { padding: 16px; } }

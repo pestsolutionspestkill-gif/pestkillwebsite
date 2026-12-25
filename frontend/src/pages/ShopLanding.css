@@ -39,7 +39,7 @@
   .sl-hero h1 { font-size: var(--fs-3); }
   .sl-lead { margin-top: 8px; font-size: 0.875rem; }
   .sl-facts { margin-top: 16px; }
-  .sl-facts span { flex-shrink: 0; padding: 8px 8px; font-size: 0.75rem; }
+  .sl-facts span { min-width: 0; padding: 8px 8px; font-size: 0.75rem; }
   .sl-actions { flex-wrap: nowrap; gap: 8px; margin: 16px -20px 0; padding: 0 20px 2px; overflow-x: auto; scrollbar-width: none; }
   .sl-actions .btn { flex-shrink: 0; height: 40px; padding: 0 16px; font-size: 0.8125rem; }
   .sl-ingredients { flex-wrap: nowrap; margin: 4px -20px 16px; padding: 0 20px 2px; overflow-x: auto; scrollbar-width: none; white-space: nowrap; font-size: 0.8125rem; }

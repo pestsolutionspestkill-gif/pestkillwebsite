@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Briefcase, MapPin, GraduationCap, ShieldCheck, TrendingUp, Users, CheckCircle, ArrowRight, Send } from 'lucide-react';
 import businessConfig from '../data/businessConfig';
 import { roles } from '../data/catalog';
-import { scrollToId } from '../components/SmoothScroll';
+import { scrollToId, showOnMount } from '../components/SmoothScroll';
 import { api, waLink } from '../lib/api';
 import './Hub.css';
 
@@ -98,7 +98,7 @@ const Careers = () => {
             </div>
             <div className="apply-form">
               {sent ? (
-                <div className="success-message"><CheckCircle size={44} /><h3>Application received</h3><p>Thank you. Our team will call you if your profile matches the role.</p></div>
+                <div className="success-message" ref={showOnMount}><CheckCircle size={44} /><h3>Application received</h3><p>Thank you. Our team will call you if your profile matches the role.</p></div>
               ) : (
                 <form onSubmit={submit}>
                   <input className="form-input" placeholder="Full name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} required />

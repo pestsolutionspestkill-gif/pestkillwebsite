@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Phone, ArrowRight, CheckCircle, Plus, Minus } from 'lucide-react';
+import { showOnMount } from '../components/SmoothScroll';
 import businessConfig from '../data/businessConfig';
 import { RATES, homeFrom } from '../data/catalog';
 import { FounderStrip } from '../components/Founder';
@@ -133,7 +134,7 @@ const Home = () => {
           </div>
           <div className="inspect-card">
             {submitted ? (
-              <div className="success-message">
+              <div className="success-message" ref={showOnMount}>
                 <CheckCircle size={40} />
                 <h3>Request received</h3>
                 <p>Our team will contact you shortly.</p>
