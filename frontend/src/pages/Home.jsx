@@ -7,7 +7,8 @@ import { FounderSection } from '../components/Founder';
 import Credentials from '../components/Credentials';
 import OnlyAtPestKill from '../components/OnlyAtPestKill';
 import { submitLead } from '../lib/api';
-import { media } from '../data/media';
+import { media, pipeWork } from '../data/media';
+import { PipeWork, SoilWork } from '../components/SiteWork';
 import { HOME_SERVICES, OTHER_SERVICES } from '../data/homeServices';
 import { HOME_FAQS as faqs } from '../data/homeFaqs';
 import { CITIES, cityPath } from '../data/rajasthan';
@@ -139,7 +140,7 @@ const Home = () => {
       <section className="section-sm">
         <div className="container">
           <div className="pipe-band">
-            <img src={media.foundation.src} width={media.foundation.width} height={media.foundation.height} alt={media.foundation.alt} loading="lazy" />
+            <img src={pipeWork[0].src} width={pipeWork[0].width} height={pipeWork[0].height} alt={pipeWork[0].alt} loading="lazy" />
             <div className="pipe-copy">
               <h2>Building a new home? Lay the anti-termite pipes before the floor</h2>
               <p>A porous pipe network sits under the foundation and is refilled from outside. Later treatments need no drilling, and with refills it protects for 10–15 years.</p>
@@ -149,6 +150,23 @@ const Home = () => {
               </dl>
               <Link to="/services/anti-termite-piping" className="btn btn-primary">See how the pipe system works</Link>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section-sm" id="our-work">
+        <div className="container">
+          <div className="section-head">
+            <h2 className="section-title">Anti-termite work on our sites</h2>
+            <p className="section-subtitle">Two methods, filmed and photographed by our team. Videos have no sound.</p>
+          </div>
+          <div className="work-method">
+            <h3>Soil treatment</h3>
+            <SoilWork />
+          </div>
+          <div className="work-method">
+            <h3>Porous pipe system</h3>
+            <PipeWork limit={3} />
           </div>
         </div>
       </section>

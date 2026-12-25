@@ -1,4 +1,5 @@
 import { API_URL } from '../config';
+import businessConfig from '../data/businessConfig';
 
 const TOKEN_KEY = 'pk_token';
 
@@ -129,7 +130,11 @@ export const submitLead = async (lead, { whatsappNumber, whatsappText }) => {
   }
 };
 
-export { waLink };
+// Message the office or technician sends, by tapping, after a finished job.
+const reviewRequestLink = ({ phone, name, service }) => waLink(`91${phone}`,
+  `Hello ${name}, thank you for choosing PestKill${service ? ` for ${service}` : ''}. Please share your honest experience on Google:\n${businessConfig.googleWriteReviewLink}`);
+
+export { waLink, reviewRequestLink };
 
 /* Files ---------------------------------------------------------------- */
 

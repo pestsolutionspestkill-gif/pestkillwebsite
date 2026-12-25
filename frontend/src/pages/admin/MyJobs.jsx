@@ -1,8 +1,8 @@
 // Technician's day: online attendance (check in / check out with location), assigned jobs with start and
 // finish times at the customer's place, the visit report and the chemicals used (name, quantity, unit).
 import { useState } from 'react';
-import { Phone, MapPin, Clock, Navigation, CheckCircle, Play, LogIn, LogOut, Plus, Trash2, Timer, FlaskConical } from 'lucide-react';
-import { api } from '../../lib/api';
+import { Phone, MessageCircle, MapPin, Clock, Navigation, CheckCircle, Play, LogIn, LogOut, Plus, Trash2, Timer, FlaskConical } from 'lucide-react';
+import { api, reviewRequestLink } from '../../lib/api';
 import { currentLocation, mapLink } from '../../lib/location';
 import { useLoad, State, Badge, fmtDate } from './shared';
 import JobPhotos from './JobPhotos';
@@ -132,6 +132,7 @@ const JobCard = ({ job, onSaved, notify, names }) => {
         <div className="job-done-note">
           <p><CheckCircle size={15} /> Completed {fmtDate(job.completed_at)}</p>
           {job.chemicals?.length ? <ul className="chem-list">{job.chemicals.map((c, i) => <li key={i}>{c.name} <strong>{c.qty} {c.unit}</strong></li>)}</ul> : <small>{job.chemicals_used || 'No chemicals noted'}</small>}
+          <a className="btn btn-sm btn-outline" href={reviewRequestLink(job)} target="_blank" rel="noopener noreferrer"><MessageCircle size={14} /> Ask for Google review</a>
         </div>
       )}
       <JobPhotos jobId={job.id} notify={notify} />

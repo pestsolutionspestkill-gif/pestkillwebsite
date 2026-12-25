@@ -5,7 +5,7 @@ import {
   LogOut, Search, X, Phone, MessageCircle, Mail, MapPin, RefreshCw, Trash2, Plus, Lock, ShieldCheck, CheckCircle,
   BarChart3, CalendarDays, Wrench, ReceiptText, Award, Package, ShoppingBag, Store, RotateCcw, FileText, Tags, BadgeCheck, BookOpen, IndianRupee, Download, Sparkles, UserCheck, Truck } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
-import { api, waLink } from '../lib/api';
+import { api, waLink, reviewRequestLink } from '../lib/api';
 import { fmtDate, fmtDay, parseDate, label, STATUS_TONE, LEAD_STATUSES, Badge, useLoad, State, downloadCsv, csvName } from './admin/shared';
 import { Logo } from '../components/Navbar';
 import Analytics from './admin/Analytics';
@@ -256,6 +256,7 @@ const LeadDrawer = ({ lead, staff, canAssign, canManage, canDelete, canInvoice, 
           {canManage && <JobPhotos jobId={lead.id} notify={notify} />}
           <div className="drawer-docs">
             {canInvoice && <button type="button" className="btn btn-sm btn-outline" onClick={onInvoice}><ReceiptText size={14} /> Create invoice</button>}
+            {lead.status === 'completed' && <a className="btn btn-sm btn-outline" href={reviewRequestLink(lead)} target="_blank" rel="noopener noreferrer"><MessageCircle size={14} /> Ask for Google review</a>}
             {lead.status === 'completed' && <a className="btn btn-sm btn-outline" href={`/print/certificate/${lead.ref}`} target="_blank" rel="noopener noreferrer"><Award size={14} /> Certificate</a>}
           </div>
           {canManage && (

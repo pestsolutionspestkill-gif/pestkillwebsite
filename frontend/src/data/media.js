@@ -11,6 +11,21 @@ export const media = {
   foundation: { src: '/images/foundation.jpg', width: 933, height: 1400, alt: 'Concrete foundation and plinth of a building under construction', ...unsplash('d c') },
 };
 
+// PestKill's own job photos and clips (supplied by the owner, Dec 2026).
+const own = { credit: 'PestKill', source: 'our own site work', license: 'Owned by PestKill' };
+export const soilWork = [
+  { src: '/work/soil-holes.jpg', video: '/work/soil-holes.mp4', width: 800, height: 600, alt: 'Video: rods pushed into the soil along a wall to make holes for termiticide', caption: 'Holes are made in the soil along the wall with steel rods', ...own },
+  { src: '/work/soil-fill.jpg', video: '/work/soil-fill.mp4', width: 800, height: 600, alt: 'Video: mixed termiticide in a drum, then pumped by hose over the soil', caption: 'The mixed chemical is pumped from the drum and soaks into the soil', ...own },
+  { src: '/work/soil-site.jpg', width: 1080, height: 810, alt: 'Treated soil inside a plinth with column steel standing, before the floor is laid', caption: 'Plinth soil at the treatment stage, before the floor is laid', ...own },
+];
+export const pipeWork = [
+  { src: '/work/pipe-grid.jpg', width: 1080, height: 809, alt: 'Porous pipes laid in a grid across the floor of an industrial shed', caption: 'Pipe grid across the full floor of a shed', ...own },
+  { src: '/work/pipe-boxes.jpg', width: 1080, height: 788, alt: 'Three refill boxes on a wall with black pipes running down to the floor', caption: 'Refill boxes on the wall, with pipes running down to the floor', ...own },
+  { src: '/work/pipe-riser.jpg', width: 1080, height: 810, alt: 'Porous pipes running along two walls and rising into a refill box in the corner', caption: 'Pipes follow both walls and rise into a refill box', ...own },
+  { src: '/work/pipe-hall.jpg', width: 1080, height: 809, alt: 'Porous pipe grid clipped to the floor of a large hall', caption: 'Lines clipped down so they stay in place under the flooring', ...own },
+  { src: '/work/pipe-levels.jpg', width: 1080, height: 809, alt: 'Porous pipes laid around a change in floor level while building work continues', caption: 'Laid around a change in floor level while other work continues', ...own },
+];
+
 export const pestMedia = {
   termites: { src: '/images/pests/termites.jpg', width: 933, height: 1400, alt: 'Subterranean termite workers and soldiers', ...publicDomain('Scott Bauer', 'USDA Agricultural Research Service') },
   cockroaches: { src: '/images/pests/cockroaches.jpg', width: 1400, height: 933, alt: 'American cockroach on a floor', ...unsplash('Cecep Rahmat') },

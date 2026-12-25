@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { Phone, Layers, TreeDeciduous, Bug, AlertTriangle } from 'lucide-react';
 import { RATES, GST_NOTE } from '../data/catalog';
 import './ServiceDetail.css';
+import { PipeWork, SoilWork } from '../components/SiteWork';
 import CityLinks from '../components/CityLinks';
 import Credentials from '../components/Credentials';
 
@@ -91,6 +92,14 @@ const TermiteControl = () => {
                 </ul>
               </div>
             </div>
+
+            <h3>Soil treatment on our sites</h3>
+            <p>Before the floor is laid, holes are made in the soil and filled with termiticide. Videos have no sound.</p>
+            <SoilWork />
+
+            <h3>Porous pipe system on our sites</h3>
+            <p>Pipes stay under the floor and are refilled from wall boxes. <Link to="/services/anti-termite-piping">See how the pipe system works</Link>.</p>
+            <PipeWork limit={3} />
 
             <h3>Products We Use</h3>
             <div className="products-table" tabIndex={0} role="region" aria-label="Products we use">

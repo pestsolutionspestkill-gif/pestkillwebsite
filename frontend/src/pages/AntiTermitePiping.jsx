@@ -11,7 +11,8 @@ import { RATES, GST_NOTE } from '../data/catalog';
 const pipe = RATES.porousPipe;
 const pre = RATES.termitePre;
 const post = RATES.termitePost;
-import { media, creditLine } from '../data/media';
+import { pipeWork } from '../data/media';
+import { PipeWork, SoilWork } from '../components/SiteWork';
 import './ServiceDetail.css';
 import './AntiTermitePiping.css';
 import Credentials from '../components/Credentials';
@@ -106,8 +107,7 @@ const AntiTermitePiping = () => {
             </ul>
           </div>
           <figure className="photo-frame atp-photo">
-            <img src={media.foundation.src} width={media.foundation.width} height={media.foundation.height} alt={media.foundation.alt} />
-            <figcaption className="photo-credit">{creditLine(media.foundation)}</figcaption>
+            <img src={pipeWork[0].src} width={pipeWork[0].width} height={pipeWork[0].height} alt={pipeWork[0].alt} />
             <span className="atp-photo-tag">Pipes are laid at this stage, before the floor</span>
           </figure>
         </div>
@@ -121,6 +121,21 @@ const AntiTermitePiping = () => {
           </div>
           <PipeDiagram />
           <p className="atp-note">Illustration only. The actual pipe layout is designed from your building drawings.</p>
+        </div>
+      </section>
+
+      <section className="section" id="our-work">
+        <div className="container">
+          <div className="section-head">
+            <h2 className="section-title">Photos from our sites</h2>
+            <p className="section-subtitle">Porous pipe jobs by our team.</p>
+          </div>
+          <PipeWork />
+          <div className="work-method">
+            <h3>The other method: direct soil treatment</h3>
+            <p>Where pipes are not being laid, the soil itself is treated before flooring. Videos have no sound.</p>
+            <SoilWork />
+          </div>
         </div>
       </section>
 
