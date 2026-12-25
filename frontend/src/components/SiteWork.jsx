@@ -16,5 +16,8 @@ const Item = ({ item }) => (
   </figure>
 );
 
+// Home page: one row with both soil clips and two pipe photos.
+export const HomeWork = () => <div className="work-grid work-grid-4">{[...soilWork.slice(0, 2), ...pipeWork.slice(0, 2)].map((m) => <Item key={m.src} item={m} />)}</div>;
+
 export const SoilWork = () => <div className="work-grid work-grid-3 work-soil">{soilWork.map((m) => <Item key={m.src} item={m} />)}</div>;
 export const PipeWork = ({ limit }) => <div className="work-grid work-grid-3">{pipeWork.slice(0, limit).map((m) => <Item key={m.src} item={m} />)}</div>;

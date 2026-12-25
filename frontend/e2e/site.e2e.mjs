@@ -876,13 +876,12 @@ test('PestKill AI: chat button on every public page; asks, answers with links, k
   assert.deepEqual((await page.problems()).filter((x) => !/503|Service Unavailable/.test(x)), []);
   await page.context().close();
 
-  // Phone: round button above the bottom bar, full-screen chat with its own close button.
+  // Phone: opens from the bottom bar, nothing floats over the page; full-screen chat with its own close button.
   const phone = await openPage({ mobile: true });
   await phone.goto(`${BASE}/`, { waitUntil: 'load' });
-  const btn = await phone.$eval('.pk-ai-launcher', (el) => { const r = el.getBoundingClientRect(); const nav = document.querySelector('.bottom-nav').getBoundingClientRect(); return { bottom: r.bottom, navTop: nav.top, w: r.width }; });
-  assert.ok(btn.bottom <= btn.navTop, 'above the bottom bar');
-  assert.ok(btn.w <= 56, 'round on phones');
-  await phone.click('.pk-ai-launcher');
+  const btn = await phone.$eval('.pk-ai-launcher', (el) => ({ w: el.getBoundingClientRect().width }));
+  assert.equal(btn.w, 0, 'no floating button on phones');
+  await phone.click('.bottom-nav .bn-ai');
   await phone.waitForSelector('.ai-composer textarea');
   // Layout size (offsetWidth), not the on-screen box, which is still scaling in while the panel opens.
   const panel = await phone.$eval('.pk-ai-panel', (el) => ({ w: el.offsetWidth, h: el.offsetHeight, vw: innerWidth, vh: innerHeight }));
@@ -890,8 +889,8 @@ test('PestKill AI: chat button on every public page; asks, answers with links, k
   await phone.click('.ai-head button[aria-label="Close chat"]');
   assert.equal(await phone.isVisible('.pk-ai-panel'), false);
   await phone.goto(`${BASE}/shop/envu-premise-sc-1-l`, { waitUntil: 'load' });
-  const pd = await phone.$eval('.pk-ai-launcher', (el) => { const r = el.getBoundingClientRect(); const bar = document.querySelector('.pd-buy').getBoundingClientRect(); return { bottom: r.bottom, barTop: bar.top }; });
-  assert.ok(pd.bottom <= pd.barTop, `above the buy bar on product pages: ${JSON.stringify(pd)}`);
+  assert.equal(await phone.isVisible('.pk-ai-launcher'), false);
+  assert.ok(await phone.isVisible('.bottom-nav .bn-ai'), 'chat stays in the bottom bar on product pages');
   await phone.context().close();
 
   // Not in the staff console; the old /pestkill-ai address still goes home.

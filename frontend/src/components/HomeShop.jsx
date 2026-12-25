@@ -1,5 +1,5 @@
-// Home page shop section: popular products with prices, the most searched termite chemicals,
-// a 3-step product finder and the PIN code delivery check. Products come from the live catalogue
+// Home page shop section (popular products with prices) and the shop page helpers: most searched
+// termite chemicals, a 3-step product finder and the PIN code delivery check. Products come from the live catalogue
 // ("popular" = the Owner's product order in Admin → Products, packs with a visible price only).
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -10,6 +10,7 @@ import { TERMITE_LINKS, FINDER_PESTS, FINDER_PLACES, finderAdvice } from '../dat
 import businessConfig from '../data/businessConfig';
 import PackShot from './PackShot';
 import DeliveryCheck from './DeliveryCheck';
+import { LicenceLine } from './Credentials';
 import './HomeShop.css';
 
 export const MiniProduct = ({ p }) => {
@@ -93,8 +94,34 @@ const Finder = () => {
   );
 };
 
+/** Termite chemical links, the 3-step finder, delivery check and bulk orders. Shown on /shop under the products. */
+export const ShopHelp = () => (
+  <section className="section-sm shop-help">
+    <div className="container">
+      <div className="hs-termite">
+        <span><Search size={15} /> Most searched termite chemicals:</span>
+        {TERMITE_LINKS.map((t) => <Link key={t.slug} to={`/shop/${t.slug}`}>{t.label}</Link>)}
+        <Link to="/shop/pest/termite" className="more">All termiticides <ArrowRight size={13} /></Link>
+      </div>
+
+      <div className="hs-lower">
+        <Finder />
+        <div className="hs-side">
+          <DeliveryCheck />
+          <div className="hs-bulk">
+            <strong>Bulk or project order?</strong>
+            <p>Builders, plywood units and PCOs: ask for a trade price on large packs.</p>
+            <a href={`https://wa.me/${businessConfig.whatsappNumber.replace(/\D/g, '')}?text=${encodeURIComponent('Hello PestKill, I need a trade price for a bulk order.')}`} target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-sm"><MessageCircle size={15} /> Ask on WhatsApp</a>
+            <Link to="/shop/category/equipment" className="hs-link">Sprayers &amp; equipment <ArrowRight size={13} /></Link>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+);
+
 const HomeShop = () => {
-  const { data, error } = useProducts('/products?priced=1&limit=8');
+  const { data, error } = useProducts('/products?priced=1&limit=4');
   return (
     <section className="section home-shop" id="shop">
       <div className="container">
@@ -102,6 +129,7 @@ const HomeShop = () => {
           <div>
             <h2 className="section-title">Genuine professional products, with prices</h2>
             <p className="section-subtitle">Sealed packs from {businessConfig.brands.length} authorised brands, a GST invoice with every order and dispatch from Jaipur.</p>
+            <LicenceLine kind="sale" />
           </div>
           <Link to="/shop" className="btn btn-navy"><ShoppingBag size={16} /> Open the shop</Link>
         </div>
@@ -111,25 +139,6 @@ const HomeShop = () => {
         {!data && !error && <div className="hs-grid">{Array.from({ length: 4 }, (_, i) => <div key={i} className="hs-card skeleton" aria-hidden="true" />)}</div>}
         {data && data.length > 0 && <div className="hs-grid">{data.map((p) => <MiniProduct key={p.id} p={p} />)}</div>}
         {data && data.length === 0 && <p className="hs-empty">Products are being updated. <Link to="/shop">Browse the full catalogue</Link>.</p>}
-
-        <div className="hs-termite">
-          <span><Search size={15} /> Most searched termite chemicals:</span>
-          {TERMITE_LINKS.map((t) => <Link key={t.slug} to={`/shop/${t.slug}`}>{t.label}</Link>)}
-          <Link to="/shop/pest/termite" className="more">All termiticides <ArrowRight size={13} /></Link>
-        </div>
-
-        <div className="hs-lower">
-          <Finder />
-          <div className="hs-side">
-            <DeliveryCheck />
-            <div className="hs-bulk">
-              <strong>Bulk or project order?</strong>
-              <p>Builders, plywood units and PCOs: ask for a trade price on large packs.</p>
-              <a href={`https://wa.me/${businessConfig.whatsappNumber.replace(/\D/g, '')}?text=${encodeURIComponent('Hello PestKill, I need a trade price for a bulk order.')}`} target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-sm"><MessageCircle size={15} /> Ask on WhatsApp</a>
-              <Link to="/shop/category/equipment" className="hs-link">Sprayers &amp; equipment <ArrowRight size={13} /></Link>
-            </div>
-          </div>
-        </div>
       </div>
     </section>
   );

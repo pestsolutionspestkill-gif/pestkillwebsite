@@ -14,7 +14,7 @@ const ROLE_TOUR = [
 export const AuthAside = () => (
   <aside className="auth-aside">
     <span className="auth-aside-kicker">PestKill Account</span>
-    <h2>One sign-in.<br />The right tools for every role.</h2>
+    <h2>One sign-in.{' '}<br />The right tools for every role.</h2>
     <ul>
       {ROLE_TOUR.map(({ icon: Icon, role, text }) => (
         <li key={role}><span><Icon size={18} /></span><div><strong>{role}</strong><small>{text}</small></div></li>

@@ -403,3 +403,8 @@
 
 .pd-delivery { margin: 16px 0 4px; }
 .cart-delivery { margin: 12px 0 16px; }
+
+/* Show more */
+.shop-more { display: flex; flex-direction: column; align-items: center; gap: 12px; margin: 32px 0 8px; }
+.shop-more p { font-size: 0.875rem; color: var(--muted); }
+@media (max-width: 640px) { .shop-more .btn { width: 100%; } }

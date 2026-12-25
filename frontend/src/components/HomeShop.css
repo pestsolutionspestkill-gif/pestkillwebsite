@@ -72,3 +72,7 @@
   .hs-finder { padding: 16px; }
 }
 @media (prefers-reduced-motion: reduce) { .hs-card.skeleton, .hs-spin { animation: none; } }
+
+.home-shop .lic-line { margin-top: 12px; }
+.shop-help .hs-termite { margin-top: 0; }
+@media (max-width: 760px) { .hs-termite a { display: inline-flex; align-items: center; min-height: 44px; } }

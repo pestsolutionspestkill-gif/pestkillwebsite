@@ -171,3 +171,12 @@
 .book-area.is-outstation strong { color: var(--gold-700); }
 
 .book-card .lic-line { margin: 0; padding: 16px 24px; border-top: 1px solid var(--line-soft); }
+
+/* The Back / Continue row stays in reach while the options scroll. */
+.book-card { overflow: clip; }
+.book-picked { align-self: center; min-width: 0; font-size: 0.9375rem; font-weight: 600; line-height: 1.3; color: var(--ink-soft); }
+.book-nav { position: sticky; bottom: 0; z-index: 5; background: var(--white); }
+.book-nav .btn { flex-shrink: 0; }
+@media (max-width: 768px) {
+  .book-nav { bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom)); padding: 12px 20px; }
+}

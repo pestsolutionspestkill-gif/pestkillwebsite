@@ -75,3 +75,20 @@ a.contact-row:hover { color: var(--ink); }
 .footer-cta > div:first-child { flex: 1; }
 .footer-cta-actions { flex-shrink: 0; }
 @media (max-width: 900px) { .footer-cta { flex-direction: column; align-items: flex-start; gap: 24px; } }
+
+.footer-list button { display: none; }
+@media (max-width: 600px) {
+  .footer-grid { gap: 0; }
+  .footer-list { grid-column: span 2; border-top: 1px solid var(--line); }
+  .footer-about { margin-bottom: 24px; }
+  .footer-list .footer-heading { position: relative; display: flex; align-items: center; min-height: 52px; margin: 0; }
+  .footer-list button { position: absolute; inset: 0; display: flex; align-items: center; justify-content: flex-end; color: var(--ink-soft); }
+  .footer-list ul { display: none; }
+  .footer-list.is-open ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; padding-bottom: 12px; }
+  .footer-list ul a { display: flex; align-items: center; min-height: 44px; }
+  .footer-contact { padding-top: 24px; border-top: 1px solid var(--line); gap: 0; }
+  .footer-contact .contact-row { align-items: center; min-height: 44px; }
+  .footer-contact .contact-row svg { flex-shrink: 0; margin: 0; }
+  .footer-legal { gap: 0 16px; }
+  .footer-legal a { display: inline-flex; align-items: center; min-height: 44px; }
+}

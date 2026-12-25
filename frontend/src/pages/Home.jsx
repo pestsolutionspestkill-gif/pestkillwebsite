@@ -3,12 +3,10 @@ import { Link } from 'react-router-dom';
 import { Phone, ArrowRight, CheckCircle, Plus, Minus } from 'lucide-react';
 import businessConfig from '../data/businessConfig';
 import { RATES, homeFrom } from '../data/catalog';
-import { FounderSection } from '../components/Founder';
-import Credentials from '../components/Credentials';
-import OnlyAtPestKill from '../components/OnlyAtPestKill';
+import { FounderStrip } from '../components/Founder';
 import { submitLead } from '../lib/api';
-import { media, pipeWork } from '../data/media';
-import { PipeWork, SoilWork } from '../components/SiteWork';
+import { media } from '../data/media';
+import { HomeWork } from '../components/SiteWork';
 import { HOME_SERVICES, OTHER_SERVICES } from '../data/homeServices';
 import { HOME_FAQS as faqs } from '../data/homeFaqs';
 import { CITIES, cityPath } from '../data/rajasthan';
@@ -37,8 +35,11 @@ const process = [
 
 const cityLinks = Object.fromEntries(CITIES.map((c) => [c.name, cityPath(c.slug)]));
 
+const cityItem = (city) => <li key={city}>{cityLinks[city] ? <Link to={cityLinks[city]}>{city}</Link> : city}</li>;
+
 const Home = () => {
-  const { phoneNumber, whatsappNumber, serviceCoverage, brands } = businessConfig;
+  const { phoneNumber, whatsappNumber, serviceCoverage } = businessConfig;
+  const cities = serviceCoverage.slice(0, 28);
   const [formData, setFormData] = useState({ name: '', phone: '', service: '' });
   const [submitted, setSubmitted] = useState(false);
   const [openFaq, setOpenFaq] = useState(0);
@@ -109,76 +110,23 @@ const Home = () => {
           </div>
           <p className="svc-more">
             Also: {OTHER_SERVICES.map((o) => <Link key={o.title} to={o.to}>{o.title}</Link>)}
+            <Link to="/pest-identifier">Not sure? Identify your pest</Link>
             <Link to="/services" className="link-more">All services <ArrowRight size={16} /></Link>
           </p>
         </div>
       </section>
-
-      <HomeBusiness />
-
-      {/* PROCESS */}
-      <section className="section">
-        <div className="container">
-          <div className="section-head">
-            <h2 className="section-title">What happens after you call</h2>
-          </div>
-          <ol className="steps">
-            {process.map(({ title, text }, i) => (
-              <li key={title}>
-                <span className="station" aria-hidden="true">{i + 1}</span>
-                <h3>{title}</h3>
-                <p>{text}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      <WarrantyTerms />
-
-      {/* PIPING */}
-      <section className="section-sm">
-        <div className="container">
-          <div className="pipe-band">
-            <img src={pipeWork[0].src} width={pipeWork[0].width} height={pipeWork[0].height} alt={pipeWork[0].alt} loading="lazy" />
-            <div className="pipe-copy">
-              <h2>Building a new home? Lay the anti-termite pipes before the floor</h2>
-              <p>A porous pipe network sits under the foundation and is refilled from outside. Later treatments need no drilling, and with refills it protects for 10–15 years.</p>
-              <dl>
-                <div><dt>Price</dt><dd>₹{RATES.porousPipe.min}–{RATES.porousPipe.max} per sq.ft. + GST</dd></div>
-                <div><dt>When</dt><dd>Before flooring</dd></div>
-              </dl>
-              <Link to="/services/anti-termite-piping" className="btn btn-primary">See how the pipe system works</Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="section-sm" id="our-work">
-        <div className="container">
-          <div className="section-head">
-            <h2 className="section-title">Anti-termite work on our sites</h2>
-            <p className="section-subtitle">Two methods, filmed and photographed by our team. Videos have no sound.</p>
-          </div>
-          <div className="work-method">
-            <h3>Soil treatment</h3>
-            <SoilWork />
-          </div>
-          <div className="work-method">
-            <h3>Porous pipe system</h3>
-            <PipeWork limit={3} />
-          </div>
-        </div>
-      </section>
-
-      <OnlyAtPestKill />
 
       {/* INSPECTION FORM */}
       <section className="section bg-surface" id="inspect">
         <div className="container inspect">
           <div>
             <h2>Book a free inspection</h2>
-            <p className="inspect-lead">Tell us what you are seeing. We call back to check your location and fix a time. Inspection is free across Jaipur.</p>
+            <p className="inspect-lead">Free across Jaipur. Here is how it works.</p>
+            <ol className="inspect-steps">
+              {process.map(({ title, text }, i) => (
+                <li key={title}><span className="station" aria-hidden="true">{i + 1}</span><p><strong>{title}.</strong> {text}</p></li>
+              ))}
+            </ol>
             <a href={`tel:${phoneNumber}`} className="inspect-phone"><Phone size={20} /> {phoneNumber}</a>
             <p className="inspect-hours">{businessConfig.workingHours}</p>
           </div>
@@ -208,19 +156,43 @@ const Home = () => {
         </div>
       </section>
 
-      {/* SHOP: popular products, termite chemicals, product finder, delivery check */}
-      <HomeShop />
+      <HomeBusiness />
 
-      <FounderSection />
-
-      <Credentials />
-
-      <section className="brands-strip">
+      {/* OUR OWN ANTI-TERMITE WORK, with the pipe system price */}
+      <section className="section" id="our-work">
         <div className="container">
-          <p>Registered products we use and sell</p>
-          <ul>{brands.map(b => <li key={b}>{b}</li>)}</ul>
+          <div className="section-head">
+            <h2 className="section-title">Anti-termite work on our sites</h2>
+            <p className="section-subtitle">Building a new home? Both treatments are done before the floor is laid. Videos have no sound.</p>
+          </div>
+          <HomeWork />
+          <dl className="work-prices">
+            <div><dt>Soil treatment</dt><dd>₹{RATES.termitePre.min}–{RATES.termitePre.max} per sq.ft. + GST</dd></div>
+            <div><dt>Porous pipe system</dt><dd>₹{RATES.porousPipe.min}–{RATES.porousPipe.max} per sq.ft. + GST</dd></div>
+          </dl>
+          <Link to="/services/anti-termite-piping" className="btn btn-primary">See how the pipe system works</Link>
         </div>
       </section>
+
+      <WarrantyTerms />
+
+      {/* GOOGLE REVIEWS */}
+      <section className="reviews" id="reviews">
+        <div className="container">
+          <div>
+            <h2>Read our reviews on Google</h2>
+            <p>From homes and businesses we have treated. You can add yours after your service.</p>
+          </div>
+          <div className="reviews-actions">
+            <a href={businessConfig.googleReviewsLink} target="_blank" rel="noopener noreferrer" className="btn btn-primary">Read Google reviews</a>
+            <a href={businessConfig.googleWriteReviewLink} target="_blank" rel="noopener noreferrer" className="btn btn-outline">Write a review</a>
+          </div>
+        </div>
+      </section>
+
+      <HomeShop />
+
+      <FounderStrip />
 
       {/* FAQ */}
       <section className="section">
@@ -244,20 +216,6 @@ const Home = () => {
         </div>
       </section>
 
-      {/* GOOGLE REVIEWS */}
-      <section className="reviews" id="reviews">
-        <div className="container">
-          <div>
-            <h2>Read our reviews on Google</h2>
-            <p>From homes and businesses we have treated. You can add yours after your service.</p>
-          </div>
-          <div className="reviews-actions">
-            <a href={businessConfig.googleReviewsLink} target="_blank" rel="noopener noreferrer" className="btn btn-primary">Read Google reviews</a>
-            <a href={businessConfig.googleWriteReviewLink} target="_blank" rel="noopener noreferrer" className="btn btn-outline">Write a review</a>
-          </div>
-        </div>
-      </section>
-
       <StoreVisit />
 
       {/* COVERAGE */}
@@ -267,11 +225,11 @@ const Home = () => {
             <h2 className="section-title">Where we work</h2>
             <p className="section-subtitle">{businessConfig.dispatchNote}</p>
           </div>
-          <ul className="coverage">
-            {serviceCoverage.slice(0, 28).map((city) => (
-              <li key={city}>{cityLinks[city] ? <Link to={cityLinks[city]}>{city}</Link> : city}</li>
-            ))}
-          </ul>
+          <ul className="coverage">{cities.slice(0, 8).map(cityItem)}</ul>
+          <details className="coverage-more">
+            <summary>Show all {cities.length} cities</summary>
+            <ul className="coverage">{cities.slice(8).map(cityItem)}</ul>
+          </details>
           <Link to="/book" className="link-more">Somewhere else in India? Check availability <ArrowRight size={16} /></Link>
         </div>
       </section>

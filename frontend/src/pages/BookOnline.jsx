@@ -377,7 +377,7 @@ const BookOnline = () => {
           <div className="book-nav">
             {step > 0 ? (
               <button type="button" className="btn btn-outline" onClick={() => setStep(step - 1)}><ChevronLeft size={16} /> Back</button>
-            ) : <span />}
+            ) : <span className="book-picked">{service ? service.name : 'Choose a service'}</span>}
             {step < STEPS.length - 1 ? (
               <button type="button" className="btn btn-primary" disabled={!canContinue} onClick={next}>Continue <ArrowRight size={16} /></button>
             ) : (

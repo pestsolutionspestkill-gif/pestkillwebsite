@@ -11,6 +11,7 @@ import PackShot from '../components/PackShot';
 import { priceInfo, priceNote, rupees, quoteLink, fmtEnds, PEST_OPTIONS, pestLabel } from '../lib/shop';
 import './Shop.css';
 import Credentials, { LicenceLine } from '../components/Credentials';
+import { ShopHelp } from '../components/HomeShop';
 import { RecentlyViewed } from '../components/RecentlyViewed';
 import { RatingPill } from '../components/ProductReviews';
 
@@ -86,6 +87,8 @@ export const ProductCard = ({ p }) => (
 
 const SORTS = [['', 'Featured'], ['price-asc', 'Price: low to high'], ['price-desc', 'Price: high to low'], ['rating', 'Customer rating'], ['name', 'Name A–Z']];
 
+const PAGE = 24;
+
 const Shop = () => {
   const [params, setParams] = useSearchParams();
   const brand = params.get('brand') || '';
@@ -93,6 +96,8 @@ const Shop = () => {
   const pest = params.get('pest') || '';
   const formulation = params.get('formulation') || '';
   const sort = params.get('sort') || '';
+  // Kept in the address, so coming back from a product shows the same list.
+  const show = Math.max(PAGE, Number.parseInt(params.get('show'), 10) || PAGE);
   const [q, setQ] = useState(params.get('q') || '');
   const [data, setData] = useState(null);
   const [error, setError] = useState('');
@@ -103,6 +108,7 @@ const Shop = () => {
   const set = (key, value) => {
     const next = new URLSearchParams(typeof window === 'undefined' ? params : window.location.search);
     if (value) next.set(key, value); else next.delete(key);
+    if (key !== 'show') next.delete('show'); // a new filter starts from the first products again
     setParams(next, { replace: true });
   };
 
@@ -151,7 +157,7 @@ const Shop = () => {
     <div className="shop-page">
       <section className="shop-hero">
         <div className="container">
-          <h1>Professional chemicals.<br />Genuine. At MRP or better.</h1>
+          <h1>Professional chemicals.{' '}<br />Genuine. At MRP or better.</h1>
           <p>Authorised products from Envu, Syngenta, Heranba, Arbuda and Kalyani for licensed pest control operators.</p>
           <div className="shop-trust">
             <span><BadgeCheck size={16} /> Genuine, sealed packs</span>
@@ -207,12 +213,20 @@ const Shop = () => {
             {data && data.products.length === 0 && <div className="shop-empty">No products match. <button type="button" className="link-more" onClick={() => { setQ(''); setParams({}, { replace: true }); }}>Clear filters</button></div>}
             <div className="pgrid">
               {!data && !error && Array.from({ length: 8 }, (_, i) => <div key={i} className="pcard skeleton" />)}
-              {data?.products.map((p) => <ProductCard key={p.id} p={p} />)}
+              {data?.products.slice(0, show).map((p) => <ProductCard key={p.id} p={p} />)}
             </div>
+            {data && data.products.length > show && (
+              <div className="shop-more">
+                <p>Showing {show} of {data.products.length} products</p>
+                <button type="button" className="btn btn-outline btn-lg" onClick={() => set('show', String(show + PAGE))}>Show {Math.min(PAGE, data.products.length - show)} more</button>
+              </div>
+            )}
             <p className="shop-footnote">Product images are illustrations unless a photo is shown; the pack you receive carries the manufacturer's printed MRP, batch number and expiry. Use only as directed on the label and leaflet.</p>
           </div>
         </div>
       </div>
+
+      <ShopHelp />
 
       <Credentials only={['sale']} compact title="Licensed pesticide dealer" intro="Products in this store are sold under our pesticide sale licence, only to licensed pest control operators." />
 

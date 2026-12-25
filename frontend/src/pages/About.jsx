@@ -5,6 +5,7 @@ import { media } from '../data/media';
 import { FounderSection } from '../components/Founder';
 import './About.css';
 import Credentials from '../components/Credentials';
+import OnlyAtPestKill from '../components/OnlyAtPestKill';
 import ClientList from '../components/ClientList';
 
 const values = [
@@ -74,6 +75,8 @@ const About = () => {
           </div>
         </div>
       </section>
+
+      <OnlyAtPestKill />
 
       <section className="section">
         <div className="container">

@@ -113,7 +113,7 @@ const PestIdentifier = () => {
     <div className="pid-page">
       <section className="pid-hero">
         <span className="pid-badge"><ScanSearch size={15} /> Pest Identifier</span>
-        <h1>Kaunsa keeda hai?<br />Find out in 30 seconds.</h1>
+        <h1>Kaunsa keeda hai?{' '}<br />Find out in 30 seconds.</h1>
         <p>Answer five quick questions. We'll tell you what it most likely is, how serious it is, and what it costs to treat.</p>
       </section>
 

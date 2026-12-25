@@ -26,3 +26,6 @@
   .visit-media { min-height: 200px; }
   .visit-body { padding: 24px 24px; }
 }
+
+/* No office photo yet: skip the empty panel on phones */
+@media (max-width: 820px) { .visit-media:has(.visit-placeholder) { display: none; } }

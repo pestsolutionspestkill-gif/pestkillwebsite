@@ -256,3 +256,6 @@ a.card:hover { border-color: var(--emerald-500); }
   .page-hero, .services-hero, .about-hero, .contact-hero, .blog-hero, .shop-hero { padding: 40px 0 36px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0.01ms !important; } }
+
+/* Text links are tall enough to tap on phones */
+@media (max-width: 768px) { .link-more { min-height: 44px; } }

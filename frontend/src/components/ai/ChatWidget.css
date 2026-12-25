@@ -15,6 +15,12 @@ body .floating-actions { bottom: 88px; }
 /* Room under the footer so the launcher never covers its last line (policies, credit). */
 body .footer-bottom { padding-bottom: 96px; }
 /* While the chat is open, it has its own call link; the floating buttons step aside. */
+/* The label needs a wide margin beside the page; below that only the icon shows, clear of buttons in the page. */
+@media (max-width: 1680px) {
+  .pk-ai-launcher { right: 12px; width: 52px; padding: 0; justify-content: center; }
+  .pk-ai-launcher-text { display: none; }
+  body .floating-actions { right: 11px; }
+}
 html.pk-ai-open .floating-actions { display: none; }
 
 .pk-ai-panel {
@@ -34,14 +40,11 @@ html.pk-ai-open .floating-actions { display: none; }
 .pk-ai-loading { flex: 1; display: grid; place-items: center; }
 
 @media (max-width: 768px) {
-  .pk-ai-launcher { right: 16px; bottom: calc(var(--bottom-nav-h, 64px) + 14px + env(safe-area-inset-bottom)); width: 52px; padding: 0; justify-content: center; }
-  .pk-ai-launcher-text { display: none; }
+  /* Phones open the chat from the bottom bar, so nothing floats over the page. */
+  .pk-ai-launcher { display: none; }
   /* Full-screen sheet on phones, with its own close button. */
   .pk-ai-panel { inset: 0; width: auto; height: auto; min-height: 0; border-radius: 0; border: 0; z-index: 1400; padding-bottom: env(safe-area-inset-bottom); }
-  html.pk-ai-open .pk-ai-launcher { display: none; }
   body .footer-bottom { padding-bottom: 84px; }
   html.pk-ai-open, html.pk-ai-open body { overflow: hidden; }
-  /* Product pages: the launcher sits above the buy bar, which sits above the bottom bar. */
-  body:has(.pd-page .pd-buy) .pk-ai-launcher { bottom: calc(var(--bottom-nav-h, 64px) + 80px + env(safe-area-inset-bottom)); }
 }
 @media print { .pk-ai-launcher, .pk-ai-panel { display: none !important; } }

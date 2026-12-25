@@ -1,7 +1,8 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import businessConfig from '../data/businessConfig';
 import { LicenceLine } from './Credentials';
-import { Phone, MessageCircle, Mail, MapPin, Clock, ShieldCheck, Award, Leaf } from 'lucide-react';
+import { Phone, MessageCircle, Mail, MapPin, Clock, ShieldCheck, Award, Leaf, Plus, Minus } from 'lucide-react';
 import { Logo } from './Navbar';
 import { services as catalogServices } from '../data/catalog';
 import './Footer.css';
@@ -41,6 +42,20 @@ export const LEGAL = [
   { label: 'Disclaimer', path: '/disclaimer' },
 ];
 
+// Link lists fold on phones. The links are always in the page, so search engines and tests see them.
+const FooterList = ({ title, children }) => {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className={`footer-col footer-list${open ? ' is-open' : ''}`}>
+      <h4 className="footer-heading">
+        <span>{title}</span>
+        <button type="button" aria-expanded={open} aria-label={`${title} links`} onClick={() => setOpen(!open)}>{open ? <Minus size={18} /> : <Plus size={18} />}</button>
+      </h4>
+      {children}
+    </div>
+  );
+};
+
 const Footer = () => {
   const year = new Date().getFullYear();
   const { businessName, tagline, phoneNumber, whatsappNumber, email, officeAddress, workingHours, googleMapLink, brands } = businessConfig;
@@ -73,26 +88,23 @@ const Footer = () => {
             </ul>
           </div>
 
-          <div className="footer-col">
-            <h4 className="footer-heading">Explore</h4>
+          <FooterList title="Explore">
             <ul>
               {quickLinks.map(item => <li key={item.path}><Link to={item.path}>{item.label}</Link></li>)}
             </ul>
-          </div>
+          </FooterList>
 
-          <div className="footer-col">
-            <h4 className="footer-heading">Services</h4>
+          <FooterList title="Services">
             <ul>
               {catalogServices.slice(0, 9).map(s => <li key={s.slug}><Link to={s.path}>{s.short}</Link></li>)}
             </ul>
-          </div>
+          </FooterList>
 
-          <div className="footer-col">
-            <h4 className="footer-heading">Cities</h4>
+          <FooterList title="Cities">
             <ul>
               {cities.map(c => <li key={c.path}><Link to={c.path}>{c.label}</Link></li>)}
             </ul>
-          </div>
+          </FooterList>
 
           <div className="footer-col footer-contact">
             <h4 className="footer-heading">Get in touch</h4>

@@ -120,7 +120,7 @@ const PcoAccount = () => {
       <div className="container pco-grid">
         <div className="pco-intro">
           <span className="eyebrow"><Store size={14} /> PCO Buyer Account</span>
-          <h1>Buy professional chemicals<br />as a verified PCO.</h1>
+          <h1>Buy professional chemicals{' '}<br />as a verified PCO.</h1>
           <p>Insecticides for pest control are sold only to licensed operators. Register your firm once, after we verify your licence, you can order genuine Envu, Syngenta, Heranba, Arbuda and Kalyani products online.</p>
           <ol className="pco-steps">
             <li><strong>Apply</strong><span>Firm name, licence number and validity, a copy of the licence, and your delivery address.</span></li>
