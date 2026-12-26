@@ -12,6 +12,7 @@ import { services, serviceGroups, getService } from '../data/catalog';
 import { residentialRate } from '../data/pricing';
 import './BookOnline.css';
 import { LicenceLine } from '../components/Credentials';
+import CouponField from '../components/CouponField';
 import FormError from '../components/FormError';
 import { STATES, validPin, assessArea } from '../lib/serviceArea';
 
@@ -109,6 +110,7 @@ const BookOnline = () => {
   const [bookingRef, setBookingRef] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState('');
+  const [coupon, setCoupon] = useState(null);
   const { user } = useAuth();
 
   useEffect(() => {
@@ -184,6 +186,7 @@ const BookOnline = () => {
       `Address: ${details.address}, ${details.city}, ${details.state} ${details.pincode}`,
       area && `Service area: ${area.title}`,
       details.notes && `Notes: ${details.notes}`,
+      coupon && `Coupon: ${coupon.code}`,
     ].filter(Boolean).join('\n');
     try {
       const result = await submitLead({
@@ -201,6 +204,7 @@ const BookOnline = () => {
         city: `${details.city.trim()}, ${details.state}`.slice(0, 60),
         message: details.notes,
         household,
+        couponCode: coupon?.code,
         source: 'book-online',
       }, { whatsappNumber, whatsappText: msg });
       setBookingRef(result.ref);
@@ -419,8 +423,10 @@ const BookOnline = () => {
                   <div><dt>Address</dt><dd>{details.address}, {details.city}, {details.state} {details.pincode}</dd></div>
                   {area && <div><dt>Service area</dt><dd>{area.title}</dd></div>}
                   {details.notes && <div><dt>Notes</dt><dd>{details.notes}</dd></div>}
+                  {coupon && <div><dt>Coupon</dt><dd>{coupon.code} · discount applied on your final bill</dd></div>}
                   <div className="total"><dt>Estimate</dt><dd>{estimate.text}</dd></div>
                 </dl>
+                <CouponField scope="services" applied={coupon} onApplied={setCoupon} />
                 <FormError error={submitError} className="book-error" />
                 <p className="book-hint"><MessageCircle size={18} /> This is a booking request. Our team calls you to check availability for your location and confirm the date and time; the appointment is confirmed only on that call. You get a reference number right away.</p>
               </>

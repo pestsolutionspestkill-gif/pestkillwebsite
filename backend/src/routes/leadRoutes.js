@@ -7,6 +7,7 @@ import { validBookingSlot } from '../utils/bookingSlots.js';
 import { checkPersonName, checkCleanText } from '../utils/antiAbuse.js';
 import { warrantyStatus } from '../utils/warranty.js';
 import { notifyNewLead } from '../utils/leadAlerts.js';
+import { redeemCoupon, releaseCoupon, normaliseCode } from './couponRoutes.js';
 
 // Who lives at the property, for the Safe Home plan: only these yes/no flags are stored.
 const HOUSEHOLD_KEYS = ['kids', 'pets', 'elderly', 'pregnant', 'asthma', 'aquarium'];
@@ -54,8 +55,17 @@ router.post('/', publicLimiter, optionalAuth, ah(async (req, res) => {
   };
   if (lead.type === 'booking' && (!lead.service || !lead.preferred_date)) throw new ValidationError('Please choose a service and date.');
   if (lead.type === 'booking' && !validBookingSlot(lead.preferred_slot)) throw new ValidationError('Please choose one of the time slots shown.');
-  const cols = Object.keys(lead);
-  await db.run(`INSERT INTO leads (${cols.join(', ')}) VALUES (${cols.map(() => '?').join(', ')})`, ...cols.map((k) => lead[k]));
+  // Coupon for a service: the price is fixed after inspection, so the discount is applied on the invoice.
+  const couponCode = normaliseCode(b.couponCode);
+  if (couponCode && lead.type !== 'booking' && lead.type !== 'inspection' && lead.type !== 'quote') throw new ValidationError('Coupons apply to bookings only.');
+  await db.tx(async (t) => {
+    if (couponCode) {
+      const r = await redeemCoupon(t, couponCode, { scope: 'services', amount: null, phone: lead.phone, userId: lead.user_id, kind: 'booking', refId: lead.ref });
+      lead.coupon_code = r.coupon.code;
+    }
+    const all = Object.keys(lead);
+    await t.run(`INSERT INTO leads (${all.join(', ')}) VALUES (${all.map(() => '?').join(', ')})`, ...all.map((k) => lead[k]));
+  });
   res.status(201).json({ ref: lead.ref });
   notifyNewLead(lead); // email + WhatsApp to the owner, in the background
 }));
@@ -184,16 +194,23 @@ router.patch('/:id', requirePermission('services.manage', 'services.assign'), ah
   if (!keys.length) return res.status(400).json({ error: 'Nothing to update.' });
 
   const stamp = changes.status === 'completed' && !lead.completed_at ? `, completed_at = ${NOW}` : '';
-  await db.run(`UPDATE leads SET ${keys.map((k) => `${k} = ?`).join(', ')}${stamp}, updated_at = ${NOW} WHERE id = ?`, ...keys.map((k) => changes[k]), id);
+  await db.tx(async (t) => {
+    await t.run(`UPDATE leads SET ${keys.map((k) => `${k} = ?`).join(', ')}${stamp}, updated_at = ${NOW} WHERE id = ?`, ...keys.map((k) => changes[k]), id);
+    // A cancelled booking gives its coupon use back.
+    if (changes.status === 'cancelled' && lead.status !== 'cancelled' && lead.coupon_code) await releaseCoupon(t, 'booking', lead.ref);
+  });
   audit(req, 'lead.update', 'lead', lead.ref, changes);
   res.json(await db.get(`${LIST_SQL} WHERE l.id = ?`, id));
 }));
 
 router.delete('/:id', ownerOnly, ah(async (req, res) => {
   const id = intId(req.params.id);
-  const lead = await db.get('SELECT ref FROM leads WHERE id = ?', id);
+  const lead = await db.get('SELECT ref, status, coupon_code FROM leads WHERE id = ?', id);
   if (!lead) return res.status(404).json({ error: 'Booking not found.' });
-  await db.run('DELETE FROM leads WHERE id = ?', id);
+  await db.tx(async (t) => {
+    if (lead.coupon_code && lead.status !== 'cancelled') await releaseCoupon(t, 'booking', lead.ref);
+    await t.run('DELETE FROM leads WHERE id = ?', id);
+  });
   audit(req, 'lead.delete', 'lead', lead.ref);
   res.json({ message: 'Deleted.' });
 }));

@@ -3,6 +3,7 @@ import db, { audit, NOW } from '../db.js';
 import { auth, requirePermission, ownerOnly, can, ah } from '../middleware/rbac.js';
 import { str, phone, email, oneOf, intId, ValidationError } from '../utils/validate.js';
 import { warrantyDays, warrantyStatus } from '../utils/warranty.js';
+import { findCoupon, couponDiscount, redeemCoupon, releaseCoupon, normaliseCode } from './couponRoutes.js';
 
 const router = express.Router();
 const STATUSES = ['unpaid', 'paid', 'void'];
@@ -54,11 +55,14 @@ const readItems = (items) => {
 const ownsInvoice = (user, inv) => user.role === 'client' && inv.user_id === user.id;
 
 // Customer details, line items and totals from the invoice form (create and edit).
-const readInvoice = (b, lead = null) => {
+// `discount` (a coupon or a manual discount) reduces the taxable value: subtotal = items − discount,
+// and GST is charged on that reduced amount.
+const readInvoice = (b, lead = null, discount = 0) => {
   const items = readItems(b.items);
   const gstRate = b.gstRate === undefined ? 18 : Number(b.gstRate);
   if (![0, 5, 12, 18, 28].includes(gstRate)) throw new ValidationError('GST rate must be 0, 5, 12, 18 or 28.');
-  const subtotal = round2(items.reduce((s, i) => s + i.amount, 0));
+  const gross = round2(items.reduce((s, i) => s + i.amount, 0));
+  const subtotal = round2(gross - Math.min(discount || 0, gross));
   const gstAmount = round2(subtotal * gstRate / 100);
   return [
     str(b.customerName ?? lead?.name, { field: 'Customer name', min: 2, max: 120, required: true }),
@@ -69,6 +73,32 @@ const readInvoice = (b, lead = null) => {
     JSON.stringify(items), subtotal, gstRate, gstAmount, round2(subtotal + gstAmount),
     str(b.notes, { field: 'Notes', max: 1000 }) || null,
   ];
+};
+const grossOf = (b) => round2(readItems(b.items).reduce((s, i) => s + i.amount, 0));
+
+/**
+ * Discount for an invoice, inside transaction `t`. A coupon already used on the booking (or already on
+ * this invoice) is applied again without counting another use; a new code is redeemed (and counted).
+ * Without a code, a manual discount amount may be given. Returns { code, discount }.
+ */
+const resolveDiscount = async (t, b, { gross, lead = null, inv = null, userId = null, phoneNo = null }) => {
+  const code = normaliseCode(b.couponCode);
+  if (code) {
+    const already = code === normaliseCode(lead?.coupon_code) || code === normaliseCode(inv?.coupon_code);
+    if (already) {
+      const c = await findCoupon(code, t);
+      if (!c) throw new ValidationError('This coupon code no longer exists.');
+      if (c.min_amount != null && gross < c.min_amount) throw new ValidationError(`Coupon ${code} needs a minimum amount of ₹${c.min_amount}.`);
+      return { code: c.code, discount: couponDiscount(c, gross) };
+    }
+    const r = await redeemCoupon(t, code, { scope: 'services', amount: gross, phone: phoneNo, userId, kind: 'invoice', refId: inv?.number ?? null });
+    return { code: r.coupon.code, discount: r.discount, useId: r.useId };
+  }
+  if (b.discount === undefined || b.discount === null || b.discount === '') return { code: null, discount: null };
+  const d = Number(b.discount);
+  if (!Number.isFinite(d) || d < 0) throw new ValidationError('Invalid discount.');
+  if (d > gross) throw new ValidationError('The discount cannot be more than the invoice amount.');
+  return { code: null, discount: d ? round2(d) : null };
 };
 
 // Calendar date (YYYY-MM-DD) from a form field, or null when empty.
@@ -107,16 +137,21 @@ router.post('/', requirePermission('invoices.manage'), ah(async (req, res) => {
   const b = req.body || {};
   const lead = b.leadId ? await db.get('SELECT * FROM leads WHERE id = ?', intId(b.leadId)) : null;
   if (b.leadId && !lead) throw new ValidationError('Booking not found.');
-  const fields = [lead?.id ?? null, lead?.user_id ?? null, ...readInvoice(b, lead), req.user.id, ...readWarranty(b, lead)];
+  readInvoice(b, lead); // validate the form before anything is saved
+  const gross = grossOf(b);
+  const warranty = readWarranty(b, lead);
 
   let inv;
   for (let attempt = 0; !inv; attempt += 1) {
     try {
       inv = await db.tx(async (t) => {
+        const number = await nextNumber(t);
+        const disc = await resolveDiscount(t, b, { gross, lead, inv: { number }, userId: lead?.user_id ?? null, phoneNo: phone(b.customerPhone ?? lead?.phone) });
+        const fields = [lead?.id ?? null, lead?.user_id ?? null, ...readInvoice(b, lead, disc.discount), req.user.id, ...warranty, disc.code, disc.discount];
         const row = await t.get(`INSERT INTO invoices
           (number, lead_id, user_id, customer_name, customer_phone, customer_email, customer_address, customer_gstin, items, subtotal, gst_rate, gst_amount, total, notes, issued_by,
-           warranty, warranty_start, warranty_terms)
-          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING *`, await nextNumber(t), ...fields);
+           warranty, warranty_start, warranty_terms, coupon_code, discount)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING *`, number, ...fields);
         if (lead && lead.amount == null) await t.run('UPDATE leads SET amount = ? WHERE id = ?', row.total, lead.id);
         // The booking takes the invoice warranty when it has none, so the customer's warranty
         // wallet, one-tap claims and the QR certificate show it too.
@@ -156,19 +191,26 @@ router.put('/:id', ownerOnly, ah(async (req, res) => {
   const inv = await db.get('SELECT * FROM invoices WHERE id = ?', id);
   if (!inv) return res.status(404).json({ error: 'Invoice not found.' });
   const b = req.body || {};
-  const fields = readInvoice(b);
+  readInvoice(b); // validate first
+  const gross = grossOf(b);
+  const lead0 = inv.lead_id ? await db.get('SELECT coupon_code, user_id FROM leads WHERE id = ?', inv.lead_id) : null;
   const status = b.status === undefined ? inv.status : oneOf(b.status, STATUSES, 'status');
   const issuedOn = readIssuedOn(b.issuedOn);
   const lead = inv.lead_id ? await db.get('SELECT completed_at FROM leads WHERE id = ?', inv.lead_id) : null;
   const warranty = readWarranty(b, lead, inv.warranty_start || issuedOn || istDayOf(inv.issued_at));
   const row = await db.tx(async (t) => {
+    // A code redeemed on this invoice earlier and now removed or replaced is given back.
+    if (inv.coupon_code && normaliseCode(b.couponCode) !== inv.coupon_code) await releaseCoupon(t, 'invoice', inv.number);
+    const disc = await resolveDiscount(t, b, { gross, lead: lead0, inv, userId: inv.user_id, phoneNo: phone(b.customerPhone) });
+    const fields = [...readInvoice(b, null, disc.discount)];
     const r = await t.get(`UPDATE invoices SET customer_name = ?, customer_phone = ?, customer_email = ?, customer_address = ?, customer_gstin = ?,
         items = ?, subtotal = ?, gst_rate = ?, gst_amount = ?, total = ?, notes = ?,
+        coupon_code = ?, discount = ?,
         warranty = ?, warranty_start = ?, warranty_terms = ?,
         status = ?, paid_at = CASE WHEN ?::text = 'paid' THEN COALESCE(paid_at, ${NOW}) ELSE NULL END,
         issued_at = CASE WHEN ?::date IS NULL THEN issued_at
           ELSE ((?::date + (issued_at AT TIME ZONE 'utc' AT TIME ZONE 'Asia/Kolkata')::time) AT TIME ZONE 'Asia/Kolkata') AT TIME ZONE 'utc' END
-      WHERE id = ? RETURNING *`, ...fields, ...warranty, status, status, issuedOn, issuedOn, id);
+      WHERE id = ? RETURNING *`, ...fields, disc.code, disc.discount, ...warranty, status, status, issuedOn, issuedOn, id);
     // Keep the booking amount and warranty in step when they were taken from this invoice.
     if (inv.lead_id) await t.run('UPDATE leads SET amount = ? WHERE id = ? AND amount = ?', r.total, inv.lead_id, inv.total);
     if (inv.lead_id && r.warranty) await t.run('UPDATE leads SET warranty = ? WHERE id = ? AND (warranty IS NULL OR warranty = ?)', r.warranty, inv.lead_id, inv.warranty || '');
@@ -188,6 +230,7 @@ router.delete('/:id', ownerOnly, ah(async (req, res) => {
   if (!inv) return res.status(404).json({ error: 'Invoice not found.' });
   await db.tx(async (t) => {
     await rememberNumber(t, inv.number);
+    await releaseCoupon(t, 'invoice', inv.number);
     await t.run('DELETE FROM invoices WHERE id = ?', id);
   });
   audit(req, 'invoice.delete', 'invoice', inv.number, { total: inv.total, status: inv.status, customer: inv.customer_name });

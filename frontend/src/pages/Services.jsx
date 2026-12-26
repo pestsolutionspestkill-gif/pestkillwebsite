@@ -217,7 +217,7 @@ const Services = () => {
           </div>
           <p className="amc-custom">
             Customised AMC with a written quotation: {AMC.filter((a) => !a.price).map((a) => a.name).join(' · ')}.{' '}
-            <Link to="/pricing#amc">See the full rate list →</Link>
+            <Link to="/home-amc-plans">Home AMC plans</Link> · <Link to="/pricing#amc">Full rate list</Link>
           </p>
         </div>
       </section>

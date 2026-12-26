@@ -115,7 +115,7 @@ const Orders = () => {
           {data.map((o) => (
             <article key={o.id} className="dash-card column">
               <div className="dash-card-row">
-                <div><span className="dash-ref">Order #{o.id} · {fmt(o.created_at)}</span><h3>₹{Number(o.total).toLocaleString('en-IN', { maximumFractionDigits: 2 })} <small className="dash-muted">· {o.item_count || o.items?.length} items</small></h3></div>
+                <div><span className="dash-ref">Order #{o.id} · {fmt(o.created_at)}</span><h3>₹{Number(o.total).toLocaleString('en-IN', { maximumFractionDigits: 2 })} <small className="dash-muted">· {o.item_count || o.items?.length} items{o.coupon_code ? ` · coupon ${o.coupon_code}` : ''}</small></h3></div>
                 <Badge value={o.status} />
               </div>
               {o.items?.length > 0 && (

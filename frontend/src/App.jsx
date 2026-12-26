@@ -16,6 +16,7 @@ const PestDetail = lazy(() => import('./pages/PestDetail'));
 const Business = lazy(() => import('./pages/Business'));
 const BusinessQuote = lazy(() => import('./pages/BusinessQuote'));
 const AmcPlans = lazy(() => import('./pages/AmcPlans'));
+const HomeAmc = lazy(() => import('./pages/HomeAmc'));
 const SampleReports = lazy(() => import('./pages/SampleReports'));
 const JaipurCommercial = lazy(() => import('./pages/JaipurCommercial'));
 const SectorPage = lazy(() => import('./pages/SectorPage'));
@@ -113,6 +114,7 @@ function App() {
           <Route path="/business" element={<Business />} />
           <Route path="/business/quote" element={<BusinessQuote />} />
           <Route path="/business/amc-plans" element={<AmcPlans />} />
+          <Route path="/home-amc-plans" element={<HomeAmc />} />
           <Route path="/business/sample-reports" element={<SampleReports />} />
           <Route path="/business/:slug" element={<SectorPage />} />
           <Route path="/commercial-pest-control-jaipur" element={<JaipurCommercial />} />

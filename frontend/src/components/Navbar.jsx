@@ -28,7 +28,7 @@ const companyLinks = [
 ];
 
 const MENUS = [
-  { id: 'services', label: 'Services', match: ['/services', '/pricing', '/termite-control', '/cockroach-control', '/bed-bug-treatment', '/rodent-control'] },
+  { id: 'services', label: 'Services', match: ['/services', '/pricing', '/home-amc-plans', '/termite-control', '/cockroach-control', '/bed-bug-treatment', '/rodent-control'] },
   { id: 'business', label: 'For Business', match: ['/business', '/integrated-pest-management', '/wood-borer-treatment'] },
   { id: 'pests', label: 'Pest Library', match: ['/pests', '/pest-identifier', '/knowledge'] },
   { id: 'company', label: 'Company', match: ['/about', '/locations', '/careers', '/blog', '/contact'] },
@@ -52,7 +52,8 @@ const ServicesPanel = () => (
       <p>See starting prices, pick a slot and get a confirmation call.</p>
       <Link to="/book" className="btn btn-primary btn-sm">Book now <ArrowRight size={14} /></Link>
       <Link to="/pricing" className="mega-more">Rate list 2026–27 <ArrowRight size={14} /></Link>
-      <Link to="/services" className="mega-more">All services & AMC plans <ArrowRight size={14} /></Link>
+      <Link to="/home-amc-plans" className="mega-more">Home AMC plans <ArrowRight size={14} /></Link>
+      <Link to="/services" className="mega-more">All services <ArrowRight size={14} /></Link>
     </div>
   </div>
 );

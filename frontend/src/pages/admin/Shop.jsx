@@ -552,6 +552,7 @@ This cannot be undone.${order.status !== 'cancelled' ? ' Stock will be returned.
           {order.items.map((i) => (
             <li key={`${i.product_id}-${i.pack_size}`}><span><strong>{i.brand} {i.name}</strong> · {i.pack_size}<small>{rupees(i.price)} × {i.quantity}</small></span><strong>{rupees(i.price * i.quantity)}</strong></li>
           ))}
+          {order.discount > 0 && <li><span>Coupon {order.coupon_code}</span><strong>− {rupees(order.discount)}</strong></li>}
           <li className="total"><span>Total (incl. taxes)</span><strong>{rupees(order.total)}</strong></li>
         </ul>
         <dl className="detail-list">
@@ -607,7 +608,7 @@ export const ShopOrders = ({ notify }) => {
                 <td className="nowrap"><strong>#{o.id}</strong><small>{fmtDate(o.created_at)}</small></td>
                 <td><strong>{o.firm_name || o.user_name}</strong><small>{o.city} · {o.phone}</small></td>
                 <td className="clip">{o.items.map((i) => `${i.name} ${i.pack_size} ×${i.quantity}`).join(', ')}</td>
-                <td className="nowrap"><strong>{rupees(o.total)}</strong></td>
+                <td className="nowrap"><strong>{rupees(o.total)}</strong>{o.coupon_code && <small className="adm-muted"> · {o.coupon_code}</small>}</td>
                 <td className="nowrap">{PAYMENT_LABELS[o.payment_method] || '—'}<small>{o.payment_status === 'paid' ? 'Paid' : 'Unpaid'}</small></td>
                 <td><Badge value={o.status} /></td>
               </tr>

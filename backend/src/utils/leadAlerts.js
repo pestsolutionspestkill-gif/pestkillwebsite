@@ -38,6 +38,7 @@ export const leadLines = (lead) => {
     ['Property', lead.property],
     ['Date', [lead.preferred_date, lead.preferred_slot].filter(Boolean).join(', ')],
     ['Estimate', lead.estimate],
+    ['Coupon', lead.coupon_code],
     ['Address', [lead.address, lead.city].filter(Boolean).join(', ')],
     ['Message', clean(lead.message, 500)],
     ['From page', lead.source],

@@ -8,6 +8,9 @@ import {
 } from '../data/pricing';
 import { PRICE_FAQS } from '../data/serviceGuides';
 import { GuideTable, FaqList, AreaLinks } from '../components/ServiceGuide';
+import RateCalculator from '../components/RateCalculator';
+import OfferStrip from '../components/OfferStrip';
+import { HOME_AMC_PATH } from '../data/homeAmc';
 import './Pricing.css';
 
 const SECTIONS = [
@@ -50,7 +53,9 @@ const Pricing = () => {
         </div>
       </section>
 
+      <OfferStrip />
       <div className="container rl-body">
+        <RateCalculator />
         {/* Residential */}
         <section className="rl-card">
           <Head id="residential" icon={Home} title="Residential pest control" text="Per home, by size. Larger homes and villas are quoted after inspection." />
@@ -124,6 +129,7 @@ const Pricing = () => {
               </article>
             ))}
           </div>
+          <p className="rl-amc-links"><Link to={HOME_AMC_PATH}>AMC for homes</Link> · <Link to="/business/amc-plans">AMC for businesses</Link></p>
           <ul className="rl-custom">
             {AMC.filter((a) => !a.price).map((a) => <li key={a.key}><strong>{a.name}</strong><span>{a.frequency} · written quotation</span></li>)}
           </ul>

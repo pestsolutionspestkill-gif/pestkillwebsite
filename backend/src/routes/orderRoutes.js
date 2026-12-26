@@ -4,6 +4,7 @@ import db, { audit, NOW } from '../db.js';
 import { auth, requirePermission, ownerOnly, can, ah } from '../middleware/rbac.js';
 import { str, phone, oneOf, intId, ValidationError } from '../utils/validate.js';
 import { isApprovedBuyer, bestPrice, refCols } from './productRoutes.js';
+import { redeemCoupon, releaseCoupon, normaliseCode } from './couponRoutes.js';
 
 const router = express.Router();
 const STATUSES = ['pending', 'confirmed', 'processing', 'shipped', 'delivered', 'cancelled'];
@@ -38,6 +39,7 @@ router.post('/', auth, ah(async (req, res) => {
   const mobile = phone(req.body.phone || req.user.phone);
   const paymentMethod = oneOf(req.body.paymentMethod || 'cod', PAYMENT, 'payment method');
   const notes = str(req.body.notes, { field: 'Notes', max: 500 });
+  const couponCode = normaliseCode(req.body.couponCode) || null;
 
   // Merge repeated products and lock rows in id order (prevents deadlocks between concurrent orders).
   const qtyById = new Map();
@@ -65,9 +67,21 @@ router.post('/', auth, ah(async (req, res) => {
       count += qty;
       lines.push({ p, qty, price });
     }
-    const row = await t.get(`INSERT INTO orders (user_id, total, status, address, phone, city, pincode, firm_name, gstin, payment_method, notes, item_count, updated_at)
-      VALUES (?, ?, 'pending', ?, ?, ?, ?, ?, ?, ?, ?, ?, ${NOW}) RETURNING *`,
-    req.user.id, round2(subtotal), address, mobile, city, pincode, buyer?.firm_name, buyer?.gstin, paymentMethod, notes, count);
+    subtotal = round2(subtotal);
+    // Coupon: checked again here with the coupon row locked, so limits hold under concurrent orders.
+    let discount = null;
+    let coupon = null;
+    let useId = null;
+    if (couponCode) {
+      const r = await redeemCoupon(t, couponCode, { scope: 'shop', amount: subtotal, phone: mobile, userId: req.user.id, kind: 'order', refId: null });
+      discount = r.discount;
+      coupon = r.coupon;
+      useId = r.useId;
+    }
+    const row = await t.get(`INSERT INTO orders (user_id, total, status, address, phone, city, pincode, firm_name, gstin, payment_method, notes, item_count, coupon_code, discount, updated_at)
+      VALUES (?, ?, 'pending', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ${NOW}) RETURNING *`,
+    req.user.id, round2(subtotal - (discount || 0)), address, mobile, city, pincode, buyer?.firm_name, buyer?.gstin, paymentMethod, notes, count, coupon?.code || null, discount);
+    if (useId) await t.run('UPDATE coupon_uses SET ref_id = ? WHERE id = ?', String(row.id), useId);
     for (const { p, qty, price } of lines) {
       await t.run('INSERT INTO order_items (order_id, product_id, quantity, price, product_name, brand, pack_size) VALUES (?, ?, ?, ?, ?, ?, ?)',
         row.id, p.id, qty, price, p.name, p.brand, p.pack_size);
@@ -75,12 +89,12 @@ router.post('/', auth, ah(async (req, res) => {
     }
     return row;
   });
-  audit(req, 'order.create', 'order', order.id, { total: order.total });
+  audit(req, 'order.create', 'order', order.id, { total: order.total, coupon: order.coupon_code || undefined, discount: order.discount || undefined });
   const full = (await withItems([order]))[0];
   res.status(201).json(full);
   notifyOwner({
     type: 'order', ref: `Order #${order.id}`, name: order.firm_name || req.user.name, phone: order.phone, email: req.user.email,
-    estimate: `Rs ${order.total} (${order.item_count} items, ${order.payment_method})`, address: [order.address, order.pincode].filter(Boolean).join(' '), city: order.city,
+    estimate: `Rs ${order.total} (${order.item_count} items, ${order.payment_method})${order.coupon_code ? `, coupon ${order.coupon_code} -Rs ${order.discount}` : ''}`, address: [order.address, order.pincode].filter(Boolean).join(' '), city: order.city,
     message: [(full.items || []).map((i) => `${i.quantity} x ${i.product_name}${i.pack_size ? ` ${i.pack_size}` : ''}`).join('; '), order.notes].filter(Boolean).join(' | '),
   });
 }));
@@ -116,6 +130,7 @@ const setStatus = async (orderId, status, adminNote) => db.tx(async (t) => {
   if (status === 'cancelled' && o.status !== 'cancelled') {
     const lines = await t.all('SELECT product_id, quantity FROM order_items WHERE order_id = ?', orderId);
     for (const l of lines) await t.run('UPDATE products SET stock = stock + ? WHERE id = ? AND stock IS NOT NULL', l.quantity, l.product_id);
+    await releaseCoupon(t, 'order', orderId);
   }
   return t.get(`UPDATE orders SET status = ?, admin_note = COALESCE(?, admin_note), updated_at = ${NOW} WHERE id = ? RETURNING *`, status, adminNote, orderId);
 });
@@ -205,7 +220,9 @@ router.put('/:id', ownerOnly, ah(async (req, res) => {
       if (!w) await t.run('DELETE FROM order_items WHERE order_id = ? AND product_id = ?', id, l.product_id);
       else await t.run('UPDATE order_items SET quantity = ?, price = ? WHERE order_id = ? AND product_id = ?', w.qty, w.price, id, l.product_id);
     }
-    const total = round2([...wanted.values()].reduce((s, w) => s + w.qty * w.price, 0));
+    // A coupon discount given at checkout stays on the order (never more than the new line total).
+    const lineTotal = round2([...wanted.values()].reduce((s, w) => s + w.qty * w.price, 0));
+    const total = round2(Math.max(0, lineTotal - (Number(o.discount) || 0)));
     const count = [...wanted.values()].reduce((s, w) => s + w.qty, 0);
     const row = await t.get(`UPDATE orders SET address = ?, city = ?, pincode = ?, phone = ?, payment_method = ?, notes = ?, admin_note = ?,
         total = ?, item_count = ?, updated_at = ${NOW} WHERE id = ? RETURNING *`,
@@ -228,6 +245,7 @@ router.delete('/:id', ownerOnly, ah(async (req, res) => {
       const lines = await t.all('SELECT product_id, quantity FROM order_items WHERE order_id = ? ORDER BY product_id', id);
       for (const l of lines) await t.run('UPDATE products SET stock = stock + ? WHERE id = ? AND stock IS NOT NULL', l.quantity, l.product_id);
     }
+    if (row.status !== 'cancelled') await releaseCoupon(t, 'order', id);
     await t.run('DELETE FROM order_items WHERE order_id = ?', id);
     await t.run('DELETE FROM orders WHERE id = ?', id);
     return row;

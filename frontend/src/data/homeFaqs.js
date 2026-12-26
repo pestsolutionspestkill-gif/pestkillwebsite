@@ -12,7 +12,7 @@ export const HOME_FAQS = [
   { q: 'I am building a new house. What should I do for termites?', a: 'Choose pre-construction treatment, ideally our porous pipe system. It is installed before flooring and can be recharged from outside later without drilling.' },
   { q: 'How long does termite treatment last?', a: 'It depends on the product, soil, construction and later disturbance of the treated soil. Our termite treatment carries a 3-year warranty, written on your quotation with its conditions. The porous pipe system can be recharged later without drilling.' },
   { q: 'What warranty do you give?', a: WARRANTY_SUMMARY },
-  { q: 'Do you offer annual maintenance contracts?', a: 'Yes. Homes, offices, hotels and restaurants can choose scheduled AMC visits with free re-treatment within the contract period.' },
+  { q: 'Do you offer annual maintenance contracts?', a: 'Yes. Plans for homes and businesses start from ₹3,500 a year + GST with 3 or 4 scheduled visits, and a visit for any complaint is free during the contract year.' },
   { q: 'How quickly can you visit?', a: 'Our teams are dispatched from Jaipur. Visits in and around Jaipur are the easiest to schedule; other locations are planned by distance and team availability. We confirm the date with you on a call before anything is booked.' },
   { q: 'पेस्ट कंट्रोल सर्विस का चार्ज कितना है?', a: `जयपुर में घर का पेस्ट कंट्रोल ${homeRateLine.replace(', plus GST', '')} (GST अलग)। कॉकरोच ${from('cockroach')} से, खटमल ${from('bedbug')} से और दीमक ₹${RATES.termitePost.min}–${RATES.termitePost.max} प्रति वर्ग फुट। निरीक्षण जयपुर में मुफ़्त है।` },
 ];

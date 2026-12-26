@@ -222,6 +222,9 @@
 .inv-amount { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
 .inv-items .link-btn { align-self: flex-start; margin-top: 4px; }
 .inv-bottom { display: grid; grid-template-columns: 1fr 280px; gap: 20px; align-items: start; }
+.inv-side { display: grid; gap: 12px; }
+.inv-discount { display: grid; gap: 8px; }
+.inv-discount label { display: grid; gap: 4px; font-size: 0.875rem; }
 .inv-totals { padding: 16px 16px; background: var(--surface); border-radius: var(--radius-md); }
 .inv-totals > div { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; font-size: 0.875rem; font-variant-numeric: tabular-nums; }
 .inv-totals dt { display: flex; align-items: center; gap: 8px; color: var(--ink-soft); }

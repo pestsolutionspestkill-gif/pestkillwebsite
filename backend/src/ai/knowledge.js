@@ -20,6 +20,7 @@ const SERVICE_PAGES = [
   ['Mosquito control', '/services/mosquito-control', 'mosquito machhar dengue fogging larvicide'],
   ['Fly control', '/services/fly-control', 'fly flies makkhi'],
   ['Lizard control', '/services/lizard-control', 'lizard chipkali'],
+  ['Home AMC plans: yearly pest control for homes', '/home-amc-plans', 'amc home yearly plan annual contract ghar saal'],
   ['Rate list 2026-27: all prices (homes, anti-termite, commercial, specialised, AMC)', '/pricing', 'price rate list cost kitna charges amc'],
   ['Book a service online', '/book', 'book booking appointment schedule visit'],
   ['PCO buyer account (licensed operators)', '/pco-account', 'pco licence buyer verification trade price'],

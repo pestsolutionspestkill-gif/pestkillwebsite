@@ -12,6 +12,7 @@ import businessConfig from '../data/businessConfig';
 import { services, pests, sectors, getService, getPest, getSector, RATES } from '../data/catalog';
 import { RESIDENTIAL, RATE_LIST_YEAR, residentialRate, AMC } from '../data/pricing';
 import { JAIPUR_COMMERCIAL, getJaipurCommercial, commercialPath, commercialFaqs, rateLinesFor, AMC_FAQS, HUB_FAQS, COMMERCIAL_HUB_PATH, QUOTE_PATH, AMC_PATH, SAMPLES_PATH } from '../data/commercial';
+import { HOME_AMC_PATH, HOME_AMC_FAQS } from '../data/homeAmc';
 import { extraServices } from '../data/extraServices';
 import { CITIES, REGIONS, getCity, cityPath, cityFaqs } from '../data/rajasthan';
 import { JAIPUR_AREAS, getJaipurArea, jaipurAreaPath, areaFaqs } from '../data/jaipurAreas';
@@ -274,6 +275,12 @@ const STATIC = {
     description: `Annual pest control contracts (AMC) for businesses from ${amcFrom} per year + GST: 3 or 4 scheduled visits, a service report every visit and audit-ready records. Free site survey.`,
     crumbs: [{ name: 'For business', path: '/business' }, { name: 'AMC plans', path: AMC_PATH }],
     schema: [faqPage(AMC_FAQS)],
+  },
+  [HOME_AMC_PATH]: {
+    title: `Home Pest Control AMC: Yearly Plans from ${amcFrom} | PestKill`,
+    description: `Yearly pest control plans for homes from ${amcFrom} + GST: 3 or 4 visits a year, bed bug cover in Standard and Premium, and a free visit for any complaint.`,
+    crumbs: [{ name: 'Services', path: '/services' }, { name: 'Home AMC plans', path: HOME_AMC_PATH }],
+    schema: [faqPage(HOME_AMC_FAQS)],
   },
   [SAMPLES_PATH]: {
     title: 'Sample Pest Control Service Report & Audit Records | PestKill',
@@ -580,7 +587,7 @@ export const SERVER_RENDERED_PATHS = SHOP_LANDING_PATHS;
 /** Pages the sitemap should rank higher. */
 export const sitemapPriority = (path) => {
   if (path === '/') return '1.0';
-  if (path.startsWith('/pest-control/') || path.startsWith(COMMERCIAL_HUB_PATH) || ['/pricing', '/services/bird-control', '/termite-control', '/cockroach-control', '/bed-bug-treatment', '/rodent-control', '/services/anti-termite-piping', '/book', '/locations'].includes(path)) return '0.9';
+  if (path.startsWith('/pest-control/') || path.startsWith(COMMERCIAL_HUB_PATH) || ['/pricing', HOME_AMC_PATH, '/services/bird-control', '/termite-control', '/cockroach-control', '/bed-bug-treatment', '/rodent-control', '/services/anti-termite-piping', '/book', '/locations'].includes(path)) return '0.9';
   if (path.startsWith('/services') || path.startsWith('/business') || path.startsWith('/shop/pest/') || path.startsWith('/shop/brand/')) return '0.8';
   return '0.6';
 };

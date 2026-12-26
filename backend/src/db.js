@@ -703,6 +703,45 @@ const SCHEMA = `
     UNIQUE (user_id, day)
   );
   CREATE INDEX IF NOT EXISTS idx_attendance_day ON attendance(day);
+
+  -- Coupon / offer codes (Admin → Coupons). Code is stored upper case. Dates are Indian calendar days.
+  CREATE TABLE IF NOT EXISTS coupons (
+    id SERIAL PRIMARY KEY,
+    code TEXT UNIQUE NOT NULL,
+    title TEXT,
+    description TEXT,
+    kind TEXT NOT NULL DEFAULT 'percent',
+    value DOUBLE PRECISION NOT NULL,
+    applies_to TEXT NOT NULL DEFAULT 'all',
+    min_amount DOUBLE PRECISION,
+    max_discount DOUBLE PRECISION,
+    starts_on TEXT,
+    ends_on TEXT,
+    usage_limit INTEGER,
+    per_phone_limit INTEGER,
+    used_count INTEGER NOT NULL DEFAULT 0,
+    is_active INTEGER NOT NULL DEFAULT 1,
+    show_on_site INTEGER NOT NULL DEFAULT 0,
+    created_by INTEGER REFERENCES users(id) ON DELETE SET NULL,
+    created_at TIMESTAMP DEFAULT ${NOW},
+    updated_at TIMESTAMP DEFAULT ${NOW}
+  );
+  CREATE TABLE IF NOT EXISTS coupon_uses (
+    id SERIAL PRIMARY KEY,
+    coupon_id INTEGER NOT NULL REFERENCES coupons(id) ON DELETE CASCADE,
+    kind TEXT NOT NULL,
+    ref_id TEXT,
+    user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
+    phone TEXT,
+    discount DOUBLE PRECISION,
+    created_at TIMESTAMP DEFAULT ${NOW}
+  );
+  CREATE INDEX IF NOT EXISTS idx_coupon_uses_coupon ON coupon_uses(coupon_id);
+  ALTER TABLE orders ADD COLUMN IF NOT EXISTS coupon_code TEXT;
+  ALTER TABLE orders ADD COLUMN IF NOT EXISTS discount DOUBLE PRECISION;
+  ALTER TABLE leads ADD COLUMN IF NOT EXISTS coupon_code TEXT;
+  ALTER TABLE invoices ADD COLUMN IF NOT EXISTS coupon_code TEXT;
+  ALTER TABLE invoices ADD COLUMN IF NOT EXISTS discount DOUBLE PRECISION;
 `;
 
 // Two-way sync with the PestKill Super app: every synced row has updated_at (set by a trigger on each
@@ -1176,6 +1215,7 @@ export const PERMISSIONS = [
   { key: 'complaints.manage', group: 'Support', label: 'Manage complaints', description: 'View and respond to complaints' },
   { key: 'careers.manage', group: 'Support', label: 'Job applications', description: 'View and update job applications' },
   { key: 'invoices.manage', group: 'Billing', label: 'Invoices & certificates', description: 'Create invoices, mark payments, issue certificates' },
+  { key: 'offers.manage', group: 'Billing', label: 'Coupons & offers', description: 'Create, edit and expire coupon codes' },
   { key: 'users.view', group: 'Customers', label: 'View customers', description: 'See client accounts' },
   { key: 'users.create', group: 'Customers', label: 'Create customers', description: 'Create client accounts' },
   { key: 'users.edit', group: 'Customers', label: 'Edit customers', description: 'Edit or suspend client accounts' },

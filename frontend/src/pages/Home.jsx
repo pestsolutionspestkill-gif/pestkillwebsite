@@ -16,6 +16,7 @@ import HomeShop from '../components/HomeShop';
 import StoreVisit from '../components/StoreVisit';
 import HomeBusiness from '../components/HomeBusiness';
 import WarrantyTerms from '../components/WarrantyTerms';
+import OfferStrip from '../components/OfferStrip';
 import ClientList from '../components/ClientList';
 import ReportSheet from '../components/ReportSheet';
 import { AreaLinks } from '../components/ServiceGuide';
@@ -89,6 +90,7 @@ const Home = () => {
         </div>
       </section>
 
+      <OfferStrip />
       <ClientList />
 
       {/* SERVICES */}

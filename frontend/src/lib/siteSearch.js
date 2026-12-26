@@ -54,7 +54,8 @@ export const INDEX = [
   ...[
     ['Rate list 2026–27', 'Prices for homes, termites, offices and AMC', '/pricing', 'price prices rate rates charges cost kitna kharcha daam dam 1bhk 2bhk 3bhk चार्ज कीमत रेट'],
     ['Book Online', 'Schedule a treatment', '/book', 'booking appointment visit inspection'],
-    ['AMC plans', 'Yearly contracts: 3 or 4 visits a year', '/business/amc-plans', 'amc annual contract yearly maintenance saalana'],
+    ['Home AMC plans', 'Yearly pest control for homes', '/home-amc-plans', 'amc home ghar annual yearly plan saalana flat apartment villa'],
+    ['Business AMC plans', 'Yearly contracts: 3 or 4 visits a year', '/business/amc-plans', 'amc annual contract yearly maintenance saalana'],
     ['PCO Shop', 'Professional chemicals at MRP', '/shop', 'shop buy chemical chemicals dawa dawai medicine product products दवा'],
     ['Dose calculator', 'How much product for your area', '/shop/dose-calculator', 'dose dosage calculator'],
     ['Datasheets & MSDS', 'TDS, MSDS and product labels', '/shop/library', 'msds sds datasheet label'],

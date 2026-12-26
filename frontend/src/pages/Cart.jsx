@@ -8,6 +8,7 @@ import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
 import { useBuyer } from '../hooks/useBuyer';
 import PackShot from '../components/PackShot';
+import CouponField from '../components/CouponField';
 import { BuyerBanner } from './Shop';
 import { priceInfo, rupees, PAYMENT_LABELS } from '../lib/shop';
 import './Shop.css';
@@ -23,6 +24,7 @@ const Cart = () => {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [placed, setPlaced] = useState(null);
+  const [coupon, setCoupon] = useState(null);
 
   const ids = lines.map((l) => l.id).sort((a, b) => a - b).join(',');
   useEffect(() => {
@@ -48,12 +50,25 @@ const Cart = () => {
   const total = rows.reduce((s, r) => s + (r.info.onRequest ? 0 : r.info.pay * r.qty), 0);
   const mrpTotal = rows.reduce((s, r) => s + (r.info.onRequest ? 0 : (r.info.mrp ?? r.info.pay) * r.qty), 0);
   const count = rows.reduce((s, r) => s + r.qty, 0);
+  const couponOff = coupon?.discount || 0;
+  const payable = Math.max(0, Math.round((total - couponOff) * 100) / 100);
+
+  // The coupon discount depends on the cart total: check it again whenever the total changes.
+  const couponCode = coupon?.code;
+  useEffect(() => {
+    if (!couponCode) return undefined;
+    let live = true;
+    api('/coupons/check', { method: 'POST', body: { code: couponCode, scope: 'shop', amount: total } })
+      .then((r) => { if (live) setCoupon(r.valid ? { code: r.code, discount: r.discount, message: r.message } : null); if (live && !r.valid) setError(r.message); })
+      .catch(() => {});
+    return () => { live = false; };
+  }, [couponCode, total]);
 
   const placeOrder = async (e) => {
     e.preventDefault();
     setBusy(true); setError('');
     try {
-      const order = await api('/orders', { method: 'POST', body: { ...form, items: rows.map((r) => ({ productId: r.p.id, quantity: r.qty })) } });
+      const order = await api('/orders', { method: 'POST', body: { ...form, couponCode: coupon?.code, items: rows.map((r) => ({ productId: r.p.id, quantity: r.qty })) } });
       setPlaced(order);
       clear();
       window.scrollTo({ top: 0 });
@@ -124,7 +139,8 @@ const Cart = () => {
                 <div><dt>Items ({count})</dt><dd>{rupees(mrpTotal)}</dd></div>
                 {mrpTotal > total && <div className="save"><dt>Discount</dt><dd>− {rupees(mrpTotal - total)}</dd></div>}
                 <div><dt>Delivery</dt><dd>Confirmed on call</dd></div>
-                <div className="grand"><dt>Total</dt><dd>{rupees(total)}</dd></div>
+                {coupon && <div className="save"><dt>Coupon {coupon.code}</dt><dd>− {rupees(couponOff)}</dd></div>}
+                <div className="grand"><dt>Total</dt><dd>{rupees(payable)}</dd></div>
               </dl>
               <p className="cart-tax">MRP is inclusive of all taxes.</p>
               {!(user && approved) && <div className="cart-delivery"><DeliveryCheck compact title="Check delivery to your PIN code" /></div>}
@@ -153,8 +169,9 @@ const Cart = () => {
                     ))}
                   </fieldset>
                   <label>Note for us <small>(optional)</small><input value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} placeholder="Delivery timing, landmark…" /></label>
+                  <CouponField scope="shop" amount={total} applied={coupon} onApplied={(c) => { setCoupon(c); setError(''); }} />
                   {error && <p className="form-error">{error}</p>}
-                  <button type="submit" className="btn btn-primary btn-block" disabled={busy || blocked.length > 0}>{busy ? 'Placing order…' : `Place order · ${rupees(total)}`}</button>
+                  <button type="submit" className="btn btn-primary btn-block" disabled={busy || blocked.length > 0}>{busy ? 'Placing order…' : `Place order · ${rupees(payable)}`}</button>
                   <p className="cart-tax">We confirm every order by phone before dispatch.</p>
                   <LicenceLine kind="sale" />
                 </form>

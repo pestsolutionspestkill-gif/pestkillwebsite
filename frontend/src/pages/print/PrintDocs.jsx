@@ -117,7 +117,9 @@ export const PrintInvoice = () => {
             <section className="doc-sum">
               <p className="doc-words"><span>Amount in words</span>{inWords(inv.total)}</p>
               <dl>
-                <div><dt>Subtotal</dt><dd>{inr(inv.subtotal)}</dd></div>
+                {inv.discount > 0 && <div><dt>Amount</dt><dd>{inr(inv.subtotal + inv.discount)}</dd></div>}
+                {inv.discount > 0 && <div><dt>Discount{inv.coupon_code ? ` (coupon ${inv.coupon_code})` : ''}</dt><dd>− {inr(inv.discount)}</dd></div>}
+                <div><dt>{inv.discount > 0 ? 'Taxable value' : 'Subtotal'}</dt><dd>{inr(inv.subtotal)}</dd></div>
                 {inv.gst_rate > 0 && <div><dt>CGST @ {half}%</dt><dd>{inr(inv.gst_amount / 2)}</dd></div>}
                 {inv.gst_rate > 0 && <div><dt>SGST @ {half}%</dt><dd>{inr(inv.gst_amount / 2)}</dd></div>}
                 <div className="grand"><dt>Total</dt><dd>{inr(inv.total)}</dd></div>

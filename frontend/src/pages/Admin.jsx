@@ -3,7 +3,7 @@ import { Link, Navigate, useLocation } from 'react-router-dom';
 import {
   LayoutDashboard, CalendarCheck, MessageSquareWarning, Briefcase, Users, UserCog, KeyRound, ScrollText,
   LogOut, Search, X, Phone, MessageCircle, Mail, MapPin, RefreshCw, Trash2, Plus, Lock, ShieldCheck, CheckCircle,
-  BarChart3, CalendarDays, Wrench, ReceiptText, Award, Package, ShoppingBag, Store, RotateCcw, FileText, Tags, BadgeCheck, BookOpen, IndianRupee, Download, Sparkles, UserCheck, Truck, Menu, Globe } from 'lucide-react';
+  BarChart3, CalendarDays, Wrench, ReceiptText, Award, Package, ShoppingBag, Store, RotateCcw, FileText, Tags, BadgeCheck, BookOpen, IndianRupee, Download, Sparkles, UserCheck, Truck, Menu, Globe, BadgePercent } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { api, waLink, reviewRequestLink } from '../lib/api';
 import { fmtDate, fmtDay, parseDate, label, STATUS_TONE, LEAD_STATUSES, Badge, useLoad, State, downloadCsv, csvName, useCellLabels } from './admin/shared';
@@ -14,6 +14,7 @@ import AttendanceAdmin from './admin/Attendance';
 import Schedule from './admin/Schedule';
 import MyJobs from './admin/MyJobs';
 import Invoices from './admin/Invoices';
+import Coupons from './admin/Coupons';
 import { ShopProducts, ShopOrders, Buyers } from './admin/Shop';
 import Claims from './admin/Claims';
 import { DocumentsAdmin, CatalogueAdmin } from './admin/Technical';
@@ -123,10 +124,10 @@ const Bookings = ({ notify, onInvoice }) => {
         </select>
         <button type="button" className="icon-btn" onClick={reload} aria-label="Refresh"><RefreshCw size={16} /></button>
         <button type="button" className="btn btn-outline btn-sm" disabled={!data?.length} onClick={() => downloadCsv(csvName('bookings'),
-          ['Ref', 'Type', 'Status', 'Name', 'Phone', 'Email', 'City', 'Address', 'Service', 'Property', 'Preferred date', 'Slot', 'Scheduled', 'Technician', 'Assigned to', 'Estimate', 'Amount', 'Area (sq ft)', 'Warranty', 'Completed', 'Received', 'Source'],
+          ['Ref', 'Type', 'Status', 'Name', 'Phone', 'Email', 'City', 'Address', 'Service', 'Property', 'Preferred date', 'Slot', 'Scheduled', 'Technician', 'Assigned to', 'Estimate', 'Amount', 'Area (sq ft)', 'Warranty', 'Completed', 'Received', 'Source', 'Coupon'],
           data.map((l) => [l.ref, label(l.type), label(l.status), l.name, l.phone, l.email, l.city, l.address, l.service, l.property, l.preferred_date, l.preferred_slot,
             l.scheduled_at ? fmtDate(l.scheduled_at) : '', l.technician_name, l.assigned_name, l.estimate, l.amount, l.area_sqft, l.warranty,
-            l.completed_at ? fmtDay(l.completed_at) : '', fmtDate(l.created_at), l.source]))}>
+            l.completed_at ? fmtDay(l.completed_at) : '', fmtDate(l.created_at), l.source, l.coupon_code || '']))}>
           <Download size={15} /> Export CSV
         </button>
       </div>
@@ -196,6 +197,7 @@ const LeadDrawer = ({ lead, staff, canAssign, canManage, canDelete, canInvoice, 
           <div><dt>Property</dt><dd>{lead.property || '—'}</dd></div>
           <div><dt>Preferred</dt><dd>{lead.preferred_date || '—'} {lead.preferred_slot && `· ${lead.preferred_slot}`}</dd></div>
           <div><dt>Estimate</dt><dd>{lead.estimate || '—'}</dd></div>
+          {lead.coupon_code && <div><dt>Coupon</dt><dd><strong>{lead.coupon_code}</strong> · apply on the invoice</dd></div>}
           <div><dt>Phone</dt><dd>{lead.phone}</dd></div>
           <div><dt>Address</dt><dd><MapPin size={13} /> {[lead.address, lead.city].filter(Boolean).join(', ') || '—'}</dd></div>
           {lead.message && <div><dt>Message</dt><dd className="pre">{lead.message}</dd></div>}
@@ -565,6 +567,7 @@ const Admin = () => {
     { id: 'attendance', label: 'Attendance & work', icon: UserCheck, show: can('reports.view') || can('services.assign') },
     { id: 'claims', label: 'Warranty claims', icon: RotateCcw, show: can('services.view') || can('services.assign') || can('services.manage') },
     { id: 'invoices', label: 'Invoices', icon: ReceiptText, show: can('invoices.manage') },
+    { id: 'coupons', label: 'Coupons & offers', icon: BadgePercent, show: can('offers.manage') },
     { id: 'orders', label: 'Shop orders', icon: ShoppingBag, show: can('orders.view') || can('orders.manage') },
     { id: 'products', label: 'Products', icon: Package, show: can('products.view') || can('products.edit') || can('inventory.manage') },
     { id: 'documents', label: 'Technical documents', icon: FileText, show: can('products.edit') },
@@ -691,6 +694,7 @@ const Admin = () => {
             {current.id === 'bookings' && <Bookings notify={notify} onInvoice={(l) => { setInvoiceLead(l); setActive('invoices'); }} />}
             {current.id === 'schedule' && <Schedule onOpen={() => setActive('bookings')} />}
             {current.id === 'invoices' && <Invoices notify={notify} prefillLead={invoiceLead} clearPrefill={() => setInvoiceLead(null)} />}
+            {current.id === 'coupons' && <Coupons notify={notify} />}
             {current.id === 'claims' && <Claims notify={notify} />}
             {current.id === 'orders' && <ShopOrders notify={notify} />}
             {current.id === 'products' && <ShopProducts notify={notify} />}

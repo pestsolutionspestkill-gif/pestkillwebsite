@@ -46,10 +46,12 @@ export const InvoiceForm = ({ lead, invoice, onClose, onCreated, onSaved, notify
     customerAddress: invoice.customer_address || '', customerGstin: invoice.customer_gstin || '', gstRate: invoice.gst_rate, notes: invoice.notes || '',
     status: invoice.status, issuedOn: istDay(invoice.issued_at),
     warranty: invoice.warranty || '', warrantyStart: invoice.warranty_start || '', warrantyTerms: invoice.warranty_terms || '',
+    couponCode: invoice.coupon_code || '', discount: invoice.coupon_code ? '' : (invoice.discount ?? ''),
   } : {
     customerName: lead?.name || '', customerPhone: lead?.phone || '', customerEmail: lead?.email || '',
     customerAddress: [lead?.address, lead?.city].filter(Boolean).join(', '), customerGstin: '', gstRate: 18, notes: '',
     warranty: lead?.warranty || '', warrantyStart: istDay(lead?.completed_at) || today(), warrantyTerms: lead?.warranty ? DEFAULT_WARRANTY_TERMS : '',
+    couponCode: lead?.coupon_code || '', discount: '',
   });
   const [preset, setPreset] = useState(presetOf(form.warranty));
   const days = warrantyDays(form.warranty);
@@ -64,7 +66,21 @@ export const InvoiceForm = ({ lead, invoice, onClose, onCreated, onSaved, notify
     : [lead ? { description: lead.service || 'Pest control service', qty: lead.area_sqft || 1, unit: lead.area_sqft ? 'sq.ft.' : 'nos', rate: lead.area_sqft ? '' : (lead.amount || '') } : { ...emptyItem }]);
   const [busy, setBusy] = useState(false);
 
-  const subtotal = items.reduce((s, i) => s + (Number(i.qty) || 0) * (Number(i.rate) || 0), 0);
+  const gross = items.reduce((s, i) => s + (Number(i.qty) || 0) * (Number(i.rate) || 0), 0);
+  // Coupon terms for the preview; the server works out the same discount when the invoice is saved.
+  const [couponInfo, setCouponInfo] = useState(null);
+  const code = String(form.couponCode || '').trim().toUpperCase();
+  useEffect(() => {
+    if (!code) { setCouponInfo(null); return undefined; }
+    let live = true;
+    const t = setTimeout(() => api(`/coupons/lookup/${encodeURIComponent(code)}`).then((c) => live && setCouponInfo(c)).catch(() => live && setCouponInfo({ missing: true })), 350);
+    return () => { live = false; clearTimeout(t); };
+  }, [code]);
+  const couponOff = couponInfo && !couponInfo.missing && !(couponInfo.min_amount != null && gross < couponInfo.min_amount)
+    ? Math.min(gross, couponInfo.max_discount != null ? Math.min(couponInfo.max_discount, couponInfo.kind === 'percent' ? gross * couponInfo.value / 100 : couponInfo.value) : (couponInfo.kind === 'percent' ? gross * couponInfo.value / 100 : couponInfo.value))
+    : 0;
+  const discount = code ? couponOff : Math.min(gross, Number(form.discount) || 0);
+  const subtotal = gross - discount;
   const gst = (subtotal * Number(form.gstRate)) / 100;
   const setItem = (i, k, v) => setItems((rows) => rows.map((r, idx) => (idx === i ? { ...r, [k]: v } : r)));
 
@@ -74,12 +90,12 @@ export const InvoiceForm = ({ lead, invoice, onClose, onCreated, onSaved, notify
     try {
       if (editing) {
         if (preset === 'custom' && form.warranty && !days) throw new Error('Write the warranty period with a number and unit, e.g. "18 months".');
-        const inv = await api(`/invoices/${invoice.id}`, { method: 'PUT', body: { ...form, gstRate: Number(form.gstRate), items } });
+        const inv = await api(`/invoices/${invoice.id}`, { method: 'PUT', body: { ...form, couponCode: code || null, discount: code ? null : form.discount, gstRate: Number(form.gstRate), items } });
         notify(`Invoice ${inv.number} updated`);
         onSaved(inv);
       } else {
         if (preset === 'custom' && form.warranty && !days) throw new Error('Write the warranty period with a number and unit, e.g. "18 months".');
-        const inv = await api('/invoices', { method: 'POST', body: { ...form, leadId: lead?.id, gstRate: Number(form.gstRate), items } });
+        const inv = await api('/invoices', { method: 'POST', body: { ...form, couponCode: code || null, discount: code ? null : form.discount, leadId: lead?.id, gstRate: Number(form.gstRate), items } });
         notify(`Invoice ${inv.number} created`);
         onCreated(inv);
       }
@@ -154,11 +170,21 @@ export const InvoiceForm = ({ lead, invoice, onClose, onCreated, onSaved, notify
 
           <div className="inv-bottom">
             <label>Notes<textarea rows="2" value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} placeholder="Payment details, other notes…" /></label>
+            <div className="inv-side">
+            <div className="inv-discount">
+              <label>Coupon code <small>(optional)</small><input value={form.couponCode} maxLength={30} onChange={(e) => setForm({ ...form, couponCode: e.target.value.toUpperCase() })} placeholder="e.g. WINTER10" /></label>
+              {!code && <label>Or discount ₹ <small>(optional)</small><input type="number" min="0" step="0.01" value={form.discount} onChange={(e) => setForm({ ...form, discount: e.target.value })} /></label>}
+              {code && couponInfo?.missing && <small className="form-error">No coupon with this code.</small>}
+              {code && couponInfo && !couponInfo.missing && <small className="adm-muted">{couponInfo.kind === 'percent' ? `${couponInfo.value}% off` : `₹${couponInfo.value} off`}{couponInfo.max_discount != null ? ` (max ₹${couponInfo.max_discount})` : ''}{couponInfo.min_amount != null ? ` · min ₹${couponInfo.min_amount}` : ''}{lead?.coupon_code === code ? ' · used on this booking' : ''}{couponInfo.status !== 'active' && lead?.coupon_code !== code && invoice?.coupon_code !== code ? ` · ${couponInfo.status.replace('_', ' ')}` : ''}</small>}
+            </div>
             <dl className="inv-totals">
-              <div><dt>Subtotal</dt><dd>{inr(subtotal)}</dd></div>
+              {discount > 0 && <div><dt>Amount</dt><dd>{inr(gross)}</dd></div>}
+              {discount > 0 && <div><dt>Discount{code ? ` (${code})` : ''}</dt><dd>− {inr(discount)}</dd></div>}
+              <div><dt>{discount > 0 ? 'Taxable value' : 'Subtotal'}</dt><dd>{inr(subtotal)}</dd></div>
               <div><dt>GST <select value={form.gstRate} onChange={(e) => setForm({ ...form, gstRate: e.target.value })}>{[18, 12, 5, 0].map((r) => <option key={r} value={r}>{r}%</option>)}{editing && ![18, 12, 5, 0].includes(Number(form.gstRate)) && <option value={form.gstRate}>{form.gstRate}%</option>}</select></dt><dd>{inr(gst)}</dd></div>
               <div className="grand"><dt>Total</dt><dd>{inr(subtotal + gst)}</dd></div>
             </dl>
+            </div>
           </div>
           <div className="drawer-foot">
             <button type="button" className="btn btn-outline btn-sm" onClick={onClose}>Cancel</button>
@@ -213,9 +239,9 @@ const Invoices = ({ notify, prefillLead, clearPrefill }) => {
         </select>
         <span className="toolbar-count">{inr(totals.all)} billed · {inr(totals.due)} due</span>
         <button type="button" className="btn btn-outline btn-sm" disabled={!data?.length} onClick={() => downloadCsv(csvName('invoices'),
-          ['Number', 'Issued', 'Status', 'Paid on', 'Customer', 'Phone', 'Email', 'GSTIN', 'Address', 'Subtotal', 'GST %', 'GST amount', 'Total', 'Items', 'Warranty', 'Warranty from', 'Warranty till', 'Notes'],
+          ['Number', 'Issued', 'Status', 'Paid on', 'Customer', 'Phone', 'Email', 'GSTIN', 'Address', 'Coupon', 'Discount', 'Subtotal', 'GST %', 'GST amount', 'Total', 'Items', 'Warranty', 'Warranty from', 'Warranty till', 'Notes'],
           data.map((inv) => [inv.number, fmtDay(inv.issued_at), label(inv.status), inv.paid_at ? fmtDay(inv.paid_at) : '', inv.customer_name, inv.customer_phone, inv.customer_email,
-            inv.customer_gstin, inv.customer_address, inv.subtotal, inv.gst_rate, inv.gst_amount, inv.total,
+            inv.customer_gstin, inv.customer_address, inv.coupon_code || '', inv.discount || '', inv.subtotal, inv.gst_rate, inv.gst_amount, inv.total,
             (inv.items || []).map((i) => `${i.description} × ${i.qty} @ ${i.rate}`).join('; '),
             inv.warranty || '', inv.warranty_start ? dayLabel(inv.warranty_start) : '', inv.warranty_status ? dayLabel(inv.warranty_status.until) : '', inv.notes]))}>
           <Download size={15} /> Export CSV
