@@ -7,7 +7,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
-const PORT = 6400 + Math.floor(Math.random() * 300);
+// Ports 6000 and 6665-6697 are refused by fetch, so stay above them.
+const PORT = 7400 + Math.floor(Math.random() * 300);
 const B = `http://127.0.0.1:${PORT}/api`;
 let server;
 let log = '';

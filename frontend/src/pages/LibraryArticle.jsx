@@ -66,6 +66,8 @@ const LibraryArticle = ({ slug }) => {
 
   const photo = articlePhoto(a.photo);
   const toc = (a.headings || []).filter((h) => !/^faqs?\b|frequently asked/i.test(h));
+  // Headings that carry their own number ("1. ...") are listed without a second one.
+  const numbered = toc.some((h) => /^\d+[.)]\s/.test(h));
 
   return (
     <div className="blog-detail-page art-page">
@@ -89,7 +91,7 @@ const LibraryArticle = ({ slug }) => {
             {toc.length > 2 && (
               <nav className="art-toc" aria-label="In this article">
                 <strong><ListOrdered size={16} /> In this article</strong>
-                <ol>
+                <ol className={numbered ? 'own-numbers' : undefined}>
                   {toc.map((h) => <li key={h}><a href={`#${headingId(h)}`}>{h}</a></li>)}
                   {a.faqs?.length > 0 && <li><a href="#faqs">Frequently asked questions</a></li>}
                 </ol>
