@@ -30,9 +30,9 @@ const businessConfig = {
   // Clients who agreed to be named on the website (Owner, Dec 2026), with the logo files
   // the Owner supplied. Names as the clients write them. No results are claimed.
   clients: [
-    { name: "National Institute of Ayurveda", place: "Jaipur", logo: "/images/clients/nia.webp", width: 309, height: 330 },
+    { name: "National Institute of Ayurveda", place: "Jaipur", logo: "/images/clients/nia-logo.webp", width: 309, height: 330 },
     { name: "Indo Autotech Limited", logo: "/images/clients/indo-autotech.webp", width: 193, height: 98 },
-    { name: "Agriculture Insurance Company of India Limited", logo: "/images/clients/aic.webp", width: 341, height: 147 },
+    { name: "Agriculture Insurance Company of India Limited", logo: "/images/clients/aic-logo.webp", width: 341, height: 147 },
   ],
   // Business licences, exactly as printed on the licences. Shown site-wide; the owner manages
   // visibility, the licence copy and the verified authority/validity in Admin → Licences.
