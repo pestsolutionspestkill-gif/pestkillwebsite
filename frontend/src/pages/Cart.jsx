@@ -130,9 +130,12 @@ const Cart = () => {
               {!(user && approved) && <div className="cart-delivery"><DeliveryCheck compact title="Check delivery to your PIN code" /></div>}
 
               {!user && (
-                <Link to="/login" state={{ from: location.pathname }} className="btn btn-primary btn-block"><Lock size={15} /> Login to checkout</Link>
+                <>
+                  <Link to="/login" state={{ from: location.pathname }} className="btn btn-primary btn-block"><Lock size={15} /> Login to checkout</Link>
+                  <p className="cart-tax">Online ordering is for verified pest control operators. <Link to="/pco-account">Apply as a PCO buyer</Link>, or get a quotation on WhatsApp below.</p>
+                </>
               )}
-              {user && buyer !== undefined && !approved && <BuyerBanner />}
+              {user && buyer !== undefined && !approved && <BuyerBanner checkout />}
               {user && approved && (
                 <form className="checkout" onSubmit={placeOrder}>
                   <h4>Delivery details</h4>

@@ -9,6 +9,7 @@ import {
 import businessConfig from '../data/businessConfig';
 import { HOUSEHOLD_OPTIONS } from '../data/safeHome';
 import { services, serviceGroups, getService } from '../data/catalog';
+import { residentialRate } from '../data/pricing';
 import './BookOnline.css';
 import { LicenceLine } from '../components/Credentials';
 import FormError from '../components/FormError';
@@ -17,22 +18,48 @@ import { STATES, validPin, assessArea } from '../lib/serviceArea';
 const STEPS = ['Service', 'Property', 'Schedule', 'Your details', 'Review'];
 const SIZES = ['1BHK', '2BHK', '3BHK', '4BHK+ / Villa'];
 const SLOTS = [
-  { id: 'morning', label: 'Morning', time: '9:00 AM – 12:00 PM' },
-  { id: 'afternoon', label: 'Afternoon', time: '12:00 PM – 3:00 PM' },
-  { id: 'evening', label: 'Evening', time: '3:00 PM – 7:00 PM' },
+  { id: 'morning', label: 'Morning', time: '9:00 AM – 12:00 PM', ends: 12 },
+  { id: 'afternoon', label: 'Afternoon', time: '12:00 PM – 3:00 PM', ends: 15 },
+  { id: 'evening', label: 'Evening', time: '3:00 PM – 7:00 PM', ends: 19 },
 ];
+// A slot can still be picked for today until one hour before it ends.
+const slotOpen = (slot, date, now = new Date()) =>
+  !date || date.toDateString() !== now.toDateString() || now.getHours() < slot.ends - 1;
 
 const inr = (n) => `₹${Math.round(n).toLocaleString('en-IN')}`;
 
-const upcomingDays = () => {
+// Today first (while a slot is still open today), then the next days: 12 dates in all.
+const upcomingDays = (now = new Date()) => {
   const days = [];
-  const d = new Date();
+  const d = new Date(now);
   d.setHours(0, 0, 0, 0);
+  if (SLOTS.some((s) => slotOpen(s, d, now))) days.push(new Date(d));
   while (days.length < 12) {
     d.setDate(d.getDate() + 1);
     days.push(new Date(d));
   }
   return days;
+};
+const dayLabel = (d) => {
+  const today = new Date();
+  if (d.toDateString() === today.toDateString()) return 'Today';
+  const tomorrow = new Date(today);
+  tomorrow.setDate(today.getDate() + 1);
+  if (d.toDateString() === tomorrow.toDateString()) return 'Tomorrow';
+  return d.toLocaleDateString('en-IN', { weekday: 'short' });
+};
+
+// Starting price shown on each service card in the first step.
+const cardPrice = (service) => {
+  const p = service.pricing;
+  if (!p) return 'Price after inspection';
+  if (p.unit === 'bhk') {
+    const prices = Object.values(p.tiers || {}).filter((v) => typeof v === 'number');
+    return prices.length ? `From ${inr(Math.min(...prices))} + GST` : 'Price after inspection';
+  }
+  if (p.unit === 'flat') return `From ${inr(p.from)} + GST`;
+  if (p.label) return `${p.label} + GST`;
+  return 'Price after inspection';
 };
 
 export const estimateFor = (service, property) => {
@@ -85,7 +112,13 @@ const BookOnline = () => {
   }, [user]);
 
   const days = useMemo(upcomingDays, []);
-  const service = getService(serviceSlug);
+  // Pests booked under another service (ant, silverfish → General Pest Control) keep their own name
+  // and rate-list price, e.g. /book?service=general-pest-control&for=ant.
+  const baseService = getService(serviceSlug);
+  const sub = residentialRate(params.get('for'));
+  const service = baseService && sub && sub.slug === baseService.slug && baseService.pricing?.unit === 'bhk' && JSON.stringify(sub.tiers) !== JSON.stringify(baseService.pricing.tiers)
+    ? { ...baseService, name: `${sub.name} (${baseService.name})`, pricing: { ...baseService.pricing, tiers: sub.tiers } }
+    : baseService;
   const estimate = estimateFor(service, property);
 
   const canContinue = [
@@ -234,6 +267,7 @@ const BookOnline = () => {
                           <span className="book-option-text">
                             <strong>{s.name}</strong>
                             <small>{s.summary}</small>
+                            <em className="book-option-price">{cardPrice(s)}</em>
                           </span>
                           <span className="book-check"><Check size={14} /></span>
                         </button>
@@ -281,8 +315,8 @@ const BookOnline = () => {
                   {days.map((d) => {
                     const active = schedule.date?.toDateString() === d.toDateString();
                     return (
-                      <button type="button" key={d.toISOString()} className={`book-date ${active ? 'selected' : ''}`} onClick={() => setSchedule({ ...schedule, date: d })}>
-                        <small>{d.toLocaleDateString('en-IN', { weekday: 'short' })}</small>
+                      <button type="button" key={d.toISOString()} className={`book-date ${active ? 'selected' : ''}`} onClick={() => setSchedule({ ...schedule, date: d, slot: SLOTS.some((s) => s.id === schedule.slot && slotOpen(s, d)) ? schedule.slot : '' })}>
+                        <small>{dayLabel(d)}</small>
                         <strong>{d.getDate()}</strong>
                         <small>{d.toLocaleDateString('en-IN', { month: 'short' })}</small>
                       </button>
@@ -291,12 +325,15 @@ const BookOnline = () => {
                 </div>
                 <h3 className="book-sub"><Clock size={16} /> Time slot</h3>
                 <div className="book-slots">
-                  {SLOTS.map((s) => (
-                    <button type="button" key={s.id} className={`book-slot ${schedule.slot === s.id ? 'selected' : ''}`} onClick={() => setSchedule({ ...schedule, slot: s.id })}>
-                      <strong>{s.label}</strong>
-                      <small>{s.time}</small>
-                    </button>
-                  ))}
+                  {SLOTS.map((s) => {
+                    const open = slotOpen(s, schedule.date);
+                    return (
+                      <button type="button" key={s.id} disabled={!open} className={`book-slot ${schedule.slot === s.id ? 'selected' : ''}`} onClick={() => setSchedule({ ...schedule, slot: s.id })}>
+                        <strong>{s.label}</strong>
+                        <small>{open ? s.time : 'Closed for today'}</small>
+                      </button>
+                    );
+                  })}
                 </div>
                 <p className="book-hint"><ShieldCheck size={18} /> We work all 7 days. Our team confirms the exact time by phone.</p>
               </>

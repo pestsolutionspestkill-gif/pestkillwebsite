@@ -158,9 +158,13 @@ export const listProducts = async (query, v = { staff: false, pco: false }) => {
   }
   const limit = Number(req.query.limit);
   if (Number.isInteger(limit) && limit > 0 && limit < rows.length) rows = rows.slice(0, limit);
-  const all = await db.all('SELECT name, usage_info, description, target_pests FROM products WHERE is_active = 1');
+  // Filter counts follow the search box, so "Mosquitoes 102" never shows beside 25 search results.
+  // Brand, category, formulation and pest choices are left out here, so other choices stay visible.
+  const searchSql = req.query.q ? ' AND (p.name ILIKE ? OR p.brand ILIKE ? OR p.technical ILIKE ? OR p.category ILIKE ? OR p.usage_info ILIKE ?)' : '';
+  const searchParams = req.query.q ? Array(5).fill(`%${String(req.query.q).slice(0, 60)}%`) : [];
+  const all = await db.all(`SELECT p.name, p.usage_info, p.description, p.target_pests FROM products p WHERE p.is_active = 1${searchSql}`, ...searchParams);
   const pests = Object.entries(PESTS).map(([key, x]) => ({ key, label: x.label, n: all.filter((p) => pestsFor(p).includes(key)).length })).filter((x) => x.n);
-  const facets = await db.all('SELECT brand, category, formulation, COUNT(*)::int n FROM products WHERE is_active = 1 GROUP BY brand, category, formulation');
+  const facets = await db.all(`SELECT p.brand, p.category, p.formulation, COUNT(*)::int n FROM products p WHERE p.is_active = 1${searchSql} GROUP BY p.brand, p.category, p.formulation`, ...searchParams);
   const count = (key) => Object.entries(facets.reduce((m, f) => ({ ...m, [f[key]]: (m[f[key]] || 0) + f.n }), {}))
     .filter(([k]) => k && k !== 'null').map(([name, n]) => ({ name, n })).sort((a, b) => a.name.localeCompare(b.name));
   const ratings = await ratingSummaries(rows.map(productKey));

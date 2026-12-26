@@ -15,7 +15,8 @@ import { ShopHelp } from '../components/HomeShop';
 import { RecentlyViewed } from '../components/RecentlyViewed';
 import { RatingPill } from '../components/ProductReviews';
 
-export const BuyerBanner = () => {
+// checkout: shown in the cart, where it has to say plainly that ordering needs PCO verification.
+export const BuyerBanner = ({ checkout = false }) => {
   const { user } = useAuth();
   const { buyer, approved } = useBuyer();
   if (buyer?.status === 'approved' && !approved) {
@@ -30,7 +31,11 @@ export const BuyerBanner = () => {
   return (
     <div className="buyer-banner">
       <ShieldCheck size={18} />
-      <span>{buyer?.status === 'rejected' ? <>Your PCO application needs changes.</> : <><strong>Licensed Pest Control Operator?</strong> Apply for PCO verification to unlock exclusive discounted pricing. PCO prices are shared after verification and can be discussed directly with our team.</>}</span>
+      <span>{buyer?.status === 'rejected'
+        ? <>Your PCO application needs changes{checkout ? ' before you can order online' : ''}.</>
+        : checkout
+          ? <><strong>Online ordering is for verified pest control operators.</strong> Apply as a PCO buyer with your licence to place this order here, or get a quotation on WhatsApp below.</>
+          : <><strong>Licensed Pest Control Operator?</strong> Apply for PCO verification to unlock exclusive discounted pricing. PCO prices are shared after verification and can be discussed directly with our team.</>}</span>
       <Link to="/pco-account" className="btn btn-primary btn-sm">{user ? (buyer?.status === 'rejected' ? 'Update application' : 'Apply as PCO buyer') : 'Create PCO account'}</Link>
     </div>
   );
@@ -197,7 +202,7 @@ const Shop = () => {
         <div className="shop-toolbar">
           <label className="shop-search"><Search size={18} /><input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search product, brand or active ingredient (e.g. Fipronil)" /></label>
           <select value={sort} onChange={(e) => set('sort', e.target.value)} aria-label="Sort">
-            {SORTS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+            {SORTS.filter(([v]) => v !== 'rating' || sort === 'rating' || data?.products?.some((p) => p.rating_count > 0)).map(([v, l]) => <option key={v} value={v}>{l}</option>)}
           </select>
           <button type="button" className="btn btn-outline btn-sm filter-toggle" onClick={() => setFiltersOpen(true)}><SlidersHorizontal size={16} /> Filters{activeFilters.length ? ` (${activeFilters.length})` : ''}</button>
         </div>

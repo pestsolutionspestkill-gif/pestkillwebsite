@@ -62,7 +62,7 @@ const Pricing = () => {
                   <tr key={r.key}>
                     <th scope="row">{r.name}</th>
                     {SIZES.map((s) => <td key={s} className="num" data-label={s.replace('BHK', ' BHK')}>{inr(r.tiers[s])}</td>)}
-                    <td className="rl-book"><Link to={`/book?service=${r.slug}`} aria-label={`Book ${r.name}`}>Book</Link></td>
+                    <td className="rl-book"><Link to={`/book?service=${r.slug}&for=${r.key}`} aria-label={`Book ${r.name}`}>Book</Link></td>
                   </tr>
                 ))}
               </tbody>

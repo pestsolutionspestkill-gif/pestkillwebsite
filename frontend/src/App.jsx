@@ -1,9 +1,10 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { Routes, Route, useLocation, Link, Navigate } from 'react-router-dom';
 import RouteSeo from './seo/RouteSeo';
 import ExploreDrawer from './components/ExploreDrawer';
 import BottomNav from './components/BottomNav';
 import { REDIRECTS } from './seo/redirects';
+import { searchSite } from './lib/siteSearch';
 import Navbar from './components/Navbar';
 import SmoothScroll from './components/SmoothScroll';
 import { FounderStrip } from './components/Founder';
@@ -62,13 +63,28 @@ const PrintCertificate = lazy(() => import('./pages/print/PrintDocs').then((m) =
 
 const PageLoading = () => <div style={{ minHeight: '60vh', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--muted)' }}>Loading…</div>;
 
-const NotFound = () => (
-  <section style={{ minHeight: '60vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 16, padding: '80px 20px', textAlign: 'center' }}>
-    <h1 style={{ fontSize: 'clamp(2.4rem, 6vw, 4rem)', letterSpacing: '-0.04em' }}>Page not found.</h1>
-    <p style={{ color: 'var(--muted)', maxWidth: 420 }}>The page you are looking for has moved or does not exist.</p>
-    <Link to="/" className="btn btn-primary">Back to home</Link>
-  </section>
-);
+// Not-found page: a search over the site and the pages most people want, so a wrong link is not a dead end.
+const POPULAR = [['/pricing', 'Rate list 2026–27'], ['/book', 'Book online'], ['/shop', 'PCO shop'], ['/blog', 'Guides'], ['/contact', 'Contact us']];
+const NotFound = () => {
+  const [q, setQ] = useState('');
+  const results = q.trim() ? searchSite(q) : [];
+  return (
+    <section style={{ minHeight: '60vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 16, padding: '80px 20px', textAlign: 'center' }}>
+      <h1 style={{ fontSize: 'clamp(2.4rem, 6vw, 4rem)', letterSpacing: '-0.04em' }}>Page not found.</h1>
+      <p style={{ color: 'var(--muted)', maxWidth: 420 }}>The page you are looking for has moved or does not exist. Search for it, or pick one of these.</p>
+      <input className="form-input" style={{ maxWidth: 420, width: '100%' }} value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search: deemak, cockroach, Vaishali Nagar…" aria-label="Search the site" />
+      {results.length > 0 && (
+        <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: 8, maxWidth: 420, width: '100%', textAlign: 'left' }}>
+          {results.map((r) => <li key={`${r.type}-${r.path}`}><Link to={r.path}>{r.title}</Link> <small style={{ color: 'var(--muted)' }}>{r.type}</small></li>)}
+        </ul>
+      )}
+      <nav aria-label="Popular pages" style={{ display: 'flex', flexWrap: 'wrap', gap: 8, justifyContent: 'center' }}>
+        <Link to="/" className="btn btn-primary">Back to home</Link>
+        {POPULAR.map(([to, label]) => <Link key={to} to={to} className="btn btn-outline">{label}</Link>)}
+      </nav>
+    </section>
+  );
+};
 
 function App() {
   const { pathname } = useLocation();

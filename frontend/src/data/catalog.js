@@ -13,7 +13,7 @@ import {
    wizard and the FAQs pick it up.
 ------------------------------------------------------------------- */
 // Official service prices live in ./pricing.js (shared with the server).
-import { RATES, GST_NOTE, residentialRate, commercialRate, SPECIALISED } from './pricing';
+import { RATES, GST_NOTE, residentialRate, commercialRate, SPECIALISED } from './pricing.js';
 export { RATES, GST_NOTE };
 
 const inr = (n) => `₹${n.toLocaleString('en-IN')}`;

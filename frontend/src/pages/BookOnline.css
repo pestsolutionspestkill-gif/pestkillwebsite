@@ -193,3 +193,5 @@
   .book-done-actions { flex-direction: column; }
 }
 .book-card { scroll-margin-top: calc(var(--nav-h) + 12px); }
+.book-slot:disabled { opacity: .5; cursor: not-allowed; }
+.book-option-price { display: block; margin-top: 4px; font-style: normal; font-size: .8rem; font-weight: 600; color: var(--emerald-700, #047857); }

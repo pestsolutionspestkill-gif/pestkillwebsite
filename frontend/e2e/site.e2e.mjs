@@ -129,7 +129,7 @@ test('booking: a visitor books a service and the booking is saved', async () => 
   await page.click('.book-size');
   await page.click('button:has-text("Continue")');
   await page.click('.book-date');
-  await page.click('.book-slot');
+  await page.click('.book-slot:not([disabled])');
   await page.click('button:has-text("Continue")');
   await page.fill('#b-name', 'Rohit Sharma');
   await page.fill('#b-phone', '9829061547');
@@ -1275,7 +1275,7 @@ test('responsive booking and invoice: buttons, confirmation and amounts stay on 
   await page.click('.book-option:has-text("Cockroach")'); await next();
   await page.locator('button:text-is("Home")').first().click();
   await page.click('.book-size'); await next();
-  await page.click('.book-date'); await page.click('.book-slot'); await next();
+  await page.click('.book-date'); await page.click('.book-slot:not([disabled])'); await next();
   await page.fill('#b-name', 'Meena Gupta'); await page.fill('#b-phone', '9829061599');
   await page.fill('#b-address', '14 Malviya Nagar, Jaipur'); await page.fill('#b-pin', '302017'); await next();
   await page.waitForSelector('button:has-text("Send booking request")');
