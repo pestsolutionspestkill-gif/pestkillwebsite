@@ -212,7 +212,7 @@
 .art-cta-badge { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: var(--radius-full); background: rgba(52,195,143,0.18); color: var(--emerald-400); font-size: 0.78rem; font-weight: 700; }
 .art-cta-actions { display: flex; flex-direction: column; gap: 8px; }
 .art-cta-actions .btn { justify-content: center; }
-.art-cta .btn-outline, .art-cta .btn-ghost { color: var(--white); border-color: rgba(255,255,255,0.35); }
+.art-cta .btn-outline, .art-cta .btn-ghost { color: var(--white); border-color: rgba(255,255,255,0.35); background: transparent; }
 .art-cta.compact { margin: 8px 0 30px; }
 @media (min-width: 700px) {
   .art-cta.compact { flex-direction: row; align-items: center; justify-content: space-between; }
