@@ -77,7 +77,7 @@ export const SERVICE_GUIDES = tidy({
       { q: 'What is an anti-termite pipe reticulation system?', a: 'It is a network of porous pipes laid under the floor of a new building and joined to refill boxes on the wall. Termiticide is pumped in from the boxes and seeps out evenly into the soil. When the barrier needs renewing, the pipes are filled again without breaking the floor.' },
       { q: 'What is the price of anti-termite pipe installation?', a: `${sqft(RATES.porousPipe)} plus GST, on the area covered. A 1,000 sq.ft. ground floor comes to ${total(RATES.porousPipe, 1000)}. Ordinary soil treatment without pipes is ${sqft(RATES.termitePre)}.` },
       { q: 'Deemak wali pipe kab lagti hai?', a: 'Jab plinth ki mitti bhar jaye aur farsh ya PCC dalna baaki ho. Farsh ban jane ke baad pipe lagana tabhi possible hai jab poora farsh hataya ja raha ho. Isliye neev ke time hi humein call karein.' },
-      { q: 'Do you install anti-termite pipe near me?', a: 'Our teams work from Vidhyadhar Nagar, Jaipur, and travel across Rajasthan for pipe work. Send us your drawing or site location on WhatsApp and we confirm a date.' },
+      { q: 'Do you install anti-termite pipe near me?', a: 'Our teams work from Vidhyadhar Nagar, Jaipur, and travel across India for pipe work. Send us your drawing or site location on WhatsApp and we confirm a date.' },
     ],
     links: [['All termite treatments', '/termite-control'], ['Anti-termite treatment as per IS 6313', '/blog/anti-termite-treatment-is-code-guide'], ['Pest control for builders', '/business/builders'], ['Termite chemicals', '/shop/pest/termite']],
   },
@@ -174,7 +174,7 @@ export const SERVICE_GUIDES = tidy({
 
   'bird-control': {
     name: 'Pigeon net and bird netting', book: 'bird-control',
-    glance: [['Pigeon net', specialisedLabel(net)], ['Bird spikes', specialisedLabel(special('bird-spike'))], ['Site visit', 'Free in Jaipur']],
+    glance: [['Pigeon net', specialisedLabel(net)], ['Bird spikes', specialisedLabel(special('bird-spike'))], ['Site visit', 'Free']],
     sections: [
       { h: 'Pigeon net price for a balcony', p: ['The net is priced on the opening it covers, width × height. Fixing is part of the rate.'],
         table: { head: ['Opening', 'Area', 'Net price'], rows: [[8, 7], [10, 8], [15, 9], [20, 10]].map(([w, h]) => [`${w} × ${h} ft`, `${w * h} sq.ft.`, total(net, w * h)]) },
@@ -195,7 +195,7 @@ export const SERVICE_GUIDES = tidy({
 
   'honey-bee-removal': {
     name: 'Honey bee and hive removal', book: 'honey-bee-removal',
-    glance: [['Price', specialisedLabel(bee)], ['Depends on', 'Size, height and access'], ['Site visit', 'Free in Jaipur']],
+    glance: [['Price', specialisedLabel(bee)], ['Depends on', 'Size, height and access'], ['Site visit', 'Free']],
     sections: [
       { h: 'What to do until we come', list: ['Keep everyone, and pets, well away from the hive and close nearby windows.', 'Do not throw stones, burn paper or spray it. A disturbed colony attacks together.', 'Switch off bright lights near the hive in the evening.', 'If bees attack, cover your face and go indoors. Do not jump into water.', 'Someone with many stings, swelling of the face or trouble breathing needs a hospital at once.'] },
     ],
@@ -261,7 +261,7 @@ export const PRICE_FAQS = tidy([
   { q: 'What is the pest control price for a 2 BHK?', a: `For a 2BHK: ${RESIDENTIAL.map((r) => `${r.name.toLowerCase()} ${inr(r.tiers['2BHK'])}`).join(', ')}. GST is extra.` },
   { q: 'What is the pest control price for a 3 BHK?', a: `For a 3BHK: ${RESIDENTIAL.map((r) => `${r.name.toLowerCase()} ${inr(r.tiers['3BHK'])}`).join(', ')}. GST is extra.` },
   { q: 'How is the pest control price calculated?', a: 'By the size of the home, the pest and how far it has spread. Termite work is priced per square foot, bird nets by the opening, bee hives per hive, and commercial sites by area or per visit.' },
-  { q: 'Is there a visiting or inspection charge?', a: 'Inspection is free across Jaipur. You get a fixed price in writing before any work starts.' },
+  { q: 'Is there a visiting or inspection charge?', a: 'No. Inspection is free for every service, wherever we work. You get a fixed price in writing before any work starts.' },
   { q: 'Are the prices the same in every colony of Jaipur?', a: 'Yes. The same rate list applies in Mansarovar, Vaishali Nagar, Malviya Nagar, Jagatpura, Jhotwara, Vidhyadhar Nagar, Sanganer and every other part of the city.' },
   { q: 'Why do some companies quote less?', a: 'Ask what the price covers: number of visits, product name, warranty in writing and a GST bill. A single floor spray costs less than a treatment with gel, drain work and a follow-up visit.' },
   { q: 'Which is better, one service or an AMC?', a: `For one problem, take one service with its free re-visit of up to 3 months. If pests return every season, an AMC from ${amcFrom} a year gives 3 or 4 planned visits and free complaint visits.` },

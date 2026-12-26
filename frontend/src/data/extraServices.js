@@ -54,7 +54,7 @@ export const extraServices = {
     treatments: ['Photo or site visit to see the size, height and access', 'Area below cleared, and people told to stay indoors', 'Removal in protective clothing, when the bees are least active', 'Hive carried away from the premises', 'Advice on cleaning wax marks and closing the spot'],
     preventionTitle: 'Stop a new hive',
     prevention: ['Close open ducts and shafts with mesh', 'Clean old wax marks completely', 'Look at balconies and tanks in spring', 'Call when a swarm is new and still small'],
-    features: ['Homes and flats', 'Schools and offices', 'Hotels', 'Water tanks and trees', 'Price per hive', 'Free site visit in Jaipur'],
+    features: ['Homes and flats', 'Schools and offices', 'Hotels', 'Water tanks and trees', 'Price per hive', 'Free site visit'],
   },
   'bird-control': {
     name: 'Bird Control & Netting',

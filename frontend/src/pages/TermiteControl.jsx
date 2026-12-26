@@ -24,7 +24,7 @@ const TermiteControl = () => {
       <section className="section">
         <div className="container">
           <div className="service-content">
-            <h2>Termite Control in Jaipur and across Rajasthan</h2>
+            <h2>Termite Control in Jaipur and across India</h2>
             <p>Termites eat wood from the inside, so the damage is often found late. We provide <strong>professional termite control treatment across India</strong>, with teams dispatched from Jaipur and a written report for every job.</p>
             
             <h3>Signs of Termite Infestation</h3>
@@ -132,7 +132,7 @@ const TermiteControl = () => {
               </table>
             </div>
 
-            <h3>Termite Treatment Pricing in Rajasthan</h3>
+            <h3>Termite Treatment Pricing</h3>
             <div className="pricing-grid">
               <div className="pricing-card popular">
                 <span className="popular-badge">Existing buildings</span>

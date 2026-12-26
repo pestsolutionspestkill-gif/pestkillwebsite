@@ -123,7 +123,7 @@ const Home = () => {
         <div className="container inspect">
           <div>
             <h2>Book a free inspection</h2>
-            <p className="inspect-lead">Free across Jaipur. Here is how it works.</p>
+            <p className="inspect-lead">Free for every service. Here is how it works.</p>
             <ol className="inspect-steps">
               {process.map(({ title, text }, i) => (
                 <li key={title}><span className="station" aria-hidden="true">{i + 1}</span><p><strong>{title}.</strong> {text}</p></li>

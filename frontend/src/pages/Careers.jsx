@@ -50,7 +50,7 @@ const Careers = () => {
       <section className="page-hero">
         <div className="container">
           <h1>Build a career that protects people</h1>
-          <p>Join a growing team keeping homes, hospitals and businesses safe across North India.</p>
+          <p>Join a growing team keeping homes, hospitals and businesses safe across India.</p>
         </div>
       </section>
 

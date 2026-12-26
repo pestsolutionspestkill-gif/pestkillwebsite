@@ -120,7 +120,7 @@ const Services = () => {
       <section className="services-hero">
         <div className="container">
           <h1>Pest control services in Jaipur</h1>
-          <p>Termite, cockroach, rodent and bed bug control in Jaipur and Rajasthan, with published prices.</p>
+          <p>Termite, cockroach, rodent and bed bug control in Jaipur and across India, with published prices.</p>
           <div className="hero-actions">
             <Link to="/book" className="btn btn-primary">Book a visit <ArrowRight size={16} /></Link>
             <Link to="/pricing" className="btn btn-outline">See the rate list 2026–27</Link>

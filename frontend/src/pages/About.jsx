@@ -23,7 +23,7 @@ const About = () => {
       <section className="about-hero">
         <div className="container">
           <h1>Professional pest control, built on integrity</h1>
-          <p>A Jaipur-based team protecting homes, businesses and public institutions across North India.</p>
+          <p>A Jaipur-based team protecting homes, businesses and public institutions across India.</p>
         </div>
       </section>
 

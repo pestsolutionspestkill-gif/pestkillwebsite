@@ -23,7 +23,7 @@ const CockroachControl = () => {
       <section className="section">
         <div className="container">
           <div className="service-content">
-            <h2>Cockroach Control in Jaipur and across Rajasthan</h2>
+            <h2>Cockroach Control in Jaipur and across India</h2>
             <p>Cockroaches spread bacteria and can trigger asthma and allergies. Our <strong>professional cockroach control services in Rajasthan</strong> treat the places they breed, not only the floor.</p>
             
             <h3>Types of Cockroaches We Treat</h3>

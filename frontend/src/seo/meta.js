@@ -166,7 +166,7 @@ const serviceSchema = ({ name, description, path, svc, area }) => ({
   description,
   url: abs(path),
   provider: PROVIDER(),
-  areaServed: area || { '@type': 'State', name: 'Rajasthan' },
+  areaServed: area || { '@type': 'Country', name: 'India' },
   ...(offerFor(svc) ? { offers: offerFor(svc) } : {}),
 });
 
@@ -175,15 +175,15 @@ const svcPage = (slug, path, title, description) => {
   const svc = getService(slug);
   return {
     title, description, image: serviceMedia[slug]?.src,
-    schema: [serviceSchema({ name: svc?.name || title, description, path, svc, area: [{ '@type': 'City', name: 'Jaipur' }, { '@type': 'State', name: 'Rajasthan' }] }),
+    schema: [serviceSchema({ name: svc?.name || title, description, path, svc, area: [{ '@type': 'City', name: 'Jaipur' }, { '@type': 'Country', name: 'India' }] }),
       ...(getServiceGuide(slug)?.faqs.length ? [faqPage(getServiceGuide(slug).faqs)] : []), breadcrumb([{ name: 'Services', path: '/services' }, { name: svc?.short || title, path }])],
   };
 };
 
 const STATIC = {
   '/': {
-    title: 'Pest Control in Jaipur & All Rajasthan | पेस्ट कंट्रोल | PestKill',
-    description: `Licensed pest control in Jaipur & all Rajasthan: दीमक (deemak), कॉकरोच, खटमल, चूहा, मच्छर. Homes from ${homeFrom} + GST, termite from ${termiteFrom}. Free inspection.`,
+    title: 'Pest Control in Jaipur & Across India | पेस्ट कंट्रोल | PestKill',
+    description: `Licensed pest control in Jaipur & across India: दीमक (deemak), कॉकरोच, खटमल, चूहा, मच्छर. Homes from ${homeFrom} + GST, termite from ${termiteFrom}. Free inspection.`,
     schema: [business(), website(), faqPage(HOME_FAQS)],
   },
   '/pricing': {
@@ -199,7 +199,7 @@ const STATIC = {
   },
   '/services/anti-termite-piping': svcPage('anti-termite-piping', '/services/anti-termite-piping',
     'Anti-Termite Pipe System: Price & Installation, Jaipur | PestKill',
-    `Anti-termite pipe (reticulation) system at ₹${RATES.porousPipe.min}–${RATES.porousPipe.max}/sq.ft. Pipes laid under the floor and refilled from outside, without drilling. Jaipur and all Rajasthan.`),
+    `Anti-termite pipe (reticulation) system at ₹${RATES.porousPipe.min}–${RATES.porousPipe.max}/sq.ft. Pipes laid under the floor and refilled from outside, without drilling. Jaipur and across India.`),
   '/termite-control': svcPage('termite-control', '/termite-control',
     'Termite Treatment in Jaipur (दीमक का इलाज): Cost | PestKill',
     `Termite control in Jaipur, deemak ka ilaaj: finished homes ₹${RATES.termitePost.min}–${RATES.termitePost.max}/sq.ft., pre-construction from ₹${RATES.termitePre.min}/sq.ft. (+ GST), 3-year warranty. Free inspection.`),
@@ -225,8 +225,8 @@ const STATIC = {
     'Fumigation Services in Jaipur for Godowns & Stock | PestKill',
     'Fumigation in Jaipur for grain, godowns, containers and stored goods by trained operators, with a certificate. Price after a free site inspection.'),
   '/book': {
-    title: 'Book Pest Control Online in Rajasthan | Instant Price | PestKill',
-    description: `Book pest control in 60 seconds. Choose a service, see the starting price, pick a date and time slot. Homes from ${homeFrom} + GST. We confirm availability for your location by phone.`,
+    title: 'Book Pest Control Online Across India: See the Price | PestKill',
+    description: `Book pest control in two minutes. Choose a service, see the starting price, pick a date and time slot. Homes from ${homeFrom} + GST. We confirm availability for your location by phone.`,
     crumbs: [{ name: 'Book online', path: '/book' }],
   },
   '/pests': {
@@ -260,13 +260,13 @@ const STATIC = {
     }],
   },
   '/business': {
-    title: 'Commercial Pest Control in Rajasthan for Businesses | PestKill',
+    title: 'Commercial Pest Control Across India for Businesses | PestKill',
     description: 'Audit-ready pest control for food plants, hotels, hospitals, pharma, warehouses, offices, schools and builders. Annual contracts, service reports and certificates.',
     crumbs: [{ name: 'For business', path: '/business' }],
   },
   [QUOTE_PATH]: {
     title: 'Business Pest Control Quote & Free Site Survey, Jaipur | PestKill',
-    description: `Get a written pest control quotation for your restaurant, hotel, hospital, godown, factory or office. Free site survey in Jaipur, AMC from ${amcFrom} per year + GST.`,
+    description: `Get a written pest control quotation for your restaurant, hotel, hospital, godown, factory or office. Free site survey, in Jaipur and across India. AMC from ${amcFrom} per year + GST.`,
     crumbs: [{ name: 'For business', path: '/business' }, { name: 'Business quote', path: QUOTE_PATH }],
   },
   [AMC_PATH]: {
@@ -314,7 +314,7 @@ const STATIC = {
   },
   '/contact': {
     title: 'Contact PestKill: Pest Control in Jaipur | Call or WhatsApp',
-    description: `Call or WhatsApp ${businessConfig.phoneNumber} for pest control in Jaipur and Rajasthan. Office: Vidhyadhar Nagar, Jaipur. ${businessConfig.workingHours}.`,
+    description: `Call or WhatsApp ${businessConfig.phoneNumber} for pest control in Jaipur and across India. Office: Vidhyadhar Nagar, Jaipur. ${businessConfig.workingHours}.`,
     crumbs: [{ name: 'Contact', path: '/contact' }],
     schema: [business()],
   },
@@ -412,7 +412,7 @@ const dynamicPage = (path) => {
     if (!svc || svc.path !== path) return null;
     const extra = extraServices[slug];
     const hi = SERVICE_HI[slug] ? ` (${SERVICE_HI[slug]})` : '';
-    return svcPage(slug, path, `${extra?.name || svc.name}${hi} in Jaipur & Rajasthan | PestKill`, clip(`${extra?.desc || svc.summary} Written service report; teams dispatched from Jaipur.`));
+    return svcPage(slug, path, `${extra?.name || svc.name}${hi} in Jaipur & India | PestKill`, clip(`${extra?.desc || svc.summary} Written service report; teams dispatched from Jaipur.`));
   }
   if ((m = /^\/pests\/([a-z-]+)$/.exec(path))) {
     const pest = getPest(m[1]);
@@ -445,7 +445,7 @@ const dynamicPage = (path) => {
     const sector = getSector(m[1]);
     if (!sector) return null;
     return {
-      title: `Pest Control for ${sector.name} in Rajasthan | PestKill`,
+      title: `Pest Control for ${sector.name} Across India | PestKill`,
       description: clip(`${sector.intro} ${sector.compliance || ''}`.trim()),
       image: sectorMedia[sector.slug]?.src,
       crumbs: [{ name: 'For business', path: '/business' }, { name: sector.name, path }],

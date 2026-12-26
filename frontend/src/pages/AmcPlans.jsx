@@ -112,7 +112,7 @@ const AmcPlans = () => {
           <div className="biz-cta-band">
             <div>
               <h2>Want a plan for your site?</h2>
-              <p>Free site survey in Jaipur. <Link to={COMMERCIAL_HUB_PATH} style={{ color: 'var(--emerald-400)' }}>See plans by business type</Link>.</p>
+              <p>Free site survey, in Jaipur and across India. <Link to={COMMERCIAL_HUB_PATH} style={{ color: 'var(--emerald-400)' }}>See plans by business type</Link>.</p>
             </div>
             <div className="actions">
               <Link to={QUOTE_PATH} className="btn btn-primary"><FileText size={17} /> Get a quote</Link>

@@ -119,7 +119,7 @@ const ShopLanding = ({ kind }) => {
             <div>{otherBrands.map(([k, v]) => <Link key={k} to={`/shop/brand/${k}`}>{v.name}</Link>)}</div>
           </div>
           <div>
-            <h3><MapPin size={16} /> We supply PCOs across Rajasthan</h3>
+            <h3><MapPin size={16} /> We supply PCOs across India</h3>
             <div>
               {CITIES.slice(0, 12).map((c) => <Link key={c.slug} to={cityPath(c.slug)}>{c.name}</Link>)}
               <Link to="/locations" className="all">All cities <ArrowRight size={13} /></Link>

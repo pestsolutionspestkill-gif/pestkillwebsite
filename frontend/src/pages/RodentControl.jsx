@@ -23,7 +23,7 @@ const RodentControl = () => {
       <section className="section">
         <div className="container">
           <div className="service-content">
-            <h2>Rodent Control in Jaipur and across Rajasthan</h2>
+            <h2>Rodent Control in Jaipur and across India</h2>
             <p>Rats and mice can cause serious damage to your property and spread diseases. Our <strong>professional rodent control services in Rajasthan</strong> combine baiting with closing the gaps they enter through.</p>
             
             <h3>Signs of Rodent Infestation</h3>

@@ -23,7 +23,7 @@ const BedBugTreatment = () => {
       <section className="section">
         <div className="container">
           <div className="service-content">
-            <h2>Bed Bug Treatment in Jaipur and across Rajasthan</h2>
+            <h2>Bed Bug Treatment in Jaipur and across India</h2>
             <p>Bed bugs hide by day in mattress seams, bed frames and cracks, and come out at night to feed. One spray rarely reaches the eggs, so our <strong>professional bed bug treatment in Rajasthan</strong> is planned as two visits.</p>
             
             <h3>Signs of Bed Bug Infestation</h3>

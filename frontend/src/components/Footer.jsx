@@ -70,7 +70,7 @@ const Footer = () => {
         <div className="footer-cta">
           <div>
             <h2>Seen a pest? Book a free inspection</h2>
-            <p>Free across Jaipur. You get a fixed quote in writing before any work starts.</p>
+            <p>Free for every service. You get a fixed quote in writing before any work starts.</p>
           </div>
           <div className="footer-cta-actions">
             <Link to="/#inspect" className="btn btn-white btn-lg">Book an inspection</Link>
