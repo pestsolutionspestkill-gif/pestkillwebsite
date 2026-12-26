@@ -1,9 +1,10 @@
-/* Named clients: a plain line of names, no logos and no claims */
+/* Named clients: their logo where we hold it, and the name. No claims. */
 .clients { padding: 32px 0; border-bottom: 1px solid var(--line-soft); background: var(--white); }
 .clients-row { display: grid; grid-template-columns: 240px 1fr; gap: 32px; align-items: center; }
 .clients h2 { font-family: var(--font-body); font-size: 0.875rem; font-weight: 500; line-height: 1.4; letter-spacing: 0; color: var(--muted); }
-.clients ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 40px; }
-.clients li { font-family: var(--font-display); font-size: 1.125rem; font-weight: 600; line-height: 1.25; color: var(--ink); }
+.clients ul { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 40px; }
+.clients li { display: flex; align-items: center; gap: 14px; font-family: var(--font-display); font-size: 1.125rem; font-weight: 600; line-height: 1.25; color: var(--ink); }
+.clients img { flex: none; width: 64px; height: 64px; object-fit: contain; }
 
 /* Warranty periods: three columns split by hairlines */
 .trust-grid { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 2px solid var(--ink); }

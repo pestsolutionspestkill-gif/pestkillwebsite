@@ -27,11 +27,12 @@ const businessConfig = {
   workingHours: "Open 24 hours, all 7 days",
   // Years in the pest control industry, as stated by the Owner.
   experienceYears: "12+",
-  // Clients who agreed to be named on the website (Owner, Dec 2026). Names only; no results are claimed.
+  // Clients who agreed to be named on the website (Owner, Dec 2026), with their own logos where
+  // the genuine file is in hand. No results are claimed.
   clients: [
-    { name: "National Institute of Ayurveda", place: "Jaipur" },
+    { name: "National Institute of Ayurveda", place: "Jaipur", logo: "/images/clients/nia.webp" },
     { name: "Indo Auto Tech Pvt Ltd" },
-    { name: "Agriculture Insurance Corporation of India Ltd" },
+    { name: "Agriculture Insurance Corporation of India Ltd", logo: "/images/clients/aic.webp" },
   ],
   // Business licences, exactly as printed on the licences. Shown site-wide; the owner manages
   // visibility, the licence copy and the verified authority/validity in Admin → Licences.
