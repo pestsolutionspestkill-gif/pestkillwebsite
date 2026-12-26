@@ -9,7 +9,7 @@ const ClientList = () => (
       <ul>
         {businessConfig.clients.map((c) => (
           <li key={c.name}>
-            {c.logo && <img src={c.logo} alt="" width="64" height="64" loading="lazy" />}
+            {c.logo && <img src={c.logo} alt="" width={c.width} height={c.height} loading="lazy" />}
             <span>{c.name}{c.place ? `, ${c.place}` : ''}</span>
           </li>
         ))}

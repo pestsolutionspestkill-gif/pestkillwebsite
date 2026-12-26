@@ -58,7 +58,7 @@ The conditions are written on your invoice, and that paper is the one that count
 
 ## Businesses: ask for one more layer
 
-A home needs a clear bill. A hotel, hospital or factory needs records that survive an audit. Our clients include the National Institute of Ayurveda in Jaipur, Indo Auto Tech Pvt Ltd and the Agriculture Insurance Corporation of India Ltd. Names on a list prove little by themselves, so ask us for a [sample service report](/business/sample-reports) and check whether its format fits your own file.
+A home needs a clear bill. A hotel, hospital or factory needs records that survive an audit. Our clients include the National Institute of Ayurveda in Jaipur, Indo Autotech Limited and the Agriculture Insurance Company of India Limited. Names on a list prove little by themselves, so ask us for a [sample service report](/business/sample-reports) and check whether its format fits your own file.
 
 ## FAQs
 

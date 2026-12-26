@@ -4,7 +4,7 @@
 .clients h2 { font-family: var(--font-body); font-size: 0.875rem; font-weight: 500; line-height: 1.4; letter-spacing: 0; color: var(--muted); }
 .clients ul { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 40px; }
 .clients li { display: flex; align-items: center; gap: 14px; font-family: var(--font-display); font-size: 1.125rem; font-weight: 600; line-height: 1.25; color: var(--ink); }
-.clients img { flex: none; width: 64px; height: 64px; object-fit: contain; }
+.clients img { flex: none; width: auto; height: 64px; }
 
 /* Warranty periods: three columns split by hairlines */
 .trust-grid { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 2px solid var(--ink); }
