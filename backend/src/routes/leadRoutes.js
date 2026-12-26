@@ -3,6 +3,7 @@ import crypto from 'crypto';
 import db, { audit, NOW } from '../db.js';
 import { auth, optionalAuth, requirePermission, ownerOnly, rateLimit, can, ah } from '../middleware/rbac.js';
 import { str, phone, email, oneOf, intId, ValidationError } from '../utils/validate.js';
+import { validBookingSlot } from '../utils/bookingSlots.js';
 import { checkPersonName, checkCleanText } from '../utils/antiAbuse.js';
 import { warrantyStatus } from '../utils/warranty.js';
 import { notifyNewLead } from '../utils/leadAlerts.js';
@@ -52,6 +53,7 @@ router.post('/', publicLimiter, optionalAuth, ah(async (req, res) => {
     household: readHousehold(b.household),
   };
   if (lead.type === 'booking' && (!lead.service || !lead.preferred_date)) throw new ValidationError('Please choose a service and date.');
+  if (lead.type === 'booking' && !validBookingSlot(lead.preferred_slot)) throw new ValidationError('Please choose one of the time slots shown.');
   const cols = Object.keys(lead);
   await db.run(`INSERT INTO leads (${cols.join(', ')}) VALUES (${cols.map(() => '?').join(', ')})`, ...cols.map((k) => lead[k]));
   res.status(201).json({ ref: lead.ref });

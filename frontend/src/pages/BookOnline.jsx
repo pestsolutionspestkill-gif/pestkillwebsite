@@ -17,10 +17,14 @@ import { STATES, validPin, assessArea } from '../lib/serviceArea';
 
 const STEPS = ['Service', 'Property', 'Schedule', 'Your details', 'Review'];
 const SIZES = ['1BHK', '2BHK', '3BHK', '4BHK+ / Villa'];
+// Same list as backend/src/utils/bookingSlots.js, which the server checks against.
 const SLOTS = [
   { id: 'morning', label: 'Morning', time: '9:00 AM – 12:00 PM', ends: 12 },
   { id: 'afternoon', label: 'Afternoon', time: '12:00 PM – 3:00 PM', ends: 15 },
   { id: 'evening', label: 'Evening', time: '3:00 PM – 7:00 PM', ends: 19 },
+  { id: 'late-evening', label: 'Late evening', time: '7:00 PM – 10:00 PM', ends: 22 },
+  // Runs past midnight: open for today until 5 AM tomorrow, so it is always open in the evening.
+  { id: 'night', label: 'Night', time: '10:00 PM – 6:00 AM', ends: 30 },
 ];
 // A slot can still be picked for today until one hour before it ends.
 const slotOpen = (slot, date, now = new Date()) =>
@@ -335,7 +339,7 @@ const BookOnline = () => {
                     );
                   })}
                 </div>
-                <p className="book-hint"><ShieldCheck size={18} /> We work all 7 days. Our team confirms the exact time by phone.</p>
+                <p className="book-hint"><ShieldCheck size={18} /> We work 24 hours, all 7 days. Our team confirms the exact time by phone.</p>
               </>
             )}
 
