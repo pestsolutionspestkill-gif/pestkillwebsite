@@ -11,6 +11,7 @@ import { pathToFileURL } from 'node:url';
 import express from 'express';
 import db from './db.js';
 import { listProducts, productDetail } from './routes/productRoutes.js';
+import { articleBySlug, publishedArticleRefs, setExcludedSlugs, categoryIndex, categorySlug, articleCategories } from './articles.js';
 
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const xmlEsc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -35,6 +36,8 @@ export const mountWebsite = async (app, distDir) => {
   }
   const shell = fs.existsSync(shellFile) ? fs.readFileSync(shellFile, 'utf8') : fs.readFileSync(indexFile, 'utf8');
   const prerendered = new Set(seo?.PRERENDER_PATHS || []);
+  // Built-in blog posts keep their slugs: a library file with the same name is ignored.
+  if (seo?.BLOG_SLUGS) setExcludedSlugs(seo.BLOG_SLUGS);
   let builtAt = new Date().toISOString().slice(0, 10);
   let pageLinks = {}; // CSS and code links for the shop pages this server renders itself
   try {
@@ -120,6 +123,10 @@ export const mountWebsite = async (app, distDir) => {
         priority: seo?.sitemapPriority?.(p) || '0.6',
       }));
       for (const sp of seo?.SERVER_RENDERED_PATHS || []) urls.push({ loc: `${site}${sp}`, lastmod: builtAt, priority: seo.sitemapPriority(sp) });
+      for (const c of articleCategories().categories) urls.push({ loc: `${site}/blog/category/${c.slug}`, lastmod: builtAt, priority: '0.6' });
+      for (const a of publishedArticleRefs()) {
+        if (!prerendered.has(`/blog/${a.slug}`)) urls.push({ loc: `${site}/blog/${a.slug}`, lastmod: a.date, priority: '0.6' });
+      }
       const products = await db.all("SELECT slug, updated_at FROM products WHERE is_active = 1 AND slug IS NOT NULL AND slug <> '' ORDER BY id");
       for (const p of products) {
         urls.push({ loc: `${site}/shop/${p.slug}`, lastmod: p.updated_at ? new Date(p.updated_at).toISOString().slice(0, 10) : builtAt, priority: '0.5' });
@@ -200,6 +207,39 @@ export const mountWebsite = async (app, distDir) => {
     return { ...meta, title: title.length <= 65 ? title : short.length <= 65 ? short : `${name} | PestKill`, description, image, schema: [product, crumbs] };
   };
 
+  // Blog library article head: title, description, Article + FAQ + breadcrumb structured data.
+  const articleHead = (a, meta, site) => {
+    const url = `${site}/blog/${a.slug}`;
+    const full = `${a.title} | PestKill`;
+    const head = a.title.split(/: | \(| - | \| |\? /)[0].trim();
+    const title = full.length <= 65 ? full : a.title.length <= 70 ? a.title
+      : (head.length >= 30 && head.length <= 54) ? `${head} | PestKill` : a.title;
+    const emblem = `${site}/images/brand/pestkill-emblem.png`;
+    const photo = seo.articlePhoto?.(a.photo);
+    const image = photo ? `${site}${photo.src}` : emblem;
+    const schema = [
+      {
+        '@context': 'https://schema.org', '@type': 'BlogPosting', headline: a.title.slice(0, 110), description: a.description,
+        datePublished: a.date, dateModified: a.date, articleSection: a.category, inLanguage: a.lang === 'hinglish' ? 'hi-Latn-IN' : 'en-IN',
+        keywords: a.keywords.join(', '), wordCount: a.words, mainEntityOfPage: url, image,
+        author: { '@type': 'Organization', name: 'PestKill Pest Solutions', url: `${site}/about` },
+        publisher: { '@type': 'Organization', '@id': `${site}/#business`, name: 'PestKill Pest Solutions', logo: { '@type': 'ImageObject', url: emblem, width: 512, height: 512 } },
+      },
+      {
+        '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+        itemListElement: [['Home', '/'], ['Blog', '/blog'], [a.category, `/blog/category/${categorySlug(a.category)}`], [a.title, `/blog/${a.slug}`]]
+          .map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: `${site}${u}` })),
+      },
+    ];
+    if (a.faqs.length) {
+      schema.push({
+        '@context': 'https://schema.org', '@type': 'FAQPage',
+        mainEntity: a.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a.replace(/\*\*|\[([^\]]*)\]\([^)]*\)/g, '$1') } })),
+      });
+    }
+    return { ...meta, title, description: a.description.slice(0, 160), image, type: 'article', schema };
+  };
+
   // Server-rendered shop pages, cached briefly so repeated visits are fast.
   const TTL = 10 * 60 * 1000;
   const rendered = new Map();
@@ -211,7 +251,20 @@ export const mountWebsite = async (app, distDir) => {
     const hit = rendered.get(cacheKey);
     if (hit && Date.now() - hit.at < TTL) return hit;
     let data;
-    if (meta.dynamic === 'product') {
+    if (meta.dynamic === 'articles') {
+      data = categoryIndex(p.slice('/blog/category/'.length));
+      if (!data) return null;
+      const url = `${site}${p}`;
+      meta = { ...meta, title: `${data.name}: ${data.total} Guides | PestKill Blog`, image: `${site}/images/brand/pestkill-emblem.png`,
+        description: `${data.total} PestKill guides on ${data.name.toLowerCase()}, in English and Hinglish: signs, prices, treatment steps and prevention for homes and businesses.`.slice(0, 160),
+        schema: [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: data.name, url,
+          mainEntity: { '@type': 'ItemList', numberOfItems: data.total, itemListElement: data.items.map((x, i) => ({ '@type': 'ListItem', position: i + 1, url: `${site}/blog/${x.slug}`, name: x.title })) } },
+        { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['Home', '/'], ['Blog', '/blog'], [data.name, p]].map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: `${site}${u}` })) }] };
+    } else if (meta.dynamic === 'article') {
+      data = articleBySlug(p.slice('/blog/'.length));
+      if (!data) return null;
+      meta = articleHead(data, meta, site);
+    } else if (meta.dynamic === 'product') {
       data = await productDetail(p.slice('/shop/'.length));
       if (!data) return null;
       meta = await productHead(data, meta, site);
@@ -225,7 +278,7 @@ export const mountWebsite = async (app, distDir) => {
     const html = shell
       .replace(/<title>[\s\S]*?<\/title>/, '')
       .replace('<!--pk-head-->', `${seo.headTags(meta)}\n    <script type="application/json" id="pk-data">${jsonForScript(preload)}</script>`)
-      .replace('</head>', () => `    ${pageLinks[meta.dynamic === 'product' ? 'product' : 'list'] || ''}\n  </head>`)
+      .replace('</head>', () => `    ${pageLinks[meta.dynamic] || pageLinks.list || ''}\n  </head>`)
       .replace('<div id="root"></div>', () => `<div id="root">${body}</div>`);
     const out = { at: Date.now(), html, status: 200 };
     if (rendered.size > 500) rendered.clear();
@@ -249,7 +302,7 @@ export const mountWebsite = async (app, distDir) => {
       if (meta.dynamic) {
         const page = await renderDynamic(p, meta, site);
         if (page) return res.status(page.status).send(finish(page.html, site));
-        meta = { ...meta, title: 'Product not found | PestKill', noindex: true, status: 404, schema: [] };
+        meta = { ...meta, title: meta.dynamic.startsWith('article') ? 'Article not found | PestKill' : 'Product not found | PestKill', noindex: true, status: 404, schema: [] };
       }
       const html = shell
         .replace(/<title>[\s\S]*?<\/title>/, '')

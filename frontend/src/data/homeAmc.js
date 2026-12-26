@@ -12,7 +12,7 @@ export const HOME_AMC_STEPS = [
   ['Free inspection', 'We look at the kitchen, bathrooms, store, balcony and wood, and ask which pests you see and when.'],
   ['Written plan', 'You get the plan, the pests and rooms covered, the visit months and the price, with GST shown separately.'],
   ['First visit', 'The first treatment is done on the date you choose. You get a service report.'],
-  ['Visits through the year', 'We call before each scheduled visit to fix a time that suits your family.'],
+  ['Visits through the year', 'The visit months are in your plan, and the day is fixed with you.'],
   ['Complaint in between', 'Call or WhatsApp at any time of the day. The visit for a complaint is free during the contract year.'],
 ];
 

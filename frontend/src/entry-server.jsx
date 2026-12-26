@@ -7,11 +7,12 @@ import { Writable } from 'node:stream';
 import App from './App';
 import { AuthProvider } from './context/AuthContext';
 import { CartProvider } from './context/CartContext';
-import { seoFor, PRERENDER_PATHS, REDIRECTS, SITE_URL_TOKEN, sitemapPriority, lastModFor, SERVER_RENDERED_PATHS } from './seo/meta';
+import { seoFor, PRERENDER_PATHS, REDIRECTS, SITE_URL_TOKEN, sitemapPriority, lastModFor, SERVER_RENDERED_PATHS, BLOG_SLUGS } from './seo/meta';
 import { headTags } from './seo/head';
+import { articlePhoto } from './data/media';
 import { PreloadProvider } from './lib/preload';
 
-export { seoFor, PRERENDER_PATHS, REDIRECTS, SITE_URL_TOKEN, sitemapPriority, lastModFor, SERVER_RENDERED_PATHS, headTags };
+export { seoFor, PRERENDER_PATHS, REDIRECTS, SITE_URL_TOKEN, sitemapPriority, lastModFor, SERVER_RENDERED_PATHS, BLOG_SLUGS, headTags, articlePhoto };
 
 export const render = (url, data = {}) => new Promise((resolve, reject) => {
   let html = '';

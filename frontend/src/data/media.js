@@ -66,6 +66,13 @@ export const serviceMedia = {
   fumigation: sectorMedia.warehousing,
 };
 
+/** Photo for a blog library article, from the `photo` key in its file. */
+const articlePhotos = {
+  ...pestMedia, ...sectorMedia, ...media,
+  'soil-holes': soilWork[0], 'soil-site': soilWork[2], 'pipe-grid': pipeWork[0], 'pipe-boxes': pipeWork[1],
+};
+export const articlePhoto = (key) => (key && Object.hasOwn(articlePhotos, key) ? articlePhotos[key] : null);
+
 export const creditLine = (m) => `Photo: ${m.credit} / ${m.source}`;
 
 // A real pest or site photo for each category.

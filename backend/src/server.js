@@ -34,6 +34,8 @@ import storeRoutes from './routes/storeRoutes.js';
 import { licenceRouter, standardRouter, referencePriceRouter } from './routes/registryRoutes.js';
 import { ah, setJwtSecret } from './middleware/rbac.js';
 import { mountWebsite } from './seo.js';
+import articleRoutes from './routes/articleRoutes.js';
+import { loadArticles } from './articles.js';
 
 const PORT = process.env.PORT || 5000;
 // The website is served from this same server, so same-origin calls need no CORS entry.
@@ -124,6 +126,7 @@ app.use('/api/store', storeRoutes);
 app.use('/api/licences', licenceRouter);
 app.use('/api/standards', standardRouter);
 app.use('/api/reference-prices', referencePriceRouter);
+app.use('/api/articles', articleRoutes);
 
 app.get('/api/health', ah(async (_req, res) => {
   await db.get('SELECT 1');
@@ -136,6 +139,7 @@ app.use('/api', (_req, res) => res.status(404).json({ error: 'Not found.' }));
 // Render/host service runs the whole site. See seo.js for pre-rendered pages, sitemap and redirects.
 const distDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../frontend/dist');
 await mountWebsite(app, distDir);
+console.log(`Blog library: ${loadArticles().all.size} articles loaded.`);
 
 app.use((err, _req, res, _next) => {
   // A streamed reply (PestKill AI) has already started: log and close it.

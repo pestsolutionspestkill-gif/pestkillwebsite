@@ -458,9 +458,21 @@ const dynamicPage = (path) => {
       crumbs: [{ name: 'For business', path: '/business' }, { name: sector.name, path }],
     };
   }
+  if ((m = /^\/blog\/category\/([a-z0-9-]+)$/.exec(path))) {
+    return {
+      title: 'Pest Control Guides by Topic | PestKill Blog', description: STATIC['/blog'].description,
+      crumbs: [{ name: 'Blog', path: '/blog' }], dynamic: 'articles', apiPath: `/articles/category/${m[1]}`,
+    };
+  }
   if ((m = /^\/blog\/([a-z0-9-]+)$/.exec(path))) {
     const post = getBlogMeta(m[1]);
-    if (!post) return null;
+    // Not a built-in post: a blog library article, rendered by the server from backend/content/articles.
+    if (!post) {
+      return {
+        title: 'Pest Control Guide | PestKill Blog', description: STATIC['/blog'].description, type: 'article',
+        crumbs: [{ name: 'Blog', path: '/blog' }], dynamic: 'article', apiPath: `/articles/${m[1]}`,
+      };
+    }
     const article = {
       '@context': 'https://schema.org', '@type': 'BlogPosting',
       headline: post.title, description: post.excerpt, datePublished: post.date, dateModified: post.date,
@@ -580,6 +592,9 @@ export const PRERENDER_PATHS = [
   ...BLOG_INDEX.map((p) => `/blog/${p.slug}`),
   ...GUIDES.map((g) => `/knowledge/${g.slug}`),
 ];
+
+/** Built-in blog post slugs; a library article with the same slug is ignored. */
+export const BLOG_SLUGS = BLOG_INDEX.map((p) => p.slug);
 
 /** Database-backed pages rendered by the server on request (listed in the sitemap too). */
 export const SERVER_RENDERED_PATHS = SHOP_LANDING_PATHS;

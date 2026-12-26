@@ -61,7 +61,7 @@ export const INDEX = [
     ['Datasheets & MSDS', 'TDS, MSDS and product labels', '/shop/library', 'msds sds datasheet label'],
     ['For Business', 'Commercial pest management', '/business', 'commercial office restaurant hotel factory'],
     ['Pest Library', 'Identify your pest', '/pests', 'identify pehchan'],
-    ['Identify a pest from a photo', 'Upload a photo of the pest', '/pest-identifier', 'photo identify pehchan'],
+    ['Identify your pest', 'Five quick questions', '/pest-identifier', 'photo identify pehchan'],
     ['Track my request', 'Check a booking with its reference', '/track', 'track status booking'],
     ['Verify a certificate', 'Check a treatment certificate', '/verify', 'certificate verify qr'],
     ['Integrated Pest Management', 'Our IPM approach', '/integrated-pest-management', 'ipm'],
@@ -108,6 +108,7 @@ export const searchSite = (query) => {
     .sort((a, b) => a.score - b.score)
     .slice(0, 8);
   // Product names, brands and active ingredients live in the shop: always offer its search.
+  found.push({ type: 'Guide', title: `Search all guides for “${query.trim()}”`, sub: '900+ articles in English and Hinglish', path: `/blog?q=${encodeURIComponent(query.trim())}` });
   found.push({ type: 'Shop', title: `Search the shop for “${query.trim()}”`, sub: 'Products, brands and active ingredients', path: `/shop?q=${encodeURIComponent(query.trim())}` });
   return found;
 };

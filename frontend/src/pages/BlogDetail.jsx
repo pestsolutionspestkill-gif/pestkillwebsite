@@ -1,4 +1,4 @@
-import { useParams, Link, Navigate } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
 import { User } from 'lucide-react';
 import { photoFor } from '../data/media';
 import './Blog.css';
@@ -6,6 +6,7 @@ import { EXTRA_POSTS_BY_SLUG } from '../data/blogPostsExtra';
 import { GUIDE_CONTENT } from '../data/blogGuides';
 import { BLOG_INDEX, getBlogMeta } from '../data/blogIndex';
 import PostBody from '../components/PostBody';
+import LibraryArticle from './LibraryArticle';
 
 const blogPosts = {
   'winter-pest-control-jaipur': {
@@ -953,7 +954,8 @@ const BlogDetail = () => {
   const guide = GUIDE_CONTENT[slug];
   const meta = getBlogMeta(slug);
   const post = guide && meta ? { ...meta, readTime: guide.readTime, content: guide.body, date: longDate(meta.date) } : EXTRA_POSTS_BY_SLUG[slug] || blogPosts[slug];
-  if (!post) return <Navigate to="/blog" replace />;
+  // Not a built-in post: an article from the blog library (loaded from the server).
+  if (!post) return <LibraryArticle key={slug} slug={slug} />;
 
   const service = SERVICE_FOR[post.category];
   const related = BLOG_INDEX.filter((p) => p.slug !== slug && p.category === post.category).slice(0, 5);

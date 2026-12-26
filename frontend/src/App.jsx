@@ -34,6 +34,7 @@ const Login = lazy(() => import('./pages/Login'));
 const ForgotPassword = lazy(() => import('./pages/ForgotPassword'));
 const Register = lazy(() => import('./pages/Register'));
 const Blog = lazy(() => import('./pages/Blog'));
+const BlogCategory = lazy(() => import('./pages/BlogCategory'));
 const BlogDetail = lazy(() => import('./pages/BlogDetail'));
 const TermiteControl = lazy(() => import('./pages/TermiteControl'));
 const CockroachControl = lazy(() => import('./pages/CockroachControl'));
@@ -131,6 +132,7 @@ function App() {
           <Route path="/dashboard/*" element={<Dashboard />} />
           <Route path="/admin/*" element={<Admin />} />
           <Route path="/blog" element={<Blog />} />
+          <Route path="/blog/category/:category" element={<BlogCategory />} />
           <Route path="/blog/:slug" element={<BlogDetail />} />
           <Route path="/termite-control" element={<TermiteControl />} />
           <Route path="/cockroach-control" element={<CockroachControl />} />

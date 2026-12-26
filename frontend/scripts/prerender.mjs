@@ -68,7 +68,7 @@ for (const route of PRERENDER_PATHS) {
 }
 
 // Paths list for the server (sitemap and "is this page pre-rendered?").
-fs.writeFileSync(path.join(dist, 'prerendered.json'), JSON.stringify({ builtAt: new Date().toISOString(), paths: PRERENDER_PATHS, links: { product: pageLinks('/shop/x'), list: pageLinks('/shop/pest/x') } }, null, 2));
+fs.writeFileSync(path.join(dist, 'prerendered.json'), JSON.stringify({ builtAt: new Date().toISOString(), paths: PRERENDER_PATHS, links: { product: pageLinks('/shop/x'), list: pageLinks('/shop/pest/x'), article: pageLinks('/blog/x'), articles: pageLinks('/blog/category/x') } }, null, 2));
 
 console.log(`Pre-rendered ${ok} pages.`);
 if (failed.length) {
