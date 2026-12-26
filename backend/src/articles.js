@@ -159,7 +159,7 @@ export const articleBySlug = (slug) => {
   return { ...rest, related };
 };
 
-/** Paginated list of published articles (newest first, then title). */
+/** Paginated list of published articles (newest first, then title; a search ranks by how well it fits). */
 export const listArticles = ({ category, q, lang, page = 1, pageSize = 24 } = {}) => {
   const size = Math.min(48, Math.max(1, Number.parseInt(pageSize, 10) || 24));
   const want = Math.max(1, Number.parseInt(page, 10) || 1);
@@ -167,14 +167,20 @@ export const listArticles = ({ category, q, lang, page = 1, pageSize = 24 } = {}
   let rows = published();
   if (category) rows = rows.filter((a) => a.category === String(category));
   if (lang && LANGS.includes(lang)) rows = rows.filter((a) => a.lang === lang);
-  if (needle) {
-    const terms = needle.split(/\s+/).filter(Boolean);
+  const terms = needle.split(/\s+/).filter(Boolean);
+  if (terms.length) {
     rows = rows.filter((a) => {
       const hay = `${a.title} ${a.excerpt} ${a.keywords.join(' ')} ${a.category}`.toLowerCase();
       return terms.every((t) => hay.includes(t));
     });
   }
-  rows.sort((x, y) => y.date.localeCompare(x.date) || x.title.localeCompare(y.title));
+  // A search puts guides with the words in their title first, then in their keywords.
+  const rank = new Map(rows.map((a) => {
+    const title = a.title.toLowerCase();
+    const keys = a.keywords.join(' ').toLowerCase();
+    return [a, terms.reduce((n, t) => n + (title.includes(t) ? 2 : 0) + (title.startsWith(t) ? 1 : 0) + (keys.includes(t) ? 1 : 0), 0)];
+  }));
+  rows.sort((x, y) => rank.get(y) - rank.get(x) || y.date.localeCompare(x.date) || x.title.localeCompare(y.title));
   const total = rows.length;
   const pages = Math.max(1, Math.ceil(total / size));
   return { total, page: want, pages, pageSize: size, items: rows.slice((want - 1) * size, want * size).map(summary) };
